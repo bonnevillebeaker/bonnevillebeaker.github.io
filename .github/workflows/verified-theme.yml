@@ -1,0 +1,28 @@
+name: Rebuild verified-users theme
+
+on:
+  push:
+    paths:
+      - "verified-users.txt"
+      - "build_verified_theme.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build theme
+        run: python3 build_verified_theme.py
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain giscus-theme.css)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add giscus-theme.css
+            git commit -m "Rebuild giscus theme from verified-users.txt"
+            git push
+          fi

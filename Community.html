@@ -14,18 +14,33 @@
     <style>
       #preloader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#fff}
 
-      /* Community page */
-      .community-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:22px 0 0;
-        -webkit-overflow-scrolling:touch;scrollbar-width:thin}
-      .community-tabs a{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid #2DABBA;
-        color:#1d7f8b;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+      /* Community page: sidebar of topics on the left, thread on the right */
+      .community-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+      .community-tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:calc(var(--header-h) + 16px);
+        padding:10px;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px}
+      .community-tabs-title{margin:2px 8px 8px;font:700 .78rem Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+      .community-tabs a{display:block;padding:10px 12px;border-radius:8px;border-left:4px solid transparent;
+        color:var(--ink);text-decoration:none;font-weight:700;font-size:1rem;line-height:1.3}
       .community-tabs a:hover{background:rgba(45,171,186,.12)}
-      .community-tabs a[aria-current="true"]{background:#2DABBA;color:#fff}
-      .community-tabs a:focus-visible{outline:3px solid #2DABBA;outline-offset:2px}
-      .topic-desc{margin:18px 0 20px;max-width:65ch}
-      .community-note{font-size:14px;opacity:.75;max-width:70ch;margin:18px 0 0}
-      .community-note a{color:#1d7f8b}
+      .community-tabs a[aria-current="true"]{background:#fff;border-left-color:var(--teal);color:var(--teal-dark);
+        box-shadow:0 1px 4px rgba(0,0,0,.1)}
+      .community-tabs a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+      .community-panel{min-width:0}
+      .topic-title{text-align:left;font-size:clamp(1.4rem,4vw,2rem);margin:0 0 6px}
+      .topic-desc{margin:0 0 20px;max-width:65ch;color:var(--ink-soft)}
+      .community-note{font-size:.95rem;color:var(--ink-soft);max-width:70ch;margin:18px 0 0}
+      .community-note a{color:var(--teal-dark)}
       #giscus-host{min-height:200px}
+
+      /* Phones and small tablets: topics become a scrolling row above the thread */
+      @media (max-width:819px){
+        .community-layout{grid-template-columns:1fr;gap:16px}
+        .community-tabs{position:static;flex-direction:row;overflow-x:auto;padding:8px;
+          -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+        .community-tabs-title{display:none}
+        .community-tabs a{flex:0 0 auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
+        .community-tabs a[aria-current="true"]{border-left-color:transparent;border-bottom-color:var(--teal)}
+      }
     </style>
     <script src="device.js"></script>
 </head>
@@ -59,16 +74,22 @@
             </ul>
         </nav>
     </header>
-    <main>
+    <main class="wide">
         <section>
             <h1>Community</h1>
             <p class="lead">Ask questions, share what you’re working on, and talk science with other curious people. Pick a topic to join the conversation.</p>
 
-            <nav class="community-tabs" id="community-tabs" aria-label="Discussion topics"></nav>
+            <div class="community-layout">
+                <nav class="community-tabs" id="community-tabs" aria-label="Discussion topics">
+                    <p class="community-tabs-title">Topics</p>
+                </nav>
 
-            <p class="topic-desc" id="topic-desc"></p>
-
-            <div id="giscus-host"></div>
+                <div class="community-panel">
+                    <h2 class="topic-title" id="topic-title"></h2>
+                    <p class="topic-desc" id="topic-desc"></p>
+                    <div id="giscus-host"></div>
+                </div>
+            </div>
 
             <noscript><p class="community-note">Discussions need JavaScript. You can also join in directly on <a href="https://github.com/YOUR_USERNAME/YOUR_DISCUSSIONS_REPO/discussions">GitHub</a>.</p></noscript>
 
@@ -113,6 +134,7 @@
 
       (function () {
         var tabs = document.getElementById("community-tabs");
+        var title = document.getElementById("topic-title");
         var desc = document.getElementById("topic-desc");
         var host = document.getElementById("giscus-host");
         var current = null;
@@ -139,6 +161,7 @@
             if (a.dataset.topic === t.id) a.setAttribute("aria-current", "true");
             else a.removeAttribute("aria-current");
           });
+          title.textContent = t.label;
           desc.textContent = t.desc;
 
           /* Reload giscus for the chosen topic */
@@ -164,7 +187,7 @@
 
           /* keep the active tab in view on small screens */
           var active = tabs.querySelector('[aria-current="true"]');
-          if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+          if (active && active.scrollIntoView && window.matchMedia("(max-width: 819px)").matches) active.scrollIntoView({ block: "nearest", inline: "center" });
         }
 
         window.addEventListener("hashchange", function () { show(topicFromHash()); });

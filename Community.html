@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2DABBA">
+    <title>Community · The Bonneville Beaker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Beaker">
+    <style>
+      #preloader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#fff}
+
+      /* Community page */
+      .community-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:22px 0 0;
+        -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+      .community-tabs a{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid #2DABBA;
+        color:#1d7f8b;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+      .community-tabs a:hover{background:rgba(45,171,186,.12)}
+      .community-tabs a[aria-current="true"]{background:#2DABBA;color:#fff}
+      .community-tabs a:focus-visible{outline:3px solid #2DABBA;outline-offset:2px}
+      .topic-desc{margin:18px 0 20px;max-width:65ch}
+      .community-note{font-size:14px;opacity:.75;max-width:70ch;margin:18px 0 0}
+      .community-note a{color:#1d7f8b}
+      #giscus-host{min-height:200px}
+    </style>
+    <script src="device.js"></script>
+</head>
+<body>
+    <div id="preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <img class="preloader-logo" src="logo.svg" alt="">
+            <div class="preloader-ring"></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="nav-bar" aria-label="Main">
+            <a class="brand" href="index.html">
+                <img class="brand-logo" src="logo.svg" alt="">
+                <span>The Bonneville Beaker</span>
+            </a>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="primary-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Podcast_Episodes.html">Podcast</a></li>
+                <li><a href="Shorts.html">Shorts</a></li>
+                <li><a href="Archive.html">Archive</a></li>
+                <li><a href="Events.html">Events</a></li>
+                <li><a href="Community.html" aria-current="page">Community</a></li>
+                <li><a href="Science_Made_Easy.html">SME</a></li>
+                <li><a href="Merchandise.html">Merchandise</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Support_Us.html">Support Us!</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h1>Community</h1>
+            <p class="lead">Ask questions, share what you’re working on, and talk science with other curious people. Pick a topic to join the conversation.</p>
+
+            <nav class="community-tabs" id="community-tabs" aria-label="Discussion topics"></nav>
+
+            <p class="topic-desc" id="topic-desc"></p>
+
+            <div id="giscus-host"></div>
+
+            <noscript><p class="community-note">Discussions need JavaScript. You can also join in directly on <a href="https://github.com/YOUR_USERNAME/YOUR_DISCUSSIONS_REPO/discussions">GitHub</a>.</p></noscript>
+
+            <p class="community-note">
+                Posting uses a free GitHub account, and your comments appear publicly under your GitHub username.
+                Comments not loading? <a href="https://github.com/YOUR_USERNAME/YOUR_DISCUSSIONS_REPO/discussions" target="_blank" rel="noopener">Open the discussions on GitHub</a> instead.
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>The Bonneville Beaker · Science from the Intermountain West</p>
+        <p><a href="#" onclick="BB.openYouTube();return false;">YouTube</a> · <a href="#" onclick="BB.openInstagram();return false;">Instagram</a></p>
+    </footer>
+
+    <script>
+      /* ---- EDIT ME ----------------------------------------------------
+         Each topic is one tab and one GitHub Discussion thread.
+         id:    letters, numbers, hyphens only (used in the link, e.g. Community.html#general)
+         term:  the discussion title giscus creates/looks up in your repo
+         label: text on the tab
+         desc:  one or two lines shown above the thread                        */
+      var TOPICS = [
+        { id: "general",  label: "General",           term: "General",
+          desc: "Introduce yourself and chat about anything science." },
+        { id: "ask",      label: "Ask a Scientist",   term: "Ask a Scientist",
+          desc: "Got a science question? Ask here and we may feature it in a future issue or episode." },
+        { id: "episodes", label: "Episode Feedback",  term: "Episode Feedback",
+          desc: "Tell us what you thought of the latest podcast episode, issue, or short." },
+        { id: "ideas",    label: "Story Ideas",       term: "Story Ideas",
+          desc: "Know of local research we should cover? Pitch it here." }
+      ];
+
+      /* ---- giscus settings (from giscus.app) ---- */
+      var GISCUS = {
+        repo: "YOUR_USERNAME/YOUR_DISCUSSIONS_REPO",
+        repoId: "FROM_GISCUS_APP",
+        category: "Community",
+        categoryId: "FROM_GISCUS_APP",
+        theme: "light"   /* use "preferred_color_scheme" if your site supports dark mode */
+      };
+      /* ------------------------------------------------------------------ */
+
+      (function () {
+        var tabs = document.getElementById("community-tabs");
+        var desc = document.getElementById("topic-desc");
+        var host = document.getElementById("giscus-host");
+        var current = null;
+
+        TOPICS.forEach(function (t) {
+          var a = document.createElement("a");
+          a.href = "#" + t.id;
+          a.textContent = t.label;
+          a.dataset.topic = t.id;
+          tabs.appendChild(a);
+        });
+
+        function topicFromHash() {
+          var id = (location.hash || "").replace("#", "");
+          for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+          return TOPICS[0];
+        }
+
+        function show(t) {
+          if (current === t.id) return;
+          current = t.id;
+
+          Array.prototype.forEach.call(tabs.children, function (a) {
+            if (a.dataset.topic === t.id) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+          desc.textContent = t.desc;
+
+          /* Reload giscus for the chosen topic */
+          host.innerHTML = "";
+          var s = document.createElement("script");
+          s.src = "https://giscus.app/client.js";
+          s.setAttribute("data-repo", GISCUS.repo);
+          s.setAttribute("data-repo-id", GISCUS.repoId);
+          s.setAttribute("data-category", GISCUS.category);
+          s.setAttribute("data-category-id", GISCUS.categoryId);
+          s.setAttribute("data-mapping", "specific");
+          s.setAttribute("data-term", t.term);
+          s.setAttribute("data-strict", "0");
+          s.setAttribute("data-reactions-enabled", "1");
+          s.setAttribute("data-emit-metadata", "0");
+          s.setAttribute("data-input-position", "top");
+          s.setAttribute("data-theme", GISCUS.theme);
+          s.setAttribute("data-lang", "en");
+          s.setAttribute("data-loading", "lazy");
+          s.crossOrigin = "anonymous";
+          s.async = true;
+          host.appendChild(s);
+
+          /* keep the active tab in view on small screens */
+          var active = tabs.querySelector('[aria-current="true"]');
+          if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+
+        window.addEventListener("hashchange", function () { show(topicFromHash()); });
+        show(topicFromHash());
+      })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

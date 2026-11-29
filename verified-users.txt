@@ -1,0 +1,15 @@
+# Verified users
+#
+# One person per line, written as:   github-username, Real Name
+#
+#   - The GitHub username is the part after github.com/ in their profile address.
+#   - A teal check mark appears next to their username in the comments,
+#     and their real name appears on a line underneath it.
+#   - Leave out the comma and name to show only the check mark.
+#   - Lines starting with # are ignored.
+#
+# After you edit this file, the theme (giscus-theme.css) is rebuilt automatically
+# by GitHub. If you ever need to rebuild it by hand, run:
+#   python3 build_verified_theme.py
+#
+bonnevillebeaker, Coleman Nielsen

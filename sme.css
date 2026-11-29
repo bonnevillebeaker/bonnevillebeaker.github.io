@@ -6,7 +6,6 @@
   overflow-y: auto;
   background: #dfe8e9;
 }
-.sme-workspace-page .brand-logo { width: 48px; height: 48px; vertical-align: middle; margin-right: 8px; }
 .sme-main {
   max-width: none;
   min-height: calc(100vh - var(--header-h));

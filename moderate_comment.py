@@ -6,6 +6,8 @@ whenever a Discussion comment is created or edited.
 Rules:
   1. In the "Introductions" thread, only people in verified-users.txt may start a
      new comment. Anyone may reply. Other top-level comments are deleted.
+     In the "Research Sharing" thread only verified users may post at all, replies
+     included. Anyone else's comment is deleted (no strike).
   2. Comments containing profanity are deleted for EVERYONE, verified users included.
      The word list comes from the open-source 'better-profanity' package, so no
      offensive words live in this repo.
@@ -16,7 +18,8 @@ Rules:
      Open Graph tags. Previews containing profanity are skipped.
   5. Strikes: automatic removals for profanity, or for two or more links in one comment,
      add one strike to the author in strikes.txt. Removals for images, formatting, a single
-     link, or a non-verified Introductions top-level post do not. The first two strikes are graces. At 3 strikes the user is silenced and
+     link, a non-verified Introductions top-level post, or a non-verified Research Sharing
+     post do not. The first two strikes are graces. At 3 strikes the user is silenced and
      ALL of their comments and replies are removed automatically. To restore someone,
      set their number in strikes.txt to 0 (or delete their line). The repository
      owner is never given strikes. Harassment is handled manually.
@@ -36,6 +39,7 @@ from better_profanity import profanity
 from build_verified_theme import read_users
 
 INTRO_TITLE = "Introductions"
+VERIFIED_ONLY_TITLES = {"research sharing"}   # lowercase; verified users only, replies included
 
 # Images: removed, but NOT a strike.
 IMAGES = [re.compile(p, re.I) for p in (
@@ -247,6 +251,8 @@ if silenced:
     reason, gives_strike = "silenced user", False
 elif profanity.contains_profanity(body):
     reason = "profanity"
+elif discussion["title"].strip().lower() in VERIFIED_ONLY_TITLES and not is_verified:
+    reason, gives_strike = "non-verified user in a verified-only thread", False
 elif discussion["title"].strip().lower() == INTRO_TITLE.lower() and not is_reply and not is_verified:
     reason, gives_strike = "top-level comment in Introductions from a non-verified user", False
 elif not is_verified and check_formatting(body):

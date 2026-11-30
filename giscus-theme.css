@@ -6,6 +6,18 @@
    ========================================================== */
 @import url("https://giscus.app/themes/light.css");
 
+/* Pictures in comments: kept small */
+.markdown img:not(.emoji),
+.gsc-comment-content img:not(.emoji),
+.gsc-reply-content img:not(.emoji) {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 160px !important;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 /* Check mark next to each verified username */
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,

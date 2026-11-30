@@ -12,4 +12,5 @@
 # by GitHub. If you ever need to rebuild it by hand, run:
 #   python3 build_verified_theme.py
 #
-bonnevillebeaker, Coleman Nielsen
+bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist
+SavannahPounds, Savannah Pounds - SPT

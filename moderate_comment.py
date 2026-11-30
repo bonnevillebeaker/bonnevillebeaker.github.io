@@ -14,11 +14,18 @@ Rules:
   4. When a verified user's new comment contains a link, the bot replies under it
      with a preview card (image, title, description) built from the page's
      Open Graph tags. Previews containing profanity are skipped.
+  5. Strikes: automatic removals for profanity, or for two or more links in one comment,
+     add one strike to the author in strikes.txt. Removals for images, formatting, a single
+     link, or a non-verified Introductions top-level post do not. The first two strikes are graces. At 3 strikes the user is silenced and
+     ALL of their comments and replies are removed automatically. To restore someone,
+     set their number in strikes.txt to 0 (or delete their line). The repository
+     owner is never given strikes. Harassment is handled manually.
 """
 import re
 import ipaddress
 import json
 import os
+import pathlib
 import socket
 import sys
 import urllib.request
@@ -30,14 +37,17 @@ from build_verified_theme import read_users
 
 INTRO_TITLE = "Introductions"
 
-FORMATTING = [re.compile(p, re.M | re.S) for p in (
-    r"!\[[^\]]*\][(\[]",                      # ![alt](url) images
-    r"<\s*/?\s*[a-zA-Z][^>]*>",                  # raw HTML, including <img>
+# Images: removed, but NOT a strike.
+IMAGES = [re.compile(p, re.I) for p in (
+    r"!\[[^\]]*\][(\[]",                       # ![alt](url)
+    r"<\s*img\b",                               # <img ...>
     r"https?://\S+\.(?:png|jpe?g|gif|webp|svg)\b",   # bare image links
-    r"user-attachments/",                       # GitHub-hosted uploads
-    r"(?:https?://|ftp://|www\.)\S",             # any link, including bare URLs
-    r"\b[\w.+-]+@[\w-]+\.[\w.-]+",              # email addresses (GitHub auto-links these)
-    r"\[[^\]]+\]\([^)]+\)",                     # [text](url) links
+    r"user-attachments/",                        # GitHub-hosted uploads
+)]
+
+# Other formatting: removed, but NOT a strike.
+FORMATTING = [re.compile(p, re.M | re.S) for p in (
+    r"<(?!\s*(?:https?|ftp)://)\s*/?\s*[a-zA-Z][^>]*>",  # raw HTML (not <https://...>)
     r"^\s{0,3}\[[^\]]+\]:\s*\S+",               # [ref]: url definitions
     r"^\s{0,3}#{1,6}\s",                       # headings
     r"(?:\*\*|__)\S(?:.*?\S)?(?:\*\*|__)",       # **bold** / __bold__
@@ -50,9 +60,23 @@ FORMATTING = [re.compile(p, re.M | re.S) for p in (
     r"^\s{0,3}(?:-{3,}|\*{3,}|_{3,})\s*$",       # horizontal rules
 )]
 
+# One match per link: [text](url), bare URL, or email address.
+LINK_RX = re.compile(
+    r"\[[^\]]+\]\([^)]+\)"
+    r"|(?:https?://|ftp://|www\.)[^\s<>)\]]+"
+    r"|\b[\w.+-]+@[\w-]+\.[\w.-]+")
 
-def uses_formatting(text):
-    return any(rx.search(text) for rx in FORMATTING)
+
+def check_formatting(text):
+    """None = fine. "strike" = two or more links (removed, strike).
+    "removed" = an image, formatting or a single link (removed, no strike)."""
+    links = len(LINK_RX.findall(text))
+    if links >= 2:
+        return "strike"
+    if links == 1 or any(rx.search(text) for rx in IMAGES) or any(rx.search(text) for rx in FORMATTING):
+        return "removed"
+    return None
+
 
 URL_RE = re.compile(r"https?://[^\s<>)\]]+")
 IMAGE_EXT = re.compile(r"\.(?:png|jpe?g|gif|webp|svg)(?:\?.*)?$", re.I)
@@ -163,6 +187,41 @@ def card(url, pv):
     return "\n".join(out)
 
 
+STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "strikes.txt"
+SILENCE_AT = 3
+STRIKES_HEADER = """# Strikes (maintained automatically by moderate_comment.py)
+#
+# One person per line, written as:   github-username, number-of-strikes
+#
+#   - Each automatic removal adds 1. The first two strikes are a grace period.
+#   - At 3 or more, ALL of that person's comments and replies are removed.
+#   - To restore someone, set their number to 0 or delete their line, then commit.
+#   - The repository owner is never given strikes.
+#
+"""
+
+
+def read_strikes():
+    strikes = {}
+    if STRIKES_FILE.exists():
+        for raw in STRIKES_FILE.read_text(encoding="utf-8-sig").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            user, _, num = line.partition(",")
+            try:
+                strikes[user.strip().lower()] = int(num.strip())
+            except ValueError:
+                pass
+    return strikes
+
+
+def write_strikes(strikes):
+    lines = [f"{u}, {n}" for u, n in sorted(strikes.items()) if n > 0]
+    STRIKES_FILE.write_text(STRIKES_HEADER + "\n".join(lines) + ("\n" if lines else ""),
+                            encoding="utf-8")
+
+
 event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
 comment = event["comment"]
 discussion = event["discussion"]
@@ -178,18 +237,32 @@ is_reply = comment.get("parent_id") is not None
 body = comment.get("body", "")
 profanity.load_censor_words()
 
-reason = None
-if profanity.contains_profanity(body):
+owner = event["repository"]["owner"]["login"].lower()
+key = author.lower()
+strikes = read_strikes()
+silenced = strikes.get(key, 0) >= SILENCE_AT and key != owner
+
+reason, gives_strike = None, True
+if silenced:
+    reason, gives_strike = "silenced user", False
+elif profanity.contains_profanity(body):
     reason = "profanity"
 elif discussion["title"].strip().lower() == INTRO_TITLE.lower() and not is_reply and not is_verified:
-    reason = "top-level comment in Introductions from a non-verified user"
-elif not is_verified and uses_formatting(body):
-    reason = "Markdown, image or link from a non-verified user"
+    reason, gives_strike = "top-level comment in Introductions from a non-verified user", False
+elif not is_verified and check_formatting(body):
+    reason = "link, image or formatting from a non-verified user"
+    gives_strike = check_formatting(body) == "strike"
 
 if reason:
-    gql("mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}",
-        {"id": comment["node_id"]})
-    print(f"Deleted comment by {author} ({reason}).")
+    if gives_strike and key != owner:
+        strikes[key] = strikes.get(key, 0) + 1
+        write_strikes(strikes)
+        print(f"{author} now has {strikes[key]} strike(s)"
+              + (" and is silenced." if strikes[key] >= SILENCE_AT else "."))
+    if not os.environ.get("RETRY"):  # a retry only re-applies the strike; the comment is already gone
+        gql("mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}",
+            {"id": comment["node_id"]})
+        print(f"Deleted comment by {author} ({reason}).")
     sys.exit(0)
 
 # ---- Link previews: only for new comments from verified users ----

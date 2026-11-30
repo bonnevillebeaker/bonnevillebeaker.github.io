@@ -1,0 +1,9 @@
+# Strikes (maintained automatically by moderate_comment.py)
+#
+# One person per line, written as:   github-username, number-of-strikes
+#
+#   - Each automatic removal adds 1. The first two strikes are a grace period.
+#   - At 3 or more, ALL of that person's comments and replies are removed.
+#   - To restore someone, set their number to 0 or delete their line, then commit.
+#   - The repository owner is never given strikes.
+#

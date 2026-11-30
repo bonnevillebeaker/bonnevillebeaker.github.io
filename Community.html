@@ -94,7 +94,7 @@
             <noscript><p class="community-note">Discussions need JavaScript. You can also join in directly on <a href="https://github.com/bonnevillebeaker/bonnevillebeaker.github.io/discussions">GitHub</a>.</p></noscript>
 
             <p class="community-note">
-                Posting uses a free GitHub account, and your comments appear publicly under your GitHub username.
+                Posting uses a free GitHub account, and your comments appear publicly under your GitHub username. Comments are plain text; formatting, images and links are available to verified members, and comments from anyone else that use them are removed automatically.
                 Comments not loading? <a href="https://github.com/bonnevillebeaker/bonnevillebeaker.github.io/discussions" target="_blank" rel="noopener">Open the discussions on GitHub</a> instead.
             </p>
         </section>
@@ -112,14 +112,12 @@
          label: text on the tab
          desc:  one or two lines shown above the thread                        */
       var TOPICS = [
-        { id: "general",  label: "General",           term: "General",
-          desc: "Introduce yourself and chat about anything science." },
-        { id: "ask",      label: "Ask a Scientist",   term: "Ask a Scientist",
-          desc: "Got a science question? Ask here and we may feature it in a future issue or episode." },
-        { id: "episodes", label: "Episode Feedback",  term: "Episode Feedback",
-          desc: "Tell us what you thought of the latest podcast episode, issue, or short." },
-        { id: "ideas",    label: "Story Ideas",       term: "Story Ideas",
-          desc: "Know of local research we should cover? Pitch it here." }
+        { id: "misc",          label: "Misc",            term: "Misc",
+          desc: "Chat about anything science." },
+        { id: "introductions", label: "Introductions",   term: "Introductions",
+          desc: "Verified members introduce themselves and their research here. Everyone is welcome to reply." },
+        { id: "ask",           label: "Ask a Scientist", term: "Ask a Scientist",
+          desc: "Got a science question?" }
       ];
 
       /* ---- giscus settings (from giscus.app) ---- */

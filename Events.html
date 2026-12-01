@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#2DABBA">
     <title>Events · The Bonneville Beaker</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="events.css">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,14 +47,43 @@
             </ul>
         </nav>
     </header>
-    <main>
+    <main class="wide">
         <h1>Events</h1>
-        <p class="coming-soon"><span class="beaker-dot"></span>Coming soon!</p>
+        <p class="lead events-lead">Select an event to see the details.</p>
+
+        <section class="cal" aria-label="Events calendar">
+            <div class="cal-bar">
+                <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+                <h2 class="cal-title" id="cal-title" aria-live="polite"></h2>
+                <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&rsaquo;</button>
+                <button type="button" class="btn btn--ghost cal-today" id="cal-today">Today</button>
+            </div>
+
+            <p class="cal-status" id="cal-status" role="status"></p>
+
+            <div class="cal-grid" id="cal-grid"></div>
+            <ol class="cal-list" id="cal-list"></ol>
+
+            <p class="cal-actions">
+                <a id="cal-add" href="#" target="_blank" rel="noopener">Add to your Google Calendar</a>
+                <a id="cal-ics" href="#">Subscribe (iCal)</a>
+            </p>
+            <p class="cal-note" id="cal-note"></p>
+        </section>
+
+        <dialog class="cal-dialog" id="cal-dialog" aria-labelledby="cal-dialog-title">
+            <div class="cal-dialog-head">
+                <span id="cal-dialog-title">Event details</span>
+                <button type="button" class="cal-dialog-close" id="cal-dialog-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="cal-dialog-body" id="cal-dialog-body"></div>
+        </dialog>
     </main>
     <footer>
         <p>The Bonneville Beaker · Science from the Intermountain West</p>
         <p><a href="#" onclick="BB.openYouTube();return false;">YouTube</a> · <a href="#" onclick="BB.openInstagram();return false;">Instagram</a></p>
     </footer>
     <script src="script.js"></script>
+    <script src="events.js"></script>
 </body>
 </html>

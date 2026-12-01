@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // If the window grows to desktop width, make sure we're not stuck open.
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 820 && isOpen()) closeMenu();
+      if (window.innerWidth >= 1180 && isOpen()) closeMenu();
     });
   }
 
@@ -113,3 +113,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
   });
 });
+
+/* ================= Announcements pop-out =================
+ * Loads announcements.js on every page; edit announcements.html to change the content. */
+(function () {
+  var a = document.createElement("script");
+  a.src = "announcements.js";
+  a.defer = true;
+  document.body.appendChild(a);
+})();

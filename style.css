@@ -450,3 +450,92 @@ footer a:hover { color: var(--teal); }
   font-size: 0.95rem;
   margin-top: 4px;
 }
+
+/* -------------------- Announcements pop-out -------------------- */
+.ann {
+  --ann-w: min(340px, 86vw);
+  position: fixed;
+  top: calc(var(--header-h) + 14px);   /* top right, just under the header */
+  right: 0;
+  z-index: 800;                     /* under the mobile menu backdrop (900) */
+  display: flex;
+  align-items: flex-start;
+  transform: translateX(var(--ann-w));   /* closed: only the tab peeks out */
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ann[hidden] { display: none; }
+.ann.is-open { transform: translateX(0); }
+
+.ann-tab {
+  position: relative;
+  writing-mode: vertical-rl;
+  padding: 16px 9px;
+  min-height: 44px;
+  background: var(--teal-dark);
+  color: #fff;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: -2px 2px 10px rgba(0,0,0,0.2);
+  transition: background 0.2s ease;
+}
+.ann-tab:hover { background: #176b76; }
+.ann-dot {
+  position: absolute;
+  top: 7px; left: 50%;
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.ann-dot[hidden] { display: none; }
+.ann-tab:has(.ann-dot:not([hidden])) { padding-top: 26px; }
+
+.ann-panel {
+  width: var(--ann-w);
+  max-height: min(calc(100vh - var(--header-h) - 34px), 560px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -6px 6px 26px rgba(0,0,0,0.22);
+  visibility: hidden;               /* keeps hidden links out of tab order */
+  transition: visibility 0s linear 0.3s;
+}
+.ann.is-open .ann-panel { visibility: visible; transition: visibility 0s; }
+
+.ann-head {
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 6px 6px 16px;
+  background: var(--teal);
+  color: #fff;
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700;
+}
+.ann-close {
+  width: 44px; height: 44px;
+  background: none; border: 0;
+  color: #fff; font-size: 1.8rem; line-height: 1;
+  cursor: pointer; border-radius: 8px;
+}
+.ann-close:hover { background: rgba(255,255,255,0.15); }
+
+.ann-body { padding: 4px 16px 12px; }
+.ann-item { padding: 12px 0; border-bottom: 1px solid #dbe5e6; }
+.ann-item:last-child { border-bottom: 0; }
+.ann-item h3 {
+  margin: 0 0 6px;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.ann-item p { margin: 0; font-size: 0.98rem; line-height: 1.5; color: var(--ink-soft); }
+.ann-item p.ann-date { margin: 0 0 4px; font: 700 0.75rem Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal-dark); }
+.ann-item a { color: var(--teal-dark); }
+
+@media print { .ann { display: none; } }

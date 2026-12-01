@@ -22,7 +22,11 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after {
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/chad-hyer" i] > span.link-primary::after {
   content: "\2713";
   display: inline-flex;
   align-items: center;
@@ -44,7 +48,11 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i],
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i],
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i],
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i] {
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i],
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i],
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i],
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i],
+.gsc-reply-author a[href="https://github.com/chad-hyer" i] {
   display: grid;
   column-gap: 0;
   justify-items: start;
@@ -53,19 +61,25 @@
 
 /* Comments: avatar on the left spanning both lines */
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img {
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > img {
   grid-column: 1;
   grid-row: 1 / span 2;
 }
 
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary {
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary {
   grid-column: 2;
   grid-row: 1;
 }
 
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after {
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after {
   grid-column: 2;
   grid-row: 2;
 }
@@ -74,7 +88,11 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after {
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
+.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after {
   display: block;
   margin-top: 1px;
   font-size: 12px;
@@ -88,3 +106,7 @@
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist"; }
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - SPT"; }
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS,T Cell Biologist"; }
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
+.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyder - PhD Student, Standford Bioengineering"; }

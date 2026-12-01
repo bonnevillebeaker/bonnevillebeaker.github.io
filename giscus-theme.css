@@ -121,3 +121,14 @@
 .gsc-reply-author a[href="https://github.com/20mhayden" i]::after { content: "Marcus Hayden - BS, T Cell Biologist"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Stanford Bioengineering"; }
+
+/* Replies: breathing room between the check mark and the real name.
+   Generic selector so it works for every verified user; it only draws
+   where a name line exists. */
+.gsc-reply-author a[href^="https://github.com/" i]::after {
+  margin-top: 0;
+  margin-left: 10px;
+}
+.gsc-reply-author a[href^="https://github.com/" i] > span.link-primary::after {
+  margin-left: 8px;
+}

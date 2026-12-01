@@ -27,6 +27,14 @@
       .community-tabs a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
       .community-panel{min-width:0}
       .topic-title{text-align:left;font-size:clamp(1.4rem,4vw,2rem);margin:0 0 6px}
+      .topic-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+      .topic-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;
+        font:700 .8rem/1.4 Arial,sans-serif;border:1px solid transparent;white-space:nowrap}
+      .topic-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+      .tag-everyone{background:#eef6f7;color:#1f6f7a;border-color:#bcd9dd}
+      .tag-verified{background:#176b76;color:#fff;border-color:#176b76}
+      .tag-verified::before{content:"\2713";width:auto;height:auto;border-radius:0;background:none;font-size:.75rem;line-height:1}
+      .community-rules .topic-tag{margin-right:4px}
       .topic-desc{margin:0 0 20px;max-width:65ch;color:var(--ink-soft)}
       .community-note{font-size:.95rem;color:var(--ink-soft);max-width:70ch;margin:18px 0 0}
       .community-note a{color:var(--teal-dark)}
@@ -88,16 +96,25 @@
                 <summary>Community rules</summary>
                 <h3>Everyone can</h3>
                 <ul>
-                    <li>Post plain-text comments and replies in any topic except Research Sharing.</li>
+                    <li>Start plain-text posts in Misc and Ask a Scientist.</li>
                     <li>Ask questions and take part in respectful discussion about science.</li>
-                    <li>Reply to introductions posted by verified members.</li>
+                    <li>Reply to any post in any topic, including posts by verified members in Introductions and Research Sharing.</li>
                 </ul>
                 <h3>Verified members only</h3>
                 <ul>
                     <li>Starting a new post in Introductions, to introduce yourself and your research.</li>
-                    <li>Posting anything in Research Sharing. Everyone can read it.</li>
+                    <li>Starting a new post in Research Sharing. Everyone can read and reply to it.</li>
                     <li>Formatting, images and links in comments.</li>
                 </ul>
+                <h3>Topic tags</h3>
+                <p>Every topic has tags above its thread that show who can post and who can reply there. “Posts” means starting a new post. “Replies” means replying to a post.</p>
+                <ul>
+                    <li><span class="topic-tag tag-everyone">Posts: everyone</span> Anyone with a GitHub account can start a new post.</li>
+                    <li><span class="topic-tag tag-verified">Posts: verifieds</span> Only verified members can start a new post. Everyone can still read.</li>
+                    <li><span class="topic-tag tag-everyone">Replies: everyone</span> Anyone with a GitHub account can reply.</li>
+                    <li><span class="topic-tag tag-verified">Replies: verifieds</span> Only verified members can reply. Everyone can still read.</li>
+                </ul>
+                <p>Posts or replies from non-verified members in a place tagged for verifieds are simply removed and do not count as strikes.</p>
                 <h3>Spotting a verified member</h3>
                 <p>Verified members have a teal check mark next to their GitHub username, with their real name shown on a line underneath. If you don’t see those, the person is not verified.</p>
                 <h3>Not allowed for anyone</h3>
@@ -108,7 +125,7 @@
                     <li>Sharing other people’s private information.</li>
                 </ul>
                 <h3>Strikes and removal</h3>
-                <p>Comments that break these rules are removed, often automatically and without notice. Automatic removals for profanity, or for multiple links in one comment from non-verified members, count as strikes. Images, formatting, a single link, a non-verified top-level post in Introductions, or any non-verified post in Research Sharing are simply removed and do not. Your first two strikes are warnings. On your third, you are silenced and all of your comments and replies are removed automatically. Harassment is never given a warning, and anyone causing trouble may be removed by hand at any time. To appeal, email <a href="mailto:bonnevillebeaker@gmail.com">bonnevillebeaker@gmail.com</a>.</p>
+                <p>Comments that break these rules are removed, often automatically and without notice. Automatic removals for profanity, or for multiple links in one comment from non-verified members, count as strikes. Images, formatting, a single link, or a non-verified top-level post in Introductions or Research Sharing are simply removed and do not. Your first two strikes are warnings. On your third, you are silenced and all of your comments and replies are removed automatically. Harassment is never given a warning, and anyone causing trouble may be removed by hand at any time. To appeal, email <a href="mailto:bonnevillebeaker@gmail.com">bonnevillebeaker@gmail.com</a>.</p>
                 <h3>Editing or deleting your posts</h3>
                 <p>Click the date/time on any of your comments to open it on GitHub. There, use the “⋯” menu to edit or delete it. Edits show up here after a refresh. Edited comments are still subject to these rules.</p>
                 <h3>Getting verified</h3>
@@ -122,6 +139,7 @@
 
                 <div class="community-panel">
                     <h2 class="topic-title" id="topic-title"></h2>
+                    <div class="topic-tags" id="topic-tags" role="group" aria-label="Who can post and reply in this topic"></div>
                     <p class="topic-desc" id="topic-desc"></p>
                     <div id="giscus-host"></div>
                 </div>
@@ -145,16 +163,28 @@
          id:    letters, numbers, hyphens only (used in the link, e.g. Community.html#general)
          term:  the discussion title giscus creates/looks up in your repo
          label: text on the tab
-         desc:  one or two lines shown above the thread                        */
+         desc:  one or two lines shown above the thread
+         tags:  keys from TAGS below, shown as pills under the title            */
+      var TAGS = {
+        "posts-everyone":   { text: "Posts: everyone",    cls: "tag-everyone" },
+        "posts-verified":   { text: "Posts: verifieds",   cls: "tag-verified" },
+        "replies-everyone": { text: "Replies: everyone",  cls: "tag-everyone" },
+        "replies-verified": { text: "Replies: verifieds", cls: "tag-verified" }
+      };
+
       var TOPICS = [
         { id: "misc",          label: "Misc",            term: "Misc",
-          desc: "Chat about anything science." },
+          desc: "Chat about anything science.",
+          tags: ["posts-everyone", "replies-everyone"] },
         { id: "introductions", label: "Introductions",   term: "Introductions",
-          desc: "Verified members introduce themselves and their research here. Everyone is welcome to reply." },
+          desc: "Verified members introduce themselves and their research here. Everyone is welcome to reply.",
+          tags: ["posts-verified", "replies-everyone"] },
         { id: "research",      label: "Research Sharing", term: "Research Sharing",
-          desc: "Verified members share their research here. Everyone can read along; only verified members can post." },
+          desc: "Verified members share their research here. Everyone can read and reply; only verified members can start new posts.",
+          tags: ["posts-verified", "replies-everyone"] },
         { id: "ask",           label: "Ask a Scientist", term: "Ask a Scientist",
-          desc: "Got a science question?" }
+          desc: "Got a science question?",
+          tags: ["posts-everyone", "replies-everyone"] }
       ];
 
       /* ---- giscus settings (from giscus.app) ---- */
@@ -171,6 +201,7 @@
         var tabs = document.getElementById("community-tabs");
         var title = document.getElementById("topic-title");
         var desc = document.getElementById("topic-desc");
+        var tagsEl = document.getElementById("topic-tags");
         var host = document.getElementById("giscus-host");
         var current = null;
 
@@ -198,6 +229,16 @@
           });
           title.textContent = t.label;
           desc.textContent = t.desc;
+
+          tagsEl.innerHTML = "";
+          (t.tags || []).forEach(function (key) {
+            var def = TAGS[key];
+            if (!def) return;
+            var span = document.createElement("span");
+            span.className = "topic-tag " + def.cls;
+            span.textContent = def.text;
+            tagsEl.appendChild(span);
+          });
 
           /* Reload giscus for the chosen topic */
           host.innerHTML = "";

@@ -50,7 +50,7 @@ body {
   justify-content: space-between;
   min-height: var(--header-h);
   padding: 0 16px;
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 0 auto;
 }
 
@@ -89,7 +89,7 @@ body {
 }
 
 /* Mobile: menu is a dropdown panel that slides + fades open */
-@media (max-width: 819px) {
+@media (max-width: 1179px) {
   #primary-menu {
     position: absolute;
     top: var(--header-h);
@@ -156,7 +156,7 @@ body {
   visibility: visible;
   transition: opacity 0.25s ease;
 }
-@media (min-width: 820px) { .nav-backdrop { display: none; } }
+@media (min-width: 1180px) { .nav-backdrop { display: none; } }
 
 /* Stop the page scrolling behind the open menu */
 html.menu-open, html.menu-open body { overflow: hidden; }
@@ -166,15 +166,15 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 }
 
 /* Desktop: horizontal bar, no hamburger */
-@media (min-width: 820px) {
+@media (min-width: 1180px) {
   .nav-toggle { display: none; }
   #primary-menu {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 4px;
+    flex-wrap: nowrap;
     justify-content: flex-end;
   }
-  #primary-menu a { padding: 8px 10px; }
+  #primary-menu a { padding: 8px 10px; white-space: nowrap; }
 }
 
 #primary-menu a {

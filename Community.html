@@ -16,8 +16,29 @@
 
       /* Community page: sidebar of topics on the left, thread on the right */
       .community-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
-      .community-tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:calc(var(--header-h) + 16px);
+      .community-tabs{display:flex;flex-direction:column;gap:4px;
         padding:10px;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px}
+      .community-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(var(--header-h) + 16px);min-width:0}
+
+      /* Invite pop-out under the topic tabs */
+      .invite{position:relative}
+      .invite summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+        padding:10px 12px;background:#fff;border:1px solid var(--teal);border-radius:12px;
+        color:var(--teal-dark);font-weight:700;font-size:.95rem;line-height:1.3}
+      .invite summary::-webkit-details-marker{display:none}
+      .invite summary::after{content:"+";flex:0 0 auto;font-size:1.4rem;line-height:1}
+      .invite[open] summary::after{content:"\2212"}
+      .invite summary:hover{background:rgba(45,171,186,.1)}
+      .invite summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+      .invite-body{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:340px;max-width:calc(100vw - 36px);
+        padding:14px 16px;background:#fff;border:1px solid #dbe5e6;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+      .invite-body p{margin:0 0 10px;font-size:.95rem;line-height:1.5}
+      .invite-body a{color:var(--teal-dark);overflow-wrap:anywhere}
+      .invite-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .invite-copy{padding:8px 14px;min-height:40px;border:2px solid var(--teal);border-radius:8px;background:var(--teal);color:#fff;
+        font:700 .9rem Arial,sans-serif;cursor:pointer}
+      .invite-copy:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+      .invite-status{font:700 .85rem Arial,sans-serif;color:var(--teal-dark)}
       .community-tabs-title{margin:2px 8px 8px;font:700 .78rem Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
       .community-tabs a{display:block;padding:10px 12px;border-radius:8px;border-left:4px solid transparent;
         color:var(--ink);text-decoration:none;font-weight:700;font-size:1rem;line-height:1.3}
@@ -48,6 +69,8 @@
       /* Phones and small tablets: topics become a scrolling row above the thread */
       @media (max-width:819px){
         .community-layout{grid-template-columns:1fr;gap:16px}
+        .community-side{position:static}
+        .invite-body{position:static;width:auto;max-width:none;margin-top:8px;box-shadow:none;background:var(--paper-2)}
         .community-tabs{position:static;flex-direction:row;overflow-x:auto;padding:8px;
           -webkit-overflow-scrolling:touch;scrollbar-width:thin}
         .community-tabs-title{display:none}
@@ -96,23 +119,25 @@
                 <summary>Community rules</summary>
                 <h3>Everyone can</h3>
                 <ul>
-                    <li>Start plain-text posts in Misc, Ask a Scientist and SME Comments and Suggestions.</li>
+                    <li>Start plain-text posts in Misc and Ask a Scientist.</li>
                     <li>Ask questions and take part in respectful discussion about science.</li>
                     <li>Reply to any post in any topic, including posts by verified members in Introductions and Research Sharing.</li>
                 </ul>
                 <h3>Verified members only</h3>
                 <ul>
-                    <li>Starting a new post in Introductions</li>
-                    <li>Starting a new post in Research Sharing.</li>
+                    <li>Starting a new post in Introductions, to introduce yourself and your research.</li>
+                    <li>Starting a new post in Research Sharing. Everyone can read and reply to it.</li>
                     <li>Formatting, images and links in comments.</li>
                 </ul>
                 <h3>Topic tags</h3>
+                <p>Every topic has tags above its thread that show who can post and who can reply there. “Posts” means starting a new post. “Replies” means replying to a post.</p>
                 <ul>
                     <li><span class="topic-tag tag-everyone">Posts: everyone</span> Anyone with a GitHub account can start a new post.</li>
-                    <li><span class="topic-tag tag-verified">Posts: verifieds</span> Only verified members can start a new post.</li>
+                    <li><span class="topic-tag tag-verified">Posts: verifieds</span> Only verified members can start a new post. Everyone can still read.</li>
                     <li><span class="topic-tag tag-everyone">Replies: everyone</span> Anyone with a GitHub account can reply.</li>
-                    <li><span class="topic-tag tag-verified">Replies: verifieds</span> Only verified members can reply.</li>
+                    <li><span class="topic-tag tag-verified">Replies: verifieds</span> Only verified members can reply. Everyone can still read.</li>
                 </ul>
+                <p>Posts or replies from non-verified members in a place tagged for verifieds are simply removed and do not count as strikes.</p>
                 <h3>Spotting a verified member</h3>
                 <p>Verified members have a teal check mark next to their GitHub username, with their real name shown on a line underneath. If you don’t see those, the person is not verified.</p>
                 <h3>Not allowed for anyone</h3>
@@ -131,9 +156,24 @@
             </details>
 
             <div class="community-layout">
-                <nav class="community-tabs" id="community-tabs" aria-label="Discussion topics">
-                    <p class="community-tabs-title">Topics</p>
-                </nav>
+                <div class="community-side">
+                    <nav class="community-tabs" id="community-tabs" aria-label="Discussion topics">
+                        <p class="community-tabs-title">Topics</p>
+                    </nav>
+
+                    <details class="invite" id="invite">
+                        <summary>Invite your friends to join the community as verified users</summary>
+                        <div class="invite-body">
+                            <p>You are invited to participate in the Bonneville Beaker scientific community as a verified user!</p>
+                            <p>Check out the community here:<br><a href="https://bonnevillebeaker.github.io/Community.html#introductions">https://bonnevillebeaker.github.io/Community.html#introductions</a></p>
+                            <p>Email <a href="mailto:bonnevillebeaker@gmail.com">bonnevillebeaker@gmail.com</a> from your institutional email with your full name and GitHub account username for next steps in the verification process.</p>
+                            <div class="invite-actions">
+                                <button type="button" class="invite-copy" id="invite-copy">Copy invitation</button>
+                                <span class="invite-status" id="invite-status" role="status" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </details>
+                </div>
 
                 <div class="community-panel">
                     <h2 class="topic-title" id="topic-title"></h2>
@@ -175,16 +215,13 @@
           desc: "Chat about anything science.",
           tags: ["posts-everyone", "replies-everyone"] },
         { id: "introductions", label: "Introductions",   term: "Introductions",
-          desc: "Verified members are encouraged to introduce themselves. Tell us about yourself and your area of expertise!",
+          desc: "Verified members introduce themselves and their research here. Everyone is welcome to reply.",
           tags: ["posts-verified", "replies-everyone"] },
         { id: "research",      label: "Research Sharing", term: "Research Sharing",
-          desc: "Verified members can share their research here!",
+          desc: "Verified members share their research here. Everyone can read and reply; only verified members can start new posts.",
           tags: ["posts-verified", "replies-everyone"] },
         { id: "ask",           label: "Ask a Scientist", term: "Ask a Scientist",
-          desc: "Got a science question? Ask away!",
-          tags: ["posts-everyone", "replies-everyone"] },
-        { id: "sme",           label: "SME Comments and Suggestions", term: "SME comments and suggestions",
-          desc: "SME is our attempt to make learning science concepts hands on and intuitive. Here you can make comments on how you would like to see the workspace improve, including app / article quality and what topics you would like to see covered in the future.",
+          desc: "Got a science question?",
           tags: ["posts-everyone", "replies-everyone"] }
       ];
 
@@ -269,6 +306,53 @@
 
         window.addEventListener("hashchange", function () { show(topicFromHash()); });
         show(topicFromHash());
+      })();
+    </script>
+    <script>
+      /* Invite pop-out: copy button, Esc and outside click close it */
+      (function () {
+        var box = document.getElementById("invite");
+        var btn = document.getElementById("invite-copy");
+        var status = document.getElementById("invite-status");
+        if (!box || !btn) return;
+
+        var INVITE_TEXT =
+          "You are invited to participate in the Bonneville Beaker scientific community as a verified user!\n\n" +
+          "Check out the community here:\n" +
+          "https://bonnevillebeaker.github.io/Community.html#introductions\n\n" +
+          "Email bonnevillebeaker@gmail.com from your institutional email with your full name and GitHub account username for next steps in the verification process.";
+
+        function say(msg) {
+          status.textContent = msg;
+          setTimeout(function () { status.textContent = ""; }, 2500);
+        }
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = INVITE_TEXT;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          say(ok ? "Copied!" : "Press Ctrl+C to copy");
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(INVITE_TEXT).then(function () { say("Copied!"); }, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); }
+        });
+        document.addEventListener("click", function (e) {
+          if (box.open && !box.contains(e.target)) box.open = false;
+        });
       })();
     </script>
     <script src="script.js"></script>

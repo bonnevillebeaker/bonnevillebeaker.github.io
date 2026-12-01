@@ -539,3 +539,89 @@ footer a:hover { color: var(--teal); }
 .ann-item a { color: var(--teal-dark); }
 
 @media print { .ann { display: none; } }
+
+/* -------------------- Dictionary entry (About page) -------------------- */
+.dictionary-entry {
+  margin: 34px auto 10px;
+  padding: clamp(22px, 5vw, 44px);
+  max-width: 760px;
+  background: var(--paper-2);
+  border: 1px solid #dbe5e6;
+  border-top: 6px double var(--teal);
+  border-bottom: 6px double var(--teal);
+  border-radius: 4px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+  font-family: 'Times New Roman', Times, serif;
+  color: var(--ink);
+}
+.dict-source {
+  margin: 0 0 6px;
+  font: 700 0.75rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+}
+.dictionary-entry .dict-word {
+  margin: 0;
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(2.6rem, 11vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dict-pron {
+  margin: 8px 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #cfdcdd;
+  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  color: var(--ink-soft);
+}
+.dict-ipa { margin-right: 12px; }
+.dict-pos { font-style: italic; font-weight: 700; color: var(--teal-dark); }
+
+.dict-senses {
+  list-style: none;
+  counter-reset: sense;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.dict-senses li {
+  counter-increment: sense;
+  position: relative;
+  margin: 0 0 18px;
+  padding-left: 2.2em;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  line-height: 1.5;
+}
+.dict-senses li::before {
+  content: counter(sense);
+  position: absolute;
+  left: 0; top: 0;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.dict-def::before { content: ": "; font-weight: 700; }
+.dict-ex {
+  display: block;
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 0.95em;
+  color: var(--ink-soft);
+}
+.dict-ex::before { content: "// "; font-style: normal; font-weight: 700; color: var(--teal-dark); }
+
+.dictionary-entry .dict-extra {
+  margin: 0 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid #cfdcdd;
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dict-extra strong {
+  font: 700 0.78rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-right: 6px;
+}

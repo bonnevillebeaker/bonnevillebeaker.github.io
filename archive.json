@@ -1,0 +1,40 @@
+{
+ "items": [
+  {
+   "source": "Tech Xplore",
+   "title": "'Carpet concrete' hits the road in Victorian trial",
+   "link": "https://techxplore.com/news/2026-12-carpet-concrete-road-victorian-trial.html",
+   "time": 1796701204,
+   "summary": "A new concrete mix incorporating recycled carpet fibers to increase strength and reduce cracking has been poured in a field trial that's the first of its kind.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/carpet-concrete-hits-t.jpg"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "'Electrode-omics' reveals a hidden pathway to higher-capacity batteries",
+   "link": "https://techxplore.com/news/2026-12-electrode-omics-reveals-hidden-pathway.html",
+   "time": 1796676009,
+   "summary": "Higher-capacity lithium-ion (Li-ion) batteries can extend the range of electric vehicles and aircraft and the runtime of consumer and medical devices. They can also support a more flexible and reliable power grid. Silicon anodes can increase energy capacity and enable faster charging in Li-ion batteries, but electrodes incorporating silicon tend to crack and degrade over time.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/scientists-identify-ne-1.jpg"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Meta's Muse launches in EU",
+   "link": "https://techxplore.com/news/2026-12-meta-muse-eu.html",
+   "time": 1796673602,
+   "summary": "Meta said Monday that its popular AI agent Muse was now available in the European Union and Switzerland to adults 18 and older, after data protection and other requirements were met.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/meta.jpg"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Tesla and SpaceX call off potentially biggest merger ever after failing to agree on a price",
+   "link": "https://techxplore.com/news/2026-12-tesla-spacex-merger-terms.html",
+   "time": 1796672812,
+   "summary": "Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal terms, including price, according to a securities filing Monday.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/aptopix-spacex-starshi-2.jpg"
+  }
+ ]
+}

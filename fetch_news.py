@@ -7,6 +7,9 @@ from zoneinfo import ZoneInfo
 #   filter: skip stories with bad words    track: count clicks on this page
 SOURCES = [
     {"name": "Phys.org", "url": "https://phys.org/rss-feed/", "filter": True, "track": True},
+    {"name": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/", "filter": True, "track": True},
+    {"name": "Tech Xplore", "url": "https://techxplore.com/rss-feed/", "filter": True, "track": True},
+    {"name": "NASA", "url": "https://www.nasa.gov/news-release/feed/", "filter": True, "track": True},
 ]
 TZ = ZoneInfo("America/Denver")
 # Whole words only. Add or remove words as you like.

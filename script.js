@@ -185,7 +185,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
       a.href = i.link; a.textContent = i.title; var track = i.track !== false;
       if (track) { a.target = "_blank"; a.rel = "noopener"; }
-      function label() { n.textContent = COUNTER && track ? "(" + (clicks[i.link] || 0) + " clicks)" : ""; }
+      function label() {
+        var v = clicks[i.link] || 0;
+        n.textContent = COUNTER && track ? "(" + v + (v === 1 ? " view)" : " views)") : "";
+      }
       function count(e) {
         if (!COUNTER || !track || e.button > 1 || counted(i.link)) return;
         navigator.sendBeacon(COUNTER, i.link);

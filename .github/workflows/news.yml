@@ -7,15 +7,30 @@ concurrency: update-news
 permissions:
   contents: write
   pages: write
-  models: read
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 fetch_news.py
+      # Keeps the downloaded model between runs, so it is only fetched once
+      - uses: actions/cache@v4
+        with:
+          path: ~/ollama-models
+          key: ollama-qwen2.5-1.5b
+      - name: Start a small local model, then fetch and tag the news
+        run: |
+          # If the model can't be started, the news still updates and tags fall back to keywords
+          (
+            set -e
+            curl -fsSL https://ollama.com/install.sh | sh
+            sudo systemctl stop ollama 2>/dev/null || true
+            mkdir -p "$HOME/ollama-models"
+            OLLAMA_MODELS="$HOME/ollama-models" nohup ollama serve > ollama.log 2>&1 &
+            for i in $(seq 1 30); do curl -sf localhost:11434/api/tags > /dev/null && break; sleep 1; done
+            ollama pull qwen2.5:1.5b
+          ) || echo "Could not start the local model; see above"
+          python3 fetch_news.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

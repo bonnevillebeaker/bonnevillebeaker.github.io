@@ -122,3 +122,62 @@ document.addEventListener("DOMContentLoaded", function () {
   a.defer = true;
   document.body.appendChild(a);
 })();
+
+/* ================= News menu link =================
+ * Adds "News" to the menu on pages that don't already have it. */
+(function () {
+  var menu = document.getElementById("primary-menu");
+  if (!menu || menu.querySelector('a[href="News.html"]')) return;
+  var li = document.createElement("li"), a = document.createElement("a");
+  a.href = "News.html"; a.textContent = "News"; li.append(a);
+  var archive = menu.querySelector('a[href="Archive.html"]');
+  menu.insertBefore(li, archive ? archive.parentNode : null);
+})();
+
+/* ================= News page ================= */
+(function () {
+  var COUNTER = ""; // paste your Google Apps Script /exec URL here
+  var list = document.getElementById("news-list"), status = document.getElementById("news-status");
+  var sort = document.getElementById("news-sort");
+  if (!list) return; // only runs on News.html
+  var items = [], clicks = {};
+  function day(d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Denver" }); }
+
+  function show() {
+    var by = sort.value;
+    items.sort(function (a, b) {
+      if (by === "title") return a.title.localeCompare(b.title);
+      if (by === "clicks") return (clicks[b.link] || 0) - (clicks[a.link] || 0) || b.time - a.time;
+      return b.time - a.time;
+    });
+    list.textContent = "";
+    items.forEach(function (i) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
+      a.href = i.link; a.textContent = i.title; var track = i.track !== false;
+      if (track) { a.target = "_blank"; a.rel = "noopener"; }
+      function label() { n.textContent = COUNTER && track ? "(" + (clicks[i.link] || 0) + " clicks)" : ""; }
+      function count(e) {
+        if (!COUNTER || !track || e.button > 1) return;
+        navigator.sendBeacon(COUNTER, i.link);
+        clicks[i.link] = (clicks[i.link] || 0) + 1; label();
+      }
+      a.addEventListener("click", count); a.addEventListener("auxclick", count);
+      label(); p.textContent = i.summary; meta.textContent = i.source;
+      li.append(a, n, p, meta); list.append(li);
+    });
+    status.textContent = items.length ? "" : "No stories yet today. Check back soon.";
+  }
+  sort.addEventListener("change", show);
+
+  fetch("news.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var today = day(new Date());
+      items = data.items.filter(function (i) { return day(new Date(i.time * 1000)) === today; });
+      show();
+      if (COUNTER) fetch(COUNTER).then(function (r) { return r.json(); })
+        .then(function (c) { clicks = c; show(); }).catch(function () {});
+    })
+    .catch(function () { status.textContent = "Headlines couldn't load. Try refreshing the page."; });
+})();

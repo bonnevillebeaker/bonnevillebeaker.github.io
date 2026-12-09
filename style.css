@@ -625,3 +625,16 @@ footer a:hover { color: var(--teal); }
   color: var(--teal-dark);
   margin-right: 6px;
 }
+
+/* ================= News page ================= */
+.news-filter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.news-filter button{font:inherit;padding:8px 14px;border:2px solid var(--teal-dark);border-radius:999px;background:var(--paper);color:var(--teal-dark);cursor:pointer}
+.news-filter button[aria-pressed="true"]{background:var(--teal-dark);color:var(--paper)}
+.news-list{list-style:none;padding:0}
+.news-list li{padding:14px 0;border-bottom:1px solid var(--beaker)}
+.news-list a{color:var(--ink);font-weight:600;text-decoration:none}
+.news-list a:hover{color:var(--teal-dark);text-decoration:underline}
+.news-list small{display:block;color:var(--ink-soft);margin-top:4px}
+.news-tab{display:inline-block;border-bottom:3px solid var(--teal);padding:6px 2px;font-weight:700;color:var(--teal-dark)}
+.news-list p{margin:4px 0 0;font-size:1rem;color:var(--ink-soft)}
+.news-list li a{margin-right:8px}

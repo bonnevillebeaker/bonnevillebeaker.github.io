@@ -1,5 +1,5 @@
 """Collect today's stories, with the publishers' own summaries, write news.json."""
-import datetime as dt, html, json, os, re, urllib.error, urllib.request, xml.etree.ElementTree as ET
+import datetime as dt, html, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
@@ -18,59 +18,110 @@ BAD = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|damn\w*|cra
 # Science fields for the News filter. Keep this list the same as FIELDS in script.js.
 FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
           "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"]
-# A small model from GitHub Models, free with the workflow's own token (no API key).
-MODEL = "openai/gpt-4.1-mini"
-BATCH, MAX_BATCHES = 25, 4  # up to 100 stories tagged per run, to stay inside the free limits
+# A small open model run on the workflow's own runner with Ollama (see .github/workflows/news.yml).
+# No account, API key or rate limit. Change OLLAMA_MODEL here and in news.yml together.
+OLLAMA = "http://localhost:11434"
+OLLAMA_MODEL = "qwen2.5:1.5b"
+MAX_TAGS_PER_RUN = 100       # the rest wait for the next run
+TIME_BUDGET = 20 * 60        # seconds spent tagging per run, so a slow runner never hangs the job
 
-def classify(stories):
-    """Ask the model for one field per story, using only the summaries."""
-    lines = "\n".join(f"{n}. {s['summary'][:400]}" for n, s in enumerate(stories, 1))
-    body = {"model": MODEL, "temperature": 0, "messages": [
-        {"role": "system", "content":
-            "You sort science news summaries into fields. For each numbered summary, choose exactly "
-            "one field from this list: " + "; ".join(FIELDS) + ". Reply with only a JSON object "
-            'mapping each number to its field, like {"1": "Physics", "2": "Biology"}.'},
-        {"role": "user", "content": lines}]}
-    req = urllib.request.Request("https://models.github.ai/inference/chat/completions",
-                                 data=json.dumps(body).encode(),
-                                 headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                                          "Content-Type": "application/json",
-                                          "Accept": "application/vnd.github+json",
-                                          "X-GitHub-Api-Version": "2022-11-28",
-                                          "User-Agent": "BonnevilleBeaker/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        raw = r.read().decode("utf-8", errors="replace")
-        info = f"HTTP {r.status}, {r.headers.get('Content-Type')}, {r.geturl()}"
+# If the model isn't available, tag by keywords so the tags still appear. Those stories are marked
+# "field_by": "keywords" and the model gets another go at them on later runs.
+USE_KEYWORD_FALLBACK = True
+KEYWORDS = {
+    "Space & Astronomy": ["astronom", "galax", "telescope", "planet", "mars", "lunar", "moon", "asteroid",
+                          "comet", "exoplanet", "spacecraft", "rocket", "satellite", "black hole", "stars",
+                          "stellar", "cosmic", "universe", "orbit", "webb", "hubble", "astronaut", "solar system",
+                          "supernova", "nebula", "launch"],
+    "Physics": ["physic", "quantum", "particle", "photon", "laser", "magnet", "superconduct", "electron",
+                "atom", "gravity", "relativity", "optic", "plasma", "neutrino", "semiconductor"],
+    "Chemistry": ["chemi", "molecul", "catalys", "polymer", "compound", "reaction", "synthes", "acid",
+                  "crystal", "battery", "electrolyte", "nanoparticle"],
+    "Biology": ["species", "gene", "genom", "cell", "evolution", "protein", "bacteria", "virus", "dna", "rna",
+                "animal", "plant", "fossil", "ecosystem", "organism", "mice", "insect", "bird", "fish"],
+    "Health & Medicine": ["patient", "cancer", "disease", "clinical", "therapy", "drug", "vaccine", "medical",
+                          "health", "brain", "heart", "diabet", "surgery", "symptom", "treatment", "hospital",
+                          "infection", "mental"],
+    "Earth & Environment": ["climate", "ocean", "earthquake", "volcan", "glacier", "ice sheet", "carbon",
+                            "atmospher", "ecolog", "forest", "wildfire", "drought", "sea level", "pollution",
+                            "geolog", "weather", "river", "soil", "emission"],
+    "Technology & Engineering": ["robot", "algorithm", "software", "artificial intelligence", "machine learning",
+                                 "computer", "sensor", "engineer", "device", "chip", "wireless", "autonomous",
+                                 "3d print", "network", "ai "],
+    "Social Sciences": ["social", "psycholog", "econom", "societ", "survey", "children", "education", "behavior",
+                        "behaviour", "politic", "culture", "language", "workers", "students", "poverty",
+                        "archaeolog", "human"],
+}
+
+def keyword_field(s):
+    text = f"{s['title']} {s['summary']}".lower()
+    best, best_n = "Other", 0
+    for field, words in KEYWORDS.items():
+        n = sum(w in text for w in words)
+        if field == "Space & Astronomy" and s.get("source") == "NASA":
+            n += 2
+        if n > best_n:
+            best, best_n = field, n
+    return best
+
+def ollama_up():
     try:
-        text = (json.loads(raw)["choices"][0]["message"]["content"] or "").strip()
+        with urllib.request.urlopen(OLLAMA + "/api/tags", timeout=5) as r:
+            return r.status == 200
     except Exception:
-        raise ValueError(f"Unexpected API reply ({info}): " + raw[:500])
-    m = re.search(r"\{.*\}", text, re.S)  # pull the JSON object out of any extra text or code fences
-    if not m:
-        raise ValueError("Model reply had no JSON: " + repr(text[:500]))
-    answers = json.loads(m.group(0))
-    for n, s in enumerate(stories, 1):
-        f = answers.get(str(n))
-        if f in FIELDS:
-            s["field"] = f  # anything else stays untagged and is tried again next run
+        return False
+
+def classify_one(s):
+    """Ask the local model for one field. Its answer is forced to be one of FIELDS."""
+    body = {"model": OLLAMA_MODEL, "stream": False, "options": {"temperature": 0},
+            "format": {"type": "object", "required": ["field"],
+                       "properties": {"field": {"type": "string", "enum": FIELDS}}},
+            "messages": [
+                {"role": "system", "content": "You sort science news stories into fields. "
+                 "Pick the one field that fits the story best."},
+                {"role": "user", "content": "Fields: " + "; ".join(FIELDS) +
+                 f"\n\nTitle: {s['title']}\nSummary: {s['summary'][:500]}"}]}
+    req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        content = json.load(r)["message"]["content"]
+    f = json.loads(content)["field"]
+    if f in FIELDS:
+        s["field"] = f
+        s.pop("field_by", None)
 
 def tag_untagged(items):
-    if not os.environ.get("GITHUB_TOKEN"):
-        print("No GITHUB_TOKEN, so no field tags this run")
-        return
-    todo = sorted((i for i in items if "field" not in i), key=lambda i: -i["time"])  # newest first
+    # Untagged stories, plus ones that only got a keyword tag; newest first
+    todo = sorted((i for i in items if "field" not in i or i.get("field_by") == "keywords"),
+                  key=lambda i: -i["time"])[:MAX_TAGS_PER_RUN]
     print(len(todo), "stories to tag")
-    for k in range(0, min(len(todo), BATCH * MAX_BATCHES), BATCH):
+    if todo and not ollama_up():
+        print("The local model isn't running, so no model tags this run")
+        todo = []
+    start, fails = time.monotonic(), 0
+    for s in todo:
+        if time.monotonic() - start > TIME_BUDGET:
+            print("Out of time for this run; the rest will be tagged next run")
+            break
         try:
-            classify(todo[k:k + BATCH])
-        except urllib.error.HTTPError as e:
-            # The response body says why (rate limit, no access to GitHub Models, etc.)
-            print("Tagging failed, will retry next run:", e, e.read().decode(errors="replace")[:500])
-            break
+            classify_one(s)
+            fails = 0
         except Exception as e:
-            print("Tagging failed, will retry next run:", repr(e))
-            break
-    print(sum("field" not in i for i in items), "stories still untagged")
+            fails += 1
+            print("Tagging failed for one story:", repr(e))
+            if fails >= 3:
+                print("Three failures in a row, stopping; will retry next run")
+                break
+    if USE_KEYWORD_FALLBACK:
+        n = 0
+        for i in items:
+            if "field" not in i:
+                i["field"], i["field_by"] = keyword_field(i), "keywords"
+                n += 1
+        if n:
+            print(n, "stories tagged by keywords instead")
+    print(sum("field" not in i for i in items), "stories still untagged,",
+          sum(i.get("field_by") == "keywords" for i in items), "tagged by keywords")
 
 def thumb(entry):
     el = entry.find("{http://search.yahoo.com/mrss/}thumbnail")

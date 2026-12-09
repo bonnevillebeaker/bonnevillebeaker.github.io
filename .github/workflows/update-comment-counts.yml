@@ -5,8 +5,10 @@ on:
   workflow_run:
     workflows: ["Moderate community comments"]
     types: [completed]
-  # Comments you delete by hand on GitHub
+  # Comments, or whole threads, you delete by hand on GitHub
   discussion_comment:
+    types: [deleted]
+  discussion:
     types: [deleted]
   # Safety net, and a button to run it yourself
   schedule:

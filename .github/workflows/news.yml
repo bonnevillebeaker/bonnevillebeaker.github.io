@@ -7,12 +7,15 @@ concurrency: update-news
 permissions:
   contents: write
   pages: write
+  models: read
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 fetch_news.py
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 fetch_news.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

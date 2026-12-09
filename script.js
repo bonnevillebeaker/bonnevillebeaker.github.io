@@ -143,6 +143,17 @@ document.addEventListener("DOMContentLoaded", function () {
   var items = [], clicks = {};
   function day(d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Denver" }); }
 
+  // Remembers which stories this browser already counted today (Mountain Time).
+  function counted(link) {
+    var today = day(new Date()), s;
+    try { s = JSON.parse(localStorage.getItem("bb_clicked")) || {}; } catch (err) { s = {}; }
+    if (s.date !== today) s = { date: today, links: [] };
+    if (s.links.indexOf(link) !== -1) return true;
+    s.links.push(link);
+    try { localStorage.setItem("bb_clicked", JSON.stringify(s)); } catch (err) {}
+    return false;
+  }
+
   var limit = 10; // 0 means all
   var pager = document.createElement("div");
   pager.className = "news-show";
@@ -176,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (track) { a.target = "_blank"; a.rel = "noopener"; }
       function label() { n.textContent = COUNTER && track ? "(" + (clicks[i.link] || 0) + " clicks)" : ""; }
       function count(e) {
-        if (!COUNTER || !track || e.button > 1) return;
+        if (!COUNTER || !track || e.button > 1 || counted(i.link)) return;
         navigator.sendBeacon(COUNTER, i.link);
         clicks[i.link] = (clicks[i.link] || 0) + 1; label();
       }

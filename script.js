@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* ================= News page ================= */
 (function () {
-  var COUNTER = ""; // paste your Google Apps Script /exec URL here
+  var COUNTER = "https://script.google.com/macros/s/AKfycby1FcYyimVdXKT59fjHO2b-3XTVVe5m9C2h0Qg5BQgP6o9mxoKdgskKyb3KJr7aTZ_JpQ/exec"; // Google Apps Script web app
   var list = document.getElementById("news-list"), status = document.getElementById("news-status");
   var sort = document.getElementById("news-sort");
   if (!list) return; // only runs on News.html

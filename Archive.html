@@ -36,6 +36,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="Podcast_Episodes.html">Podcast</a></li>
                 <li><a href="Shorts.html">Shorts</a></li>
+                <li><a href="News.html">News</a></li>
                 <li><a href="Archive.html" aria-current="page">Archive</a></li>
                 <li><a href="Events.html">Events</a></li>
                 <li><a href="Community.html">Community</a></li>
@@ -47,11 +48,21 @@
         </nav>
     </header>
     <main>
-        <h1>Archive</h1>
-        <p class="coming-soon"><span class="beaker-dot"></span>Coming soon!</p>
+        <section>
+            <h1>Archive</h1>
+            <nav aria-label="News sections"><a class="news-tab" href="News.html">News from other outlets</a></nav>
+            <p><label>Sort by <select id="news-sort">
+                <option value="time">Release</option>
+                <option value="clicks">BB popularity</option>
+                <option value="title">Title</option>
+            </select></label></p>
+            <p id="news-status" role="status">Loading headlines…</p>
+            <ul class="news-list" id="news-list" data-page="archive"></ul>
+            <p>Past stories (Mountain Time), with headlines and summaries from their publishers, credited on each story. Source: <a href="https://phys.org">Phys.org</a>.</p>
+        </section>
     </main>
     <footer>
-        <p>The Bonneville Beaker · Science from the Intermountain West</p>
+        <p>The Bonneville Beaker</p>
         <p><a href="#" onclick="BB.openYouTube();return false;">YouTube</a> · <a href="#" onclick="BB.openInstagram();return false;">Instagram</a></p>
     </footer>
     <script src="script.js"></script>

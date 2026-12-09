@@ -143,6 +143,24 @@ document.addEventListener("DOMContentLoaded", function () {
   var items = [], clicks = {};
   function day(d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Denver" }); }
 
+  var limit = 10; // 0 means all
+  var pager = document.createElement("div");
+  pager.className = "news-show";
+  pager.setAttribute("role", "group");
+  pager.setAttribute("aria-label", "How many stories to show");
+  [[10, "Top 10"], [25, "Top 25"], [0, "Show all"]].forEach(function (o) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "news-tab"; b.textContent = o[1];
+    b.setAttribute("aria-pressed", String(o[0] === limit));
+    b.addEventListener("click", function () {
+      limit = o[0];
+      Array.prototype.forEach.call(pager.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      show();
+    });
+    pager.append(b);
+  });
+  list.after(pager);
+
   function show() {
     var by = sort.value;
     items.sort(function (a, b) {
@@ -151,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return b.time - a.time;
     });
     list.textContent = "";
-    items.forEach(function (i) {
+    items.slice(0, limit || items.length).forEach(function (i) {
       var li = document.createElement("li"), a = document.createElement("a");
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
       a.href = i.link; a.textContent = i.title; var track = i.track !== false;
@@ -163,18 +181,38 @@ document.addEventListener("DOMContentLoaded", function () {
         clicks[i.link] = (clicks[i.link] || 0) + 1; label();
       }
       a.addEventListener("click", count); a.addEventListener("auxclick", count);
-      label(); p.textContent = i.summary; meta.textContent = i.source;
-      li.append(a, n, p, meta); list.append(li);
+      label(); p.textContent = i.summary; meta.textContent = i.source + " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      var text = document.createElement("div");
+      text.append(a, n, p, meta);
+      if (i.image) {
+        var img = document.createElement("img");
+        img.src = i.image; img.alt = ""; img.loading = "lazy";
+        img.onerror = function () { img.remove(); };
+        li.append(img);
+      }
+      li.append(text); list.append(li);
     });
-    status.textContent = items.length ? "" : "No stories yet today. Check back soon.";
+    status.textContent = items.length ? "" : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 
-  fetch("news.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
-      var today = day(new Date());
-      items = data.items.filter(function (i) { return day(new Date(i.time * 1000)) === today; });
+  var isArchive = list.dataset.page === "archive";
+  function load(file) {
+    return fetch(file, { cache: "no-cache" }).then(function (r) {
+      if (r.status === 404 && file === "archive.json") return { items: [] };
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  Promise.all((isArchive ? ["archive.json", "news.json"] : ["news.json"]).map(load))
+    .then(function (files) {
+      var today = day(new Date()), seen = {};
+      files.forEach(function (f) {
+        f.items.forEach(function (i) {
+          var past = day(new Date(i.time * 1000)) < today;
+          if (past === isArchive && !seen[i.link]) { seen[i.link] = true; items.push(i); }
+        });
+      });
       show();
       if (COUNTER) fetch(COUNTER).then(function (r) { return r.json(); })
         .then(function (c) { clicks = c; show(); }).catch(function () {});

@@ -8,7 +8,8 @@
    "time": 1796783402,
    "summary": "A cod caught off the coast of Iceland could end up on two dinner tables thousands of miles apart—its filet served in a restaurant in the United States and its dried head used in a pot of soup in Nigeria. For Nordic fish processors, these heads are as much an exportable product with an established market as filets.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-vat-of-soup-with-chu.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-vat-of-soup-with-chu.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Phys.org",
@@ -17,7 +18,8 @@
    "time": 1796781604,
    "summary": "As millions of Australians head to the beach this summer, they may be walking over tiny fragments of history that hold the secrets of vanished mountains, ancient rivers and landscapes that disappeared hundreds of millions of years ago.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/every-grain-of-sand-ho.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/every-grain-of-sand-ho.jpg",
+   "field": "Earth & Environment"
   },
   {
    "source": "Phys.org",
@@ -26,7 +28,8 @@
    "time": 1796781602,
    "summary": "As oil production and transport continue to expand in Canada, it's increasingly important to understand the environmental consequences in the event of infrastructure failures or oil spills. Given the sheer molecular complexity of oil, studying its behavior and its toxicity in the environment is no easy task.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/oil-spill.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/oil-spill.jpg",
+   "field": "Chemistry"
   },
   {
    "source": "Phys.org",
@@ -35,7 +38,8 @@
    "time": 1796781001,
    "summary": "DNA and RNA, the two molecules at the core of life, are intimately interconnected. DNA stores genetic information, while RNA helps decode this genetic information and regulate how it's used.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illustration-of-dna-st.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illustration-of-dna-st.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -44,7 +48,8 @@
    "time": 1796779201,
    "summary": "What can machine learning reveal about the writing style of Charles Dickens? How can thousands of historical maps help researchers understand the social effects of industrialization? And what can the humanities contribute to the rapidly evolving world of artificial intelligence?",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/computing-and-books.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/computing-and-books.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -53,7 +58,8 @@
    "time": 1796778001,
    "summary": "Computer science graduate student Sreeya Batta's willingness to explore new fields took her, unexpectedly, onto the baseball field.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/baseball-pitch.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/baseball-pitch.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -62,7 +68,8 @@
    "time": 1796776804,
    "summary": "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fundamental equation of quantum mechanics, the Schrödinger equation, can be derived within a single framework from the second law of thermodynamics. Theories so far regarded as independent thus turn out to be special cases of one and the same structure.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/one-law-above-all.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/one-law-above-all.jpg",
+   "field": "Physics"
   },
   {
    "source": "Phys.org",
@@ -71,7 +78,8 @@
    "time": 1796776802,
    "summary": "With such a long list of things to do at Christmas, renting a tree can look like a good choice. A live, potted Christmas tree is dropped off at your home and picked up afterward, allowing you to check another job off your to-do list while feeling good about not contributing to the tree graveyards that pop up across the country every January.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/christmas-tree-farm.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/christmas-tree-farm.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -80,7 +88,8 @@
    "time": 1796775603,
    "summary": "With just a single snapshot, NASA's Nancy Grace Roman Space Telescope revealed Monday an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away. With this image, Roman gives us a lively, multilevel portrait of the universe.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nasas-roman-reveals-co.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nasas-roman-reveals-co.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Phys.org",
@@ -89,7 +98,8 @@
    "time": 1796775601,
    "summary": "A new study by researchers from the University of Kiryat Shmona Tel-Hai and the University of Haifa found that commonly used electric bug zappers catch surprisingly few mosquitoes while killing a wide variety of other insects, including pollinators and other species that play important ecological roles.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/fatal-attraction-popul.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/fatal-attraction-popul.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -98,7 +108,8 @@
    "time": 1796775008,
    "summary": "Researchers at UCL have developed a paper-based bottle that can store water for one month and could transform sustainable packaging.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-plastic-free-paper.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-plastic-free-paper.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -107,7 +118,8 @@
    "time": 1796775006,
    "summary": "In 2025, wild seabream in the Mediterranean showed they could tell two scuba divers apart when the divers wore different clothes, but lost the association once both divers wore matching gear. A follow-up study asks whether, given the chance, these wild fish might perform the more subtle feat of learning who's who using features of the person rather than the equipment, much as people might recognize one another.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/wild-fish-still-tell-d.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/wild-fish-still-tell-d.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -116,7 +128,8 @@
    "time": 1796775003,
    "summary": "A painted lady butterfly (Vanessa cardui) typically lives for about four weeks as an adult. In that short time, it can migrate thousands of kilometers. Yet when researchers catch one in the wild, even a basic fact about its life is hard to establish: How many days ago did it emerge from its chrysalis?",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/painted-lady-butterfly.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/painted-lady-butterfly.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -125,7 +138,8 @@
    "time": 1796775001,
    "summary": "Some air-breathing animals can hold their breath underwater for very long periods of time, but it has been difficult to confirm what makes this possible, as it is challenging to study deep-diving animals in the wild. Researchers at the University of Tokyo have now gathered direct evidence of the behavioral and biological activity that occurs when loggerhead sea turtles dive.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/why-can-sea-turtles-ta.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/why-can-sea-turtles-ta.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -134,7 +148,8 @@
    "time": 1796774405,
    "summary": "Somewhere, deep beneath the ocean right now, a snail is carefully selecting an object to attach to its shell. This selection is deliberate—something that, until now, had not been established. But by collecting live samples of carrier snails, a type of deep-sea snail, as well as scoops of sediment from their habitat, a University of Michigan researcher has shown that the snails make careful decisions about what to use to decorate their shells.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/fit-check-how-the-carr.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/fit-check-how-the-carr.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -143,7 +158,8 @@
    "time": 1796774401,
    "summary": "The 2026 Nobel Prizes will be presented on Dec. 10, marking the 125th anniversary of the first Nobel awards ceremony.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2020/nobelprize.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2020/nobelprize.jpg",
+   "field": "Other"
   },
   {
    "source": "Phys.org",
@@ -152,7 +168,8 @@
    "time": 1796773203,
    "summary": "The next best thing to touring the wonders of the universe firsthand is to explore the new sprawling cosmic vistas captured by NASA's Nancy Grace Roman Space Telescope.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/roman-space-telescopes.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/roman-space-telescopes.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Phys.org",
@@ -161,7 +178,8 @@
    "time": 1796773201,
    "summary": "New mission concepts are always fun to cover, and today we're going to look at a new proposal from a team led by Steven Oleson of NASA's Glenn Research Center: the Saturn Enceladus Return Explorer with Nuclear Electric Propulsion—SERENE. This ambitious project answers the decadal survey's call to enable a sample return mission from Enceladus and uses advanced technology to do so in less than 20 years.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-nuclear-powered-star.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-nuclear-powered-star.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Phys.org",
@@ -170,7 +188,8 @@
    "time": 1796772006,
    "summary": "On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood. In one of its first images released Monday, a single field-of-view \"snapshot,\" NASA's Nancy Grace Roman Space Telescope captures the full extent of the galaxy Fornax A, from its faint, extended streams of stars to its bright, dusty core.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/in-single-new-image-na.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/in-single-new-image-na.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Phys.org",
@@ -179,7 +198,8 @@
    "time": 1796772001,
    "summary": "The history of writing likely began with numbers, not words. Long before societies began to write down laws, history or poems, they needed a reliable way of recording quantities, which was vital for trade, bartering and keeping track of goods.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/learn-to-count-like-an.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/learn-to-count-like-an.jpg",
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -188,7 +208,8 @@
    "time": 1796771401,
    "summary": "The holiday season is often pictured as a time filled with joy, family and togetherness. For some people, however, it brings more dread than cheer.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/holiday-party.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/holiday-party.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Phys.org",
@@ -197,7 +218,8 @@
    "time": 1796770805,
    "summary": "A research team led by physicists at the University of California, Riverside, has observed the first clear evidence of a 2p orbital state in an excitonic system in a two-dimensional material. The finding demonstrates a new quantum property of these systems that could advance future quantum computing.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/hidden-quantum-state-i.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/hidden-quantum-state-i.jpg",
+   "field": "Physics"
   },
   {
    "source": "Phys.org",
@@ -206,7 +228,8 @@
    "time": 1796770202,
    "summary": "Maps may have untapped potential for encouraging people to swap short-distance drives for a bike ride, according to two new studies by researchers at the University of Massachusetts Amherst. The results indicate that 71% of survey respondents agreed or strongly agreed that an easy-to-read schematic map—similar to those used to outline subway networks—would influence their decision to ride their bikes.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/can-a-better-bike-map.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/can-a-better-bike-map.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Phys.org",
@@ -215,7 +238,8 @@
    "time": 1796769603,
    "summary": "Scientists have developed a more efficient strategy for creating valuable chemicals from simple building blocks. A new study published Dec. 3 in Science presents a framework that shows promise for overcoming obstacles that slow product development in a range of industries.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/chemicals.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/chemicals.jpg",
+   "field": "Chemistry"
   },
   {
    "source": "Phys.org",
@@ -224,7 +248,8 @@
    "time": 1796769601,
    "summary": "Kaons are particles made of a quark and an antiquark. They belong to a family called mesons and are produced in high-energy collisions, such as those at CERN. Because their behavior can be precisely predicted by the Standard Model, rare kaon decays offer a powerful probe of the foundations of particle physics. Any deviation from predictions would be a sign of new physics beyond the Standard Model.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/improved-measurement-o.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/improved-measurement-o.jpg",
+   "field": "Physics"
   },
   {
    "source": "Phys.org",
@@ -233,7 +258,8 @@
    "time": 1796769003,
    "summary": "Between 1500 and 1800, famine struck Europe repeatedly. Wars, politics and the cold of the Little Ice Age all played a part. A new study points to a more distant driver: El Niño, a recurring warming of sea surface temperatures in the equatorial Pacific.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/flooded-corn-field.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/flooded-corn-field.jpg",
+   "field": "Earth & Environment"
   },
   {
    "source": "Phys.org",
@@ -241,7 +267,8 @@
    "link": "https://phys.org/news/2026-12-usmexico-drug-efforts-fell-short.html",
    "time": 1796769001,
    "summary": "The recent arrest of drug lord Fausto Isidro Meza Flores, known as \"El Chapo Isidro,\" highlights the benefits of intelligence cooperation between the United States and Mexico. But an analysis of more than a decade of bilateral counternarcotics efforts suggests that enforcement successes do not necessarily translate into lasting reductions in violence, drug trafficking and corruption, according to Texas A&M University experts.",
-   "track": true
+   "track": true,
+   "field": "Health & Medicine"
   },
   {
    "source": "Phys.org",
@@ -249,7 +276,8 @@
    "link": "https://phys.org/news/2026-12-epigenomic-chaos-ensues-loss-key.html",
    "time": 1796768404,
    "summary": "In the nucleus of a cell, the genetic material is wound up tightly in its own special packaging, which opens and closes when certain segments of that material are needed. In stem cells—cells that can turn into heart, or hair, or spleen, or any other kind of cell—a protein complex called FACT is responsible for recycling this packaging when a gene needs to be read or copied.",
-   "track": true
+   "track": true,
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -257,7 +285,8 @@
    "link": "https://phys.org/news/2026-12-toxic-sulfur-compounds-horses-exceptional.html",
    "time": 1796767804,
    "summary": "Horses produce toxic sulfur compounds in their cells that seem to boost energy production, which may support their exceptional physical performance, according to a study published in Nature Communications. This metabolic pathway may provide an explanation for the powerful energy production observed in equine species.",
-   "track": true
+   "track": true,
+   "field": "Biology"
   },
   {
    "source": "Phys.org",
@@ -265,7 +294,8 @@
    "link": "https://phys.org/news/2026-12-space-junk-lasers-high-altitude.html",
    "time": 1796767801,
    "summary": "We've talked plenty of times about the dangers of space debris, and that problem is continuing to get worse as we launch more and more payloads into orbit. But the details matter, and while there are plenty of plans for dealing with the larger pieces of junk, like spent rocket fairings, dealing with smaller pieces comes with its own challenges. A new paper by F. Ruiz Vincueria and his co-authors, posted as a preprint on arXiv, describes a project called STRATOLASER, which is essentially exactly as advertised in the name—a giant laser in the stratosphere.",
-   "track": true
+   "track": true,
+   "field": "Space & Astronomy"
   },
   {
    "source": "Phys.org",
@@ -274,7 +304,8 @@
    "time": 1796787602,
    "summary": "A parent skips dinner so their children can eat. The money saved helps cover an energy bill that was higher than expected. But there's still the cost of the bus fare to work, replacing a worn-out school uniform, adding credit to a cellphone and paying for internet access. Every item is an ordinary necessity. Every expense competes with the others.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/poverty.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/poverty.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Phys.org",
@@ -283,7 +314,8 @@
    "time": 1796786401,
    "summary": "When an El Niño is in effect, Australia usually gets hotter and drier. This September was the second driest on record for the Murray–Darling Basin.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/floods-in-australia.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/floods-in-australia.jpg",
+   "field": "Earth & Environment"
   },
   {
    "source": "Phys.org",
@@ -292,7 +324,8 @@
    "time": 1796785201,
    "summary": "Countries are getting better at limiting the pollution that comes with a given amount of production. But only 15 of the 89 countries we studied reduced their carbon dioxide emissions per worker between the early 1960s and the late 2010s.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/emissions-3.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/emissions-3.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -301,7 +334,8 @@
    "time": 1796784001,
    "summary": "The European Parliament has paused its vote on the Omnibus proposal aiming to streamline pesticide regulation. \"EU pesticide law must offer a way out of chemical pesticide dependency,\" argue scientists at Leiden University and Wageningen University & Research in a timely Correspondence published in Nature Food.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/pesticide-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/pesticide-1.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -310,7 +344,8 @@
    "time": 1796786404,
    "summary": "People with schizophrenia have a life expectancy that is 14.5 years shorter than that of the general population. This has long been known, but researchers are now on the trail of potential causes. A new study from NTNU, published in Psychiatry Research, shows that people with schizophrenia die more than twice as often from ischemic heart disease as the general population. Yet they are not diagnosed with the disease nearly as frequently as the mortality rate would suggest. The condition often goes undetected until it is too late, and treatment is not initiated in time.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/heart-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/heart-2.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -319,7 +354,8 @@
    "time": 1796782801,
    "summary": "Universal health care legislation pending in the New York State Senate and Assembly could provide single-payer coverage to all 20 million New Yorkers and raise payments to doctors and hospitals while reducing health spending by 11.2%, or nearly $45 billion annually, according to an economic analysis released today by the Political Economy Research Institute (PERI) at the University of Massachusetts Amherst.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/doctor-using-a-tablet-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/doctor-using-a-tablet-1.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -328,7 +364,8 @@
    "time": 1796780402,
    "summary": "For decades, the pyramidalis, a small triangular muscle in the lower abdomen, was thought to serve no purpose. Now, researchers in Australia have shown that it does have a job.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/womans-abs.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/womans-abs.jpg",
+   "field": "Biology"
   },
   {
    "source": "Medical Xpress",
@@ -337,7 +374,8 @@
    "time": 1796774403,
    "summary": "Closing gambling venues has been linked to a fall in the number of suicides among people living nearby in a study led by a University of Manchester researcher.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/gambling-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/gambling-2.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -346,7 +384,8 @@
    "time": 1796772606,
    "summary": "Exercise very likely reduces the risk of relapse in people with multiple sclerosis (MS) and may offer additional benefits beyond symptom management, suggests a pooled data analysis of the current evidence, published online in the Journal of Neurology Neurosurgery & Psychiatry.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/yoga.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/yoga.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -355,7 +394,8 @@
    "time": 1796772602,
    "summary": "U.K. doctors' safeguarding training hasn't kept up with the risks a growing number of child online gamers face from adult predators on these platforms, suggests an opinion piece published online in the Archives of Disease in Childhood.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/onlinegame.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/onlinegame.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -364,7 +404,8 @@
    "time": 1796772003,
    "summary": "Researchers found that Nsp12, a protein at the core of SARS-CoV-2's RNA-copying machinery, was associated with reduced movement in female mice and mitochondrial abnormalities in the heart and cerebellum, suggesting pathogenic effects beyond its established role in viral replication.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/sars-cov-2-protein-nsp-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/sars-cov-2-protein-nsp-2.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -373,7 +414,8 @@
    "time": 1796770801,
    "summary": "The temporomandibular joint (TMJ) relies on healthy cartilage to support jaw movement and withstand mechanical stress. Researchers from Science Tokyo have identified p75ᴺᵀᴿ as a key regulator of TMJ development, mechanical adaptation and cartilage maintenance. Reduced p75ᴺᵀᴿ expression in degenerated human TMJs highlights its potential as a therapeutic target for TMJ disorders.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/guardian-of-the-jaw-p7.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/guardian-of-the-jaw-p7.jpg",
+   "field": "Biology"
   },
   {
    "source": "Medical Xpress",
@@ -382,7 +424,8 @@
    "time": 1796769605,
    "summary": "Scientists at St. Jude Children's Research Hospital have solved structures of the vesicular transporter protein VGAT. GABA and glycine are neurotransmitters that regulate neuronal activity. Before they can be released, these molecules must first be loaded into containers called synaptic vesicles by VGAT. Despite its vital role, little was known about how VGAT functions at the molecular level or how its disruption can lead to diseases such as epilepsy.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/deciphering-of-neurotr.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/deciphering-of-neurotr.jpg",
+   "field": "Biology"
   },
   {
    "source": "Medical Xpress",
@@ -391,7 +434,8 @@
    "time": 1796768401,
    "summary": "UC Irvine researchers have moved one step closer to modeling how the human brain develops using engineered cerebral organoids. These 3D \"mini-brains\" are grown in the lab from human stem cells and immersed in engineered soft matrix environments that aid in their organized growth. The goal of the new models is to help researchers better understand what goes wrong in diseases.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-better-map-for-mini.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-better-map-for-mini.jpg",
+   "field": "Biology"
   },
   {
    "source": "Medical Xpress",
@@ -400,7 +444,8 @@
    "time": 1796767208,
    "summary": "Social isolation is associated with substance use and drug overdoses, suicide and negative physical health outcomes, including cardiovascular disease and cancer mortality. Rural areas can be particularly affected by many of these challenges, including elevated risks of harms from drug use resulting from economic distress, limited transportation, stigmatization of drug use and policies that restrict drug treatment services. Additionally, rural residents nationwide are less likely to get tested for HIV and hepatitis C virus (HCV).",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/addressing-social-isol-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/addressing-social-isol-1.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -409,7 +454,8 @@
    "time": 1796767201,
    "summary": "Infection with the Powassan virus is bad news for humans. While many who are infected are asymptomatic, many others develop neuroinvasive disease. Of those, 10% to 15% die from severe encephalitis, meningitis or other complications, and about 50% of the survivors experience lasting neurological deficits. There is no vaccine to bolster the immune system against the virus, and there is no known treatment for infection.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illinois-detects-poten.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illinois-detects-poten.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -418,7 +464,8 @@
    "time": 1796766002,
    "summary": "Our joints are constantly exposed to physical forces as we walk, run and move. These movements cause tissues to stretch and compress, helping to maintain healthy cartilage and other joint structures. However, much less is understood about how these forces affect the immune cells that live within joints.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-research-reveals-h-16.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-research-reveals-h-16.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Medical Xpress",
@@ -427,7 +474,8 @@
    "time": 1796764806,
    "summary": "A comprehensive new clinical review provides clinicians, patients and families with an authoritative, up-to-date roadmap for diagnosing and treating attention-deficit/hyperactivity disorder (ADHD) from preschool through older adulthood.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/person-in-therapy-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/person-in-therapy-1.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -436,7 +484,8 @@
    "time": 1796764801,
    "summary": "In animal studies, a vaccine developed at the University of Basel against SARS-CoV-2 protected vaccinated animals from disease and prevented transmission to unvaccinated animals housed with them. The vaccine particles can be quickly adapted to new variants and can also carry components from another virus. This could provide a basis for combination vaccines.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/an-adaptable-nasal-vac.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/an-adaptable-nasal-vac.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -445,7 +494,8 @@
    "time": 1796763609,
    "summary": "Mayo Clinic researchers have developed an artificial intelligence tool to map patterns of brain activity across people, an advance that could eventually help physicians anticipate and prevent seizures and other symptoms of brain disorders. The study, published in Communications AI & Computing, moves researchers closer to creating a shared framework for understanding brain activity across individuals instead of starting from scratch with each person.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-ai-model-creates-s.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-ai-model-creates-s.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -454,7 +504,8 @@
    "time": 1796763601,
    "summary": "Flu cases spiked earlier than usual in 2026, and families are going to their doctors with lots of questions about Tamiflu. It's a safe and widely used flu antiviral prescribed for both adults and children as young as 2 weeks old.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/child-with-fever.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/child-with-fever.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -463,7 +514,8 @@
    "time": 1796762410,
    "summary": "Pickleball has become one of the most popular athletic pastimes in the world. Almost no one had heard of the sport a couple of years ago, but now there's a growing army of players across the globe picking up a paddle.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/pickleball.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/pickleball.jpg",
+   "field": "Other"
   },
   {
    "source": "Medical Xpress",
@@ -472,7 +524,8 @@
    "time": 1796762401,
    "summary": "Aicardi-Goutières syndrome is a rare neurologic disease that affects 1 in 500,000 infants. Most children with the disease never sit independently or speak. Many of them require lifelong care or die before the age of 10. In a study published recently in Molecular Therapy, researchers at Yale School of Medicine found a potential treatment that could stave off the disease.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/an-enzyme-drug-could-s.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/an-enzyme-drug-could-s.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -481,7 +534,8 @@
    "time": 1796761213,
    "summary": "For families seeking answers about a child's developmental difficulties, getting a diagnosis can be a long and frustrating process.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/childs-head-made-of-pu.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/childs-head-made-of-pu.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -490,7 +544,8 @@
    "time": 1796761211,
    "summary": "Inspired by the remarkable healing ability of newborn baby hearts, QIMR Berghofer researchers have uncovered a promising new pathway that could one day enable damaged hearts to repair themselves after heart failure.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/newborn-baby-hearts-co.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/newborn-baby-hearts-co.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -499,7 +554,8 @@
    "time": 1796760012,
    "summary": "On Aug. 1, 1882, 4-month-old Stanlie Heyden's autopsy was complete. Dr. A.H.P. Leuf, who performed the autopsy, noted that the New York infant's death was due to his inability to digest the milk he was given. A large clot of coagulated milk that was too firm to pass down or vomit up was found in Stanlie's stomach.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/from-19thcentury-swill-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/from-19thcentury-swill-2.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -508,7 +564,8 @@
    "time": 1796760001,
    "summary": "The fallopian tubes (FTs) are a pair of thin ducts that connect the ovaries to the uterus in the female reproductive system. This is where eggs released by the ovaries meet sperm traveling through the uterus, allowing fertilization to occur. Because FTs are difficult to access in living people, researchers have had few ways to observe directly how their functions control fertilization or study how new contraceptives might affect this important part of the female reproductive system.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/fallopian-tubes.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/fallopian-tubes.jpg",
+   "field": "Biology"
   },
   {
    "source": "Medical Xpress",
@@ -517,7 +574,8 @@
    "time": 1796758812,
    "summary": "Tens of thousands of school students across France have taken part in mass protests in 2026. They have a wide range of grievances—teacher shortages, long school days, a lack of resources and dilapidated school buildings.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/teens-at-protest.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/teens-at-protest.jpg",
+   "field": "Social Sciences"
   },
   {
    "source": "Medical Xpress",
@@ -526,7 +584,8 @@
    "time": 1796758804,
    "summary": "Activating a protein commonly associated with cancer growth triggered an immune response that made preclinical glioblastoma tumors more responsive to immunotherapy, according to a study led by UT Southwestern Medical Center researchers. The findings, published in Neuro-Oncology, could potentially open new paths to treatment.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/glioblastoma.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/glioblastoma.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -535,7 +594,8 @@
    "time": 1796757628,
    "summary": "At the gym, it is common practice for fitness buffs to work only one set of muscles at a time to fully build up muscle, hence the proverbial \"leg day.\" But researchers at the University of Mississippi have discovered that working only specific muscle groups really does not matter.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-young-man-wearing-he.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-young-man-wearing-he.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -544,7 +604,8 @@
    "time": 1796757601,
    "summary": "Artificial intelligence tools are rapidly becoming a fixture in medicine, assisting with clinical and administrative tasks ranging from making diagnoses and developing treatment plans to scheduling appointments and taking notes. Yet while these tools are rigorously tested before being rolled out, scientists don't have a good way of gathering information about how they perform once they reach the real world.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/medicine-and-ai.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/medicine-and-ai.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -553,7 +614,8 @@
    "time": 1796756414,
    "summary": "Social media is full of exercises that supposedly help keep our brains young. One involves repeatedly touching your ring finger to your thumb while wiggling your pinky finger. Others recommend getting dressed in the dark or walking backward.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/senior-hand.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/senior-hand.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -562,7 +624,8 @@
    "time": 1796756412,
    "summary": "A new analysis suggests that, across various diseases, many drugs may continue to be studied in laboratory animals long after the U.S. Food and Drug Administration (FDA) has already approved them for treating people. Benjamin Ineichen of the University of Bern, Switzerland, and colleagues present these findings Dec. 8 in the journal PLOS Biology.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/many-drugs-may-still-b.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/many-drugs-may-still-b.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -571,7 +634,8 @@
    "time": 1796756401,
    "summary": "New research has found that mothers with higher blood glucose could be at higher risk of preeclampsia because the higher glucose level causes the placenta to grow larger.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/11-pregnant.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/11-pregnant.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Tech Xplore",
@@ -580,7 +644,8 @@
    "time": 1796782804,
    "summary": "What if artificial intelligence could process speech more reliably in noisy environments? What if people could tell a recommendation system to stop suggesting certain movies? And what if supposedly efficient AI methods aren't as effective as researchers thought?",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/elegant-3d-visualizati.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/elegant-3d-visualizati.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -589,7 +654,8 @@
    "time": 1796766004,
    "summary": "New technologies have been developed to mitigate slowdowns in artificial intelligence (AI) training caused by temporary delays in individual graphics processing units (GPUs) and to reduce unnecessary waiting during data transmission in AI data centers.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/snu-professor-kyunghan-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/snu-professor-kyunghan-2.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -598,7 +664,8 @@
    "time": 1796764810,
    "summary": "A new technology has been developed that addresses long-standing challenges in all-solid-state batteries and achieves world-leading charge-discharge cycle life.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/tackling-long-standing.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/tackling-long-standing.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -607,7 +674,8 @@
    "time": 1796763607,
    "summary": "Why does AI get it wrong? A KAIST research team has developed a method for identifying the key computational paths through which AI models arrive at their answers. By tracing these \"decision paths\" back through the model, the method could help researchers identify the causes of incorrect answers and develop ways to correct them.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/kaist-identifies-key-c.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/kaist-identifies-key-c.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -616,7 +684,8 @@
    "time": 1796761202,
    "summary": "In findings that help solve a major challenge in semiconductor manufacturing, a new computational framework predicts how gallium nitride (GaN) crystals grow along the boundary between liquid metal and solid crystal, according to a University of Michigan Engineering–led study.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/model-shows-key-role-o.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/model-shows-key-role-o.jpg",
+   "field": "Physics"
   },
   {
    "source": "Tech Xplore",
@@ -625,7 +694,8 @@
    "time": 1796760005,
    "summary": "Before a rover rolls across the Martian surface or a robot is trusted to attempt a precarious maneuver, engineers often first simulate those behaviors. Such simulations can reveal how a rover might survive a specific set of particularly harsh conditions or the likely outcome of a robot crashing into an object at high speed, for example, but they also are costly and require that experts carefully encode within them as much information as possible about how the real world works.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-grid-of-images-of-a.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-grid-of-images-of-a.jpg",
+   "field": "Space & Astronomy"
   },
   {
    "source": "Tech Xplore",
@@ -634,7 +704,8 @@
    "time": 1796758808,
    "summary": "Artificial intelligence is progressing so quickly that it's time for \"legal limits\" on the technology's most dangerous capabilities, Microsoft President Brad Smith said Tuesday.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/microsoft-outage-9.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/microsoft-outage-9.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -643,7 +714,8 @@
    "time": 1796758589,
    "summary": "Developed by the Department of Energy's (DOE) Oak Ridge National Laboratory (ORNL) and BorgWarner, a wireless excitation system for a brushless, magnet-free electric motor could strengthen domestic manufacturing and reduce reliance on hard-to-source rare earth materials.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/brushless-magnet-free.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/brushless-magnet-free.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -652,7 +724,8 @@
    "time": 1796758563,
    "summary": "Researchers at the University of Houston have developed a new semiconductor manufacturing technique that transforms flat silicon wafers into complex 3D structures—much like the pages of a pop-up book—potentially paving the way for smaller, more sophisticated electronic, optical and medical devices.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/innovative-pop-up-tech.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/innovative-pop-up-tech.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -661,7 +734,8 @@
    "time": 1796756304,
    "summary": "How many streaming subscriptions does a typical person have? One, three or five? More importantly, do they regularly watch something on each platform? Research shows the average person pays for about three streaming subscriptions, such as Netflix or Hulu—among others—each month. But will the abundance and cost of streaming services lead to a decrease in consumer demand?",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/netflix.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/netflix.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -670,7 +744,8 @@
    "time": 1796754004,
    "summary": "It's much more challenging for a vehicle to autonomously park in water than on land, especially in rough or crowded conditions. Purdue University engineers have shown that algorithms they developed could help a range of marine vehicles more safely dock autonomously in a constantly changing sea environment.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-saab-inc-combat-boat.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-saab-inc-combat-boat.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -679,7 +754,8 @@
    "time": 1796752811,
    "summary": "Battery researchers at the Department of Energy's (DOE) Oak Ridge National Laboratory (ORNL) and Argonne National Laboratory have overturned a common misconception about the internal reactions powering manganese-based lithium-ion batteries. The finding could redirect efforts to develop these batteries as an affordable alternative that reduces reliance on critical minerals.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/realistic-testing-impr.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/realistic-testing-impr.jpg",
+   "field": "Chemistry"
   },
   {
    "source": "Tech Xplore",
@@ -688,7 +764,8 @@
    "time": 1796752808,
    "summary": "Whenever electric cars have been available, American consumers have wanted to buy them. But for more than 125 years, automakers' interest in building and selling electric cars has repeatedly risen and fallen with changing government policies and fuel prices.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/ev-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/ev-1.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -697,7 +774,8 @@
    "time": 1796751602,
    "summary": "Researchers at Forschungszentrum Jülich have developed a novel memory device that mimics human short-term memory, automatically \"forgetting\" information after an adjustable period. This new development could eventually help reduce the energy needed for AI in cameras, sensors, and edge devices.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/memory-with-short-term.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/memory-with-short-term.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -706,7 +784,8 @@
    "time": 1796750407,
    "summary": "With propeller-like legs and record-setting speed, whirligig beetles look like something out of a Dr. Seuss illustration. They not only are the fastest-swimming insects on Earth—able to swim up to 100 body lengths per second—but they can also dive beneath the water to evade predators in under one-tenth of a second.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/aquatic-beetles-bend-d-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/aquatic-beetles-bend-d-1.jpg",
+   "field": "Biology"
   },
   {
    "source": "Tech Xplore",
@@ -715,7 +794,8 @@
    "time": 1796749206,
    "summary": "Devices that use electricity to turn water into hydrogen fuel could provide abundant energy. However, these hydrogen-generating devices rely on one of the rarest and most expensive metals on Earth, iridium, as a catalyst to help split the water molecules into hydrogen and oxygen.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/diagram-shows-the-inte.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/diagram-shows-the-inte.jpg",
+   "field": "Chemistry"
   },
   {
    "source": "Tech Xplore",
@@ -724,7 +804,8 @@
    "time": 1796745605,
    "summary": "Lenses have operated for millennia with very few changes. The basic principle has always been the same: A curved piece of glass focuses light to a point and can be used to magnify objects. Modern compound lenses use multiple individual pieces of glass to correct for chromatic aberration, adjust the focal point and alter the magnification, but this adds bulk and expense to an already delicate piece of equipment.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/this-variable-focus-le.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/this-variable-focus-le.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -733,7 +814,8 @@
    "time": 1796743202,
    "summary": "When a building collapses, narrow gaps and unstable debris can make searching for survivors dangerous for people and conventional robots. Researchers at The University of Osaka and Diponegoro University in Indonesia have developed an AI-guided system that helps cyborg cockroaches, living insects fitted with small electronics, navigate obstacles without relying on external cameras.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ai-helps-cyborg-cockro.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ai-helps-cyborg-cockro.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -742,7 +824,8 @@
    "time": 1796741908,
    "summary": "Bitcoin has plunged in recent days on fears that advances in artificial intelligence could eventually crack the cryptography protecting the world's best-known cryptocurrency, potentially threatening its existence.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/bitcoin-has-fallen-as.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/bitcoin-has-fallen-as.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -751,7 +834,8 @@
    "time": 1796740804,
    "summary": "As industries and businesses deploy robots to automate processes, Sandia National Laboratories is developing technology to take robotic work to the next level. Deploying robots for repetitive tasks, such as assembly-line work or walking up and down steps, is much less complicated than having them navigate spaces such as nuclear facilities and perform tasks that require greater autonomy.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/how-to-train-your-robo.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/how-to-train-your-robo.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -760,7 +844,8 @@
    "time": 1796739608,
    "summary": "Researchers at Japan's National Institute for Materials Science (NIMS) and NGK Corporation have achieved the highest electron mobility reported for alpha-gallium oxide (α-Ga₂O₃), a promising semiconductor material. Their findings, published in Science and Technology of Advanced Materials, could help improve the energy efficiency of future power electronic devices.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/power-lines.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/power-lines.jpg",
+   "field": "Physics"
   },
   {
    "source": "Tech Xplore",
@@ -769,7 +854,8 @@
    "time": 1796738401,
    "summary": "Every time you walk, run or jump, tiny cracks can form in your bones. Bone's intricate structure helps slow the growth of those cracks, giving the tissue time to repair the damage before it becomes a fracture. Understanding how these natural crack barriers work could help engineers design more durable materials, including metal alloys.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/what-bone-can-teach-us.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/what-bone-can-teach-us.jpg",
+   "field": "Physics"
   },
   {
    "source": "Tech Xplore",
@@ -778,7 +864,8 @@
    "time": 1796726408,
    "summary": "Lawmakers in California introduced several bills on Monday to slow down development of advanced artificial intelligence (AI) models, including one that would cap the computing power devoted to models that can design their own successors.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/ai-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/ai-1.jpg",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Tech Xplore",
@@ -787,7 +874,9 @@
    "time": 1796725201,
    "summary": "The European Union on Tuesday placed the cloud computing services of Amazon and Microsoft under a stricter competition regime due to their dominant market positions, a move that drew immediate pushback from both tech giants.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/amazon-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/amazon-2.jpg",
+   "field": "Other",
+   "field_by": "keywords"
   },
   {
    "source": "Tech Xplore",
@@ -796,7 +885,9 @@
    "time": 1796724002,
    "summary": "Two rivals at the forefront of artificial intelligence are publicly debating a shared yardstick to assess when they should slow down development, as the technology faces growing pushback over potential dangers.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/this-photograph-shows-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/this-photograph-shows-1.jpg",
+   "field": "Technology & Engineering",
+   "field_by": "keywords"
   },
   {
    "source": "Tech Xplore",
@@ -805,7 +896,9 @@
    "time": 1796723352,
    "summary": "Children under 16 years old in the U.K. will be banned from holding accounts on social media platforms including Instagram, Snapchat and TikTok starting in May, Britain's government said Tuesday.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/britain-social-media.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/britain-social-media.jpg",
+   "field": "Social Sciences",
+   "field_by": "keywords"
   },
   {
    "source": "NASA",
@@ -814,7 +907,8 @@
    "time": 1796781817,
    "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider “Lac de Charmes” region. Using its Remote Micro-Imager, […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -823,7 +917,8 @@
    "time": 1796767750,
    "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special Commissioner and Ambassador Mario Cospito signed the agreement during Italian Space Day […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -832,7 +927,8 @@
    "time": 1796767734,
    "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -841,7 +937,8 @@
    "time": 1796763631,
    "summary": "The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two complementary projects called Sword and Shield will take measurements of space weather as it manifests in very low Earth orbit, helping scientists and mission operators better protect our society from its harmful […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -850,7 +947,8 @@
    "time": 1796753051,
    "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned rocky outcrops and boulders trace across the broad, rising hillside above a darker, wind-rippled lower slope, where a curving pair of Perseverance’s wheel tracks is visible at lower left. The panorama is composed of […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -859,7 +957,8 @@
    "time": 1796752851,
    "summary": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from DNA-damaging radiation and particles that fills the cosmos. “The IMAP mission is giving […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -868,7 +967,8 @@
    "time": 1796752234,
    "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images taken by the rover’s Mastcam-Z instrument on Feb. 5, 2026, the 1,764th Martian day, or sol, of the mission. This is an enhanced-color version, which had its color bands processed to improve visual contrast […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -877,7 +977,8 @@
    "time": 1796752190,
    "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera mounted on the turret at the end of the rover’s 7-foot-long […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -886,7 +987,8 @@
    "time": 1796752148,
    "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock abrasion patch nicknamed “Pumbe” on Oct. 17, 2026, the 2,011th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera mounted on the turret at the end of the rover’s […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Space & Astronomy"
   },
   {
    "source": "NASA",
@@ -895,7 +997,8 @@
    "time": 1796752106,
    "summary": "Description Clean room technicians clean and inspect an Electra-Lite UHF radio transceiver on Dec. 6, 2018, during pre-launch preparations for NASA’s Perseverance Mars rover. Measuring about 8 by 5.2 by 4.3 inches (20.3 by 13.1 by 10.8 centimeters) and weighing about 6.6 pounds (3 kilograms), the compact gold-colored unit is one of two Electra-Lite radios […]",
    "track": true,
-   "image": ""
+   "image": "",
+   "field": "Technology & Engineering"
   },
   {
    "source": "Phys.org",
@@ -904,7 +1007,8 @@
    "time": 1796790002,
    "summary": "Red wine contains antioxidants. The French drink it and apparently have healthy hearts. Surely there's something in that?",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/why-do-we-think-red-wi.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/why-do-we-think-red-wi.jpg",
+   "field": "Health & Medicine"
   },
   {
    "source": "Medical Xpress",
@@ -913,7 +1017,18 @@
    "time": 1796791201,
    "summary": "New research has found that people experiencing food insecurity have significantly higher levels of modifiable dementia risk, raising concerns that rising living costs and unequal access to nutritious food could have long-term consequences for brain health. The study, a collaboration between UNSW Sydney's Center for Healthy Brain Aging (CHeBA) and the UNSW Aging Futures Institute, found that Australians aged 50 and over experiencing higher-severity food insecurity had greater dementia risk, even after accounting for income, housing circumstances and socioeconomic disadvantage.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/older-person-grocery-s.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/older-person-grocery-s.jpg",
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Evidence review calls for removing antidepressant boxed warning for young people",
+   "link": "https://medicalxpress.com/news/2026-12-evidence-antidepressant-young-people.html",
+   "time": 1796793001,
+   "summary": "The U.S. Food and Drug Administration should remove its boxed warning about suicidal thoughts and behaviors in young people taking antidepressants, argue the authors of a new evidence review and policy proposal in The American Journal of Psychiatry. They contend that evidence accumulated over more than two decades warrants reassessing the warning and its effects on access to treatment.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2025/young-adult-6.jpg",
+   "field": "Health & Medicine"
   }
  ],
  "rejected": []

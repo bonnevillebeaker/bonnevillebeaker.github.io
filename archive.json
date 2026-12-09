@@ -7,7 +7,9 @@
    "time": 1796701204,
    "summary": "A new concrete mix incorporating recycled carpet fibers to increase strength and reduce cracking has been poured in a field trial that's the first of its kind.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/carpet-concrete-hits-t.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/carpet-concrete-hits-t.jpg",
+   "field": "Other",
+   "field_by": "keywords"
   },
   {
    "source": "Tech Xplore",
@@ -16,7 +18,9 @@
    "time": 1796676009,
    "summary": "Higher-capacity lithium-ion (Li-ion) batteries can extend the range of electric vehicles and aircraft and the runtime of consumer and medical devices. They can also support a more flexible and reliable power grid. Silicon anodes can increase energy capacity and enable faster charging in Li-ion batteries, but electrodes incorporating silicon tend to crack and degrade over time.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/scientists-identify-ne-1.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/scientists-identify-ne-1.jpg",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
   },
   {
    "source": "Tech Xplore",
@@ -25,7 +29,9 @@
    "time": 1796673602,
    "summary": "Meta said Monday that its popular AI agent Muse was now available in the European Union and Switzerland to adults 18 and older, after data protection and other requirements were met.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/meta.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/meta.jpg",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
   },
   {
    "source": "Tech Xplore",
@@ -34,7 +40,9 @@
    "time": 1796672812,
    "summary": "Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal terms, including price, according to a securities filing Monday.",
    "track": true,
-   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/aptopix-spacex-starshi-2.jpg"
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/aptopix-spacex-starshi-2.jpg",
+   "field": "Other",
+   "field_by": "keywords"
   }
  ]
 }

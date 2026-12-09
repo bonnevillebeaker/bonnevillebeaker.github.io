@@ -1,5 +1,5 @@
 """Collect today's stories, with the publishers' own summaries, write news.json."""
-import datetime as dt, html, json, os, re, urllib.request, xml.etree.ElementTree as ET
+import datetime as dt, html, json, os, re, urllib.error, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
@@ -49,11 +49,16 @@ def tag_untagged(items):
         print("No GITHUB_TOKEN, so no field tags this run")
         return
     todo = sorted((i for i in items if "field" not in i), key=lambda i: -i["time"])  # newest first
+    print(len(todo), "stories to tag")
     for k in range(0, min(len(todo), BATCH * MAX_BATCHES), BATCH):
         try:
             classify(todo[k:k + BATCH])
+        except urllib.error.HTTPError as e:
+            # The response body says why (rate limit, no access to GitHub Models, etc.)
+            print("Tagging failed, will retry next run:", e, e.read().decode(errors="replace")[:500])
+            break
         except Exception as e:
-            print("Tagging failed, will retry next run:", e)
+            print("Tagging failed, will retry next run:", repr(e))
             break
     print(sum("field" not in i for i in items), "stories still untagged")
 

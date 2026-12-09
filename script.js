@@ -154,6 +154,64 @@ document.addEventListener("DOMContentLoaded", function () {
     return false;
   }
 
+  /* ---- Comments: one GitHub Discussion per story, keyed by the story's link ----
+   * Same giscus settings as Community.html. To keep news threads in their own
+   * Discussions category, create it on GitHub, get its ID from giscus.app and
+   * change category and categoryId here. */
+  var GISCUS = {
+    repo: "bonnevillebeaker/bonnevillebeaker.github.io",
+    repoId: "R_kgDOTr5YPg",
+    category: "Community",
+    categoryId: "DIC_kwDOTr5YPs4DMQex",
+    theme: "https://bonnevillebeaker.github.io/giscus-theme.css"
+  };
+  var style = document.createElement("style");
+  style.textContent =
+    ".news-comments-btn{margin-top:8px;padding:4px 12px;border:1px solid #bcd9dd;border-radius:999px;" +
+    "background:#eef6f7;color:#1f6f7a;font:700 .85rem/1.4 Arial,sans-serif;cursor:pointer}" +
+    ".news-comments-btn[aria-expanded=true]{background:#176b76;border-color:#176b76;color:#fff}" +
+    ".news-comments{margin-top:12px;min-height:150px}" +
+    ".news-comments-note{font-size:.85rem;margin:0 0 8px;opacity:.8}";
+  document.head.append(style);
+
+  var panel = document.createElement("div");
+  panel.className = "news-comments";
+  var openLink = null, focusLink = null;
+
+  function loadComments(link) {
+    panel.textContent = "";
+    var note = document.createElement("p");
+    note.className = "news-comments-note";
+    note.append("Commenting uses a free GitHub account, and comments appear publicly under your GitHub username. ");
+    var rules = document.createElement("a");
+    rules.href = "Community.html"; rules.textContent = "Community rules apply.";
+    note.append(rules);
+    var s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.setAttribute("data-repo", GISCUS.repo);
+    s.setAttribute("data-repo-id", GISCUS.repoId);
+    s.setAttribute("data-category", GISCUS.category);
+    s.setAttribute("data-category-id", GISCUS.categoryId);
+    s.setAttribute("data-mapping", "specific");
+    s.setAttribute("data-term", link);
+    s.setAttribute("data-strict", "1");
+    s.setAttribute("data-reactions-enabled", "1");
+    s.setAttribute("data-emit-metadata", "0");
+    s.setAttribute("data-input-position", "top");
+    s.setAttribute("data-theme", GISCUS.theme);
+    s.setAttribute("data-lang", "en");
+    s.crossOrigin = "anonymous";
+    s.async = true;
+    panel.append(note, s);
+  }
+
+  function toggleComments(link) {
+    openLink = openLink === link ? null : link;
+    if (openLink) loadComments(openLink); else panel.textContent = "";
+    focusLink = link; // keep keyboard focus on the button after the list redraws
+    show();
+  }
+
   var limit = 10; // 0 means all
   var pager = document.createElement("div");
   pager.className = "news-show";
@@ -180,6 +238,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return b.time - a.time;
     });
     list.textContent = "";
+    var panelShown = false, toFocus = null;
     items.slice(0, limit || items.length).forEach(function (i) {
       var li = document.createElement("li"), a = document.createElement("a");
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
@@ -197,7 +256,15 @@ document.addEventListener("DOMContentLoaded", function () {
       a.addEventListener("click", count); a.addEventListener("auxclick", count);
       label(); p.textContent = i.summary; meta.textContent = i.source + " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
       var text = document.createElement("div");
-      text.append(a, n, p, meta);
+      var c = document.createElement("button");
+      var isOpen = openLink === i.link;
+      c.type = "button"; c.className = "news-comments-btn";
+      c.textContent = isOpen ? "Hide comments" : "Comments";
+      c.setAttribute("aria-expanded", String(isOpen));
+      c.addEventListener("click", function () { toggleComments(i.link); });
+      if (focusLink === i.link) toFocus = c;
+      text.append(a, n, p, meta, document.createElement("br"), c);
+      if (isOpen) { text.append(panel); panelShown = true; }
       if (i.image) {
         var img = document.createElement("img");
         img.src = i.image; img.alt = ""; img.loading = "lazy";
@@ -206,6 +273,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       li.append(text); list.append(li);
     });
+    if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
+    if (toFocus) toFocus.focus({ preventScroll: true });
+    focusLink = null;
     status.textContent = items.length ? "" : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);

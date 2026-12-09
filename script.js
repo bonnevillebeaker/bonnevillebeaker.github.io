@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
    * Keep FIELDS the same as FIELDS in fetch_news.py. */
   var FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
                 "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"];
-  var field = "";
+  var field = "", source = "";
   style.textContent +=
     ".news-fields{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;display:flex;flex-direction:column;" +
     "min-width:240px;padding:6px;background:#fff;border:1px solid #dbe5e6;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}" +
@@ -227,6 +227,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ".news-fields button:hover,.news-fields button[aria-pressed=true]{background:#eef6f7;color:#1f6f7a}" +
     ".news-field-tag{display:inline-block;margin:0 6px;padding:4px 12px;border:1px solid;border-radius:999px;" +
     "font:700 .85rem/1.4 Arial,sans-serif}";
+  style.textContent +=
+    ".news-fields{max-height:70vh;overflow-y:auto}" +
+    ".news-fields-h{padding:8px 10px 2px;font:700 .75rem/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#5b6b6e}" +
+    ".news-fields-h:not(:first-child){margin-top:6px;border-top:1px solid #dbe5e6;padding-top:12px}";
   // One color set per field: [background, border, text]
   var FIELD_COLORS = {
     "Space & Astronomy":        ["#eceafc", "#c4bdf2", "#3d3396"],
@@ -242,23 +246,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var tab = document.querySelector(".news-tab"), fmenu = document.createElement("div");
   fmenu.className = "news-fields"; fmenu.hidden = true;
-  function tabLabel() { if (tab) tab.textContent = "News from other outlets" + (field ? ": " + field : "") + " \u25BE"; }
+  function matches(i, f, o) { return (!f || i.field === f) && (!o || i.source === o); }
+  function tabLabel() {
+    if (!tab) return;
+    var parts = [field, source].filter(Boolean);
+    tab.textContent = "News from other outlets" + (parts.length ? ": " + parts.join(" \u00B7 ") : "") + " \u25BE";
+  }
+  // One group of choices in the menu: a heading, an "All ..." button, then one button per value
+  function section(name, title, allLabel, values, current, pick) {
+    var h = document.createElement("div");
+    h.className = "news-fields-h"; h.textContent = title; fmenu.append(h);
+    [""].concat(values).forEach(function (v) {
+      // Counts respect the other filter, so every button leads to at least one story
+      var n = items.filter(function (i) {
+        return name === "field" ? matches(i, v, source) : matches(i, field, v);
+      }).length;
+      if (v && !n && v !== current) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = (v || allLabel) + " (" + n + ")";
+      b.setAttribute("aria-pressed", String(v === current));
+      b.setAttribute("data-key", name + ":" + v);
+      b.addEventListener("click", function () {
+        pick(v); tabLabel(); show(); renderMenu(name + ":" + v); // the menu stays open so both filters can be set
+      });
+      fmenu.append(b);
+    });
+  }
+  function renderMenu(refocus) {
+    fmenu.textContent = "";
+    var seenSource = {}, outlets = [];
+    items.forEach(function (i) { if (!seenSource[i.source]) { seenSource[i.source] = true; outlets.push(i.source); } });
+    outlets.sort();
+    section("field", "Field", "All fields", FIELDS, field, function (v) { field = v; });
+    section("source", "Outlet", "All outlets", outlets, source, function (v) { source = v; });
+    var buttons = fmenu.querySelectorAll("button"), target = buttons[0];
+    Array.prototype.forEach.call(buttons, function (x) { if (refocus && x.getAttribute("data-key") === refocus) target = x; });
+    if (target) target.focus();
+  }
   function setMenu(open) {
     fmenu.hidden = !open;
     tab.setAttribute("aria-expanded", String(open));
-    if (!open) return;
-    fmenu.textContent = "";
-    [""].concat(FIELDS).forEach(function (f) {
-      var n = f ? items.filter(function (i) { return i.field === f; }).length : items.length;
-      if (f && !n) return; // only fields that have stories
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = (f || "All fields") + " (" + n + ")";
-      b.setAttribute("aria-pressed", String(f === field));
-      b.addEventListener("click", function () { field = f; setMenu(false); tabLabel(); tab.focus(); show(); });
-      fmenu.append(b);
-    });
-    var first = fmenu.querySelector("button");
-    if (first) first.focus();
+    if (open) renderMenu();
   }
   if (tab) {
     tab.parentNode.style.position = "relative";
@@ -302,7 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     list.textContent = "";
     var panelShown = false, toFocus = null;
-    var shown = field ? items.filter(function (i) { return i.field === field; }) : items;
+    var shown = items.filter(function (i) { return matches(i, field, source); });
     shown.slice(0, limit || shown.length).forEach(function (i) {
       var li = document.createElement("li"), a = document.createElement("a");
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
@@ -350,7 +378,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = shown.length ? "" : field ? "No " + field + " stories here yet." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? "" : field || source ? "No stories match these filters yet." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 

@@ -214,6 +214,66 @@ document.addEventListener("DOMContentLoaded", function () {
     show();
   }
 
+  /* ---- Field filter: a menu on the "News from other outlets" button ----
+   * Keep FIELDS the same as FIELDS in fetch_news.py. */
+  var FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
+                "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"];
+  var field = "";
+  style.textContent +=
+    ".news-fields{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;display:flex;flex-direction:column;" +
+    "min-width:240px;padding:6px;background:#fff;border:1px solid #dbe5e6;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}" +
+    ".news-fields[hidden]{display:none}" +
+    ".news-fields button{text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;font:inherit;color:inherit;cursor:pointer}" +
+    ".news-fields button:hover,.news-fields button[aria-pressed=true]{background:#eef6f7;color:#1f6f7a}" +
+    ".news-field-tag{display:inline-block;margin:0 6px;padding:4px 12px;border:1px solid;border-radius:999px;" +
+    "font:700 .85rem/1.4 Arial,sans-serif}";
+  // One color set per field: [background, border, text]
+  var FIELD_COLORS = {
+    "Space & Astronomy":        ["#eceafc", "#c4bdf2", "#3d3396"],
+    "Physics":                  ["#e8f1fc", "#b9d3f2", "#1d4f91"],
+    "Chemistry":                ["#fdf0e3", "#f3cfa5", "#9a4f0c"],
+    "Biology":                  ["#e8f6ea", "#b7e0bd", "#1f6b2d"],
+    "Health & Medicine":        ["#fdeaec", "#f2b9c0", "#a02335"],
+    "Earth & Environment":      ["#f3f0e2", "#d8cfa3", "#6b5a14"],
+    "Technology & Engineering": ["#eceff3", "#c3cbd6", "#3a4658"],
+    "Social Sciences":          ["#fbeaf6", "#eebddf", "#8a2a72"],
+    "Other":                    ["#f1f1f1", "#d0d0d0", "#555555"]
+  };
+
+  var tab = document.querySelector(".news-tab"), fmenu = document.createElement("div");
+  fmenu.className = "news-fields"; fmenu.hidden = true;
+  function tabLabel() { if (tab) tab.textContent = "News from other outlets" + (field ? ": " + field : "") + " \u25BE"; }
+  function setMenu(open) {
+    fmenu.hidden = !open;
+    tab.setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    fmenu.textContent = "";
+    [""].concat(FIELDS).forEach(function (f) {
+      var n = f ? items.filter(function (i) { return i.field === f; }).length : items.length;
+      if (f && !n) return; // only fields that have stories
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = (f || "All fields") + " (" + n + ")";
+      b.setAttribute("aria-pressed", String(f === field));
+      b.addEventListener("click", function () { field = f; setMenu(false); tabLabel(); tab.focus(); show(); });
+      fmenu.append(b);
+    });
+    var first = fmenu.querySelector("button");
+    if (first) first.focus();
+  }
+  if (tab) {
+    tab.parentNode.style.position = "relative";
+    tab.parentNode.append(fmenu);
+    tab.setAttribute("role", "button");
+    tab.setAttribute("aria-haspopup", "true");
+    tab.setAttribute("aria-expanded", "false");
+    tabLabel();
+    tab.addEventListener("click", function (e) { e.preventDefault(); setMenu(fmenu.hidden); });
+    document.addEventListener("click", function (e) { if (!tab.parentNode.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !fmenu.hidden) { setMenu(false); tab.focus(); }
+    });
+  }
+
   var limit = 10; // 0 means all
   var pager = document.createElement("div");
   pager.className = "news-show";
@@ -242,7 +302,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     list.textContent = "";
     var panelShown = false, toFocus = null;
-    items.slice(0, limit || items.length).forEach(function (i) {
+    var shown = field ? items.filter(function (i) { return i.field === field; }) : items;
+    shown.slice(0, limit || shown.length).forEach(function (i) {
       var li = document.createElement("li"), a = document.createElement("a");
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
       a.href = i.link; a.textContent = i.title; var track = i.track !== false;
@@ -257,7 +318,16 @@ document.addEventListener("DOMContentLoaded", function () {
         clicks[i.link] = (clicks[i.link] || 0) + 1; label();
       }
       a.addEventListener("click", count); a.addEventListener("auxclick", count);
-      label(); p.textContent = i.summary; meta.textContent = i.source + " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      label(); p.textContent = i.summary;
+      var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      meta.append(i.source);
+      if (i.field) {
+        var tag = document.createElement("span"), col = FIELD_COLORS[i.field] || FIELD_COLORS.Other;
+        tag.className = "news-field-tag"; tag.textContent = i.field;
+        tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
+        meta.append(tag);
+      }
+      meta.append(released);
       var text = document.createElement("div");
       var c = document.createElement("button");
       var isOpen = openLink === i.link;
@@ -280,7 +350,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = items.length ? "" : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? "" : field ? "No " + field + " stories here yet." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 

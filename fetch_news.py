@@ -1,5 +1,5 @@
 """Collect today's stories, with the publishers' own summaries, write news.json."""
-import datetime as dt, html, json, re, urllib.request, xml.etree.ElementTree as ET
+import datetime as dt, html, json, os, re, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
@@ -14,6 +14,48 @@ SOURCES = [
 TZ = ZoneInfo("America/Denver")
 # Whole words only. Add or remove words as you like.
 BAD = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|damn\w*|crap|piss\w*|cunt\w*)\b", re.I)
+
+# Science fields for the News filter. Keep this list the same as FIELDS in script.js.
+FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
+          "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"]
+# A small model from GitHub Models, free with the workflow's own token (no API key).
+MODEL = "openai/gpt-4.1-mini"
+BATCH, MAX_BATCHES = 25, 4  # up to 100 stories tagged per run, to stay inside the free limits
+
+def classify(stories):
+    """Ask the model for one field per story, using only the summaries."""
+    lines = "\n".join(f"{n}. {s['summary'][:400]}" for n, s in enumerate(stories, 1))
+    body = {"model": MODEL, "temperature": 0, "messages": [
+        {"role": "system", "content":
+            "You sort science news summaries into fields. For each numbered summary, choose exactly "
+            "one field from this list: " + "; ".join(FIELDS) + ". Reply with only a JSON object "
+            'mapping each number to its field, like {"1": "Physics", "2": "Biology"}.'},
+        {"role": "user", "content": lines}]}
+    req = urllib.request.Request("https://models.github.ai/inference/chat/completions",
+                                 data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        text = json.load(r)["choices"][0]["message"]["content"].strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    answers = json.loads(text)
+    for n, s in enumerate(stories, 1):
+        f = answers.get(str(n))
+        if f in FIELDS:
+            s["field"] = f  # anything else stays untagged and is tried again next run
+
+def tag_untagged(items):
+    if not os.environ.get("GITHUB_TOKEN"):
+        print("No GITHUB_TOKEN, so no field tags this run")
+        return
+    todo = sorted((i for i in items if "field" not in i), key=lambda i: -i["time"])  # newest first
+    for k in range(0, min(len(todo), BATCH * MAX_BATCHES), BATCH):
+        try:
+            classify(todo[k:k + BATCH])
+        except Exception as e:
+            print("Tagging failed, will retry next run:", e)
+            break
+    print(sum("field" not in i for i in items), "stories still untagged")
 
 def thumb(entry):
     el = entry.find("{http://search.yahoo.com/mrss/}thumbnail")
@@ -70,6 +112,7 @@ def main():
                                       "time": ts, "summary": blurb, "track": cfg["track"], "image": thumb(e)})
             elif day(ts) == today:
                 data["rejected"].append(link)
+    tag_untagged(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

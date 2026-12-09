@@ -36,9 +36,15 @@ def classify(stories):
                                  headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
                                           "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        text = json.load(r)["choices"][0]["message"]["content"].strip()
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
-    answers = json.loads(text)
+        raw = r.read().decode("utf-8", errors="replace")
+    try:
+        text = (json.loads(raw)["choices"][0]["message"]["content"] or "").strip()
+    except Exception:
+        raise ValueError("Unexpected API reply: " + raw[:500])
+    m = re.search(r"\{.*\}", text, re.S)  # pull the JSON object out of any extra text or code fences
+    if not m:
+        raise ValueError("Model reply had no JSON: " + repr(text[:500]))
+    answers = json.loads(m.group(0))
     for n, s in enumerate(stories, 1):
         f = answers.get(str(n))
         if f in FIELDS:

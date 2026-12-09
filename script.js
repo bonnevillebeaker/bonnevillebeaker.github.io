@@ -140,7 +140,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var list = document.getElementById("news-list"), status = document.getElementById("news-status");
   var sort = document.getElementById("news-sort");
   if (!list) return; // only runs on News.html
-  var items = [], clicks = {};
+  var items = [], clicks = {}, comments = {};
+  // "Most comments" sort option, added here so the HTML pages need no changes
+  sort.append(new Option("Most comments", "comments"));
   function day(d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Denver" }); }
 
   // Remembers which stories this browser already counted today (Mountain Time).
@@ -235,6 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
     items.sort(function (a, b) {
       if (by === "title") return a.title.localeCompare(b.title);
       if (by === "clicks") return (clicks[b.link] || 0) - (clicks[a.link] || 0) || b.time - a.time;
+      if (by === "comments") return (comments[b.link] || 0) - (comments[a.link] || 0) || b.time - a.time;
       return b.time - a.time;
     });
     list.textContent = "";
@@ -259,7 +262,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var c = document.createElement("button");
       var isOpen = openLink === i.link;
       c.type = "button"; c.className = "news-comments-btn";
-      c.textContent = isOpen ? "Hide comments" : "Comments";
+      var nc = comments[i.link] || 0;
+      c.textContent = isOpen ? "Hide comments" : nc ? "Comments (" + nc + ")" : "Comments";
       c.setAttribute("aria-expanded", String(isOpen));
       c.addEventListener("click", function () { toggleComments(i.link); });
       if (focusLink === i.link) toFocus = c;
@@ -298,6 +302,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       });
       show();
+      fetch("comments.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (c) { comments = c; show(); }).catch(function () {});
       if (COUNTER) fetch(COUNTER).then(function (r) { return r.json(); })
         .then(function (c) { clicks = c; show(); }).catch(function () {});
     })

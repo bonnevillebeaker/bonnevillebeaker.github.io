@@ -720,7 +720,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ballot-box-1.jpg",
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -731,7 +731,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/were-seeing-a-lot-of-t.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -742,7 +742,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/the-phd-that-took-more.jpg",
    "field": "Other",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -753,7 +753,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/asteroids-thought-to-h.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -764,7 +764,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/return-a-product.jpg",
    "field": "Other",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -775,7 +775,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/kaist-paints-roses-wit-2.jpg",
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -786,7 +786,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nationwide-deer-study.jpg",
    "field": "Other",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -797,7 +797,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-large-number-of-exop-1.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -808,7 +808,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/how-ancient-jumping-ge.jpg",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -819,7 +819,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/britain-map.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -830,7 +830,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/king-penguin-genome-of.jpg",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -841,7 +841,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/sleep-hacks-have-kept.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -1044,7 +1044,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/research-alert-compoun.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1055,7 +1055,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/breast-cancer-6.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1066,7 +1066,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/maternal-rsv-vaccine-o.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1077,7 +1077,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ai-tool-to-accelerate.jpg",
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1088,7 +1088,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-years-workout.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1099,7 +1099,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ct-scan-1.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1530,6 +1530,248 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy"
+  },
+  {
+   "source": "Phys.org",
+   "title": "270-million-year-old skull holds earliest fossil evidence of land animals hearing airborne sound",
+   "link": "https://phys.org/news/2026-12-million-year-skull-earliest-fossil.html",
+   "time": 1796882401,
+   "summary": "Scientists at the Smithsonian's National Museum of Natural History have discovered the earliest evidence of airborne hearing among land animals while examining the fossilized skull of a lizard-like reptile relative that lived more than 270 million years ago.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/smithsonian-scientists-3.jpg",
+   "field": "Earth & Environment",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Nose or no nose? Science finds the answer to what makes effective emoticons",
+   "link": "https://phys.org/news/2026-12-nose-science-effective-emoticons.html",
+   "time": 1796878801,
+   "summary": "Emoticons don't need a nose to be understood by English speakers, irrespective of whether English is their native language or an acquired one. Rotating the emoticon also doesn't hinder comprehension, while turning it into its mirror image or altering the mouth or eyes greatly affects the meaning it communicates. Those are the conclusions of a quirky new study in Frontiers in Communication.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/emoticon.jpg",
+   "field": "Other",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Report: Logistics costs stay near multiyear highs after holiday rush",
+   "link": "https://phys.org/news/2026-12-logistics-stay-multiyear-highs-holiday.html",
+   "time": 1796875203,
+   "summary": "Logistics costs remain elevated even as the holiday inventory buildup winds down, with the warehousing price index climbing to its highest reading since summer 2022, according to researchers at Florida Atlantic University and four other schools.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/warehouse-robot.jpg",
+   "field": "Technology & Engineering",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "New absorber unlocks high-performance mid-infrared lasers",
+   "link": "https://phys.org/news/2026-12-absorber-high-mid-infrared-lasers.html",
+   "time": 1796874001,
+   "summary": "A newly developed vanadium dioxide (VO₂)-based dynamic saturable absorber enables the generation of high-energy, high-peak-power mid-infrared laser pulses at low pump power. The researchers also developed a battery-powered portable prototype that operated stably in outdoor conditions.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-absorber-unlocks-h-1.jpg",
+   "field": "Physics",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Knowledge gaps may jeopardize nature conservation",
+   "link": "https://phys.org/news/2026-12-knowledge-gaps-jeopardize-nature.html",
+   "time": 1796872801,
+   "summary": "Ecosystems function as a unified whole. While, for example, some organisms active above the ground act as pollinators to ensure plant reproduction, many underground organisms function as decomposers in the nutrient cycle. Both functions are vital to the ecosystem as a whole. Despite this inseparable connection, ecological research has historically often viewed these two worlds in isolation.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/knowledge-gaps-may-jeo.jpg",
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Researchers develop atmospheric-pressure process to produce plastic feedstock from sawdust",
+   "link": "https://phys.org/news/2026-12-atmospheric-pressure-plastic-feedstock-sawdust.html",
+   "time": 1796871603,
+   "summary": "Korean researchers have improved a production process that converts discarded wood sawdust into a feedstock for plastics. The team succeeded in producing a bioplastic feedstock with a purity of over 99% while reducing the number of high-pressure reactions and purification steps required in conventional wood-based production processes.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/krict-develops-atmosph.jpg",
+   "field": "Chemistry",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Crowding history controls collective mechanics and muscle formation in myoblasts",
+   "link": "https://phys.org/news/2026-12-crowding-history-mechanics-muscle-formation.html",
+   "time": 1796870402,
+   "summary": "A research team led by Professor K Jimmy Hsia, now at the Eastern Institute of Technology (EIT), Ningbo, China, together with collaborators at Nanyang Technological University (NTU), Singapore, has shown that the mechanical and functional state of crowded cell layers depends not only on how densely cells are packed but also on how that crowded state is reached.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/microscope.jpg",
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "NASA's EXCITE balloon mission ready for Antarctic flight",
+   "link": "https://phys.org/news/2026-12-nasa-balloon-mission-ready-antarctic.html",
+   "time": 1796869204,
+   "summary": "NASA's EXCITE (EXoplanet Climate Infrared TElescope) scientific balloon mission has completed preparations for a multiday flight from Antarctica to study the atmospheres of exoplanets, or worlds beyond our solar system. It will launch during NASA's austral summer 2026–2027 Antarctica Long-Duration Balloon campaign, near McMurdo Station, which is operated by the National Science Foundation.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/adapt-and-excite-in-an.jpg",
+   "field": "Space & Astronomy",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "When the pressure is on: Honors students examine the science behind peak performance",
+   "link": "https://phys.org/news/2026-12-pressure-honors-students-science-peak.html",
+   "time": 1796868001,
+   "summary": "For an athlete competing in front of thousands of spectators, a firefighter responding to an emergency or a student preparing for a final exam, the ability to perform under pressure can make all the difference. But what happens to the mind and body when the pressure is on? And what factors influence our ability to perform successfully in stressful situations?",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/when-the-pressure-is-o.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Team identifies factors controlling charge separation in an H₂ evolution photocatalyst",
+   "link": "https://phys.org/news/2026-12-team-factors-evolution-photocatalyst.html",
+   "time": 1796866804,
+   "summary": "Researchers from LIMNO and the Osterloh Group at the University of California, Davis, paired up to identify factors controlling the separation of photogenerated charge carriers in a strontium titanate photocatalyst doped with rhodium (Rh) and lanthanum (La)—one of the most important photocatalysts for hydrogen evolution. Their article is now published in the journal EES Solar.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/factors-controlling-ch.jpg",
+   "field": "Chemistry",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "From single cells to molecular types of tumors: New open dataset to advance breast cancer research",
+   "link": "https://medicalxpress.com/news/2026-12-cells-molecular-tumors-dataset-advance.html",
+   "time": 1796877602,
+   "summary": "Researchers at the joint Biomedically-Informed AI Laboratory of Skoltech—a VEB.RF Group institution—and the University of Sharjah have created BC-MultiSet, an open dataset that pairs breast cancer cell annotation with clinical data on tumors. The resource will help researchers develop and compare artificial intelligence algorithms capable of extracting more information from conventional histology images and analyzing a tumor's cellular composition and molecular features at the same time. In the future, such algorithms will decrease the workload of doctors and make the choice of therapy more accurate and objective.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/from-single-cells-to-m.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "FDA approves Gazyva for adults with systemic lupus erythematosus",
+   "link": "https://medicalxpress.com/news/2026-12-fda-gazyva-adults-lupus-erythematosus.html",
+   "time": 1796875201,
+   "summary": "The U.S. Food and Drug Administration has approved Genentech's Gazyva (obinutuzumab) for the treatment of moderate-to-severe systemic lupus erythematosus (SLE) in adult patients who are receiving standard therapy.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/fda-approves-gazyva-fo.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "The link between ADHD and educational pathways varies across social environments",
+   "link": "https://medicalxpress.com/news/2026-12-link-adhd-pathways-varies-social.html",
+   "time": 1796874004,
+   "summary": "A study conducted at the University of Helsinki found that attention deficit hyperactivity disorder (ADHD) was associated with lower grades at the end of compulsory education, a lower likelihood of completing an academic or vocational upper secondary degree, and a lower likelihood of progressing to higher education. The study was published in Social Science & Medicine.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/person-in-class.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Extroverted young people tend to maintain a healthier lifestyle at university",
+   "link": "https://medicalxpress.com/news/2026-12-extroverted-young-people-tend-healthier.html",
+   "time": 1796872804,
+   "summary": "A study conducted at the Center for Research and Innovation in Mental Health (CISM) shows that university students who are more extroverted and have lower levels of neuroticism tend to maintain a healthier lifestyle, which promotes psychological well-being. The results, published in the journal BMC Psychology, could provide a basis for more effective mental health interventions at higher education institutions.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/extroverted-young-peop.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Check your pantry: Berry cereals from 11 brands recalled over choking risk",
+   "link": "https://medicalxpress.com/news/2026-12-pantry-berry-cereals-brands-recalled.html",
+   "time": 1796871601,
+   "summary": "Some berry cereals sold nationwide may contain hard clumps that could cause choking, especially in young children and older adults.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/check-your-pantry-berr.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "New research examines use of glucose monitors by people without diabetes",
+   "link": "https://medicalxpress.com/news/2026-12-glucose-people-diabetes.html",
+   "time": 1796871001,
+   "summary": "Continuous glucose monitors (CGMs) are increasingly popular among people without diabetes who want to track their health through wearable technology. But new research cautions that the devices may not provide reliable enough information to guide everyday food choices or offer meaningful insight into overall health.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2025/glucose-monitors.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Abdominal organ transplant recipients show better sepsis survival",
+   "link": "https://medicalxpress.com/news/2026-12-abdominal-transplant-recipients-sepsis-survival.html",
+   "time": 1796869201,
+   "summary": "Suppression of the immune system after an organ transplant increases the risk of sepsis—yet one major study shows that abdominal organ transplant recipients have an advantage when it comes to survival.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/higher-sepsis-survival.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "A rare presentation of a common viral infection linked to severe hearing loss in woman treated for autoimmune diseases",
+   "link": "https://medicalxpress.com/news/2026-12-rare-common-viral-infection-linked.html",
+   "time": 1796868004,
+   "summary": "A 58-year-old woman treated for autoimmune diseases lost her hearing in both ears within weeks because of a common viral infection. Treatment cleared the virus from her blood, but her hearing did not improve until she received a cochlear implant, which restored it.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/woman-hearing-loss.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Patients experience delays getting their antiseizure medications",
+   "link": "https://medicalxpress.com/news/2026-12-patients-delays-antiseizure-medications.html",
+   "time": 1796866801,
+   "summary": "Almost all neurology clinicians report that their patients have experienced delays getting antiseizure medications (ASMs), according to a study presented at the annual meeting of the American Epilepsy Society, held from Dec. 4 to 8 in Denver.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2021/1-medication.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Grief, hormones and heat: What people with autoimmune diseases say affects their flare-ups",
+   "link": "https://medicalxpress.com/news/2026-12-grief-hormones-people-autoimmune-diseases.html",
+   "time": 1796866201,
+   "summary": "Grief and menopause are among the things people with autoimmune conditions believe set off their flare-ups—according to research from the University of East Anglia, King's College London and the University of Cambridge published in eClinicalMedicine. Stress, overexertion and infections were also rated as triggers by at least 95% of the people who had experienced them.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/grief-hormones-and-hea.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+   "time": 1796879100,
+   "summary": "APOD Science APOD APOD: 2026 December 10 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Toward the Galactic […]",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "NASA",
+   "title": "A Wet Turnaround for the Four Corners",
+   "link": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
+   "time": 1796878860,
+   "summary": "Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest.",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "doi": ""
   }
  ],
  "rejected": []

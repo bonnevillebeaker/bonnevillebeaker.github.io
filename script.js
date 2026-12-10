@@ -231,6 +231,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ".news-fields{max-height:70vh;overflow-y:auto}" +
     ".news-fields-h{padding:8px 10px 2px;font:700 .75rem/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#5b6b6e}" +
     ".news-fields-h:not(:first-child){margin-top:6px;border-top:1px solid #dbe5e6;padding-top:12px}";
+  style.textContent +=
+    ".news-search{display:block;box-sizing:border-box;width:100%;max-width:420px;margin:0 0 14px;padding:10px 14px;" +
+    "border:1px solid #bcd9dd;border-radius:999px;background:#fff;color:inherit;font:inherit}" +
+    ".news-search:focus{outline:2px solid #1f6f7a;outline-offset:2px}" +
+    ".news-doi{overflow-wrap:anywhere}";
   // One color set per field: [background, border, text]
   var FIELD_COLORS = {
     "Space & Astronomy":        ["#eceafc", "#c4bdf2", "#3d3396"],
@@ -302,6 +307,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* ---- Search: matches words in the story summaries (all words must appear) ---- */
+  var terms = [], searchTimer;
+  var box = document.createElement("input");
+  box.type = "search"; box.className = "news-search"; box.autocomplete = "off";
+  box.placeholder = "Search summaries"; box.setAttribute("aria-label", "Search story summaries");
+  list.before(box);
+  box.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      terms = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+      show();
+    }, 150);
+  });
+  function found(i) {
+    var s = (i.summary || "").toLowerCase();
+    return terms.every(function (t) { return s.indexOf(t) !== -1; });
+  }
+
   var limit = 10; // 0 means all
   var pager = document.createElement("div");
   pager.className = "news-show";
@@ -330,7 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     list.textContent = "";
     var panelShown = false, toFocus = null;
-    var shown = items.filter(function (i) { return matches(i, field, source); });
+    var shown = items.filter(function (i) { return matches(i, field, source) && found(i); });
     shown.slice(0, limit || shown.length).forEach(function (i) {
       var li = document.createElement("li"), a = document.createElement("a");
       var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
@@ -355,6 +378,12 @@ document.addEventListener("DOMContentLoaded", function () {
         tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
         meta.append(tag);
       }
+      if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) { // the DOI sits right after the subject tag
+        var d = document.createElement("a");
+        d.href = "https://doi.org/" + encodeURIComponent(i.doi).replace(/%2F/gi, "/");
+        d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = i.doi;
+        meta.append(i.field ? "DOI: " : " \u00B7 DOI: ", d);
+      }
       meta.append(released);
       var text = document.createElement("div");
       var c = document.createElement("button");
@@ -378,7 +407,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = shown.length ? "" : field || source ? "No stories match these filters yet." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 

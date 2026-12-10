@@ -123,6 +123,53 @@ def tag_untagged(items):
     print(sum("field" not in i for i in items), "stories still untagged,",
           sum(i.get("field_by") == "keywords" for i in items), "tagged by keywords")
 
+# ---- DOIs: the first DOI mentioned on each story's page ----
+DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
+MAX_DOI_LOOKUPS = 40       # story pages checked per run; the rest wait for the next run
+DOI_PAUSE = 1.0            # seconds between page requests, to be polite to the sites
+DOI_TIME_BUDGET = 5 * 60   # seconds spent on DOI lookups per run
+
+def find_doi(text):
+    """Return the first DOI in the text ('' if none), ignoring scripts and styles."""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
+    for m in DOI_RE.finditer(html.unescape(text)):
+        doi = m.group(0)
+        # Trim punctuation that belongs to the sentence, not the DOI
+        while doi and (doi[-1] in ".,;:'\"]}" or (doi[-1] == ")" and doi.count(")") > doi.count("("))):
+            doi = doi[:-1]
+        if len(doi.split("/", 1)[-1]) >= 3:
+            return doi
+    return ""
+
+def add_dois(items):
+    """Give each story a 'doi' ('' means none was found). Newest stories first."""
+    todo = sorted((i for i in items if "doi" not in i), key=lambda i: -i["time"])
+    print(len(todo), "stories need a DOI check")
+    start, found = time.monotonic(), 0
+    for i in todo[:MAX_DOI_LOOKUPS]:
+        if time.monotonic() - start > DOI_TIME_BUDGET:
+            print("Out of time for DOI lookups; the rest wait for the next run")
+            break
+        doi = find_doi(f"{i['title']} {i['summary']}")  # a DOI in the feed text needs no page request
+        if not doi:
+            try:
+                req = urllib.request.Request(i["link"], headers={"User-Agent": "BonnevilleBeaker/1.0"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    doi = find_doi(r.read(2_000_000).decode("utf-8", errors="replace"))
+            except Exception as e:
+                i["doi_tries"] = i.get("doi_tries", 0) + 1
+                if i["doi_tries"] >= 3:  # give up on pages that keep failing
+                    i["doi"] = ""
+                    del i["doi_tries"]
+                print("DOI lookup failed:", i["link"], e)
+                time.sleep(DOI_PAUSE)
+                continue
+            time.sleep(DOI_PAUSE)
+        i["doi"] = doi
+        i.pop("doi_tries", None)
+        found += bool(doi)
+    print(found, "DOIs found,", sum("doi" not in i for i in items), "stories still unchecked")
+
 def thumb(entry):
     el = entry.find("{http://search.yahoo.com/mrss/}thumbnail")
     url = el.get("url", "") if el is not None else ""
@@ -179,6 +226,7 @@ def main():
             elif day(ts) == today:
                 data["rejected"].append(link)
     tag_untagged(data["items"] + archive["items"])
+    add_dois(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

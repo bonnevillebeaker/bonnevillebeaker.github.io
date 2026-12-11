@@ -3837,7 +3837,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/city-green-space.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3848,7 +3848,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nasa-astronaut-tom-mar.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3859,7 +3859,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nasas-imap-takes-its-t.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3870,7 +3870,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/following-the-footprin.jpg",
    "field": "Physics",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3881,7 +3881,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/scripps-scientists-unc.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3892,7 +3892,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/enigmatic-planetary-ne.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3903,7 +3903,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/shopping-online.jpg",
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3914,7 +3914,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/nasa-upgrades-weather.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3925,7 +3925,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/carefully-securing-tom.jpg",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3935,7 +3935,8 @@
    "summary": "In an international collaboration, scientists from National Taiwan University and the European Synchrotron Radiation Facility have followed, in fine time steps, how a cryptochrome, a type of light-sensitive protein, responds to illumination by unfolding. The results, published in the Journal of the American Chemical Society, connect classical theoretical models of proteins with a highly detailed, real-life experiment.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/x-rays-reveal-how-a-pr-1.jpg",
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -3945,7 +3946,8 @@
    "summary": "A western toad population that looks healthy today could slide toward endangerment if traffic on the highway it must cross rises even modestly, according to new research from UBC Okanagan.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-close-up-photo-of-a-1.jpg",
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4056,7 +4058,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/to-go-or-not-to-go-stu.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4067,7 +4069,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/anesthesia-1.jpg",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4078,7 +4080,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/hospital-emergency-dep-1.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4089,7 +4091,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-chart-explaining-the.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4100,7 +4102,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/child-on-playground.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4111,7 +4113,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/upset-kid-1.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4122,7 +4124,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/bedside-nurse-with-pho.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -4263,7 +4265,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/bruce-burckel-holds-a.jpg",
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Tech Xplore",

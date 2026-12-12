@@ -251,39 +251,92 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var tab = document.querySelector(".news-tab"), fmenu = document.createElement("div");
   fmenu.className = "news-fields"; fmenu.hidden = true;
+  /* Outlet categories, copied from science_sources.py. An outlet not listed here goes under
+   * "Science news", so add new journals, universities, agencies etc. to their list. */
+  var GROUP_ORDER = ["Science news", "Journals and preprints", "Universities and institutes",
+                     "Government and research agencies", "Societies and museums", "Utah"];
+  var GROUPS = {
+    "Journals and preprints": ["eLife", "PLOS", "PLOS ONE", "PLOS Biology", "arXiv", "Nature", "Science", "PNAS", "Cell", "The Lancet", "NEJM", "JAMA", "BMJ", "bioRxiv", "medRxiv", "Science Advances", "Nature Communications", "Scientific Reports", "Frontiers", "ChemRxiv", "Science Translational Medicine", "Nature Medicine", "Nature Physics", "Nature Climate Change", "Nature Astronomy", "Nature Genetics", "Nature Neuroscience", "Nature Ecology & Evolution", "Current Biology", "Annals of Internal Medicine", "JAMA Network Open", "BMC", "Genome Biology", "MDPI", "Physical Review Letters", "ACS Publications", "RSC Publishing", "Journal of Neuroscience", "Annual Reviews", "PubMed", "PubMed Central", "Europe PMC", "OSF Preprints", "Research Square", "Preprints.org", "EarthArXiv", "PsyArXiv"],
+    "Universities and institutes": ["MIT News", "UQ News", "Stanford News", "Harvard Gazette", "Berkeley News", "Caltech News", "Cambridge Research", "Oxford News", "Johns Hopkins Hub", "Duke Today", "Princeton News", "Yale News", "UCLA Newsroom", "University of Michigan News", "Cornell Chronicle", "Columbia News", "Penn Today", "UChicago News", "Northwestern Now", "UC San Diego Today", "UC Davis News", "UCSF News", "UC Santa Barbara News", "University of Washington News", "UT Austin News", "Georgia Tech News", "Carnegie Mellon News", "Rice News", "WashU Source", "Vanderbilt News", "Emory News", "BU The Brink", "Brown News", "Dartmouth News", "MSU Today", "Penn State News", "Ohio State News", "Purdue Newsroom", "UW-Madison News", "CU Boulder Today", "ASU News", "Scripps Research", "Salk Institute", "Broad Institute", "Cold Spring Harbor Laboratory", "Rockefeller University News", "HHMI News", "Allen Institute", "Max Planck Society", "ETH Zurich News", "EPFL News", "Imperial College News", "UCL News", "University of Edinburgh News", "Karolinska Institutet News", "University of Toronto News", "University of Melbourne Pursuit", "University of Sydney News", "NUS News"],
+    "Government and research agencies": ["NCI", "NIAID", "CDC", "FDA", "NASA", "NIH", "NSF", "NOAA", "USGS", "ESO", "ALMA Observatory", "ESA/Hubble", "ESA/Webb", "NIST", "NIDDK", "NIMH", "NHLBI", "ESA", "CERN", "WHO", "Department of Energy", "EPA", "NHGRI", "NASA JPL", "NREL", "NINDS", "NIA", "NEI", "NIEHS", "NIGMS", "NIBIB", "NIDA", "NIAMS", "NICHD", "NLM", "NCBI", "HHS", "DOE Office of Science", "ARPA-E", "Argonne National Laboratory", "Oak Ridge National Laboratory", "Los Alamos National Laboratory", "Lawrence Berkeley National Laboratory", "Lawrence Livermore National Laboratory", "Sandia National Laboratories", "Fermilab", "SLAC", "Brookhaven National Laboratory", "Pacific Northwest National Laboratory", "Idaho National Laboratory", "NOAA Climate.gov", "National Weather Service", "National Hurricane Center", "National Park Service", "USDA ARS", "US Fish & Wildlife Service", "Smithsonian Institution", "NSIDC", "NCAR/UCAR", "NEON", "JAXA", "CSIRO", "Canadian Space Agency", "ECDC", "EMBL", "CNRS", "DLR", "UK Met Office", "UKRI", "Wellcome", "Africa CDC", "IPCC", "UNEP", "World Meteorological Organization", "IAEA", "ITER", "SETI Institute", "Planetary Science Institute", "Webb Telescope (STScI)", "NOIRLab"],
+    "Societies and museums": ["AAAS", "American Chemical Society", "American Physical Society", "American Geophysical Union", "American Astronomical Society", "American Meteorological Society", "Geological Society of America", "Ecological Society of America", "Society for Neuroscience", "Society for Science", "Royal Society", "Royal Society of Chemistry", "Institute of Physics", "American Institute of Physics", "American Museum of Natural History", "Natural History Museum (London)", "Exploratorium"],
+    "Utah": ["University of Utah (@theU)", "Utah State University Today", "BYU News", "Utah Geological Survey"]
+  };
+  var openGroups = {};
+  function groupOf(name) {
+    return Object.keys(GROUPS).filter(function (g) { return GROUPS[g].indexOf(name) !== -1; })[0] || "Science news";
+  }
+  style.textContent +=
+    ".news-fields .news-group{font-weight:700}" +
+    ".news-fields .news-group::before{content:'\\25B8';display:inline-block;width:1.2em}" +
+    ".news-fields .news-group[aria-expanded=true]::before{content:'\\25BE'}" +
+    ".news-fields .news-group-item{padding-left:28px}" +
+    ".news-group-list{display:flex;flex-direction:column}" +
+    ".news-group-list[hidden]{display:none}";
   function matches(i, f, o) { return (!f || i.field === f) && (!o || i.source === o); }
   function tabLabel() {
     if (!tab) return;
     var parts = [field, source].filter(Boolean);
     tab.textContent = "News from other outlets" + (parts.length ? ": " + parts.join(" \u00B7 ") : "") + " \u25BE";
   }
-  // One group of choices in the menu: a heading, an "All ..." button, then one button per value
-  function section(name, title, allLabel, values, current, pick) {
+  // One choice in the menu; "" means "All ..."
+  function choice(parent, name, v, label, current, pick) {
+    // Counts respect the other filter, so every button leads to at least one story
+    var n = items.filter(function (i) {
+      return name === "field" ? matches(i, v, source) : matches(i, field, v);
+    }).length;
+    if (v && !n && v !== current) return 0;
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = (v || label) + " (" + n + ")";
+    b.setAttribute("aria-pressed", String(v === current));
+    b.setAttribute("data-key", name + ":" + v);
+    b.addEventListener("click", function () {
+      pick(v); tabLabel(); show(); renderMenu(name + ":" + v); // the menu stays open so both filters can be set
+    });
+    parent.append(b);
+    return n;
+  }
+  function heading(title) {
     var h = document.createElement("div");
     h.className = "news-fields-h"; h.textContent = title; fmenu.append(h);
-    [""].concat(values).forEach(function (v) {
-      // Counts respect the other filter, so every button leads to at least one story
-      var n = items.filter(function (i) {
-        return name === "field" ? matches(i, v, source) : matches(i, field, v);
-      }).length;
-      if (v && !n && v !== current) return;
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = (v || allLabel) + " (" + n + ")";
-      b.setAttribute("aria-pressed", String(v === current));
-      b.setAttribute("data-key", name + ":" + v);
-      b.addEventListener("click", function () {
-        pick(v); tabLabel(); show(); renderMenu(name + ":" + v); // the menu stays open so both filters can be set
-      });
-      fmenu.append(b);
+  }
+  // A collapsible category of outlets; left out when none of its outlets has a story
+  function outletGroup(title, names, index) {
+    var sub = document.createElement("div"), total = 0;
+    sub.className = "news-group-list"; sub.id = "news-group-" + index;
+    names.forEach(function (v) {
+      total += choice(sub, "source", v, "", source, function (x) { source = x; });
     });
+    if (!sub.children.length) return;
+    Array.prototype.forEach.call(sub.children, function (b) { b.className = "news-group-item"; });
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "news-group"; t.textContent = title + " (" + total + ")";
+    t.setAttribute("data-key", "group:" + title);
+    t.setAttribute("aria-controls", sub.id);
+    t.setAttribute("aria-expanded", String(!!openGroups[title]));
+    sub.hidden = !openGroups[title];
+    t.addEventListener("click", function () {
+      openGroups[title] = !openGroups[title];
+      sub.hidden = !openGroups[title];
+      t.setAttribute("aria-expanded", String(!sub.hidden));
+    });
+    fmenu.append(t, sub);
   }
   function renderMenu(refocus) {
     fmenu.textContent = "";
     var seenSource = {}, outlets = [];
     items.forEach(function (i) { if (!seenSource[i.source]) { seenSource[i.source] = true; outlets.push(i.source); } });
     outlets.sort();
-    section("field", "Field", "All fields", FIELDS, field, function (v) { field = v; });
-    section("source", "Outlet", "All outlets", outlets, source, function (v) { source = v; });
+    heading("Field");
+    [""].concat(FIELDS).forEach(function (v) {
+      choice(fmenu, "field", v, "All fields", field, function (x) { field = x; });
+    });
+    heading("Outlet");
+    choice(fmenu, "source", "", "All outlets", source, function (x) { source = x; });
+    if (source) openGroups[groupOf(source)] = true; // keep the chosen outlet in view
+    GROUP_ORDER.forEach(function (g, n) {
+      outletGroup(g, outlets.filter(function (o) { return groupOf(o) === g; }), n);
+    });
     var buttons = fmenu.querySelectorAll("button"), target = buttons[0];
     Array.prototype.forEach.call(buttons, function (x) { if (refocus && x.getAttribute("data-key") === refocus) target = x; });
     if (target) target.focus();
@@ -296,6 +349,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (tab) {
     tab.parentNode.style.position = "relative";
     tab.parentNode.append(fmenu);
+    // Picking a filter redraws the menu; without this the click reads as "outside" and closes it
+    fmenu.addEventListener("click", function (e) { e.stopPropagation(); });
     tab.setAttribute("role", "button");
     tab.setAttribute("aria-haspopup", "true");
     tab.setAttribute("aria-expanded", "false");

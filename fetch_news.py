@@ -8,7 +8,7 @@ found automatically on the site's home page (commit feeds.json so it is kept bet
 import concurrent.futures as cf
 import datetime as dt, html, ipaddress, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from zoneinfo import ZoneInfo
 
 import science_sources
@@ -34,10 +34,10 @@ BAD = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|damn\w*|cra
 FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
           "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"]
 # A small open model run on the workflow's own runner with Ollama (see .github/workflows/news.yml).
-# No account, API key or rate limit. Change OLLAMA_MODEL here and in news.yml together.
+# No account, API key or rate limit. The model name is set once, as OLLAMA_MODEL in news.yml.
 OLLAMA = "http://localhost:11434"
-OLLAMA_MODEL = "qwen2.5:1.5b"
-MAX_TAGS_PER_RUN = 100       # the rest wait for the next run
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
+MAX_TAGS_PER_RUN = 300       # the time budget below is the real limit; the rest wait for the next run
 TIME_BUDGET = 20 * 60        # seconds spent tagging per run, so a slow runner never hangs the job
 
 # If the model isn't available, tag by keywords so the tags still appear. Those stories are marked
@@ -68,6 +68,20 @@ KEYWORDS = {
                         "archaeolog", "human"],
 }
 
+# Stories the model judges to be "Not science" are removed, and their links are remembered
+# (archive.json "rejected") so they never come back. Edit the rules below to change what counts.
+NOT_SCIENCE = "Not science"
+SCREEN_RULES = (
+    f"Choose '{NOT_SCIENCE}' if the story is not about scientific research, new findings, studies, "
+    "technology or engineering research, medicine or health science, or the natural world. "
+    "Examples of not science: celebrity or entertainment news, politics, sports, business or product news, "
+    "shopping and deals, lifestyle, travel, opinion, job listings, event or webinar notices, ads, and "
+    "general-interest stories with no science in them. "
+    "Stories about a study, a discovery, science policy or funding, or how science is done are science.")
+# Outlets that only publish science: they are sorted into a field but never screened out.
+SCREEN_EXEMPT = {"Phys.org", "Medical Xpress", "Tech Xplore", "ScienceDaily", "arXiv", "eLife",
+                 "PLOS", "PLOS ONE", "PLOS Biology"}
+
 def keyword_field(s):
     text = f"{s['title']} {s['summary']}".lower()
     best, best_n = "Other", 0
@@ -87,36 +101,45 @@ def ollama_up():
         return False
 
 def classify_one(s):
-    """Ask the local model for one field. Its answer is forced to be one of FIELDS."""
+    """Ask the local model for one field, or "Not science". Its answer is forced to be one of the choices."""
+    exempt = s.get("source") in SCREEN_EXEMPT
+    choices = FIELDS if exempt else FIELDS + [NOT_SCIENCE]
+    system = "You sort science news stories into fields. Pick the one field that fits the story best."
+    if not exempt:
+        system += " " + SCREEN_RULES
     body = {"model": OLLAMA_MODEL, "stream": False, "options": {"temperature": 0},
             "format": {"type": "object", "required": ["field"],
-                       "properties": {"field": {"type": "string", "enum": FIELDS}}},
+                       "properties": {"field": {"type": "string", "enum": choices}}},
             "messages": [
-                {"role": "system", "content": "You sort science news stories into fields. "
-                 "Pick the one field that fits the story best."},
-                {"role": "user", "content": "Fields: " + "; ".join(FIELDS) +
-                 f"\n\nTitle: {s['title']}\nSummary: {s['summary'][:500]}"}]}
+                {"role": "system", "content": system},
+                {"role": "user", "content": "Choices: " + "; ".join(choices) +
+                 f"\n\nSource: {s.get('source', '')}\nTitle: {s['title']}\nSummary: {s['summary'][:500]}"}]}
     req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         content = json.load(r)["message"]["content"]
     f = json.loads(content)["field"]
-    if f in FIELDS:
-        s["field"] = f
-        s.pop("field_by", None)
+    if f in choices:
+        s["screened"] = True
+        if f == NOT_SCIENCE:
+            s["_drop"] = True
+        else:
+            s["field"] = f
+            s.pop("field_by", None)
 
-def tag_untagged(items):
-    # Untagged stories, plus ones that only got a keyword tag; newest first
-    todo = sorted((i for i in items if "field" not in i or i.get("field_by") == "keywords"),
+def tag_untagged(data, archive):
+    items = data["items"] + archive["items"]
+    # Everything the model has not screened yet (new, keyword-tagged, or tagged before screening existed); newest first
+    todo = sorted((i for i in items if not i.get("screened")),
                   key=lambda i: -i["time"])[:MAX_TAGS_PER_RUN]
-    print(len(todo), "stories to tag")
+    print(len(todo), "stories to screen and tag")
     if todo and not ollama_up():
         print("The local model isn't running, so no model tags this run")
         todo = []
     start, fails = time.monotonic(), 0
     for s in todo:
         if time.monotonic() - start > TIME_BUDGET:
-            print("Out of time for this run; the rest will be tagged next run")
+            print("Out of time for this run; the rest will be handled next run")
             break
         try:
             classify_one(s)
@@ -127,6 +150,15 @@ def tag_untagged(items):
             if fails >= 3:
                 print("Three failures in a row, stopping; will retry next run")
                 break
+    dropped = [i for i in items if i.get("_drop")]
+    if dropped:
+        for i in dropped:
+            print("Screened out:", i["source"], "-", i["title"])
+        data["items"] = [i for i in data["items"] if not i.get("_drop")]
+        archive["items"] = [i for i in archive["items"] if not i.get("_drop")]
+        archive["rejected"] = (archive.get("rejected", []) + [i["link"] for i in dropped])[-20000:]
+        items = data["items"] + archive["items"]
+        print(len(dropped), "stories screened out as not science")
     if USE_KEYWORD_FALLBACK:
         n = 0
         for i in items:
@@ -135,24 +167,37 @@ def tag_untagged(items):
                 n += 1
         if n:
             print(n, "stories tagged by keywords instead")
-    print(sum("field" not in i for i in items), "stories still untagged,",
+    print(sum(not i.get("screened") for i in items), "stories not yet screened,",
           sum(i.get("field_by") == "keywords" for i in items), "tagged by keywords")
 
 # ---- DOIs: the first DOI mentioned on each story's page ----
-DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
+DOI_RE = re.compile(r"10\.\d{4,9}(?:/|%2[Ff])[^\s\"'<>]+")
 MAX_DOI_LOOKUPS = 40       # story pages checked per run; the rest wait for the next run
 DOI_PAUSE = 1.0            # seconds between page requests, to be polite to the sites
 DOI_TIME_BUDGET = 5 * 60   # seconds spent on DOI lookups per run
+
+# Page-address endings that sometimes get glued onto the end of a DOI
+DOI_URL_TAIL = re.compile(r"/(full|abstract|pdf|epdf|html|meta|figures|references|related|suppl\w*)$", re.I)
+
+def clean_doi(doi):
+    """Strip what is not part of a DOI: ?referrer=..., #abstract, &utm_..., /full, trailing punctuation.
+    Returns '' if nothing DOI-like is left."""
+    doi = re.split(r"[?#&\\\s]", html.unescape(doi or ""), maxsplit=1)[0]
+    if "%" in doi:
+        doi = unquote(doi)
+        doi = re.split(r"[?#&\\\s\"'<>]", doi, maxsplit=1)[0]
+    doi = DOI_URL_TAIL.sub("", doi)
+    # Trim punctuation that belongs to the sentence, not the DOI
+    while doi and (doi[-1] in ".,;:'\"]}" or (doi[-1] == ")" and doi.count(")") > doi.count("("))):
+        doi = doi[:-1]
+    return doi if re.match(r"10\.\d{4,9}/\S{3,}$", doi) else ""
 
 def find_doi(text):
     """Return the first DOI in the text ('' if none), ignoring scripts and styles."""
     text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
     for m in DOI_RE.finditer(html.unescape(text)):
-        doi = m.group(0)
-        # Trim punctuation that belongs to the sentence, not the DOI
-        while doi and (doi[-1] in ".,;:'\"]}" or (doi[-1] == ")" and doi.count(")") > doi.count("("))):
-            doi = doi[:-1]
-        if len(doi.split("/", 1)[-1]) >= 3:
+        doi = clean_doi(m.group(0))
+        if doi:
             return doi
     return ""
 
@@ -314,7 +359,7 @@ def main():
         data = {"date": today, "items": [], "rejected": []}
     active = science_sources.active_sources()
     data["items"] = [i for i in data["items"] if i["source"] in active]
-    seen = {i["link"] for i in data["items"]} | set(data["rejected"]) | archived
+    seen = {i["link"] for i in data["items"]} | set(data["rejected"]) | set(archive.get("rejected", [])) | archived
 
     feeds = resolve_feeds(active)
 
@@ -353,7 +398,10 @@ def main():
             elif day(ts) == today:
                 data["rejected"].append(link)
     print(len(results) - failed, "feeds read,", failed, "failed")
-    tag_untagged(data["items"] + archive["items"])
+    tag_untagged(data, archive)
+    for i in data["items"] + archive["items"]:  # repair DOIs saved with junk on the end by earlier runs
+        if i.get("doi"):
+            i["doi"] = clean_doi(i["doi"])
     add_dois(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")
     with open("news.json", "w", encoding="utf-8") as f:

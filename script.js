@@ -143,6 +143,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var items = [], clicks = {}, comments = {};
   // "Most comments" sort option, added here so the HTML pages need no changes
   sort.append(new Option("Most comments", "comments"));
+  // "Contains DOI" sort option: stories with a DOI first, newest first within each group
+  sort.append(new Option("Contains DOI", "doi"));
+  function hasDoi(i) { return /^10\.\d{4,9}\/\S+$/.test(i.doi || ""); }
   function day(d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Denver" }); }
 
   // Remembers which stories this browser already counted today (Mountain Time).
@@ -404,6 +407,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (by === "title") return a.title.localeCompare(b.title);
       if (by === "clicks") return (clicks[b.link] || 0) - (clicks[a.link] || 0) || b.time - a.time;
       if (by === "comments") return (comments[b.link] || 0) - (comments[a.link] || 0) || b.time - a.time;
+      if (by === "doi") return (hasDoi(b) - hasDoi(a)) || b.time - a.time;
       return b.time - a.time;
     });
     list.textContent = "";

@@ -1,19 +1,95 @@
 {
+ "AAAS": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "ABC Science (Australia)": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "ACS Publications": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "ALMA Observatory": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "APS Physics Magazine": {
+  "checked": 1797115840,
   "feed": ""
  },
  "Aeon": {
   "checked": 1797113565,
   "feed": "https://aeon.co/feed.rss"
  },
+ "Alzheimer's Association": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Astronomical Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Cancer Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Chemical Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Geophysical Union": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Heart Association Newsroom": {
+  "checked": 1797115840,
+  "feed": "https://newsroom.heart.org/rss.xml"
+ },
+ "American Institute of Physics": {
+  "checked": 1797115840,
+  "feed": "https://www.aip.org/index.rss"
+ },
+ "American Meteorological Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Museum of Natural History": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "American Physical Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "American Scientist": {
   "checked": 1797113565,
   "feed": ""
  },
+ "Annals of Internal Medicine": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Annual Reviews": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Anthropocene Magazine": {
+  "checked": 1797115840,
+  "feed": "https://www.anthropocenemagazine.org/feed/"
+ },
  "Ars Technica": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "Asia Research News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Astronomy Magazine": {
+  "checked": 1797115840,
+  "feed": "https://www.astronomy.com/feed/"
  },
  "BBC Future": {
   "checked": 1797113565,
@@ -23,8 +99,16 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "BMC": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "BMJ": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "BU The Brink": {
+  "checked": 1797115840,
   "feed": ""
  },
  "BYU News": {
@@ -43,6 +127,22 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "BioSpace": {
+  "checked": 1797115840,
+  "feed": "https://www.biospace.com/index.rss"
+ },
+ "BrainFacts": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Brown News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Bulletin of the Atomic Scientists": {
+  "checked": 1797115840,
+  "feed": "https://thebulletin.org/home/feed/"
+ },
  "CDC": {
   "checked": 1797113565,
   "feed": ""
@@ -50,6 +150,10 @@
  "CERN": {
   "checked": 1797113565,
   "feed": "https://home.cern/feed/"
+ },
+ "CERN Courier": {
+  "checked": 1797115840,
+  "feed": "https://cerncourier.com/feed/"
  },
  "CNET Science": {
   "checked": 1797113565,
@@ -63,8 +167,16 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Canary Media": {
+  "checked": 1797115840,
+  "feed": "https://www.canarymedia.com/rss.rss"
+ },
  "Carbon Brief": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "Carnegie Mellon News": {
+  "checked": 1797115840,
   "feed": ""
  },
  "Cell": {
@@ -83,6 +195,22 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Civil Eats": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Cleveland Clinic Newsroom": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Climate Central": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Columbia News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Cornell Chronicle": {
   "checked": 1797113565,
   "feed": ""
@@ -91,17 +219,41 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Current Biology": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Dartmouth News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Department of Energy": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "Dialogue Earth": {
+  "checked": 1797115840,
+  "feed": "https://dialogue.earth/en/feed/"
  },
  "Discover Magazine": {
   "checked": 1797113565,
   "feed": ""
  },
+ "Down To Earth": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Drug Discovery News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Duke Today": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "E&E News": {
+  "checked": 1797115840,
+  "feed": "https://www.eenews.net/feed/"
  },
  "EPA": {
   "checked": 1797113565,
@@ -123,9 +275,53 @@
   "checked": 1797113565,
   "feed": "https://feeds.feedburner.com/EsoTopNews"
  },
+ "Earth Island Journal": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Earth.com": {
+  "checked": 1797115840,
+  "feed": "https://www.earth.com/rss/"
+ },
+ "EarthArXiv": {
+  "checked": 1797115840,
+  "feed": "https://eartharxiv.org/rss/"
+ },
+ "EarthSky": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Ecological Society of America": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Emory News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Endpoints News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Ensia": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Environmental Health News": {
+  "checked": 1797115840,
+  "feed": "https://www.ehn.org/feeds/feed.rss"
+ },
  "Eos": {
   "checked": 1797113565,
   "feed": "https://eos.org/feed"
+ },
+ "Europe PMC": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Exploratorium": {
+  "checked": 1797115840,
+  "feed": ""
  },
  "FDA": {
   "checked": 1797113565,
@@ -147,6 +343,22 @@
   "checked": 1797113565,
   "feed": "https://www.futurity.org/feed/"
  },
+ "Genetic Engineering & Biotechnology News": {
+  "checked": 1797115840,
+  "feed": "https://www.genengnews.com/feed/"
+ },
+ "Genome Biology": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Geological Society of America": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Georgia Tech News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Gizmodo": {
   "checked": 1797113565,
   "feed": "https://gizmodo.com/feed"
@@ -163,6 +375,22 @@
   "checked": 1797113565,
   "feed": "https://news.harvard.edu/gazette/feed/"
  },
+ "Harvard Health": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Healio": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Heatmap": {
+  "checked": 1797115840,
+  "feed": "https://heatmap.news/feeds/feed.rss"
+ },
+ "Horizon Magazine (EU)": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "IEEE Spectrum": {
   "checked": 1797113565,
   "feed": "https://spectrum.ieee.org/feeds/feed.rss"
@@ -170,6 +398,10 @@
  "Inside Climate News": {
   "checked": 1797113565,
   "feed": "https://insideclimatenews.org/feed/"
+ },
+ "Institute of Physics": {
+  "checked": 1797115840,
+  "feed": ""
  },
  "Interesting Engineering": {
   "checked": 1797113565,
@@ -183,8 +415,16 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "JAMA Network Open": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Johns Hopkins Hub": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "Journal of Neuroscience": {
+  "checked": 1797115840,
   "feed": ""
  },
  "KFF Health News": {
@@ -195,9 +435,21 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Lab Manager": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Labiotech": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Live Science": {
   "checked": 1797113565,
   "feed": "https://www.livescience.com/feeds.xml"
+ },
+ "MDPI": {
+  "checked": 1797115840,
+  "feed": ""
  },
  "MIT News": {
   "checked": 1797113565,
@@ -207,9 +459,25 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Massive Science": {
+  "checked": 1797115840,
+  "feed": "https://massivesci.com/feed.xml"
+ },
+ "Mayo Clinic News Network": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "MedPage Today": {
   "checked": 1797113565,
   "feed": "https://www.medpagetoday.com/rss/headlines.xml"
+ },
+ "Medical News Today": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Medscape": {
+  "checked": 1797115840,
+  "feed": ""
  },
  "Mongabay": {
   "checked": 1797113565,
@@ -218,6 +486,10 @@
  "NASA JPL": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "NASASpaceflight": {
+  "checked": 1797115840,
+  "feed": "https://www.nasaspaceflight.com/feed/"
  },
  "NCI": {
   "checked": 1797113565,
@@ -275,13 +547,57 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Natural History Museum (London)": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Nature Astronomy": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/natastron.rss"
+ },
+ "Nature Climate Change": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/nclimate.rss"
+ },
  "Nature Communications": {
   "checked": 1797113565,
   "feed": "https://www.nature.com/ncomms.rss"
  },
+ "Nature Ecology & Evolution": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/natecolevol.rss"
+ },
+ "Nature Genetics": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/ng.rss"
+ },
+ "Nature Index": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Nature Medicine": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/nm.rss"
+ },
+ "Nature Neuroscience": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/neuro.rss"
+ },
+ "Nature News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Nature Physics": {
+  "checked": 1797115840,
+  "feed": "https://www.nature.com/nphys.rss"
+ },
  "Nautilus": {
   "checked": 1797113565,
   "feed": "https://nautil.us/feed"
+ },
+ "Neuroscience News": {
+  "checked": 1797115840,
+  "feed": "https://neurosciencenews.com/feed/"
  },
  "New Atlas": {
   "checked": 1797113565,
@@ -289,6 +605,14 @@
  },
  "New Scientist": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "Northwestern Now": {
+  "checked": 1797115840,
+  "feed": "https://news.northwestern.edu/feeds/allStories"
+ },
+ "OSF Preprints": {
+  "checked": 1797115840,
   "feed": ""
  },
  "Oxford News": {
@@ -315,6 +639,18 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Payload": {
+  "checked": 1797115840,
+  "feed": "https://payloadspace.com/feed/"
+ },
+ "Penn Today": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Physical Review Letters": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Physics Today": {
   "checked": 1797113565,
   "feed": ""
@@ -323,21 +659,73 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Plus Magazine": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Popular Science": {
   "checked": 1797113565,
   "feed": "https://www.popsci.com/feed/"
  },
+ "Preprints.org": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "Princeton News": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "PsyArXiv": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "PubMed": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "PubMed Central": {
+  "checked": 1797115840,
   "feed": ""
  },
  "Quanta Magazine": {
   "checked": 1797113565,
   "feed": "https://www.quantamagazine.org/quanta/feed/"
  },
+ "RSC Publishing": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Research Square": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Retraction Watch": {
+  "checked": 1797115840,
+  "feed": "https://retractionwatch.com/feed/"
+ },
+ "Rice News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Royal Society": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Royal Society of Chemistry": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "SAPIENS": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "Sci.News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "SciDev.Net": {
+  "checked": 1797115840,
+  "feed": "https://www.scidev.net/global/feed/"
  },
  "Science": {
   "checked": 1797113565,
@@ -351,9 +739,29 @@
   "checked": 1797113565,
   "feed": "https://www.sciencefriday.com/feed/"
  },
+ "Science Magazine News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Science Media Centre": {
+  "checked": 1797115840,
+  "feed": "https://www.sciencemediacentre.org/feed/"
+ },
  "Science News": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "Science News Explores": {
+  "checked": 1797115840,
+  "feed": "https://www.snexplores.org/feed"
+ },
+ "Science Translational Medicine": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Science-Based Medicine": {
+  "checked": 1797115840,
+  "feed": "https://sciencebasedmedicine.org/feed/"
  },
  "ScienceAlert": {
   "checked": 1797113565,
@@ -367,12 +775,24 @@
   "checked": 1797113565,
   "feed": "https://www.nature.com/srep.rss"
  },
+ "Skeptical Inquirer": {
+  "checked": 1797115840,
+  "feed": "https://skepticalinquirer.org/feed/"
+ },
  "Sky & Telescope": {
   "checked": 1797113565,
   "feed": ""
  },
  "Smithsonian Magazine": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "Society for Neuroscience": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Society for Science": {
+  "checked": 1797115840,
   "feed": ""
  },
  "Space.com": {
@@ -383,8 +803,24 @@
   "checked": 1797113565,
   "feed": "https://spacenews.com/feed/"
  },
+ "SpacePolicyOnline": {
+  "checked": 1797115840,
+  "feed": "https://spacepolicyonline.com/feed/"
+ },
+ "Spaceflight Now": {
+  "checked": 1797115840,
+  "feed": "https://spaceflightnow.com/feed/"
+ },
  "Stanford News": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "Symmetry Magazine": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "Technology Networks": {
+  "checked": 1797115840,
   "feed": ""
  },
  "The Conversation": {
@@ -411,12 +847,40 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "The Space Review": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "The Transmitter": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "The Verge Science": {
   "checked": 1797113565,
   "feed": "https://www.theverge.com/rss/index.xml"
  },
+ "UC Davis News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "UC San Diego Today": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "UC Santa Barbara News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "UCLA Newsroom": {
   "checked": 1797113565,
+  "feed": ""
+ },
+ "UCSF News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
+ "UChicago News": {
+  "checked": 1797115840,
   "feed": ""
  },
  "UQ News": {
@@ -426,6 +890,10 @@
  "USGS": {
   "checked": 1797113565,
   "feed": ""
+ },
+ "UT Austin News": {
+  "checked": 1797115840,
+  "feed": "https://news.utexas.edu/feed/"
  },
  "Undark": {
   "checked": 1797113565,
@@ -443,6 +911,10 @@
   "checked": 1797113565,
   "feed": "https://attheu.utah.edu/feed/"
  },
+ "University of Washington News": {
+  "checked": 1797115840,
+  "feed": "https://www.washington.edu/news/feed/"
+ },
  "Utah Geological Survey": {
   "checked": 1797113565,
   "feed": "https://geology.utah.gov/feed/"
@@ -451,9 +923,17 @@
   "checked": 1797113565,
   "feed": ""
  },
+ "Vanderbilt News": {
+  "checked": 1797115840,
+  "feed": ""
+ },
  "WIRED Science": {
   "checked": 1797113565,
   "feed": "https://www.wired.com/feed/rss"
+ },
+ "WashU Source": {
+  "checked": 1797115840,
+  "feed": "https://source.washu.edu/feed/"
  },
  "Yale Environment 360": {
   "checked": 1797113565,

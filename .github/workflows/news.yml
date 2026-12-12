@@ -12,13 +12,16 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      # The one place to change the model. fetch_news.py reads this too.
+      OLLAMA_MODEL: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
       # Keeps the downloaded model between runs, so it is only fetched once
       - uses: actions/cache@v4
         with:
           path: ~/ollama-models
-          key: ollama-qwen2.5-1.5b
+          key: ollama-${{ env.OLLAMA_MODEL }}
       - name: Start a small local model, then fetch and tag the news
         run: |
           # If the model can't be started, the news still updates and tags fall back to keywords
@@ -29,7 +32,7 @@ jobs:
             mkdir -p "$HOME/ollama-models"
             OLLAMA_MODELS="$HOME/ollama-models" nohup ollama serve > ollama.log 2>&1 &
             for i in $(seq 1 30); do curl -sf localhost:11434/api/tags > /dev/null && break; sleep 1; done
-            ollama pull qwen2.5:1.5b
+            ollama pull "$OLLAMA_MODEL"
           ) || echo "Could not start the local model; see above"
           python3 fetch_news.py
       # Removes anything science_sources.py does not allow. If this fails, nothing is committed.

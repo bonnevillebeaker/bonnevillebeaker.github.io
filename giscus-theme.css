@@ -132,3 +132,10 @@
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Stanford Bioengineering"; }
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,
 .gsc-reply-author a[href="https://github.com/Heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher"; }
+
+/* Replies: stack the real name under the username, like top-level comments.
+   !important because the plain "display: grid" above isn't taking effect on replies. */
+.gsc-reply-author a[href^="https://github.com/"] {
+  display: grid !important;
+  justify-items: start;
+}

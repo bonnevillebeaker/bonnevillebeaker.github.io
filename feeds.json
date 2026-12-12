@@ -1,0 +1,482 @@
+{
+ "ALMA Observatory": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Aeon": {
+  "checked": 1797113565,
+  "feed": "https://aeon.co/feed.rss"
+ },
+ "American Scientist": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Ars Technica": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "BBC Future": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "BBC Science Focus": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "BMJ": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "BYU News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Berkeley News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Big Think": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "BioPharma Dive": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "CDC": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "CERN": {
+  "checked": 1797113565,
+  "feed": "https://home.cern/feed/"
+ },
+ "CNET Science": {
+  "checked": 1797113565,
+  "feed": "https://www.cnet.com/rss/all/"
+ },
+ "Caltech News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Cambridge Research": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Carbon Brief": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Cell": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "ChemRxiv": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Chemical & Engineering News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Chemistry World": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Cornell Chronicle": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Cosmos Magazine": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Department of Energy": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Discover Magazine": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Duke Today": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "EPA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "ESA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "ESA/Hubble": {
+  "checked": 1797113565,
+  "feed": "https://www.esahubble.org/rss/feed.xml"
+ },
+ "ESA/Webb": {
+  "checked": 1797113565,
+  "feed": "https://www.webb.org/rss/feed.xml"
+ },
+ "ESO": {
+  "checked": 1797113565,
+  "feed": "https://feeds.feedburner.com/EsoTopNews"
+ },
+ "Eos": {
+  "checked": 1797113565,
+  "feed": "https://eos.org/feed"
+ },
+ "FDA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Fierce Biotech": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Frontiers": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Futurism": {
+  "checked": 1797113565,
+  "feed": "https://futurism.com/feed"
+ },
+ "Futurity": {
+  "checked": 1797113565,
+  "feed": "https://www.futurity.org/feed/"
+ },
+ "Gizmodo": {
+  "checked": 1797113565,
+  "feed": "https://gizmodo.com/feed"
+ },
+ "Grist": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Hakai Magazine": {
+  "checked": 1797113565,
+  "feed": "https://hakaimagazine.com/feed/"
+ },
+ "Harvard Gazette": {
+  "checked": 1797113565,
+  "feed": "https://news.harvard.edu/gazette/feed/"
+ },
+ "IEEE Spectrum": {
+  "checked": 1797113565,
+  "feed": "https://spectrum.ieee.org/feeds/feed.rss"
+ },
+ "Inside Climate News": {
+  "checked": 1797113565,
+  "feed": "https://insideclimatenews.org/feed/"
+ },
+ "Interesting Engineering": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Inverse": {
+  "checked": 1797113565,
+  "feed": "https://www.inverse.com/rss"
+ },
+ "JAMA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Johns Hopkins Hub": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "KFF Health News": {
+  "checked": 1797113565,
+  "feed": "https://kffhealthnews.org/feed/"
+ },
+ "Knowable Magazine": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Live Science": {
+  "checked": 1797113565,
+  "feed": "https://www.livescience.com/feeds.xml"
+ },
+ "MIT News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "MIT Technology Review": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "MedPage Today": {
+  "checked": 1797113565,
+  "feed": "https://www.medpagetoday.com/rss/headlines.xml"
+ },
+ "Mongabay": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NASA JPL": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NCI": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NEJM": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NHGRI": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NHLBI": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NIAID": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NIDDK": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NIH": {
+  "checked": 1797113565,
+  "feed": "https://www.nih.gov/rss.xml"
+ },
+ "NIMH": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NIST": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NOAA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NPR Science": {
+  "checked": 1797113565,
+  "feed": "https://feeds.npr.org/1001/rss.xml"
+ },
+ "NREL": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "NSF": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "National Geographic Science": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Nature Communications": {
+  "checked": 1797113565,
+  "feed": "https://www.nature.com/ncomms.rss"
+ },
+ "Nautilus": {
+  "checked": 1797113565,
+  "feed": "https://nautil.us/feed"
+ },
+ "New Atlas": {
+  "checked": 1797113565,
+  "feed": "https://newatlas.com/index.rss"
+ },
+ "New Scientist": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Oxford News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "PBS NOVA": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "PLOS": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "PLOS Biology": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "PLOS ONE": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "PNAS": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Physics Today": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Physics World": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Popular Science": {
+  "checked": 1797113565,
+  "feed": "https://www.popsci.com/feed/"
+ },
+ "Princeton News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Quanta Magazine": {
+  "checked": 1797113565,
+  "feed": "https://www.quantamagazine.org/quanta/feed/"
+ },
+ "SAPIENS": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Science": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Science Advances": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Science Friday": {
+  "checked": 1797113565,
+  "feed": "https://www.sciencefriday.com/feed/"
+ },
+ "Science News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "ScienceAlert": {
+  "checked": 1797113565,
+  "feed": "https://www.sciencealert.com/feed/gn/"
+ },
+ "Scientific American": {
+  "checked": 1797113565,
+  "feed": "https://www.scientificamerican.com/platform/syndication/rss/"
+ },
+ "Scientific Reports": {
+  "checked": 1797113565,
+  "feed": "https://www.nature.com/srep.rss"
+ },
+ "Sky & Telescope": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Smithsonian Magazine": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Space.com": {
+  "checked": 1797113565,
+  "feed": "https://www.space.com/feeds.xml"
+ },
+ "SpaceNews": {
+  "checked": 1797113565,
+  "feed": "https://spacenews.com/feed/"
+ },
+ "Stanford News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "The Conversation": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "The Guardian Science": {
+  "checked": 1797113565,
+  "feed": "https://www.theguardian.com/science/rss"
+ },
+ "The Journalist's Resource": {
+  "checked": 1797113565,
+  "feed": "https://journalistsresource.org/feed/"
+ },
+ "The Lancet": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "The Planetary Society": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "The Scientist": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "The Verge Science": {
+  "checked": 1797113565,
+  "feed": "https://www.theverge.com/rss/index.xml"
+ },
+ "UCLA Newsroom": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "UQ News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "USGS": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Undark": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "Universe Today": {
+  "checked": 1797113565,
+  "feed": "https://www.universetoday.com/rss.xml"
+ },
+ "University of Michigan News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "University of Utah (@theU)": {
+  "checked": 1797113565,
+  "feed": "https://attheu.utah.edu/feed/"
+ },
+ "Utah Geological Survey": {
+  "checked": 1797113565,
+  "feed": "https://geology.utah.gov/feed/"
+ },
+ "Utah State University Today": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "WIRED Science": {
+  "checked": 1797113565,
+  "feed": "https://www.wired.com/feed/rss"
+ },
+ "Yale Environment 360": {
+  "checked": 1797113565,
+  "feed": "https://e360.yale.edu/feed.xml"
+ },
+ "Yale News": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "arXiv": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "bioRxiv": {
+  "checked": 1797113565,
+  "feed": ""
+ },
+ "eLife": {
+  "checked": 1797113565,
+  "feed": "https://elifesciences.org/rss/recent.xml"
+ },
+ "medRxiv": {
+  "checked": 1797113565,
+  "feed": ""
+ }
+}

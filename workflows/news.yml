@@ -16,6 +16,7 @@ jobs:
       - env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 fetch_news.py
+      - run: python3 enforce_permissions.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -133,9 +133,7 @@
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,
 .gsc-reply-author a[href="https://github.com/Heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher"; }
 
-/* Replies: stack the real name under the username, like top-level comments.
-   !important because the plain "display: grid" above isn't taking effect on replies. */
-.gsc-reply-author a[href^="https://github.com/"] {
-  display: grid !important;
-  justify-items: start;
+/* Replies: match the gap after the check mark to the 6px gap before it */
+.gsc-reply-author a[href^="https://github.com/"]::after {
+  margin-left: 6px;
 }

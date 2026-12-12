@@ -4714,7 +4714,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/divers-uncover-submerg.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4725,7 +4725,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/northern-nutcrackers.jpg",
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4736,7 +4736,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/environment-managing-c-6.jpg",
    "field": "Other",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4747,7 +4747,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-close-up-of-the-alma.jpg",
    "field": "Space & Astronomy",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4758,7 +4758,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/firm-1.jpg",
    "field": "Other",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4769,7 +4769,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/newly-identified-zanzi.jpg",
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -4779,7 +4779,8 @@
    "summary": "Earth is a spacecraft instrument technician's dream. We understand our planet's properties so well that there's no better place to test and calibrate spacecraft instruments. Many spacecraft take advantage of this fact, and NASA's Europa Clipper is the most recent mission to do so on its recent flyby of our planet.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/europa-clipper-infrare.jpg",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4789,7 +4790,8 @@
    "summary": "Several billion years ago, the oceans contained very little oxygen. How, then, did the microbes living in them respire? Clues may lie in the mud at the bottom of lakes today. In oxygen-depleted environments, some microorganisms use a substance dissolved in the water—sulfate—to respire. In doing so, they release reduced sulfur, which can react with iron to form tiny grains of a mineral known as pyrite. These grains can be preserved in rocks for billions of years.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/tracing-ancient-microb.jpg",
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4799,7 +4801,8 @@
    "summary": "Two asteroids seem to become one in these latest images from the European Space Agency's Hera mission for planetary defense. The 151-m-diameter (495-foot-diameter) Dimorphos moonlet appears like a mound on the surface of the 730-m-diameter (2,400-foot-diameter) Didymos asteroid it orbits—but in fact the pair are a kilometer (0.6 miles) apart from each other in space.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/asteroids-in-alignment.jpg",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4809,7 +4812,8 @@
    "summary": "Astronomers have added 6,200 objects to their list of potentially new asteroids and comets, thanks to an automated search program that sifted through millions of observations made by the Vera C. Rubin Observatory in just one month.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/asteroid-sleuths-ident.jpg",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4819,7 +4823,8 @@
    "summary": "Speleothems are more than mineral deposits. They can harbor a molecular archive of past microbial communities. This is demonstrated by a new study led by Friedrich Schiller University Jena and now published in Nature Communications. The researchers showed that microbial DNA preserved in the different growth layers of a stalagmite changes systematically with age, providing clues to the samples' chronological placement.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/dna-as-a-timekeeper.jpg",
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4829,7 +4834,8 @@
    "summary": "Researchers have found that two distinct types of antiferromagnetic order in YVO3 thin films exhibit markedly different spin dynamics under the same ultrafast laser excitation conditions.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ultrafast-magnetic-res.jpg",
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4839,7 +4845,8 @@
    "summary": "Solid-state physicist Lukas Janssen and his postdoctoral researcher Zi Hong Liu explore how electrons behave in solids. They simulated bilayer graphene: two stacked layers of carbon, each just one atom thick. When the simulated material is cooled below 10 kelvin, its electrons begin to behave as though they are governed by Einstein's theory of relativity.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/einstein-on-a-quantum.jpg",
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4849,7 +4856,8 @@
    "summary": "When many particles in a quantum system are interacting with one another, information that starts out in one area can spread through the rest of the system. Before long, it becomes extremely difficult to recover the information from any one part—a hallmark of quantum chaos. Even so, a small part of the system can act as a \"stopwatch\" if its state changes often enough to tell one moment apart from the next.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/chaotic-quantum-system.jpg",
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Phys.org",
@@ -4859,7 +4867,8 @@
    "summary": "Jefferson Ocansey has spent his life fishing Ghana's coastal waters by canoe, chasing anchovies, sardines and mackerel on trips that can stretch five days and 200 miles (about 322 km) from shore. He is one of 12,000 canoe fishers in Ghana, part of an industry that provides an essential, affordable protein source for millions across coastal West Africa, but one that comes with the risk of long days and nights on the Gulf of Guinea.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/melissa-omand-with-fis.jpg",
-   "field": "Other"
+   "field": "Other",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5046,7 +5055,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/genetic-study-of-idiop.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -5057,7 +5066,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/health-insurance-2.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -5068,7 +5077,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/infection-scientist.jpg",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -5078,7 +5087,8 @@
    "summary": "The roast is carved, the green beans are making their way around the table, and your brother, with a mouthful of mashed potatoes, says, \"Remember the year the yams caught fire?\"",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/holiday-memories.jpg",
-   "field": "Other"
+   "field": "Other",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5088,7 +5098,8 @@
    "summary": "Think you might be struggling with depression? It's not always easy to recognize, but identifying the symptoms is the first step toward getting the help you need. Depression is a common mental health condition that affects millions of people, and U.S. rates remain close to record highs.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2019/depression.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5098,7 +5109,8 @@
    "summary": "Students experiencing financial difficulties sleep less, are more likely to suffer from insomnia, and use sleeping medication more frequently than other students, according to a study from the Norwegian Institute of Public Health (NIPH) published in Sleep Epidemiology.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/young-person-studying.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5108,7 +5120,8 @@
    "summary": "The American Academy of Neurology (AAN) has released guidance that uses the mnemonic TRUST to help clinicians restore patient confidence during visits.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/person-reading-news.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5118,7 +5131,8 @@
    "summary": "Some 73% of U.S. adults say this season's influenza vaccine reduces the risk of getting a severe case of flu, compared with 53% who say the same about the updated COVID-19 vaccine, according to a poll by the Annenberg Public Policy Center at the University of Pennsylvania.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/3-in-4-us-adults-agree.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5128,7 +5142,8 @@
    "summary": "Substance use-related calls are placing increasing pressure on already limited public safety resources as law enforcement officers and other public safety professionals frequently encounter people experiencing substance use-related difficulties.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/police-car.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5138,7 +5153,8 @@
    "summary": "Samarth Khandelwal is a senior at Walnut Hills High School. His paper, \"Benchmarking Relational Graph Convolutional Networks for Glioblastoma Biomarker Discovery via ceRNA and Copy Number Variation Analysis,\" was accepted by the journal Frontiers in Bioinformatics this fall.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/high-school-senior-unc.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5148,7 +5164,8 @@
    "summary": "In a new thesis from Karolinska Institutet, statistical methods have been developed for health data in which important parts of the disease process are never observed directly, such as when a cancer starts, and in which what gets recorded depends on earlier test results. The methods were applied to data from PSA testing for prostate cancer in Stockholm and to survival data in which some patients are cured. The research was completed by Ph.D. student Birzhan Akynkozhayev at the Department of Medical Epidemiology and Biostatistics.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/health-data-1.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5158,7 +5175,8 @@
    "summary": "During screening colonoscopies, physicians and polyp-spotting AI make a formidable team, finding more precancerous polyps than doctors working without AI tools. But what impact does assigning work to AI have on the doctors themselves?",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/autopilot.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5168,7 +5186,8 @@
    "summary": "Women are less likely to exhibit the characteristic symptoms of Lewy body dementia than men, potentially increasing their risk of misdiagnosis and inappropriate, or even harmful, treatments, according to a new study led by University of Colorado Anschutz researchers.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/dementia.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -5178,7 +5197,8 @@
    "summary": "University of Virginia School of Medicine researchers have discovered a biological trigger for harmful artery narrowing after heart procedures such as angioplasty and bypass surgery. The finding could open the door to new ways to prevent dangerous postsurgery artery blockages and improve patient outcomes.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/discovery-could-preven.jpg",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -5188,7 +5208,8 @@
    "summary": "There are approximately 17,000 satellites orbiting the Earth—enough to be able to generate a constant flow of images of the entire planet. Changes that might otherwise go unnoticed, such as the building of a massive data center in a developing nation or the gradual loss of a rainforest to illegal logging, can be detected by cameras circling the globe.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/computer-model-finds-p.jpg",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -5198,7 +5219,8 @@
    "summary": "Every time we pay online, send a message or log in to a bank account, we rely on cryptography to protect our information and verify who we are communicating with. Many of these methods are based on mathematical problems that are extremely difficult to solve. For example, a computer can multiply two sufficiently large prime numbers almost instantly, but recovering the original numbers from their product could take far longer than a human lifetime.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/encryption.jpg",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -5208,7 +5230,8 @@
    "summary": "Insights from the field of photovoltaics regarding charge-selective contacts are broadening the options for next-generation photoelectrodes. This is demonstrated by a new study from HZB.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-new-approach-to-bett.jpg",
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -5218,7 +5241,8 @@
    "summary": "National Australia Bank has joined the unenviable and growing list of companies that have experienced a cyberattack in the past few days. Yesterday, the bank announced it had faced a denial-of-service attack that flooded its online services with traffic, disrupting internet banking and its mobile app for several hours.",
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2024/cyberattack-1.jpg",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -5338,7 +5362,8 @@
    "summary": "BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA. Historical Wind Tunnel Gallery Wind Tunnels Build by Students Wright Memorial Tunnel Gallery Kirkwood High School Wind Tunnel Under the direction of […]",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": ""
   },
   {
    "source": "NASA",
@@ -5348,7 +5373,8 @@
    "summary": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any object involves […]",
    "track": true,
    "image": "",
-   "field": "Physics"
+   "field": "Physics",
+   "doi": ""
   },
   {
    "source": "NASA",
@@ -5358,7 +5384,8 @@
    "summary": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by Newton’s second law of […]",
    "track": true,
    "image": "",
-   "field": "Physics"
+   "field": "Physics",
+   "doi": ""
   },
   {
    "source": "NASA",

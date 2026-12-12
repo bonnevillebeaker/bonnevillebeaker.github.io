@@ -318,7 +318,7 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/microscopic-image-of-a.jpg",
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -329,7 +329,29 @@
    "track": true,
    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-small-brown-animal-l.jpg",
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi": ""
+  },
+  {
+   "source": "Phys.org",
+   "title": "Inside the dark fandom collecting parts of criminals' bodies",
+   "link": "https://phys.org/news/2026-12-dark-fandom-criminals-bodies.html",
+   "time": 1797112801,
+   "summary": "Warning: This article contains an image of human remains.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-real-hand-of-glory-a.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Short-course immunotherapy eliminates detectable multiple myeloma in 92% of patients in clinical trial",
+   "link": "https://medicalxpress.com/news/2026-12-short-immunotherapy-multiple-myeloma-patients.html",
+   "time": 1797112804,
+   "summary": "A short course of immunotherapy eliminated detectable residual cancer in 92% of patients with multiple myeloma in a phase 2 clinical trial led by researchers at Sylvester Comprehensive Cancer Center at the University of Miami Miller School of Medicine. All 10 patients who reached the one-year follow-up milestone remained negative for minimal residual disease (MRD), offering early evidence that the targeted treatment could produce lasting responses while reducing the need for prolonged therapy.",
+   "track": true,
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/multiple-myeloma-1.jpg",
+   "field": "Health & Medicine",
+   "doi_tries": 1
   }
  ],
  "rejected": []

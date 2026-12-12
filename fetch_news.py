@@ -1,16 +1,31 @@
-"""Collect today's stories, with the publishers' own summaries, write news.json."""
-import datetime as dt, html, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
+"""Collect today's stories from every source in science_sources.py, write news.json.
+
+Which sources run, and what may be shown, is decided by science_sources.py (held and
+unknown sources never load). Each source needs a feed URL: it comes from FEED_OVERRIDES
+below, then from `feed=` in science_sources.py, then from feeds.json, a cache of feeds
+found automatically on the site's home page (commit feeds.json so it is kept between runs).
+"""
+import concurrent.futures as cf
+import datetime as dt, html, ipaddress, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-# To add a source, copy a line. Check its feed terms first.
-#   filter: skip stories with bad words    track: count clicks on this page
-SOURCES = [
-    {"name": "Phys.org", "url": "https://phys.org/rss-feed/", "filter": True, "track": True},
-    {"name": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/", "filter": True, "track": True},
-    {"name": "Tech Xplore", "url": "https://techxplore.com/rss-feed/", "filter": True, "track": True},
-    {"name": "NASA", "url": "https://www.nasa.gov/news-release/feed/", "filter": True, "track": True},
-]
+import science_sources
+
+# Feed URLs that were already set by hand. These win over everything else.
+FEED_OVERRIDES = {
+    "Phys.org": "https://phys.org/rss-feed/",
+    "Medical Xpress": "https://medicalxpress.com/rss-feed/",
+    "Tech Xplore": "https://techxplore.com/rss-feed/",
+    "NASA": "https://www.nasa.gov/news-release/feed/",
+}
+FEED_CACHE = "feeds.json"      # {name: {"feed": url or "", "checked": unix time}}
+RECHECK_MISSING_DAYS = 7       # look again for a feed on sites where none was found
+MAX_DISCOVER_PER_RUN = 120     # sites searched for a feed per run; the rest wait for the next run
+MAX_NEW_PER_FEED = 10          # new stories taken from one feed per run (the rest come next run)
+FETCH_WORKERS = 12             # feeds downloaded at the same time
+FEED_TIMEOUT = 20              # seconds to wait for one feed
 TZ = ZoneInfo("America/Denver")
 # Whole words only. Add or remove words as you like.
 BAD = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|damn\w*|crap|piss\w*|cunt\w*)\b", re.I)
@@ -170,61 +185,174 @@ def add_dois(items):
         found += bool(doi)
     print(found, "DOIs found,", sum("doi" not in i for i in items), "stories still unchecked")
 
+
 def thumb(entry):
-    el = entry.find("{http://search.yahoo.com/mrss/}thumbnail")
-    url = el.get("url", "") if el is not None else ""
-    return url if url.startswith("https://") else ""
+    for el in entry.iter():
+        if _local(el.tag) == "thumbnail" and el.get("url", "").startswith("https://"):
+            return el.get("url")
+    return ""
 
 def day(ts):
     return dt.datetime.fromtimestamp(ts, TZ).date().isoformat()
 
-def read_feed(url):
+# ---- Feeds: find each source's feed URL, download them all, read RSS / RDF / Atom ----
+def _local(tag):
+    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+
+def safe_feed_url(url):
+    """Only public https addresses: no localhost, no raw IP addresses."""
+    p = urlparse(url)
+    host = (p.hostname or "").lower()
+    if p.scheme != "https" or not host or host == "localhost" or host.endswith(".local"):
+        return False
+    try:
+        ipaddress.ip_address(host)
+        return False
+    except ValueError:
+        return True
+
+def load_json(name, default):
+    try:
+        with open(name, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default  # a damaged file stops the run instead of being overwritten
+
+def resolve_feeds(active):
+    """Return {source name: feed url} for every active source whose feed is known."""
+    cache = load_json(FEED_CACHE, {})
+    feeds, need = {}, []
+    now = time.time()
+    for name, src in active.items():
+        url = FEED_OVERRIDES.get(name) or src.get("feed")
+        if url:
+            feeds[name] = url
+            continue
+        hit = cache.get(name, {})
+        if hit.get("feed"):
+            feeds[name] = hit["feed"]
+        elif now - hit.get("checked", 0) > RECHECK_MISSING_DAYS * 86400:
+            need.append(name)
+    need = need[:MAX_DISCOVER_PER_RUN]
+    print(len(need), "sites to search for a feed")
+
+    def find(name):
+        try:
+            found = [u for u in science_sources.discover(active[name]["url"])
+                     if safe_feed_url(u) and "comment" not in u.lower()]
+        except Exception as e:
+            print("No feed found for", name, "-", repr(e)[:120])
+            found = []
+        return name, (found[0] if found else "")
+
+    with cf.ThreadPoolExecutor(FETCH_WORKERS) as pool:
+        for name, url in pool.map(find, need):
+            cache[name] = {"feed": url, "checked": int(now)}
+            if url:
+                feeds[name] = url
+    if need:
+        with open(FEED_CACHE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print(len(feeds), "of", len(active), "sources have a feed")
+    return feeds
+
+def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": "BonnevilleBeaker/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return ET.fromstring(r.read()).findall(".//item")
+    with urllib.request.urlopen(req, timeout=FEED_TIMEOUT) as r:
+        return r.read(5_000_000)
+
+def parse_date(text):
+    text = (text or "").strip()
+    if not text:
+        return None
+    try:
+        d = parsedate_to_datetime(text)
+    except Exception:
+        try:
+            d = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return min(int(d.timestamp()), int(time.time()))  # never in the future
+
+def entry_link(entry):
+    href = ""
+    for el in entry:
+        if _local(el.tag) != "link":
+            continue
+        if (el.text or "").strip():
+            return el.text.strip()
+        if el.get("href") and el.get("rel", "alternate") == "alternate" and not href:
+            href = el.get("href").strip()
+    return href
+
+def read_feed(raw):
+    """Parse RSS 2.0, RSS 1.0 (RDF) or Atom into plain dicts."""
+    out = []
+    for e in ET.fromstring(raw).iter():
+        if _local(e.tag) not in ("item", "entry"):
+            continue
+        text = lambda names: next(((c.text or "").strip() for c in e
+                                  if _local(c.tag) in names and (c.text or "").strip()), "")
+        body = text(("description", "summary")) or text(("encoded", "content"))
+        out.append({"title": html.unescape(re.sub(r"<[^>]+>", " ", text(("title",)))).strip(),
+                    "link": entry_link(e),
+                    "blurb": html.unescape(re.sub(r"<[^>]+>", " ", body)).strip(),
+                    "time": parse_date(text(("pubDate", "published", "updated", "date", "issued"))),
+                    "image": thumb(e)})
+    return out
 
 def main():
     today = dt.datetime.now(TZ).date().isoformat()
-    def load(name, default):
-        try:
-            with open(name, encoding="utf-8") as f:
-                return json.load(f)
-        except FileNotFoundError:
-            return default  # a damaged file stops the run instead of being overwritten
-    data = load("news.json", {"date": today, "items": [], "rejected": []})
-    archive = load("archive.json", {"items": []})
+    data = load_json("news.json", {"date": today, "items": [], "rejected": []})
+    archive = load_json("archive.json", {"items": []})
     archived = {i["link"] for i in archive["items"]}
     if data["date"] != today:
         archive["items"] += [i for i in data["items"] if i["link"] not in archived]
         archived |= {i["link"] for i in data["items"]}
         data = {"date": today, "items": [], "rejected": []}
-    names = {s["name"] for s in SOURCES}
-    data["items"] = [i for i in data["items"] if i["source"] in names]
+    active = science_sources.active_sources()
+    data["items"] = [i for i in data["items"] if i["source"] in active]
     seen = {i["link"] for i in data["items"]} | set(data["rejected"]) | archived
-    for cfg in SOURCES:
-        source, url = cfg["name"], cfg["url"]
+
+    feeds = resolve_feeds(active)
+
+    def fetch(name):
         try:
-            entries = read_feed(url)
+            return name, read_feed(download(feeds[name])), None
         except Exception as e:
-            print(f"{source} failed: {e}")
+            return name, [], e
+
+    with cf.ThreadPoolExecutor(FETCH_WORKERS) as pool:
+        results = list(pool.map(fetch, feeds))  # pool.map keeps the order of `feeds`
+    failed = 0
+    for source, entries, error in results:
+        if error:
+            failed += 1
+            print(f"{source} failed: {error!r}"[:200])
             continue
-        images = {(e.findtext("link") or "").strip(): thumb(e) for e in entries}
+        images = {e["link"]: e["image"] for e in entries}
         for i in data["items"] + archive["items"]:  # fill in stories saved earlier
-            if images.get(i["link"]):
+            if i["source"] == source and images.get(i["link"]):
                 i["image"] = images[i["link"]]
+        added = 0
         for e in entries:
-            title = (e.findtext("title") or "").strip()
-            link = (e.findtext("link") or "").strip()
-            blurb = html.unescape(re.sub(r"<[^>]+>", " ", e.findtext("description") or "")).strip()
-            if not (title and blurb and link.startswith("https://")) or link in seen:
+            title, link, blurb = e["title"], e["link"], e["blurb"]
+            if not (title and link.startswith("https://")) or link in seen:
                 continue
-            ts = int(parsedate_to_datetime(e.findtext("pubDate")).timestamp())
+            if added >= MAX_NEW_PER_FEED:
+                break
+            ts = e["time"] or int(time.time())
             seen.add(link)
-            if not cfg["filter"] or not BAD.search(f"{title} {blurb}"):
-                (data if day(ts) == today else archive)["items"].append({"source": source, "title": title, "link": link,
-                                      "time": ts, "summary": blurb, "track": cfg["track"], "image": thumb(e)})
+            added += 1
+            if not BAD.search(f"{title} {blurb}"):
+                (data if day(ts) == today else archive)["items"].append(
+                    {"source": source, "title": title, "link": link, "time": ts,
+                     "summary": blurb, "track": True, "image": e["image"]})
             elif day(ts) == today:
                 data["rejected"].append(link)
+    print(len(results) - failed, "feeds read,", failed, "failed")
     tag_untagged(data["items"] + archive["items"])
     add_dois(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")

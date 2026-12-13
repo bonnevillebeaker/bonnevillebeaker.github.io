@@ -1798,17 +1798,6 @@
   },
   {
    "source": "Phys.org",
-   "title": "AI chatbots may just give political advice we want to hear, study finds",
-   "link": "https://phys.org/news/2026-12-ai-chatbots-political-advice.html",
-   "time": 1796865601,
-   "summary": "Before American forces captured Venezuelan President Nicolás Maduro, President Donald Trump reportedly sought advice from an unusual source: an AI chatbot.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "doi_tries": 2
-  },
-  {
-   "source": "Phys.org",
    "title": "Webb survey spots unexpected flares on young worlds and three possible moons",
    "link": "https://phys.org/news/2026-12-webb-survey-unexpected-flares-young.html",
    "time": 1796864406,
@@ -1816,18 +1805,9 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "doi_tries": 2
-  },
-  {
-   "source": "Phys.org",
-   "title": "The Ph.D. that took more than 50 years: Graduate completes study of ancient Greek money",
-   "link": "https://phys.org/news/2026-12-phd-years-ancient-greek-money.html",
-   "time": 1796864404,
-   "summary": "Alumnus Rob Hepworth has graduated with a Ph.D. from the University of Birmingham—more than 50 years after starting his doctoral thesis on ancient Greek coinage. Hepworth studied ancient history and archaeology as an undergraduate at Birmingham in the late 1960s and stayed at the university in 1972 to start a doctorate on the history of the Boiotian Confederacy, which was the leading Greek power in the fourth century B.C. before the rise of Macedon.",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1837,8 +1817,10 @@
    "summary": "A meteorite that landed in a Moroccan desert two years ago has revealed new insights into how water and carbon—including unusually heavy carbon that scientists often use to track biological processes—changed over time inside the asteroids that may have brought them to Earth, a new Yale-led study finds.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "doi_tries": 2
+   "field": "Earth & Environment",
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1849,7 +1831,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1860,7 +1844,9 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1870,8 +1856,10 @@
    "summary": "In the late 1800s, white-tailed deer were hunted to just 1% of their current population. Thanks to conservation efforts, including interstate translocations, the animals are once again widespread across the U.S. But that population decline and subsequent rapid growth led to some unexpected genetic patterns, according to new research from the University of Illinois Urbana-Champaign and the U.S. Fish and Wildlife Service Office of Law Enforcement's Clark R. Bavin National Fish and Wildlife Forensics Laboratory.",
    "track": true,
    "image": "",
-   "field": "Other",
-   "doi_tries": 2
+   "field": "Biology",
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1882,7 +1870,9 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1893,7 +1883,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1904,7 +1896,9 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1915,7 +1909,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1925,8 +1921,10 @@
    "summary": "From \"good rulers don't sleep\" myths to deadly drugs, humans have been meddling with sleep for centuries. Today's viral sleep hacks are part of a long, troubled history explored by a major new global cultural history of sleep and dreaming.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "doi_tries": 2
+   "field": "Social Sciences",
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1937,7 +1935,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1947,8 +1947,10 @@
    "summary": "The health of the Great Lakes and of communities across the region has been put at risk due to federal staffing cuts and administrative restrictions enacted in 2025. That's according to a new report from the University of Michigan Water Center and the International Association for Great Lakes Research, or IAGLR. The report is the first comprehensive analysis of how U.S. federal staffing cuts and restrictions in 2025 affected Great Lakes science in the U.S. and Canada and the communities that depend on the lakes.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "doi_tries": 1
+   "field": "Health & Medicine",
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1959,7 +1961,9 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1970,7 +1974,9 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2129,7 +2135,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2140,7 +2148,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2151,7 +2161,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2161,8 +2173,10 @@
    "summary": "University of Virginia School of Medicine scientists have developed a powerful artificial intelligence tool to determine how subtle changes in the proteins our cells make can affect our health and drive disease. The new tool will accelerate the development of new drugs and treatments for complex diseases, the core mission of UVA's new Paul and Diane Manning Institute of Biotechnology.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "doi_tries": 2
+   "field": "Health & Medicine",
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2173,7 +2187,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2184,7 +2200,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi_tries": 2,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2195,7 +2213,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2206,7 +2226,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2217,7 +2239,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2228,7 +2252,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2624,8 +2650,10 @@
    "summary": "Scientists at the Smithsonian's National Museum of Natural History have discovered the earliest evidence of airborne hearing among land animals while examining the fossilized skull of a lizard-like reptile relative that lived more than 270 million years ago.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "doi_tries": 1
+   "field": "Biology",
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2635,19 +2663,10 @@
    "summary": "Emoticons don't need a nose to be understood by English speakers, irrespective of whether English is their native language or an acquired one. Rotating the emoticon also doesn't hinder comprehension, while turning it into its mirror image or altering the mouth or eyes greatly affects the meaning it communicates. Those are the conclusions of a quirky new study in Frontiers in Communication.",
    "track": true,
    "image": "",
-   "field": "Other",
-   "doi_tries": 1
-  },
-  {
-   "source": "Phys.org",
-   "title": "Report: Logistics costs stay near multiyear highs after holiday rush",
-   "link": "https://phys.org/news/2026-12-logistics-stay-multiyear-highs-holiday.html",
-   "time": 1796875203,
-   "summary": "Logistics costs remain elevated even as the holiday inventory buildup winds down, with the warehousing price index climbing to its highest reading since summer 2022, according to researchers at Florida Atlantic University and four other schools.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "doi_tries": 1
+   "field": "Social Sciences",
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2658,7 +2677,9 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2669,7 +2690,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2680,7 +2703,9 @@
    "track": true,
    "image": "",
    "field": "Chemistry",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2691,7 +2716,9 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2702,7 +2729,9 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2713,7 +2742,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2724,7 +2755,9 @@
    "track": true,
    "image": "",
    "field": "Chemistry",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2735,7 +2768,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2746,7 +2781,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2757,7 +2794,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2768,7 +2807,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2779,7 +2820,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2790,7 +2833,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2801,7 +2846,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2812,7 +2859,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2823,7 +2872,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -2834,7 +2885,9 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 1,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -2845,7 +2898,9 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "doi": ""
+   "doi": "",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -2856,7 +2911,9 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "doi": ""
+   "doi": "",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2868,7 +2925,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2880,7 +2938,8 @@
    "image": "",
    "field": "Earth & Environment",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2892,19 +2951,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
-  },
-  {
-   "source": "Phys.org",
-   "title": "Closing an airport could generate more than €1 billion in local property values",
-   "link": "https://phys.org/news/2026-12-airport-generate-billion-local-property.html",
-   "time": 1796938805,
-   "summary": "Closing an international airport could deliver more than €1 billion in benefits to local homeowners, according to new research from the University of Manchester and Québec's Université Laval.",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2916,7 +2964,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2926,9 +2975,10 @@
    "summary": "With minutes to spare, a robotic lunar rover pauses as an Earth-based driver and navigator assess the rocky and cratered terrain ahead. Can they guide the vehicle to its destination in time without it sustaining serious damage?",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
+   "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2938,9 +2988,10 @@
    "summary": "Silicon is the foundation of modern chip manufacturing. But other Group-IV elements of the periodic table can also be integrated relatively easily into CMOS processes because of their similar chemical properties and crystal structures. Germanium, for example, has a long history in semiconductor technology: The very first transistor, built in 1947, was based on this material.",
    "track": true,
    "image": "",
-   "field": "Physics",
+   "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2952,7 +3003,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2964,7 +3016,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2974,9 +3027,10 @@
    "summary": "In a first for any European deep-space mission, the European Space Agency's Hera asteroid spacecraft fired its thrusters to change its course with no supervision from ground control on Earth, using its own cameras to compute and perform the maneuver.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
+   "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -2988,7 +3042,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3000,7 +3055,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3012,19 +3068,8 @@
    "image": "",
    "field": "Biology",
    "doi_tries": 1,
-   "screened": true
-  },
-  {
-   "source": "Phys.org",
-   "title": "Heat waves cause billions in economic damage—much of it out of sight",
-   "link": "https://phys.org/news/2026-12-billions-economic-sight.html",
-   "time": 1796935208,
-   "summary": "Flooded homes, collapsed bridges and damaged roads provide some of the most dramatic images of extreme weather. But some of the most devastating consequences of climate change are less visible, occurring inside our buildings, across our infrastructure and, increasingly, through the loss of human life.",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3034,9 +3079,10 @@
    "summary": "Call it a sign of the times. When entrepreneurs hang out a shingle, their own name may not appear on it—especially if that name is likely to be seen as \"foreign.\"",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
+   "field": "Other",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3048,7 +3094,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3060,7 +3107,8 @@
    "image": "",
    "field": "Earth & Environment",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3072,19 +3120,8 @@
    "image": "",
    "field": "Physics",
    "doi_tries": 1,
-   "screened": true
-  },
-  {
-   "source": "Phys.org",
-   "title": "Growing food on the moon and Mars could be harder than expected",
-   "link": "https://phys.org/news/2026-12-food-moon-mars-harder.html",
-   "time": 1796934001,
-   "summary": "As NASA's Artemis program lays the foundations for a sustained human presence on the moon, one challenge looms surprisingly large: dinner.",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3094,21 +3131,10 @@
    "summary": "Everyone is familiar with a particular reindeer that boasts a glowing nose. Outside of the storybooks, however, real-life deer share a similar radiance. A new study from the University of Georgia's Warnell School of Forestry and Natural Resources found that white-tailed deer glow under ultraviolet light, generating photoluminescence on certain parts of their bodies.",
    "track": true,
    "image": "",
-   "field": "Biology",
+   "field": "Other",
    "doi_tries": 1,
-   "screened": true
-  },
-  {
-   "source": "Phys.org",
-   "title": "How well do African countries support nature? A new UN index puts Benin second in the world",
-   "link": "https://phys.org/news/2026-12-african-countries-nature-index-benin.html",
-   "time": 1796932811,
-   "summary": "The 2026 United Nations Human Development Report recently introduced a new scorecard detailing how countries create conditions for people and nature to thrive together. The new Nature Relationship Index complements the Human Development Index by looking beyond people's health, education and living standards to consider how countries care for nature. Together, the two measures help show where countries could improve life for people and nature alike.",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3120,7 +3146,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3130,8 +3157,9 @@
    "summary": "Understanding how blood moves through vessels is essential for studying vascular health, disease progression and tissue function. Yet conventional optical imaging methods typically rely on high-speed cameras or rapid scanning approaches that continuously capture complete image frames, producing enormous amounts of redundant data and creating significant challenges for data transfer, storage and analysis.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "screened": true
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3142,7 +3170,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3153,7 +3182,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3164,7 +3194,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3175,7 +3206,8 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3186,7 +3218,8 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3197,7 +3230,8 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -3208,7 +3242,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3220,7 +3255,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3232,7 +3268,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3244,7 +3281,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3256,7 +3294,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3268,7 +3307,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3280,7 +3320,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3292,7 +3333,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3304,7 +3346,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3316,7 +3359,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3328,7 +3372,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3340,7 +3385,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3352,7 +3398,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3364,7 +3411,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3375,7 +3423,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3386,7 +3435,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3397,7 +3447,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3408,7 +3459,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3419,7 +3471,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3430,7 +3483,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3441,7 +3495,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3452,7 +3507,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3463,7 +3519,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3474,7 +3531,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3485,7 +3543,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3496,7 +3555,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3507,7 +3567,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3518,7 +3579,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3529,7 +3591,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3540,7 +3603,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -3551,7 +3615,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3563,7 +3628,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3575,7 +3641,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3587,7 +3654,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3599,7 +3667,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3609,9 +3678,10 @@
    "summary": "The research group led by Dr. Inoue Shin-ichiro, director of the DUV ICT Device Laboratory at the Advanced ICT Research Institute of the National Institute of Information and Communications Technology (NICT), has successfully developed the world's first high-efficiency top-emitting deep-ultraviolet light-emitting diodes (DUV-LEDs). Conventional AlGaN-based DUV-LEDs predominantly rely on a \"flip-chip\" (bottom-emitting) configuration in which light is extracted through the substrate. However, it remains challenging to reduce manufacturing costs and further enhance the wall-plug efficiency (WPE) for this configuration.",
    "track": true,
    "image": "",
-   "field": "Physics",
+   "field": "Technology & Engineering",
    "doi_tries": 1,
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3622,7 +3692,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3632,8 +3703,9 @@
    "summary": "Time magazine on Thursday named Anthropic chief executive Dario Amodei as its Person of the Year, heralding the tech entrepreneur as \"author of this dizzying moment\" as AI capabilities rapidly expand.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "screened": true
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3644,7 +3716,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3655,7 +3728,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3665,8 +3739,9 @@
    "summary": "When Australia introduced its landmark social media ban for children under 16, supporters hoped it would become a model for other countries. Critics, meanwhile, warned that teenagers would simply find ways around it. Now more details have been released of the U.K.'s plans to restrict teenagers' social media use.",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "screened": true
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3676,19 +3751,9 @@
    "summary": "One year since the introduction of Australia's social media age restrictions, the policy remains contested.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "screened": true
-  },
-  {
-   "source": "Tech Xplore",
-   "title": "UK under‑16 social media ban: Why tech's safety tools failed and what age limits won't fix",
-   "link": "https://techxplore.com/news/2026-12-uk-under16-social-media-tech.html",
-   "time": 1796926201,
-   "summary": "Under new government rules, from May 26, 2027, people under the age of 16 in the U.K. will no longer be able to access social media services built around endless feeds and persuasive design.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "screened": true
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3699,7 +3764,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3710,7 +3776,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3721,7 +3788,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3732,18 +3800,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
-  },
-  {
-   "source": "Tech Xplore",
-   "title": "Four-pointed stars and floor tile patterns offer clues to longer-lasting batteries",
-   "link": "https://techxplore.com/news/2026-12-stars-floor-tile-patterns-clues.html",
-   "time": 1796918402,
-   "summary": "The reason batteries age has been known for a long time: During discharge, lithium ions migrate from the negative to the positive electrode, the cathode. There, they are embedded in the electrode material, which expands in the process. During charging, the process is reversed: The ions leave the cathode, which contracts again.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3754,7 +3812,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3765,7 +3824,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3776,7 +3836,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3787,7 +3848,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3798,7 +3860,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3808,7 +3871,9 @@
    "summary": "A unanimous U.S. Supreme Court ruled on Wednesday that a 1988 privacy law concerning video rental companies applies to consumer data in the digital age.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3818,17 +3883,9 @@
    "summary": "OpenAI on Wednesday unveiled its first detailed study on ChatGPT's energy and water consumption, revealing that an average query consumes as much electricity as slightly more than two minutes of television viewing. An average query—which OpenAI defined as a single request and all the resources needed to process it, including cooling and backup equipment—consumed 2.9 watt-hours of electricity.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
-  },
-  {
-   "source": "Tech Xplore",
-   "title": "UK opens probe into Meta's AI dominance on WhatsApp",
-   "link": "https://techxplore.com/news/2026-12-uk-probe-meta-ai-dominance.html",
-   "time": 1796904601,
-   "summary": "Britain's competition regulator said Wednesday that it had opened an investigation into Meta over the exclusion of third-party AI agents from its messaging platform WhatsApp.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3838,7 +3895,9 @@
    "summary": "Scientists say bio-based and bio-inspired technologies are ready to play an important role in securing future supplies of critical metals from electronic and industrial waste if governments and industry invest.",
    "track": true,
    "image": "",
-   "field": "Other"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3848,7 +3907,9 @@
    "summary": "The European Union reached a deal on Thursday to create a digital version of the euro, which Europe believes will help the bloc cut its dependency on U.S. payment systems.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3858,7 +3919,9 @@
    "summary": "China's vehicle exports surged in 2026 to top 10 million in a year for the first time, an industry group said Thursday, as drivers overseas snapped up its electric-powered models.",
    "track": true,
    "image": "",
-   "field": "Other"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -3868,17 +3931,9 @@
    "summary": "Artificial intelligence attacks hit at least 17 states' unemployment systems over the last six days, causing at least seven to take their portals offline, a government official told The Associated Press on Wednesday.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
-  },
-  {
-   "source": "Tech Xplore",
-   "title": "System failures delay or cancel more than 100 domestic flights across Japan",
-   "link": "https://techxplore.com/news/2026-12-failures-delay-cancel-domestic-flights.html",
-   "time": 1796894889,
-   "summary": "System failures related to a global airline ticketing reservation provider caused more than 100 domestic flight cancellations or delays at airports across Japan on Wednesday, affecting thousands of passengers, officials said.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -4348,7 +4403,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -4359,7 +4415,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -4370,7 +4427,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -4381,7 +4439,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -5718,17 +5777,6 @@
    "screened": true
   },
   {
-   "source": "Nature",
-   "title": "The maggot makes the Malbec",
-   "link": "https://www.nature.com/articles/d41586-026-03991-3",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
    "source": "Futurity",
    "title": "Wrist vibrations could let you ‘feel’ virtual stuff",
    "link": "https://www.futurity.org/wrist-vibrations-extended-reality-3356372/?utm_source=rss&utm_medium=rss&utm_campaign=wrist-vibrations-extended-reality-3356372",
@@ -5870,8 +5918,9 @@
    "summary": "l -Serine serves as a central metabolic node that integrates glycolytic flux, lipid metabolism, and one-carbon metabolism. In the mature mammalian central nervous system,  l -serine is actively stereo-converted to  d -serine, which functions as a neurotransmitter. However, the role of  d -serine in cellular metabolism remains unclear. Here, we show that  d -serine competes with mitochondrial  l -serine transport, thereby suppressing one-carbon metabolism. Metabolomic analysis revealed that  d -serine reduces intracellular glycine and formate levels, indicating inhibition of the initial step of the one-carbon pathway. Molecular dynamics simulations and enzymatic assays revealed that  d -serine has low affinity for serine hydroxymethyltransferase 2 (Shmt2), which catalyzes the first step in mitochondrial one-carbon metabolism, and does not directly inhibit its activity. Instead, membrane transport assays demonstrated that  d -serine competes with mitochondrial  l -serine transport, depleting the substrate of Shmt2. Functionally, under  l -serine poor conditions in vitro and ex vivo,  d -serine inhibited the proliferation of immature and undifferentiated neural cells, including glioblastoma stem cells, which depend highly on one-carbon metabolism. Notably, endogenous  d -serine levels were low during early neurodevelopment, but increased with maturation, coinciding with a shift in the transcriptional profiles of serine metabolic enzymes at the cellular level. Given that  l -serine supports neurodevelopment and  d -serine modulates neurotransmission, this developmental shift in serine enantiomer metabolism appears to align with the functional transitions of the maturing nervous system. Thus, our findings reveal that serine chirality can influence mitochondrial substrate availability and one-carbon flux, offering previously unappreciated insight into the stereoselective regulation of cellular metabolism.",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -6051,28 +6100,6 @@
   },
   {
    "source": "KFF Health News",
-   "title": "Listen to the Latest ‘KFF Health News Minute’",
-   "link": "https://kffhealthnews.org/news/listen-kff-health-news-minute-2026/",
-   "time": 1796896831,
-   "summary": "The \"KFF Health News Minute\" brings original healthcare and health policy reporting from our newsroom to the airwaves each week.",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "KFF Health News",
-   "title": "In Election Focused on Affordability, Voters in This California City Doubled a Soda Tax",
-   "link": "https://kffhealthnews.org/elections/berkeley-california-doubles-soda-tax-groceries-affordability-public-health/",
-   "time": 1796896800,
-   "summary": "Americans used their ballots in November to lodge complaints about inflation and affordability. But residents of Berkeley, California, voted to pay more for one common grocery list item: soda. The city doubled its tax on sugary drinks from 1 cent per fluid ounce to 2.",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "KFF Health News",
    "title": "ACA Sign-Ups Expected To Decline Again With Enrollees Encountering New Hurdles",
    "link": "https://kffhealthnews.org/insurance/obamacare-aca-marketplace-open-enrollment-new-rules-proof-identity/",
    "time": 1796810400,
@@ -6146,7 +6173,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ESO",
@@ -6768,28 +6796,6 @@
   },
   {
    "source": "Inside Climate News",
-   "title": "Emboldened by Election Gains, Pennsylvania Democrats Launch 100-Day Solar Strategy",
-   "link": "https://insideclimatenews.org/news/10122026/pennsylvania-democrats-100-day-solar-strategy/",
-   "time": 1796896800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Inside Climate News",
-   "title": "Peatland Drainage Has Been a Major Contributor to Climate Change Since 1800",
-   "link": "https://insideclimatenews.org/news/10122026/peatland-drainage-global-warming/",
-   "time": 1796896500,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Inside Climate News",
    "title": "Trump Administration Takes Landowners to Court Over Big Bend Wall",
    "link": "https://insideclimatenews.org/news/09122026/trump-administration-sues-landowners-over-border-wall-access/",
    "time": 1796842369,
@@ -6842,17 +6848,6 @@
    "image": "",
    "field": "Earth & Environment",
    "screened": true
-  },
-  {
-   "source": "Eos",
-   "title": "The February 2026 landslide disaster in Juiz de Fora, Brazil",
-   "link": "https://eos.org/thelandslideblog/juiz-de-fora-2",
-   "time": 1796890029,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
   },
   {
    "source": "Eos",
@@ -7840,17 +7835,6 @@
   },
   {
    "source": "The Guardian Science",
-   "title": "The future of weed killing features AI, lasers and maybe a huge reduction in pesticides",
-   "link": "https://www.theguardian.com/environment/2026/dec/10/ai-lasers-robots-weed-killing-pesticides",
-   "time": 1796907628,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Guardian Science",
    "title": "‘Remarkable’ map of human skin raises hope of new treatments for eczema and psoriasis",
    "link": "https://www.theguardian.com/science/2026/dec/10/human-skin-map-eczema-psoriasis-treatment-glands-rogue-immune-cells",
    "time": 1796896825,
@@ -7858,7 +7842,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Guardian Science",
@@ -8007,28 +7992,6 @@
   },
   {
    "source": "Aeon",
-   "title": "Ani",
-   "link": "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
-   "time": 1796900460,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Aeon",
-   "title": "Our vital systems",
-   "link": "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
-   "time": 1796900400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Aeon",
    "title": "The mystery of ‘Green Arabia’",
    "link": "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
    "time": 1796814060,
@@ -8113,7 +8076,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "screened": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -8136,7 +8100,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -8173,7 +8138,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -8196,7 +8162,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -8206,8 +8173,9 @@
    "summary": "Scientists have discovered that a protein responsible for sensing harmless warmth also acts as a powerful switch for chronic pain. Blocking this protein with a single injection completely reversed arthritis pain in mice for two days, revealing a promising new avenue for pain relief without suppressing the immune system.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -8383,18 +8351,8 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "I work with an astronaut on Earth-bound research — perhaps you could, too",
-   "link": "https://www.nature.com/articles/d41586-026-04034-7",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -8405,18 +8363,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "What’s a Nobel prize really worth?",
-   "link": "https://www.nature.com/articles/d41586-026-03850-1",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -8426,30 +8374,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "AI researchers’ big fear: being responsible for a technology they do not control",
-   "link": "https://www.nature.com/articles/d41586-026-04063-2",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "Author Correction: Discovery of WRN inhibitor HRO761 with synthetic lethality in MSI cancers",
-   "link": "https://www.nature.com/articles/s41586-026-11471-x",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -8460,7 +8387,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -8471,7 +8399,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -8481,30 +8410,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Scientific American",
-   "title": "This endangered California fish spotlights controversial changes to Endangered Species Act",
-   "link": "https://www.scientificamerican.com/article/this-endangered-california-fish-spotlights-controversial-changes-to-endangered-species-act/",
-   "time": 1796900400,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Scientific American",
-   "title": "When the Nobel Prize flops—a brief history of prestigious failures",
-   "link": "https://www.scientificamerican.com/article/when-the-nobel-prize-flops-a-brief-history-of-prestigious-failures/",
-   "time": 1796900400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -8515,7 +8423,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -8625,7 +8534,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Live Science",
@@ -9101,17 +9011,6 @@
    "screened": true
   },
   {
-   "source": "Popular Science",
-   "title": "Spinosaurus fights often devolved into face biting",
-   "link": "https://www.popsci.com/science/spinosaurus-dinosaur-face-biting-fights/",
-   "time": 1796860860,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
    "source": "Universe Today",
    "title": "This Autonomous Hovering Robot Could Explore Lunar Lava Tubes",
    "link": "https://www.universetoday.com/articles/this-autonomous-hovering-robot-could-explore-lunar-lava-tubes",
@@ -9130,8 +9029,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Universe Today",
@@ -9847,19 +9747,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "New Atlas",
-   "title": "Best natural world photos of 2026 have been unveiled",
-   "link": "https://newatlas.com/photography/2026-international-landscape-photographer/",
-   "time": 1796879338,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -9869,8 +9759,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -10024,7 +9915,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science News Explores",
@@ -10034,8 +9926,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science News Explores",
@@ -10321,7 +10214,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science-Based Medicine",
@@ -10628,8 +10522,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "BioSpace",
@@ -10639,8 +10534,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "BioSpace",
@@ -10651,7 +10547,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "BioSpace",
@@ -11146,7 +11043,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Astronomy Magazine",
@@ -11157,7 +11055,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASASpaceflight",
@@ -11252,17 +11151,6 @@
    "title": "Latitude advances Zephyr second stage from factory to test stand",
    "link": "https://www.nasaspaceflight.com/2026/12/latitude-advances-zephyr-second-stage-test/",
    "time": 1796248103,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Spaceflight Now",
-   "title": "SpaceX launches classified payload for the National Reconnaissance Office",
-   "link": "https://spaceflightnow.com/2026/12/10/live-coverage-spacex-to-launch-classified-payload-for-the-national-reconnaissance-office-2/",
-   "time": 1796868223,
    "summary": "",
    "track": true,
    "image": "",
@@ -11458,28 +11346,6 @@
   },
   {
    "source": "Payload",
-   "title": "What Dueling NDAA Bills Mean for Space",
-   "link": "https://payloadspace.com/what-dueling-ndaa-bills-mean-for-space/",
-   "time": 1796907600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Payload",
-   "title": "NASA Picks Rocket Lab, Impulse Space for Space Weather Mission",
-   "link": "https://payloadspace.com/nasa-picks-rocket-lab-impulse-space-for-space-weather-mission/",
-   "time": 1796871761,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Payload",
    "title": "True Anomaly Unveils Flight Autonomy Software",
    "link": "https://payloadspace.com/true-anomaly-unveils-flight-autonomy-software/",
    "time": 1796832643,
@@ -11552,8 +11418,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Anthropocene Magazine",
@@ -11794,8 +11661,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -11862,17 +11730,6 @@
    "image": "",
    "field": "Other",
    "screened": true
-  },
-  {
-   "source": "Heatmap",
-   "title": "The Fed Raises Rates — and Signals More Hikes to Come",
-   "link": "https://heatmap.news/am/fed-rate-hike-openai",
-   "time": 1796904873,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
   },
   {
    "source": "American Institute of Physics",
@@ -12059,7 +11916,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Medicine",
@@ -12070,7 +11928,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Physics",
@@ -12081,7 +11940,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Physics",
@@ -12092,7 +11952,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Physics",
@@ -12300,19 +12161,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature Genetics",
-   "title": "Ancestry bias in variant effect predictors",
-   "link": "https://www.nature.com/articles/s41588-026-02873-8",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Genetics",
@@ -12322,8 +12173,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Genetics",
@@ -12333,8 +12185,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Genetics",
@@ -12389,7 +12242,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Neuroscience",
@@ -12895,7 +12749,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -12968,7 +12823,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -12979,18 +12835,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "ScienceDaily",
-   "title": "A popular superfood could help fight vitamin B12 deficiency",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261209014632.htm",
-   "time": 1796902519,
-   "summary": "By manipulating light conditions, scientists have transformed spirulina into a sustainable source of biologically active vitamin B12 that rivals beef. The breakthrough could help tackle a widespread nutritional deficiency affecting over a billion people while reducing reliance on meat and dairy.",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -13111,17 +12957,6 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "Author Correction: Food systems transformation would reshape global agriculture",
-   "link": "https://www.nature.com/articles/s41586-026-11529-w",
-   "time": 1796860800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
    "field_by": "keywords"
   },
   {
@@ -13617,7 +13452,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Space.com",
@@ -14034,8 +13870,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Guardian Science",
@@ -15333,8 +15170,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -15587,17 +15425,6 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "New partnership to transform national knowledge exchange metrics",
-   "link": "https://www.ukri.org/news/new-partnership-to-transform-national-knowledge-exchange-metrics/",
-   "time": 1796893219,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
    "field_by": "keywords"
   },
   {
@@ -16065,7 +15892,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Debrief",
@@ -16417,7 +16245,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Psyche",
@@ -16614,8 +16443,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Yale Climate Connections",
@@ -18827,8 +18657,9 @@
    "summary": "Children who consume more ultra-processed foods at age three are more likely to experience anxiety, aggression, hyperactivity, and other behavioral difficulties by age five. Researchers found that even modest dietary shifts toward whole foods may help support healthier emotional and behavioral development.",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -18838,8 +18669,9 @@
    "summary": "Researchers have discovered that the brain’s ongoing activity holds important clues to how it will respond to electrical stimulation. Timing stimulation to specific brain activity patterns could make treatments significantly more consistent and precise.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -18849,8 +18681,9 @@
    "summary": "Scientists have uncovered a surprising way the brain processes movement, revealing that it interprets muscle sensations as coordinated patterns rather than isolated signals. The discovery could help create prosthetic limbs that feel and move more naturally.",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -18872,7 +18705,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -20628,19 +20462,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Environmental Health News",
-   "title": "New Jersey microplastics bill targeting gum could also limit toothpaste sales, critics say",
-   "link": "https://newjerseymonitor.com/2026/12/09/nj-microplastics-gum-toothpaste/",
-   "time": 1796908500,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -23486,6 +23310,1179 @@
    "image": "",
    "field": "Health & Medicine",
    "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "The universe’s ghostliest particles expose a hidden limit of quantum physics",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182505.htm",
+   "time": 1796784620,
+   "summary": "An ambitious proposal to create a laser from ghostly particles called neutrinos has collided with two fundamental barriers of physics. MIT researchers discovered that radioactive atoms recoil too violently to sustain the quantum effect needed to amplify neutrinos. Even more intriguingly, neutrinos possess a kind of quantum “anti-memory” that works against the formation of a concentrated beam. The findings expose unexpected limits to what quantum physics can achieve.",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Scientists discover how to destroy nearly indestructible “forever chemicals”",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
+   "time": 1796700021,
+   "summary": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Meat-eating dinosaurs may have eaten very differently than we thought",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182501.htm",
+   "time": 1796816725,
+   "summary": "Meat-eating dinosaurs may have used their razor-sharp teeth more like steak knives than daggers. Experiments revealed that pulling their curved, serrated teeth backward through flesh required about one-third less force than biting straight down. The findings suggest that these prehistoric predators used their powerful necks to slice through meat with remarkable efficiency.",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Saturn’s icy moon may be making alien life easier to find",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
+   "time": 1796737343,
+   "summary": "Saturn’s moon Enceladus may have a natural mechanism that makes searching for alien life significantly easier. Researchers discovered that droplets from its hidden ocean undergo a freezing and fragmentation process that separates and concentrates chemical compounds into individual ice grains. If life exists beneath the moon’s icy crust, its molecular signatures could be concentrated in a small fraction of these particles.",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Mysterious snake collected in 1965 turns out to be an entirely new species",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182458.htm",
+   "time": 1796815392,
+   "summary": "A mysterious snake specimen collected in 1965 has turned out to be an entirely new species of garter snake. A university student’s keen observation launched a multiyear investigation involving expeditions to Mexico, detailed physical measurements, and DNA analysis. The newly identified species inhabits Mexico’s cloud forests, where it may already be threatened by habitat loss and climate change.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "James Webb reveals the surprisingly rocky past of giant gas planets",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182456.htm",
+   "time": 1796814118,
+   "summary": "James Webb observations reveal that seven giant exoplanets likely acquired most of their heavier elements by devouring asteroid-like objects. Their atmospheres preserve chemical clues to their formation and dramatic journeys across distant planetary systems billions of years ago.",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182454.htm",
+   "time": 1796690534,
+   "summary": "MIT physicists have brought a surprisingly large object to the brink of the quantum world simply by measuring its movements. Using laser light and sophisticated data filtering, the researchers stripped away much of the ordinary vibrational noise in a mechanical beam about as long as the width of a human hair. The achievement pushes the boundaries of quantum physics and could help scientists finally determine whether gravity obeys quantum rules.",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Four tiny molecular changes reveal a new way to rewire living cells",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182451.htm",
+   "time": 1796689516,
+   "summary": "Scientists have discovered that tiny modifications to an enzyme can dramatically rewire cellular signaling without compromising its catalytic ability. The breakthrough could pave the way for more precise control over cellular behavior and new strategies for treating cancer and other diseases.",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Astronomers may have finally solved a 50-year-old mystery of the Sun",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182448.htm",
+   "time": 1796788413,
+   "summary": "Scientists have discovered that hidden sound waves may help explain why the Sun’s outer atmosphere becomes mysteriously hotter farther from its surface. These waves appear to work alongside magnetic waves like a two-stage rocket, heating and launching the solar wind into space at extraordinary speeds.",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Popular sweeteners may have hidden effects that last for generations",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261203013104.htm",
+   "time": 1796704634,
+   "summary": "Scientists discovered that sucralose and stevia can disrupt gut bacteria and alter metabolic health markers in mice, with some effects persisting for two generations. Sucralose produced particularly lasting changes linked to inflammation and impaired blood sugar regulation, raising questions about its long-term safety in humans.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Molecular clue links bacteria to the origin of animals",
+   "link": "https://elifesciences.org/articles/00242",
+   "time": 1350259200,
+   "summary": "Bacteria have a role in the formation of colonies by a species of single-celled organisms whose ancestors gave rise to the animals, which suggests that bacteria might also have influenced the origin of multicellularity in animals.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Launching  eLife , Part 1",
+   "link": "https://elifesciences.org/articles/00270",
+   "time": 1350259200,
+   "summary": "The new open-access journal  eLife  has launched, making its first content available in PubMed Central. In addition to publishing science of the highest quality, the journal aims to improve both the peer-review process and the presentation of new research results.",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "New twists in the unfolded protein response",
+   "link": "https://elifesciences.org/articles/00243",
+   "time": 1350259200,
+   "summary": "The response of  S. pombe , also known as fission yeast, to misfolded proteins involves mechanisms that have not been observed in other species.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Could a hormone point the way to life extension?",
+   "link": "https://elifesciences.org/articles/00286",
+   "time": 1350259200,
+   "summary": "Mice that have been genetically modified to produce high levels of fibroblast growth factor-21 live longer than mice with normal levels of this hormone.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Indirect routes to reproductive success",
+   "link": "https://elifesciences.org/articles/00240",
+   "time": 1350259200,
+   "summary": "By comparing wild-type and transgenic tobacco plants in a natural ecosystem, researchers have confirmed that the indirect defence mechanisms employed by plants to fend off herbivorous insects can increase Darwinian fitness.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Diffusion-limited redox catalysis in covalently constrained protein interfaces",
+   "link": "https://www.nature.com/articles/s41586-026-11414-6",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "The oldest known elephant butchery event",
+   "link": "https://www.nature.com/articles/s41586-026-11386-7",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Phosphatidylethanolamine lipids secreted by CD8 +  T cells mediate cytotoxic immunity",
+   "link": "https://www.nature.com/articles/s41586-026-11400-y",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "The contribution of animal pollinators to world crops",
+   "link": "https://www.nature.com/articles/s41586-026-11389-4",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Electric and magnetic multipoles in  g -wave altermagnet CrSb",
+   "link": "https://www.nature.com/articles/s41586-026-11344-3",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Multiscale wrinkling and folding dynamics in epithelial shells",
+   "link": "https://www.nature.com/articles/s41586-026-11377-8",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Polo-like kinase 3 restricts HIV-1 translation in resting CD4 +  T cells",
+   "link": "https://www.nature.com/articles/s41586-026-11412-8",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Trans -branching controls polyubiquitin chain signalling in DNA replication",
+   "link": "https://www.nature.com/articles/s41586-026-11384-9",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Ordered Pyrin inflammasome assembly is licensed by regulated condensation",
+   "link": "https://www.nature.com/articles/s41586-026-11408-4",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "FGF induces reversible oligodendrocyte disease states and myelin damage",
+   "link": "https://www.nature.com/articles/s41586-026-11415-5",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Scuba divers play Magic: The Gathering underwater",
+   "link": "https://www.popsci.com/environment/magic-the-gathering-underwater-video/",
+   "time": 1796414583,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Blockbuster Font Generator turns any text into a 90s time capsule",
+   "link": "https://www.popsci.com/technology/blockbuster-font-generator/",
+   "time": 1796410800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Bald eagle Shadow gets in a ‘tug-o-fish’ with a female eagle",
+   "link": "https://www.popsci.com/environment/shadow-bald-eagles-fights-over-fish/",
+   "time": 1796407260,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Greater one-horned rhino born in England is a … BOY!",
+   "link": "https://www.popsci.com/environment/chester-zoo-new-rhino-boy/",
+   "time": 1796404500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Get up close and personal with one of astronomy’s most famous supernovae",
+   "link": "https://www.popsci.com/science/nasa-tycho-supernova-timelapse-video/",
+   "time": 1796401636,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "Happy 194th birthday to Jonathan the tortoise",
+   "link": "https://www.popsci.com/environment/jonathan-the-tortoise-birthday/",
+   "time": 1796396520,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "What animal is Krampus supposed to be? Scientists and scholars weigh in.",
+   "link": "https://www.popsci.com/science/what-animal-is-krampus/",
+   "time": 1796392320,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Popular Science",
+   "title": "66 Best Buy Cyber Week deals still live after Cyber Monday",
+   "link": "https://www.popsci.com/gear/best-buy-cyber-week-deals/",
+   "time": 1796390431,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "Short on Land, Japan Is Building Solar Farms on Old Golf Courses",
+   "link": "https://e360.yale.edu/digest/japan-solar-golf-courses",
+   "time": 1790597760,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "Alaska's ‘Rusting’ Waters More Acidic Than Mining Wastewater",
+   "link": "https://e360.yale.edu/digest/alaska-rusting-rivers",
+   "time": 1790338800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "This Map Shows Where Warming Has Accelerated",
+   "link": "https://e360.yale.edu/digest/warming-acceleration-map",
+   "time": 1790168400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "The Solar Boom in Developing Nations: Fast, Chaotic, and Unequal",
+   "link": "https://e360.yale.edu/features/developing-countries-solar-boom",
+   "time": 1790114220,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "To Deter Seals, Tasmanian Salmon Farmers Have Set Off 1,800 Bombs This Year",
+   "link": "https://e360.yale.edu/digest/tasmania-salmon-farms-seal-bombs",
+   "time": 1790083080,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "In India, a Surge of Solar Is Keeping Coal Power in Check",
+   "link": "https://e360.yale.edu/digest/india-solar-coal-power",
+   "time": 1789995120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "Microplastics in Soil a ‘Trojan Horse’ for Toxins",
+   "link": "https://e360.yale.edu/digest/microplastics-soil",
+   "time": 1789723920,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "Why Germany Is Building an Ark for U.S. Climate Data",
+   "link": "https://e360.yale.edu/features/germany-us-climate-data",
+   "time": 1789631940,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "At Least 124 Environmental Defenders Killed Worldwide Last Year",
+   "link": "https://e360.yale.edu/digest/environmental-defenders-killed-2025",
+   "time": 1789561500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "From Indigenous Loss, a Potent Legal Argument on Climate",
+   "link": "https://e360.yale.edu/features/julian-aguon-interview",
+   "time": 1789476420,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Tuning the interaction of a ParA-type ATPase with its partner protein separates bacterial organelle positioning from partitioning",
+   "link": "https://www.nature.com/articles/s41467-026-80323-z",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "A probability-based loss framework for assessing ecological risks from land use change with nonlinear threshold mechanisms",
+   "link": "https://www.nature.com/articles/s41598-026-82949-x",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Futurism",
+   "title": "Major Tech Company That’s Not Nvidia Fires CEO for Sleeping With His Subordinate",
+   "link": "https://futurism.com/future-society/major-tech-company-nvidia-fires-ceo-sleeping-subordinate",
+   "time": 1796681740,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Futurism",
+   "title": "Elon Musk Is Rushing a Tesla Business Move in an Effort to Force a Specific YouTuber He Has Beef With to Shave His Head",
+   "link": "https://futurism.com/advanced-transport/elon-musk-rushing-business-youtuber-beef",
+   "time": 1796677784,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Futurism",
+   "title": "It Turns Out AI Data Centers Are Killing Hundreds of People Per Year",
+   "link": "https://futurism.com/artificial-intelligence/data-centers-killing-hundreds-air-pollution",
+   "time": 1796672216,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Futurism",
+   "title": "Scientists Holding Their Breath as Radio Outage May Have Ended Voyager 1’s Useful Life",
+   "link": "https://futurism.com/space/scientists-holding-breath-radio-outage-voyager-1-life",
+   "time": 1796668749,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Inverse",
+   "title": "What's Happening to Callie? 'Yellowjackets' Season 4 Finally Brings Back a Forgotten Plot Element",
+   "link": "https://www.inverse.com/entertainment/yellowjackets-callie-psychic-shauna-baby",
+   "time": 1796569224,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Inverse",
+   "title": "35 Years Ago, The Boldest Star Trek Movie Broke Gene Roddenberry's Rules — For The Better",
+   "link": "https://www.inverse.com/entertainment/star-trek-vi-the-undiscovered-country-35-year-anniversary",
+   "time": 1796563824,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Inverse",
+   "title": "The 25 Best TV Shows of 2026, Ranked",
+   "link": "https://www.inverse.com/entertainment/best-tv-shows-of-2026",
+   "time": 1796562025,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "Genesis has arrived, if our time with the 2026 GV80 is anything to go by",
+   "link": "https://newatlas.com/automotive/review-2026-genesis-gv80-coupe-suv/",
+   "time": 1796518980,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "7-gear grill unfolds to synchronize your meat flipping",
+   "link": "https://newatlas.com/outdoor-cooking/geared-flipper-grill-peaktrekker/",
+   "time": 1796511780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "'Wearable surfboard' lets anyone catch a wave",
+   "link": "https://newatlas.com/outdoors/skue-kombiboard-surfing-bodysurfing/",
+   "time": 1796486580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "Hubless, dual-swingarm Yamaha looks like an alien spaceship",
+   "link": "https://newatlas.com/motorcycles/mwm-custom-xtrememax-v2/",
+   "time": 1796472180,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "World's first commercial airliner cleared for fully autonomous takeoff",
+   "link": "https://newatlas.com/aircraft/embraer-auto-takeoff-system-eats-commerical-certification/",
+   "time": 1796461380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "Snap-on audio deck lets you get creative with your old music",
+   "link": "https://newatlas.com/home-entertainment/teenage-engineering-epbc1-cd-player/",
+   "time": 1796439780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "45-sec motorized mobile habitat reimagines rooftop tent camping",
+   "link": "https://newatlas.com/tents/mohab-altus-dual-motor-rooftop-tent/",
+   "time": 1796437980,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "Review: I trusted this Radio Flyer ebike with my most precious cargo",
+   "link": "https://newatlas.com/bicycles/review-radio-flyer-via-pro-ebike/",
+   "time": 1796428980,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "New Atlas",
+   "title": "Laser drill melts hard rock to unlock geothermal power almost anywhere",
+   "link": "https://newatlas.com/energy/terrawave-laser-drilling-geothermal-rock-quaise/",
+   "time": 1796410173,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "A journey worth sharing",
+   "link": "https://cerncourier.com/a/a-journey-worth-sharing/",
+   "time": 1789645292,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Whirlpools in the perfect fluid",
+   "link": "https://cerncourier.com/a/whirlpools-in-the-perfect-fluid/",
+   "time": 1789645250,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "A new purely baryonic decay",
+   "link": "https://cerncourier.com/a/a-new-purely-baryonic-decay/",
+   "time": 1789645188,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "New limits on a composite Higgs",
+   "link": "https://cerncourier.com/a/new-limits-on-a-composite-higgs/",
+   "time": 1789645170,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Hyperfine splitting in the Bc system",
+   "link": "https://cerncourier.com/a/hyperfine-splitting-in-the-bc-system/",
+   "time": 1789645148,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Precision holds court in Paris",
+   "link": "https://cerncourier.com/a/precision-holds-court-in-paris/",
+   "time": 1789645096,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Beauty preaches from Maastricht",
+   "link": "https://cerncourier.com/a/beauty-preaches-from-maastricht/",
+   "time": 1789645069,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Shared goals for colliders and climate",
+   "link": "https://cerncourier.com/a/shared-goals-for-colliders-and-climate/",
+   "time": 1789645043,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Patience pays at the lifetime frontier",
+   "link": "https://cerncourier.com/a/patience-pays-at-the-lifetime-frontier/",
+   "time": 1789645028,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Physicists and artists entangle at CERN",
+   "link": "https://cerncourier.com/a/physicists-and-artists-entangle-at-cern/",
+   "time": 1789645007,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "Senate OKs permitting bill that would boost clean and dirty energy",
+   "link": "https://www.canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy",
+   "time": 1795183200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "It’s official: 2026 is the year of lost solar in North Carolina",
+   "link": "https://www.canarymedia.com/articles/solar/2026-year-of-lost-solar-north-carolina",
+   "time": 1795163400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "It’s another banner year for batteries in the US",
+   "link": "https://www.canarymedia.com/articles/batteries/another-banner-year-us-energy-storage-installations",
+   "time": 1795163400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "How would Becerra’s solar Power Hour actually work?",
+   "link": "https://www.canarymedia.com/articles/politics/becerra-solar-power-hour",
+   "time": 1795114800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "Wisconsin’s new Dem trifecta could be a boon for clean energy",
+   "link": "https://www.canarymedia.com/articles/politics/wisconsin-dem-trifecta-clean-energy",
+   "time": 1795077000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "Massachusetts pilot program offers free batteries and extra cash",
+   "link": "https://www.canarymedia.com/articles/batteries/massachusetts-pilot-program-free-batteries",
+   "time": 1795077000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "How solar and storage are powering a new era of American manufacturing",
+   "link": "https://www.canarymedia.com/articles/sponsored/how-solar-and-storage-are-powering-a-new-era-of-american-manufacturing",
+   "time": 1795077000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "New net-zero community will become Michigan’s first virtual power plant",
+   "link": "https://www.canarymedia.com/articles/virtual-power-plants/new-net-zero-community-michigan-vpp",
+   "time": 1794990600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "Power sector emissions set to fall in US amid lower coal use",
+   "link": "https://www.canarymedia.com/articles/fossil-fuels/us-power-sector-emissions-fall-coal",
+   "time": 1794945600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Canary Media",
+   "title": "Google bets on superhot geothermal to power Oregon data centers",
+   "link": "https://www.canarymedia.com/articles/geothermal/google-superhot-geothermal-oregon-data-centers",
+   "time": 1794942000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Elranatamab monotherapy improves outcomes in previously treated multiple myeloma",
+   "link": "https://www.news-medical.net/news/20261212/Elranatamab-monotherapy-improves-outcomes-in-previously-treated-multiple-myeloma.aspx",
+   "time": 1797092280,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Monthly exchange transfusions reduce complications in high-risk sickle cell patients",
+   "link": "https://www.news-medical.net/news/20261212/Monthly-exchange-transfusions-reduce-complications-in-high-risk-sickle-cell-patients.aspx",
+   "time": 1797091620,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Dual immunotherapy cuts multiple myeloma progression or death risk by 89%",
+   "link": "https://www.news-medical.net/news/20261212/Dual-immunotherapy-cuts-multiple-myeloma-progression-or-death-risk-by-8925.aspx",
+   "time": 1797091020,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Experimental gene therapy prevents severe pain episodes in sickle cell disease",
+   "link": "https://www.news-medical.net/news/20261212/Experimental-gene-therapy-prevents-severe-pain-episodes-in-sickle-cell-disease.aspx",
+   "time": 1797090600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Experimental chemo-free therapy improves outcomes in relapsed diffuse large B-cell lymphoma",
+   "link": "https://www.news-medical.net/news/20261212/Experimental-chemo-free-therapy-improves-outcomes-in-relapsed-diffuse-large-B-cell-lymphoma.aspx",
+   "time": 1797086100,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Iron Armor Discovered in the Tomb Complex of China’s First Emperor Could Rewrite Chinese Military History",
+   "link": "https://thedebrief.org/THEDEBRIEF/archaeology/iron-armor-discovered-in-the-tomb-complex-of-china-s-first-emperor-could-rewrite-chinese-military-history",
+   "time": 1796217631,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "DARPA Wants to Turn One of Spaceflight’s Greatest Hazards Into a Strategic Advantage",
+   "link": "https://thedebrief.org/THEDEBRIEF/defense/darpa-wants-to-turn-one-of-spaceflight-s-greatest-hazards-into-a-strategic-advantage",
+   "time": 1796141518,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "How Cold War Nuclear Fallout Is Mapping Devastating Climate Change Today",
+   "link": "https://thedebrief.org/THEDEBRIEF/environment/how-cold-war-nuclear-fallout-is-mapping-devastating-climate-change-today",
+   "time": 1796141488,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Powerful Earthquakes Are Shaking the Pacific Ring of Fire. Is Something Unusual Happening Beneath Earth's Surface?",
+   "link": "https://thedebrief.org/THEDEBRIEF/science/powerful-earthquakes-are-shaking-the-pacific-ring-of-fire-is-something-unusual-happening-beneath-earths-surface",
+   "time": 1796135397,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Archaeologists Have Resurrected the Lighthouse of Alexandria with New Digital Models, Revealing Its Ancient Engineering Secrets",
+   "link": "https://thedebrief.org/THEDEBRIEF/archaeology/archaeologists-have-resurrected-the-lighthouse-of-alexandria-with-new-digital-models-revealing-its-ancient-engineering-secrets",
+   "time": 1796133047,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Scientists Are Controlling Light with Meta-Atoms to Create Flashing Holograms",
+   "link": "https://thedebrief.org/THEDEBRIEF/science/scientists-are-controlling-light-with-meta-atoms-to-create-flashing-holograms",
+   "time": 1796131954,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Scientists May Have Finally Explained Why Hundreds of Millions of Years Are Missing From Earth's Historical Record",
+   "link": "https://thedebrief.org/THEDEBRIEF/science/scientists-may-have-finally-explained-why-hundreds-of-millions-of-years-are-missing-from-earths-historical-record",
+   "time": 1796057667,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "New Report Reveals CIA Concealed Years of Intelligence Gathering on Lee Harvey Oswald Before JFK Assassination",
+   "link": "https://thedebrief.org/THEDEBRIEF/national-security/new-report-reveals-cia-concealed-years-of-intelligence-gathering-on-lee-harvey-oswald-before-jfk-assassination",
+   "time": 1796054063,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "NASA’s James Webb Space Telescope Reveals the Violent Processes Behind Stellar Deaths",
+   "link": "https://thedebrief.org/THEDEBRIEF/astronomy/nasa-s-james-webb-space-telescope-reveals-the-violent-processes-behind-stellar-deaths",
+   "time": 1796045464,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "The Debrief",
+   "title": "Discoveries in China Reveal New Evidence of Denisovans and an “Unresolved” Lineage of Mysterious Ancient Humans",
+   "link": "https://thedebrief.org/THEDEBRIEF/archaeology/discoveries-in-china-reveal-new-evidence-of-denisovans-and-an-unresolved-lineage-of-mysterious-ancient-humans",
+   "time": 1795884469,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "‘A long recovery’: A survivor shares her arduous recovery amid Upper East Side Legionnaires’ outbreak",
+   "link": "https://www.healthbeat.org/newyork/2026/07/27/manhattan-legionnaires-hospitalization-survivor/",
+   "time": 1785187038,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Wildfire smoke forces Summer Rising indoors as officials limit outdoor activities",
+   "link": "https://www.healthbeat.org/newyork/2026/07/17/nyc-wildfire-smoke-summer-rising-programs-indoors/",
+   "time": 1784256109,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Upper East Side’s Legionnaires’ outbreak: An infectious disease expert weighs in",
+   "link": "https://www.healthbeat.org/newyork/2026/07/15/manhattan-legionnaires-expert-advice/",
+   "time": 1784157049,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "NYC Legionnaires’ outbreak on Upper East Side sparks questions over cooling tower law compliance",
+   "link": "https://www.healthbeat.org/newyork/2026/07/08/nyc-legionnaires-outbreak-raises-compliance-questions/",
+   "time": 1783552506,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "To help fight opioid overdoses, vending machines with free public health supplies arrive on Staten Island",
+   "link": "https://www.healthbeat.org/newyork/2026/06/30/public-health-vending-machines-staten-island/",
+   "time": 1782845918,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Dr. Alister Martin: From voter registration startup founder to NYC health commissioner",
+   "link": "https://www.healthbeat.org/newyork/2026/06/25/nyc-health-commissioner-alister-martin-voter-registration-civic-background/",
+   "time": 1782417194,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "A preventable tragedy: What my sister’s death taught me about public health",
+   "link": "https://www.healthbeat.org/2026/06/24/preventable-tragedy-death-from-rabies-has-lessons-for-public-health/",
+   "time": 1782302580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "How New York’s ‘Essential Plan’ insurance coverage cuts are forcing impossible choices",
+   "link": "https://www.healthbeat.org/newyork/2026/06/18/essential-plan-health-insurance-coverage-ending/",
+   "time": 1781799629,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "RFK Jr. orders hantavirus cruise passenger to remain in secure facility, overrules federal medical review",
+   "link": "https://www.healthbeat.org/2026/06/16/kennedy-signs-hantavirus-quarantine-order-overruling-medical-review/",
+   "time": 1781652962,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Second baby formula recall linked to botulism raises questions about safety, oversight",
+   "link": "https://www.healthbeat.org/2026/06/15/nara-baby-formula-recall-botulism-cases-raise-safety-oversight-questions/",
+   "time": 1781557055,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
   }
  ],
  "rejected": [
@@ -23789,6 +24786,59 @@
   "https://www.wired.com/story/logitech-promo-code/",
   "https://www.wired.com/story/womanizer-coupon/",
   "https://www.theverge.com/column/1054706/dune-iii-avengers-doomsday-blockbuster-opening-weekend",
-  "https://scitechdaily.com/scientists-turn-ordinary-wood-into-a-transparent-material-that-rivals-aluminum/"
+  "https://scitechdaily.com/scientists-turn-ordinary-wood-into-a-transparent-material-that-rivals-aluminum/",
+  "https://phys.org/news/2026-12-climate-financial-reward.html",
+  "https://phys.org/news/2026-12-center-burdens-disproportionately-fall-communities.html",
+  "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+  "https://www.medpagetoday.com/meetingcoverage/ashhematology/124259",
+  "https://www.medpagetoday.com/publichealthpolicy/medicaid/124256",
+  "https://www.npr.org/2026/12/13/nx-s1-6077452/new-york-archbishop-named-among-pope-leos-first-new-cardinals",
+  "https://www.theverge.com/gadgets/1051710/nintendo-switch-2-sports-resort-bundle-holiday-game-sale-2026",
+  "https://futurism.com/advanced-transport/half-miles-waymo-empty",
+  "https://futurism.com/future-society/google-lawsuit-ai-abuse-girl",
+  "https://futurism.com/future-society/americans-self-checkout-machine-skills-ripping-off",
+  "https://www.inverse.com/entertainment/one-doctor-doom-comic-avengers-doomsday",
+  "https://www.cnet.com/tech/gaming/todays-nyt-strands-hints-answers-spangram-december-14-puzzle-1016/",
+  "https://www.cnet.com/tech/gaming/todays-wordle-hints-answer-december-14-puzzle-2004/",
+  "https://www.genengnews.com/topics/translational-medicine/stockwatch-inventiva-shares-crater-as-readability-setback-pushes-back-timing-of-topline-data/",
+  "https://lailluminator.com/2026/12/11/meta-entergy-challenged-by-sierra-club-baaja/",
+  "https://phys.org/news/2026-12-ai-chatbots-political-advice.html",
+  "https://phys.org/news/2026-12-phd-years-ancient-greek-money.html",
+  "https://phys.org/news/2026-12-logistics-stay-multiyear-highs-holiday.html",
+  "https://phys.org/news/2026-12-airport-generate-billion-local-property.html",
+  "https://phys.org/news/2026-12-billions-economic-sight.html",
+  "https://phys.org/news/2026-12-food-moon-mars-harder.html",
+  "https://phys.org/news/2026-12-african-countries-nature-index-benin.html",
+  "https://techxplore.com/news/2026-12-uk-under16-social-media-tech.html",
+  "https://techxplore.com/news/2026-12-stars-floor-tile-patterns-clues.html",
+  "https://techxplore.com/news/2026-12-uk-probe-meta-ai-dominance.html",
+  "https://techxplore.com/news/2026-12-failures-delay-cancel-domestic-flights.html",
+  "https://www.nature.com/articles/d41586-026-03991-3",
+  "https://kffhealthnews.org/news/listen-kff-health-news-minute-2026/",
+  "https://kffhealthnews.org/elections/berkeley-california-doubles-soda-tax-groceries-affordability-public-health/",
+  "https://insideclimatenews.org/news/10122026/pennsylvania-democrats-100-day-solar-strategy/",
+  "https://insideclimatenews.org/news/10122026/peatland-drainage-global-warming/",
+  "https://eos.org/thelandslideblog/juiz-de-fora-2",
+  "https://www.theguardian.com/environment/2026/dec/10/ai-lasers-robots-weed-killing-pesticides",
+  "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
+  "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
+  "https://www.nature.com/articles/d41586-026-04034-7",
+  "https://www.nature.com/articles/d41586-026-03850-1",
+  "https://www.nature.com/articles/d41586-026-04063-2",
+  "https://www.nature.com/articles/s41586-026-11471-x",
+  "https://www.scientificamerican.com/article/this-endangered-california-fish-spotlights-controversial-changes-to-endangered-species-act/",
+  "https://www.scientificamerican.com/article/when-the-nobel-prize-flops-a-brief-history-of-prestigious-failures/",
+  "https://www.popsci.com/science/spinosaurus-dinosaur-face-biting-fights/",
+  "https://newatlas.com/photography/2026-international-landscape-photographer/",
+  "https://spaceflightnow.com/2026/12/10/live-coverage-spacex-to-launch-classified-payload-for-the-national-reconnaissance-office-2/",
+  "https://payloadspace.com/what-dueling-ndaa-bills-mean-for-space/",
+  "https://payloadspace.com/nasa-picks-rocket-lab-impulse-space-for-space-weather-mission/",
+  "https://heatmap.news/am/fed-rate-hike-openai",
+  "https://www.nature.com/articles/s41588-026-02873-8",
+  "https://www.sciencedaily.com/releases/2026/12/261209014632.htm",
+  "https://www.nature.com/articles/s41586-026-11529-w",
+  "https://www.ukri.org/news/new-partnership-to-transform-national-knowledge-exchange-metrics/",
+  "https://newjerseymonitor.com/2026/12/09/nj-microplastics-gum-toothpaste/",
+  "https://www.atlasobscura.com/articles/viral-reddit-moments-2026"
  ]
 }

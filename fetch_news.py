@@ -6,6 +6,7 @@ below, then from `feed=` in science_sources.py, then from feeds.json, a cache of
 found automatically on the site's home page (commit feeds.json so it is kept between runs).
 """
 import concurrent.futures as cf
+import threading
 import datetime as dt, html, ipaddress, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 import urllib.error
@@ -38,6 +39,9 @@ FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medi
 # No account, API key or rate limit. The model name is set once, as OLLAMA_MODEL in news.yml.
 OLLAMA = "http://localhost:11434"
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
+# Stories screened at the same time. Must not exceed OLLAMA_NUM_PARALLEL, which news.yml sets from the
+# same SCREEN_WORKERS value. On a small CPU-only runner more than 2 or 3 gives little extra speed.
+SCREEN_WORKERS = max(1, int(os.environ.get("SCREEN_WORKERS", "2")))
 MAX_TAGS_PER_RUN = 300       # the time budget below is the real limit; the rest wait for the next run
 TIME_BUDGET = 20 * 60        # seconds spent tagging per run, so a slow runner never hangs the job
 
@@ -79,9 +83,12 @@ SCREEN_RULES = (
     "shopping and deals, lifestyle, travel, opinion, job listings, event or webinar notices, ads, and "
     "general-interest stories with no science in them. "
     "Stories about a study, a discovery, science policy or funding, or how science is done are science.")
-# Outlets that only publish science: they are sorted into a field but never screened out.
-SCREEN_EXEMPT = {"Phys.org", "Medical Xpress", "Tech Xplore", "ScienceDaily", "arXiv", "eLife",
-                 "PLOS", "PLOS ONE", "PLOS Biology"}
+# Every outlet is screened; none is exempt.
+SCREEN_EXEMPT = set()
+# These outlets used to be exempt, so stories saved from them earlier were sorted into a field but never
+# screened. Each of those stories is screened once (newest first, a few hundred per run), then marked.
+WAS_EXEMPT = {"Phys.org", "Medical Xpress", "Tech Xplore", "ScienceDaily", "arXiv", "eLife",
+              "PLOS", "PLOS ONE", "PLOS Biology"}
 
 def keyword_field(s):
     text = f"{s['title']} {s['summary']}".lower()
@@ -122,6 +129,7 @@ def classify_one(s):
     f = json.loads(content)["field"]
     if f in choices:
         s["screened"] = True
+        s["rescreened"] = True
         if f == NOT_SCIENCE:
             s["_drop"] = True
         else:
@@ -130,31 +138,48 @@ def classify_one(s):
 
 def tag_untagged(data, archive):
     items = data["items"] + archive["items"]
-    # Everything the model has not screened yet (new, keyword-tagged, or tagged before screening existed); newest first
-    todo = sorted((i for i in items if not i.get("screened")),
+    # Everything the model has not screened yet (new, keyword-tagged, tagged before screening existed, or from an
+    # outlet that used to be exempt); newest first
+    todo = sorted((i for i in items if not i.get("screened") or (i.get("source") in WAS_EXEMPT and not i.get("rescreened"))),
                   key=lambda i: -i["time"])[:MAX_TAGS_PER_RUN]
     print(len(todo), "stories to screen and tag")
     if todo and not ollama_up():
         print("The local model isn't running, so no model tags this run")
         todo = []
-    start, fails = time.monotonic(), 0
-    for s in todo:
+    start, lock, stop, state = time.monotonic(), threading.Lock(), threading.Event(), {"fails": 0, "done": 0}
+
+    def work(s):
+        if stop.is_set():
+            return
         if time.monotonic() - start > TIME_BUDGET:
-            print("Out of time for this run; the rest will be handled next run")
-            break
+            if not stop.is_set():
+                stop.set()
+                print("Out of time for this run; the rest will be handled next run")
+            return
         try:
             classify_one(s)
-            fails = 0
+            with lock:
+                state["fails"] = 0
+                state["done"] += 1
         except Exception as e:
-            fails += 1
-            print("Tagging failed for one story:", repr(e))
-            if fails >= 3:
-                print("Three failures in a row, stopping; will retry next run")
-                break
+            with lock:
+                state["fails"] += 1
+                print("Tagging failed for one story:", repr(e))
+                if state["fails"] >= 3 and not stop.is_set():
+                    stop.set()
+                    print("Three failures in a row, stopping; will retry next run")
+
+    if todo:
+        with cf.ThreadPoolExecutor(SCREEN_WORKERS) as pool:   # several stories at the same time
+            list(pool.map(work, todo))
+        print(f"Screened {state['done']} of {len(todo)} stories in {time.monotonic() - start:.0f}s "
+              f"({SCREEN_WORKERS} at a time)")
     dropped = [i for i in items if i.get("_drop")]
     if dropped:
-        for i in dropped:
-            print("Screened out:", i["source"], "-", i["title"])
+        print(f"===== Removed as not science ({len(dropped)}) =====")
+        for i in sorted(dropped, key=lambda i: (i["source"], i["title"])):
+            print(f"  [{i['source']}] {i['title']}\n      {i['link']}")
+        print("===== End of removed list =====")
         data["items"] = [i for i in data["items"] if not i.get("_drop")]
         archive["items"] = [i for i in archive["items"] if not i.get("_drop")]
         archive["rejected"] = (archive.get("rejected", []) + [i["link"] for i in dropped])[-20000:]

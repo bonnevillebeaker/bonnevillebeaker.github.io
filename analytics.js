@@ -75,10 +75,10 @@
     ".tt-form{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}" +
     ".tt-form input[type=search]{flex:1 1 260px;max-width:460px;box-sizing:border-box;padding:10px 14px;border:1px solid #bcd9dd;border-radius:999px;font:inherit}" +
     ".tt-form input[type=search]:focus{outline:2px solid #1f6f7a;outline-offset:2px}" +
-    ".tt button,.tt select{font:inherit;padding:8px 16px;border:1px solid #bcd9dd;border-radius:999px;background:#fff;color:#176b76;cursor:pointer}" +
-    ".tt button.tt-go{background:#176b76;border-color:#176b76;color:#fff}" +
-    ".tt button:hover{border-color:#176b76}.tt button:focus-visible,.tt select:focus-visible{outline:2px solid #1f6f7a;outline-offset:2px}" +
-    ".tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tt-chips button{padding:4px 12px;font-size:.9rem}" +
+    ".tt-btn,.tt select{font:inherit;padding:8px 16px;border:1px solid #bcd9dd;border-radius:999px;background:#fff;color:#176b76;cursor:pointer}" +
+    ".tt-btn.tt-go{background:#176b76;border-color:#176b76;color:#fff}" +
+    ".tt-btn:hover{border-color:#176b76}.tt-btn:focus-visible,.tt select:focus-visible{outline:2px solid #1f6f7a;outline-offset:2px}" +
+    ".tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tt-chips .tt-btn{padding:4px 12px;font-size:.9rem}" +
     ".tt-ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 10px;font-size:.9rem;color:#4a5b5e}" +
     ".tt-ctl input[type=range]{vertical-align:middle;width:140px}" +
     ".tt-status{min-height:1.4em;margin:0 0 8px;font-size:.95rem}.tt-status.warn{color:#8a4b00}" +
@@ -87,21 +87,17 @@
     ".tt-tip[hidden]{display:none}" +
     ".tt-read{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}" +
     ".tt-stat{background:#eef6f7;border-radius:10px;padding:8px 14px;font-size:.9rem;color:#33474a}.tt-stat b{display:block;font-size:1.15rem;color:#176b76}" +
-    ".tt-note{font-size:.85rem;color:#5b6b6e;margin:10px 0 0}" +
-    ".tt-list{list-style:none;margin:10px 0 0;padding:0}.tt-list li{padding:8px 0;border-top:1px solid #e3ecee}" +
-    ".tt-list a{color:#176b76}.tt-list small{display:block;color:#5b6b6e}" +
-    ".tt-bar{display:inline-block;vertical-align:middle;width:60px;height:6px;border-radius:3px;background:#dbe5e6;margin-left:8px;overflow:hidden}" +
-    ".tt-bar i{display:block;height:100%;background:#1f6f7a}";
+    ".tt-note{font-size:.85rem;color:#5b6b6e;margin:10px 0 0}";
   var style = el("style", { text: css }); document.head.append(style);
 
   var input = el("input", { type: "search", id: "tt-q", placeholder: "Try: CRISPR mice research", autocomplete: "off", "aria-label": "Topic to track" });
-  var go = el("button", { type: "submit", class: "tt-go", text: "Track topic" });
+  var go = el("button", { type: "submit", class: "tt-btn tt-go", text: "Track topic" });
   var form = el("form", { class: "tt-form", role: "search" }, [input, go]);
   var chips = el("div", { class: "tt-chips", "aria-label": "Example topics" });
   function setChips(list, label) {
     chips.textContent = "";
     if (label) chips.append(el("span", { text: label, style: "font-size:.85rem;color:#5b6b6e;align-self:center" }));
-    list.forEach(function (t) { var b = el("button", { type: "button", text: t }); b.addEventListener("click", function () { input.value = t; run(); }); chips.append(b); });
+    list.forEach(function (t) { var b = el("button", { type: "button", class: "tt-btn", text: t }); b.addEventListener("click", function () { input.value = t; run(); }); chips.append(b); });
   }
   setChips(EXAMPLES);                              // shown until (or unless) today's trending topics load
   getJSON(VEC + "trending.json", true).then(function (t) {
@@ -122,7 +118,7 @@
   var read = el("div", { class: "tt-read" });
   var note = el("p", { class: "tt-note" });
   var listHead = el("h3", { text: "", style: "margin:18px 0 0;font-size:1.05rem" });
-  var list = el("ul", { class: "tt-list" });
+  var list = el("ul", { class: "news-list" });
   host.className = "tt";
   host.append(el("h2", { id: "analytics-h", text: "Track a topic" }),
     el("p", { class: "tt-intro", text: "Type any topic and see how much of the news in our feeds is about it, day by day. It matches on meaning, not exact words." }),
@@ -355,21 +351,42 @@
     note.textContent = msg;
   }
 
+  // The full story records (summary, image, DOI...) live in news.json and archive.json. They are loaded the
+  // first time stories are listed, then each story is drawn by the News page's own code, so it looks the same.
+  var full = null, fullP = null, shownNow = null;
+  function loadFull() {
+    if (!fullP) fullP = Promise.all(["news.json", "archive.json"].map(function (f) {
+      return fetch(f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).catch(function () { return { items: [] }; });
+    })).then(function (files) {
+      full = {};
+      files.forEach(function (f) { (f.items || []).forEach(function (i) { if (i.link && !full[i.link]) full[i.link] = i; }); });
+      return full;
+    });
+    return fullP;
+  }
+  function drawList() {
+    list.textContent = "";
+    if (!shownNow || !full) return;
+    var n = 0, i;
+    for (var k = 0; k < shownNow.idx.length && n < 8; k++) {
+      i = full[shownNow.R.S.rows[shownNow.idx[k]].l];
+      if (!i) continue;                           // no longer in the news files (for example screened out later)
+      if (window.BBNews) list.append(window.BBNews.render(i, "tracker"));
+      else list.append(el("li", {}, [el("a", { href: i.link, text: i.title })]));
+      n++;
+    }
+    if (!n) list.append(el("li", { text: selectedDay === null ? "No stories to show." : "No stories that day." }));
+  }
+  if (window.BBNews) window.BBNews.hooks.push(drawList);   // redraw when the News page redraws (comments, view counts)
   function matches(R, name) {
     var S = R.S, idx = [], i;
     for (i = 0; i < S.N; i++) if (selectedDay === null || S.day[i] === selectedDay) idx.push(i);
     idx.sort(function (a, b) { return R.s[b] - R.s[a]; });
-    list.textContent = "";
     listHead.textContent = "";
     listHead.append(document.createTextNode(selectedDay === null ? "Closest stories" : "Closest stories on " + dayLabel(selectedDay, true) + " "));
-    if (selectedDay !== null) { var b = el("button", { type: "button", text: "Show all days", style: "padding:2px 10px;font-size:.85rem" }); b.addEventListener("click", function () { selectedDay = null; draw(R, name); matches(R, name); }); listHead.append(b); }
-    idx.slice(0, 8).forEach(function (i) {
-      var r = S.rows[i], a = el("a", { text: r.t }), href = String(r.l || "");
-      if (/^https:\/\//.test(href)) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
-      var bar = el("span", { class: "tt-bar", title: "match strength" }, [el("i", { style: "width:" + Math.round(R.w[i] * 100) + "%" })]);
-      list.append(el("li", {}, [a, el("small", {}, [document.createTextNode((r.s || "") + " · " + dayLabel(S.day[i], true) + " "), bar])]));
-    });
-    if (!idx.length) list.append(el("li", { text: "No stories that day." }));
+    if (selectedDay !== null) { var b = el("button", { type: "button", class: "tt-btn", text: "Show all days", style: "padding:2px 10px;font-size:.85rem" }); b.addEventListener("click", function () { selectedDay = null; draw(R, name); matches(R, name); }); listHead.append(b); }
+    shownNow = { R: R, idx: idx.slice(0, 60) };       // a few extra, in case some are no longer in the news files
+    if (full) drawList(); else loadFull().then(drawList);
   }
 
   /* ---------- running a query ---------- */

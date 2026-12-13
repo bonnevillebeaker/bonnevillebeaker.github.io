@@ -155,6 +155,41 @@ def save_day(day, rows, vecs):
     write_atomic(os.path.join(OUT, day + ".bin"), np.asarray(vecs, dtype="<f2").tobytes(), binary=True)
 
 
+MAX_PRUNE_SHARE = 0.2   # never remove more than this share of all vectors in one run (a safety net)
+
+
+def prune(index, valid):
+    """Drop vectors of stories that are no longer in archive.json / news.json (for example, removed as not science)."""
+    if not valid or not os.path.exists("archive.json"):
+        return
+    total = sum(d["n"] for d in index["days"].values())
+    stale = {}
+    for day in list(index["days"]):
+        rows = load_json(os.path.join(OUT, day + ".json"), [])
+        gone = [k for k, r in enumerate(rows) if r["l"] not in valid]
+        if gone:
+            stale[day] = (rows, gone)
+    n_stale = sum(len(g) for _, g in stale.values())
+    if not n_stale:
+        return
+    if total and n_stale > MAX_PRUNE_SHARE * total:
+        print(f"Prune: {n_stale} of {total} vectors look stale, which is too many to remove at once; leaving them. "
+              "Check that archive.json and news.json are complete.")
+        return
+    for day, (rows, gone) in stale.items():
+        keep = [k for k in range(len(rows)) if k not in set(gone)]
+        if keep:
+            _, vecs = read_day(day)
+            save_day(day, [rows[k] for k in keep], vecs[keep])
+            index["days"][day]["n"] = len(keep)
+        else:
+            for ext in (".json", ".bin"):
+                os.remove(os.path.join(OUT, day + ext))
+            del index["days"][day]
+    print(f"Prune: removed {n_stale} vectors of stories that are no longer in the news files")
+    write_atomic(os.path.join(OUT, "index.json"), json.dumps(index, separators=(",", ":")))
+
+
 # ---------------------------------------------------------------- main
 def run(embed, now=None):
     now = now or dt.datetime.now(TZ)
@@ -164,12 +199,15 @@ def run(embed, now=None):
     if index.get("model") != MODEL_NAME or index.get("dim") != DIM:
         sys.exit("vectors/ was made with a different model. Run with --rebuild to start over.")
 
-    items, seen = [], set()
+    items, seen, valid = [], set(), set()
     for name in ("archive.json", "news.json"):
         for i in load_json(name, {"items": []}).get("items", []):
+            if i.get("link"):
+                valid.add(i["link"])
             if i.get("link") and i.get("title") and i["link"] not in seen and day_of(i["time"]) < today:
                 seen.add(i["link"])
                 items.append(i)
+    prune(index, valid)
     have = set()
     for day in index["days"]:
         have |= {r["l"] for r in load_json(os.path.join(OUT, day + ".json"), [])}

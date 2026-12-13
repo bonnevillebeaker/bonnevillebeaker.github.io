@@ -141,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var sort = document.getElementById("news-sort");
   if (!list) return; // only runs on News.html
   var items = [], clicks = {}, comments = {};
+  window.BBNews = { render: function (i, ctx) { return renderStory(i, ctx || "other"); }, hooks: [] };
   // "Most comments" sort option, added here so the HTML pages need no changes
   sort.append(new Option("Most comments", "comments"));
   // "Contains DOI" sort option: stories with a DOI first, newest first within each group
@@ -181,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var panel = document.createElement("div");
   panel.className = "news-comments";
-  var openLink = null, focusLink = null;
+  var openLink = null, openCtx = "main", focusLink = null, panelShown = false, toFocus = null;
 
   function loadComments(link) {
     panel.textContent = "";
@@ -210,8 +211,9 @@ document.addEventListener("DOMContentLoaded", function () {
     panel.append(note, s);
   }
 
-  function toggleComments(link) {
-    openLink = openLink === link ? null : link;
+  function toggleComments(link, ctx) {
+    openLink = openLink === link && openCtx === ctx ? null : link;
+    openCtx = ctx;
     if (openLink) loadComments(openLink); else panel.textContent = "";
     focusLink = link; // keep keyboard focus on the button after the list redraws
     show();
@@ -401,6 +403,61 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   list.after(pager);
 
+  // Draws one story. Used by the main list and by the topic tracker, so both look exactly the same.
+  // ctx says which list the story is in, so the comments panel opens under the one that was clicked.
+  function renderStory(i, ctx) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
+    a.href = i.link; a.textContent = i.title; var track = i.track !== false;
+    if (track) { a.target = "_blank"; a.rel = "noopener"; }
+    function label() {
+      var v = clicks[i.link] || 0;
+      n.textContent = COUNTER && track ? "(" + v + (v === 1 ? " view)" : " views)") : "";
+    }
+    function count(e) {
+      if (!COUNTER || !track || e.button > 1 || counted(i.link)) return;
+      navigator.sendBeacon(COUNTER, i.link);
+      clicks[i.link] = (clicks[i.link] || 0) + 1; label();
+    }
+    a.addEventListener("click", count); a.addEventListener("auxclick", count);
+    label(); p.textContent = i.summary;
+    var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    meta.append(i.source);
+    if (i.field) {
+      var tag = document.createElement("span"), col = FIELD_COLORS[i.field] || FIELD_COLORS.Other;
+      tag.className = "news-field-tag"; tag.textContent = i.field;
+      tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
+      meta.append(tag);
+    }
+    if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) { // the DOI sits right after the subject tag
+      var d = document.createElement("a");
+      d.href = "https://doi.org/" + encodeURIComponent(i.doi).replace(/%2F/gi, "/");
+      d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = i.doi;
+      meta.append(i.field ? "DOI: " : " \u00B7 DOI: ", d);
+      if (i.author) meta.append(" \u00B7 First author: " + i.author);
+    }
+    meta.append(released);
+    var text = document.createElement("div");
+    var c = document.createElement("button");
+    var isOpen = openLink === i.link && openCtx === ctx;
+    c.type = "button"; c.className = "news-comments-btn";
+    var nc = comments[i.link] || 0;
+    c.textContent = isOpen ? "Hide comments" : nc ? "Comments (" + nc + ")" : "Comments";
+    c.setAttribute("aria-expanded", String(isOpen));
+    c.addEventListener("click", function () { toggleComments(i.link, ctx); });
+    if (focusLink === i.link && ctx === openCtx) toFocus = c;
+    text.append(a, n, p, meta, document.createElement("br"), c);
+    if (isOpen) { text.append(panel); panelShown = true; }
+    if (i.image) {
+      var img = document.createElement("img");
+      img.src = i.image; img.alt = ""; img.loading = "lazy";
+      img.onerror = function () { img.remove(); };
+      li.append(img);
+    }
+    li.append(text);
+    return li;
+  }
+
   function show() {
     var by = sort.value;
     items.sort(function (a, b) {
@@ -411,59 +468,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return b.time - a.time;
     });
     list.textContent = "";
-    var panelShown = false, toFocus = null;
+    panelShown = false; toFocus = null;
     var shown = items.filter(function (i) { return matches(i, field, source) && found(i); });
-    shown.slice(0, limit || shown.length).forEach(function (i) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      var n = document.createElement("span"), p = document.createElement("p"), meta = document.createElement("small");
-      a.href = i.link; a.textContent = i.title; var track = i.track !== false;
-      if (track) { a.target = "_blank"; a.rel = "noopener"; }
-      function label() {
-        var v = clicks[i.link] || 0;
-        n.textContent = COUNTER && track ? "(" + v + (v === 1 ? " view)" : " views)") : "";
-      }
-      function count(e) {
-        if (!COUNTER || !track || e.button > 1 || counted(i.link)) return;
-        navigator.sendBeacon(COUNTER, i.link);
-        clicks[i.link] = (clicks[i.link] || 0) + 1; label();
-      }
-      a.addEventListener("click", count); a.addEventListener("auxclick", count);
-      label(); p.textContent = i.summary;
-      var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-      meta.append(i.source);
-      if (i.field) {
-        var tag = document.createElement("span"), col = FIELD_COLORS[i.field] || FIELD_COLORS.Other;
-        tag.className = "news-field-tag"; tag.textContent = i.field;
-        tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
-        meta.append(tag);
-      }
-      if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) { // the DOI sits right after the subject tag
-        var d = document.createElement("a");
-        d.href = "https://doi.org/" + encodeURIComponent(i.doi).replace(/%2F/gi, "/");
-        d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = i.doi;
-        meta.append(i.field ? "DOI: " : " \u00B7 DOI: ", d);
-        if (i.author) meta.append(" \u00B7 First author: " + i.author);
-      }
-      meta.append(released);
-      var text = document.createElement("div");
-      var c = document.createElement("button");
-      var isOpen = openLink === i.link;
-      c.type = "button"; c.className = "news-comments-btn";
-      var nc = comments[i.link] || 0;
-      c.textContent = isOpen ? "Hide comments" : nc ? "Comments (" + nc + ")" : "Comments";
-      c.setAttribute("aria-expanded", String(isOpen));
-      c.addEventListener("click", function () { toggleComments(i.link); });
-      if (focusLink === i.link) toFocus = c;
-      text.append(a, n, p, meta, document.createElement("br"), c);
-      if (isOpen) { text.append(panel); panelShown = true; }
-      if (i.image) {
-        var img = document.createElement("img");
-        img.src = i.image; img.alt = ""; img.loading = "lazy";
-        img.onerror = function () { img.remove(); };
-        li.append(img);
-      }
-      li.append(text); list.append(li);
-    });
+    shown.slice(0, limit || shown.length).forEach(function (i) { list.append(renderStory(i, "main")); });
+    window.BBNews.hooks.forEach(function (f) { try { f(); } catch (err) {} }); // other lists on the page (topic tracker) redraw too
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;

@@ -8,7 +8,8 @@ found automatically on the site's home page (commit feeds.json so it is kept bet
 import concurrent.futures as cf
 import datetime as dt, html, ipaddress, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
-from urllib.parse import unquote, urlparse
+import urllib.error
+from urllib.parse import quote, unquote, urlparse
 from zoneinfo import ZoneInfo
 
 import science_sources
@@ -231,6 +232,67 @@ def add_dois(items):
     print(found, "DOIs found,", sum("doi" not in i for i in items), "stories still unchecked")
 
 
+# ---- First authors: looked up from each story's DOI (Crossref first, then DataCite) ----
+MAX_AUTHOR_LOOKUPS = 100   # DOIs looked up per run; the rest wait for the next run
+AUTHOR_PAUSE = 0.3         # seconds between lookups
+AUTHOR_TIME_BUDGET = 3 * 60
+# Crossref asks for a contact address in the User-Agent. Put yours in place of the example.
+AUTHOR_AGENT = "BonnevilleBeaker/1.0 (mailto:you@example.com)"
+
+def _person(given="", family="", name=""):
+    full = name or f"{given} {family}"
+    return " ".join(full.split())
+
+def _get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": AUTHOR_AGENT})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+def first_author(doi):
+    """Name of the first author of the paper with this DOI, or '' if no registry lists one.
+    Network errors are raised so the lookup can be retried on a later run."""
+    q = quote(doi, safe="/")
+    try:
+        authors = _get_json(f"https://api.crossref.org/works/{q}")["message"].get("author", [])
+        if authors:
+            a = next((x for x in authors if x.get("sequence") == "first"), authors[0])
+            return _person(a.get("given", ""), a.get("family", ""), a.get("name", ""))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:   # 404 just means Crossref doesn't have it (arXiv, Zenodo etc.)
+            raise
+    try:
+        creators = _get_json(f"https://api.datacite.org/dois/{q}")["data"]["attributes"].get("creators", [])
+        if creators:
+            c = creators[0]
+            return _person(c.get("givenName", ""), c.get("familyName", ""), "" if c.get("familyName") else c.get("name", ""))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+    return ""
+
+def add_authors(items):
+    """Give each story that has a DOI an 'author' ('' means none was found). Newest stories first."""
+    todo = sorted((i for i in items if i.get("doi") and "author" not in i), key=lambda i: -i["time"])
+    print(len(todo), "stories need a first-author lookup")
+    start, found = time.monotonic(), 0
+    for i in todo[:MAX_AUTHOR_LOOKUPS]:
+        if time.monotonic() - start > AUTHOR_TIME_BUDGET:
+            print("Out of time for author lookups; the rest wait for the next run")
+            break
+        try:
+            i["author"] = first_author(i["doi"])
+            i.pop("author_tries", None)
+            found += bool(i["author"])
+        except Exception as e:
+            i["author_tries"] = i.get("author_tries", 0) + 1
+            if i["author_tries"] >= 3:  # give up on DOIs that keep failing
+                i["author"] = ""
+                del i["author_tries"]
+            print("Author lookup failed:", i["doi"], repr(e)[:120])
+        time.sleep(AUTHOR_PAUSE)
+    print(found, "first authors found")
+
+
 def thumb(entry):
     for el in entry.iter():
         if _local(el.tag) == "thumbnail" and el.get("url", "").startswith("https://"):
@@ -403,6 +465,7 @@ def main():
         if i.get("doi"):
             i["doi"] = clean_doi(i["doi"])
     add_dois(data["items"] + archive["items"])
+    add_authors(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

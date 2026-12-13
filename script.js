@@ -442,6 +442,7 @@ document.addEventListener("DOMContentLoaded", function () {
         d.href = "https://doi.org/" + encodeURIComponent(i.doi).replace(/%2F/gi, "/");
         d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = i.doi;
         meta.append(i.field ? "DOI: " : " \u00B7 DOI: ", d);
+        if (i.author) meta.append(" \u00B7 First author: " + i.author);
       }
       meta.append(released);
       var text = document.createElement("div");

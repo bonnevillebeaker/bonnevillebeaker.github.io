@@ -1,48 +1,87 @@
 name: Update news
 on:
   schedule:
-    - cron: "23 * * * *"
-    - cron: "53 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 concurrency: update-news
 permissions:
   contents: write
   pages: write
+env:
+  # The model used to sort and screen stories. fetch_news.py reads this name.
+  # To switch models, change it here AND bump the -v1 in the model cache key below.
+  OLLAMA_MODEL: qwen2.5:3b
+  # The Ollama program version. Change it to upgrade; the program cache refreshes by itself.
+  OLLAMA_VERSION: v0.32.4
+  OLLAMA_APP: ${{ github.workspace }}/../ollama-app
+  OLLAMA_MODELS: ${{ github.workspace }}/../ollama-models
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      # The one place to change the model. fetch_news.py reads this too.
-      OLLAMA_MODEL: qwen2.5:3b
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      # Keeps the downloaded model between runs, so it is only fetched once
-      - uses: actions/cache@v4
+
+      # ---- The Ollama program (cached by version) ----
+      - name: Restore cached Ollama program
+        id: app-cache
+        uses: actions/cache/restore@v4
         with:
-          path: ~/ollama-models
-          key: ollama-${{ env.OLLAMA_MODEL }}
-      - name: Start a small local model, then fetch and tag the news
+          path: ${{ github.workspace }}/../ollama-app
+          key: ollama-app-${{ env.OLLAMA_VERSION }}-linux-amd64
+
+      - name: Download Ollama program (only if not cached)
+        if: steps.app-cache.outputs.cache-hit != 'true'
         run: |
-          # If the model can't be started, the news still updates and tags fall back to keywords
-          (
-            set -e
-            curl -fsSL https://ollama.com/install.sh | sh
-            sudo systemctl stop ollama 2>/dev/null || true
-            mkdir -p "$HOME/ollama-models"
-            OLLAMA_MODELS="$HOME/ollama-models" nohup ollama serve > ollama.log 2>&1 &
-            for i in $(seq 1 30); do curl -sf localhost:11434/api/tags > /dev/null && break; sleep 1; done
-            ollama pull "$OLLAMA_MODEL"
-          ) || echo "Could not start the local model; see above"
-          python3 fetch_news.py
-      # Removes anything science_sources.py does not allow. If this fails, nothing is committed.
+          mkdir -p "$OLLAMA_APP"
+          curl -fL "https://github.com/ollama/ollama/releases/download/${OLLAMA_VERSION}/ollama-linux-amd64.tar.zst" \
+            | zstd -d | tar -x -C "$OLLAMA_APP"
+
+      - name: Save Ollama program cache
+        if: steps.app-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/../ollama-app
+          key: ollama-app-${{ env.OLLAMA_VERSION }}-linux-amd64
+
+      # ---- The model (cached by name) ----
+      - name: Restore cached model
+        id: model-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ github.workspace }}/../ollama-models
+          key: ollama-${{ env.OLLAMA_MODEL }}-v1
+
+      - name: Start Ollama and make sure the model is present
+        run: |
+          echo "$OLLAMA_APP/bin" >> "$GITHUB_PATH"
+          export PATH="$OLLAMA_APP/bin:$PATH"
+          mkdir -p "$OLLAMA_MODELS"
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:11434/api/tags > /dev/null && break
+            sleep 1
+          done
+          # Downloads only if the model isn't already in the cache
+          ollama pull "$OLLAMA_MODEL"
+
+      # Runs right after a successful pull, before anything that could fail later
+      - name: Save model cache
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/../ollama-models
+          key: ollama-${{ env.OLLAMA_MODEL }}-v1
+
+      - run: python3 fetch_news.py
       - run: python3 enforce_permissions.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json archive.json feeds.json
+          git add news.json archive.json
+          if [ -f feeds.json ]; then git add feeds.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update news"
             git push

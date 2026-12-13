@@ -419,7 +419,8 @@
    "image": "",
    "field": "Biology",
    "screened": true,
-   "doi": "10.1093/icesjms/fsn028"
+   "doi": "10.1093/icesjms/fsn028",
+   "author": "Anthony J. Richardson"
   },
   {
    "source": "ScienceDaily",
@@ -431,7 +432,8 @@
    "image": "",
    "field": "Health & Medicine",
    "screened": true,
-   "doi": "10.1136/bmj-2026-100011"
+   "doi": "10.1136/bmj-2026-100011",
+   "author": "Nils Krüger"
   },
   {
    "source": "ScienceDaily",
@@ -455,7 +457,8 @@
    "image": "",
    "field": "Health & Medicine",
    "screened": true,
-   "doi": "10.1084/jem.20251094"
+   "doi": "10.1084/jem.20251094",
+   "author": "Mengze Lyu"
   },
   {
    "source": "ScienceDaily",
@@ -467,7 +470,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "screened": true,
-   "doi": "10.1039/D6MH00633G"
+   "doi": "10.1039/D6MH00633G",
+   "author": "Henry Worden"
   },
   {
    "source": "Scientific American",
@@ -479,7 +483,8 @@
    "image": "",
    "field": "Biology",
    "screened": true,
-   "doi": "10.1146/annurev-marine-032123-025316"
+   "doi": "10.1146/annurev-marine-032123-025316",
+   "author": "Marcel Babin"
   },
   {
    "source": "Live Science",
@@ -491,7 +496,8 @@
    "image": "",
    "field": "Physics",
    "doi": "10.1126/sciadv.aee0802",
-   "screened": true
+   "screened": true,
+   "author": "Andrew J. Groszek"
   },
   {
    "source": "Live Science",
@@ -503,7 +509,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "screened": true,
-   "doi": "10.1038/s41563-026-02685-5"
+   "doi": "10.1038/s41563-026-02685-5",
+   "author": "Zhenghao Long"
   },
   {
    "source": "Live Science",
@@ -551,7 +558,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi": "10.1080/19390211.2026.2719670",
-   "screened": true
+   "screened": true,
+   "author": "Adrian L. Lopresti"
   },
   {
    "source": "MedPage Today",
@@ -647,7 +655,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi": "10.1073/pnas.0900158106",
-   "screened": true
+   "screened": true,
+   "author": "Houyuan Lu"
   },
   {
    "source": "ScienceAlert",
@@ -659,7 +668,8 @@
    "image": "",
    "field": "Health & Medicine",
    "doi": "10.1176/appi.ajp.20251354",
-   "screened": true
+   "screened": true,
+   "author": "Glenn-Milo Santos"
   },
   {
    "source": "ScienceAlert",
@@ -671,7 +681,8 @@
    "image": "",
    "field": "Biology",
    "doi": "10.1080/02724634.2026.2728672",
-   "screened": true
+   "screened": true,
+   "author": "Jeffrey A. Wilson Mantilla"
   },
   {
    "source": "ScienceAlert",
@@ -683,7 +694,8 @@
    "image": "",
    "field": "Health & Medicine",
    "screened": true,
-   "doi": "10.1093/sleep/zsag316"
+   "doi": "10.1093/sleep/zsag316",
+   "author": "Soonhyun Yook"
   },
   {
    "source": "ScienceAlert",
@@ -741,7 +753,8 @@
    "image": "",
    "field": "Earth & Environment",
    "screened": true,
-   "doi": "10.1038/s41467-019-12357-5"
+   "doi": "10.1038/s41467-019-12357-5",
+   "author": "Jiawei Da"
   },
   {
    "source": "WIRED Science",
@@ -885,7 +898,8 @@
    "image": "",
    "field": "Technology & Engineering",
    "doi": "10.1002/advs.78928",
-   "screened": true
+   "screened": true,
+   "author": "Sudong Lee"
   },
   {
    "source": "New Atlas",
@@ -932,7 +946,8 @@
    "image": "",
    "screened": true,
    "field": "Health & Medicine",
-   "doi": "10.1073/pnas.2617943123"
+   "doi": "10.1073/pnas.2617943123",
+   "author": "Pakhi Birla"
   },
   {
    "source": "Universe Today",
@@ -980,7 +995,8 @@
    "image": "",
    "screened": true,
    "field": "Health & Medicine",
-   "doi": "10.1056/NEJMoa2606549"
+   "doi": "10.1056/NEJMoa2606549",
+   "author": "Mark T. Gladwin"
   },
   {
    "source": "Neuroscience News",
@@ -992,7 +1008,8 @@
    "image": "",
    "screened": true,
    "field": "Biology",
-   "doi": "10.1177/02698811261506056"
+   "doi": "10.1177/02698811261506056",
+   "author": "Darshana Kapri"
   },
   {
    "source": "Neuroscience News",
@@ -1004,7 +1021,8 @@
    "image": "",
    "screened": true,
    "field": "Biology",
-   "doi": "10.70401/fos.2026.0050"
+   "doi": "10.70401/fos.2026.0050",
+   "author": "Hossein Khodadadi"
   },
   {
    "source": "Astronomy Magazine",
@@ -1027,7 +1045,8 @@
    "image": "",
    "screened": true,
    "field": "Biology",
-   "doi": "10.48130/nc-0026-0016"
+   "doi": "10.48130/nc-0026-0016",
+   "author": "Yuhua Tian"
   },
   {
    "source": "Earth.com",
@@ -1039,7 +1058,8 @@
    "image": "",
    "screened": true,
    "field": "Biology",
-   "doi": "10.1038/s41467-026-79824-8"
+   "doi": "10.1038/s41467-026-79824-8",
+   "author": "Michael Worcester"
   },
   {
    "source": "Earth.com",
@@ -1087,7 +1107,8 @@
    "image": "",
    "screened": true,
    "field": "Biology",
-   "doi": "10.1016/j.cub.2026.10.035"
+   "doi": "10.1016/j.cub.2026.10.035",
+   "author": "Leopold Preuß"
   },
   {
    "source": "Earth.com",
@@ -1099,7 +1120,670 @@
    "image": "",
    "screened": true,
    "field": "Earth & Environment",
-   "doi": "10.1126/sciadv.aei1858"
+   "doi": "10.1126/sciadv.aei1858",
+   "author": "Zhi Huang"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Disinformation is delaying climate action. How can universities help fight back?",
+   "link": "https://phys.org/news/2026-12-disinformation-delaying-climate-action-universities.html",
+   "time": 1797125403,
+   "summary": "Last month's COP31 conference will be remembered for its dismaying 13th-hour breakdown, leaving nations with no new overarching political pact to combat climate change.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Doppelgänger frogs reveal separate evolutionary origins",
+   "link": "https://phys.org/news/2026-12-doppelgnger-frogs-reveal-evolutionary.html",
+   "time": 1797121801,
+   "summary": "Researchers at the University of Hawaiʻi at Mānoa School of Life Sciences have discovered a new genus (a taxonomic group of closely related species) of tree-dwelling frogs. The finding reveals a previously unrecognized branch of evolutionary history and shows how much biodiversity can be overlooked when different animal groups look nearly identical. The study was published in the Biological Journal of the Linnean Society in November 2026.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "New biosensor could save millions of birds and halt the animal-to-human spread of avian influenza",
+   "link": "https://phys.org/news/2026-12-biosensor-millions-birds-halt-animal.html",
+   "time": 1797118201,
+   "summary": "Zoonotic pathogens, which can spread from animals to humans, are a constant threat to public health. This spring, the ongoing risk of such pathogens filled headlines worldwide as a deadly hantavirus hopped from rodent droppings in South America to cruise ship passengers in transit.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Doctors now urge early measles shots for more babies",
+   "link": "https://medicalxpress.com/news/2026-12-doctors-urge-early-measles-shots.html",
+   "time": 1797125401,
+   "summary": "With measles spreading widely, more babies and young children could get their shots earlier under new guidance from the American Academy of Pediatrics (AAP). Normally, kids get their first measles-mumps-rubella (MMR) shot when they are 12 to 15 months old, followed by a second between ages 4 and 6.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+   "time": 1797138300,
+   "summary": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid Meteors over […]",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "MedPage Today",
+   "title": "Trio of Treatments Offers Hope in Sickle Cell Disease",
+   "link": "https://www.medpagetoday.com/meetingcoverage/ashhematology/124257",
+   "time": 1797114361,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1056/NEJMoa2606549",
+   "author": "Mark T. Gladwin"
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Gorillas Caught on Camera Forming a 'Living Ladder' in What May Be a World First",
+   "link": "https://www.sciencealert.com/gorillas-caught-on-camera-forming-a-living-ladder-in-what-may-be-a-world-first",
+   "time": 1797127200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1007/s10329-026-01297-6",
+   "author": "Michael Levitzky"
+  },
+  {
+   "source": "Universe Today",
+   "title": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+   "link": "https://www.universetoday.com/articles/ai-spots-ancient-quasars-hidden-in-deep-sky-surveys",
+   "time": 1797129997,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.3847/1538-4357/ae915c",
+   "author": "Daniel López-Cano"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Gapless telomere-to-telomere genome of allopolyploid  Abelmoschus esculentus  provides insights into its origin, evolution, and divergence",
+   "link": "https://www.nature.com/articles/s41467-026-80771-7",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80771-7",
+   "author": "Tianyu Pan"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Kerr soliton generation in ultra-compact photonic devices",
+   "link": "https://www.nature.com/articles/s41467-026-78956-1",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41467-026-78956-1",
+   "author": "Garrett J. Beals"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Nutritional intervention alleviates impaired ovarian reserve and suppressed mTORC1 signaling caused by  Wdr24  deficiency in mice",
+   "link": "https://www.nature.com/articles/s41467-026-79984-7",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-79984-7",
+   "author": "Bingying Xu"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Cooperative receptor-ligand recruitment and superselectivity as control parameters in vesicle self-assembly",
+   "link": "https://www.nature.com/articles/s41467-026-80226-z",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80226-z",
+   "author": "Krishnendu Das"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Modular iontronic robots enable on-demand electrostimulation to accelerate intestinal wound healing",
+   "link": "https://www.nature.com/articles/s41467-026-80978-8",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80978-8",
+   "author": "Zhongguo Ren"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Estrogen receptor-positive breast cancer in premenopausal women is associated with an imbalanced gut microbial community: a population-based case–control pilot study",
+   "link": "https://www.nature.com/articles/s41598-026-84133-7",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-84133-7",
+   "author": "Meihong Chong"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Propionic acid exposure induces developmental alterations in behavior, neuronal morphology, and circuit plasticity in a rat model of autism spectrum disorder",
+   "link": "https://www.nature.com/articles/s41598-026-83518-y",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-83518-y",
+   "author": "Margarita Mirumyan"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Solid-phase lithium concentration distribution and average lithiation-state evolution in blended cathodes of lithium-ion batteries under a one-dimensional isothermal model",
+   "link": "https://www.nature.com/articles/s41598-026-81147-z",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41598-026-81147-z",
+   "author": "Yue Zhang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Multi-criteria quality assessment and optimization of microwave-treated sweet cherry wine using AHP–EWM–TOPSIS",
+   "link": "https://www.nature.com/articles/s41598-026-84399-x",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1038/s41598-026-84399-x",
+   "author": "Yongjun Huang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Effects of polyethylene microplastic on activated sludge dewaterability: a laboratory-scale study",
+   "link": "https://www.nature.com/articles/s41598-026-84364-8",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Other",
+   "doi": "10.1038/s41598-026-84364-8",
+   "author": "Mohammad Sadegh Jafari"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "A multicenter longitudinal study on development and validation of the lung cancer scale under the system of quality of life instruments for cancer patients (QLICP-LU V2.0)",
+   "link": "https://www.nature.com/articles/s41598-026-84405-2",
+   "time": 1797120000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-84405-2",
+   "author": "Chuanzhi Xu"
+  },
+  {
+   "source": "NPR Science",
+   "title": "How poetry can help you when you have a beauty emergency",
+   "link": "https://www.npr.org/2026/12/12/nx-s1-6070981/how-poetry-can-help-you-when-you-have-a-beauty-emergency",
+   "time": 1797114943,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "Inverse",
+   "title": "33 Years Later, The Most Bonkers Japanese Kids' Movie Was Impossible To Watch — Until Now",
+   "link": "https://www.inverse.com/entertainment/rex-a-dinosaurs-story-re-release",
+   "time": 1797116425,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "New Atlas",
+   "title": "The V8 is dead (at least in McLaren’s core supercar)",
+   "link": "https://newatlas.com/automotive/mclaren-ditches-v8/",
+   "time": 1797134580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "New Atlas",
+   "title": "Dolphin-like fins could make wave-powered robot boats go forever",
+   "link": "https://newatlas.com/marine/university-michigan-flexible-fin-wave-propulsion-usv/",
+   "time": 1797120180,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1002/jofe.70004",
+   "author": "Lokesh Silwal"
+  },
+  {
+   "source": "Earth.com",
+   "title": "The Milky Way may send giant planets spiraling toward their stars",
+   "link": "https://www.earth.com/space/the-milky-way-may-send-giant-planets-spiraling-toward-their-stars/",
+   "time": 1797122567,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41550-026-03012-3",
+   "author": "Evgeni Grishin"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Human brain cells are headed to space for an experiment on aging",
+   "link": "https://www.earth.com/science/human-brain-cells-are-headed-to-space-for-an-experiment-on-aging/",
+   "time": 1797091634,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Irregular sleep schedules are linked to depression and anxiety",
+   "link": "https://www.earth.com/lifestyle/irregular-sleep-schedules-are-linked-to-depression-and-anxiety/",
+   "time": 1797089700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-77545-y",
+   "author": "Severine Soltani"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Zanzibar’s cave-dwelling tree hyrax may be a species of its own",
+   "link": "https://www.earth.com/animals/zanzibars-cave-dwelling-tree-hyrax-may-be-a-species-of-its-own/",
+   "time": 1797085920,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Cooking from scratch once a week is linked to lower dementia risk in older adults",
+   "link": "https://www.earth.com/lifestyle/cooking-from-scratch-once-a-week-is-linked-to-lower-dementia-risk-in-older-adults/",
+   "time": 1797081960,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Some of the atoms in our bodies may have been flung into space by dying stars",
+   "link": "https://www.earth.com/space/some-of-the-atoms-in-our-bodies-may-have-been-flung-into-space-by-dying-stars/",
+   "time": 1797081538,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Earth.com",
+   "title": "City streets absorb heat by day, so where does it go at night?",
+   "link": "https://www.earth.com/climate/city-streets-absorb-heat-by-day-so-where-does-it-go-at-night/",
+   "time": 1797081000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Why is one of Yellowstone’s most famous pools no longer blue? Part of the answer was thrown in by tourists",
+   "link": "https://www.earth.com/earth-science/why-is-one-of-yellowstones-most-famous-pools-no-longer-blue-part-of-the-answer-was-thrown-in-by-tourists/",
+   "time": 1797080400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Quantum Breakthrough Makes Qubits Faster and Easier To Read",
+   "link": "https://scitechdaily.com/quantum-breakthrough-makes-qubits-faster-and-easier-to-read/",
+   "time": 1797132610,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Physics",
+   "doi": "10.1103/m348-gy75",
+   "author": "Guillaume Beaulieu"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Velociraptor Was Hiding a Secret That Scientists Missed for Decades",
+   "link": "https://scitechdaily.com/velociraptor-was-hiding-a-secret-that-scientists-missed-for-decades/",
+   "time": 1797128354,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2614968123",
+   "author": "James G. Napoli"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Uncover a Potential Brain Health Advantage of Eating Red Meat",
+   "link": "https://scitechdaily.com/scientists-uncover-a-potential-brain-health-advantage-of-eating-red-meat/",
+   "time": 1797116926,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.ajcnut.2026.101564",
+   "author": "Lillian Morton"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Researchers Discover a Hidden Way Exercise Protects the Brain From Memory Loss",
+   "link": "https://scitechdaily.com/researchers-discover-a-hidden-way-exercise-protects-the-brain-from-memory-loss/",
+   "time": 1797112664,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s43587-026-01261-5",
+   "author": "Tayna Rody"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "What Makes Human Skin “Human”? Scientists Uncover a Surprising Answer",
+   "link": "https://scitechdaily.com/what-makes-human-skin-human-scientists-uncover-a-surprising-answer/",
+   "time": 1797096278,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41418-026-01931-2",
+   "author": "Ye Liu"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover Bizarre Eight-Eyed Spider That Disguises Itself As Dirt",
+   "link": "https://scitechdaily.com/scientists-discover-bizarre-eight-eyed-spider-that-disguises-itself-as-dirt/",
+   "time": 1797092016,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.3897/zookeys.1298.212751",
+   "author": "Francisco Andres Rivera-Quiroz"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Don’t Miss: Up to 50 Shooting Stars an Hour Could Light Up the Sky This Weekend",
+   "link": "https://scitechdaily.com/dont-miss-up-to-50-shooting-stars-an-hour-could-light-up-the-sky-this-weekend/",
+   "time": 1797082214,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Ancient “Dead” Galaxy Raises New Questions About the Early Universe",
+   "link": "https://scitechdaily.com/ancient-dead-galaxy-raises-new-questions-about-the-early-universe/",
+   "time": 1797080164,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "NASA’s Roman Space Telescope Reveals What Has Been Hiding Inside the Orion Nebula",
+   "link": "https://scitechdaily.com/nasas-roman-space-telescope-reveals-what-has-been-hiding-inside-the-orion-nebula/",
+   "time": 1797075908,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Middle-aged transplant recipients face higher risk of measles infection",
+   "link": "https://www.news-medical.net/news/20261212/Middle-aged-transplant-recipients-face-higher-risk-of-measles-infection.aspx",
+   "time": 1797078032,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Four papers advance consensus on blood cancer classification",
+   "link": "https://www.news-medical.net/news/20261212/Four-papers-advance-consensus-on-blood-cancer-classification.aspx",
+   "time": 1797067913,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "U.S. teens maintain record-high levels of abstinence from substance use",
+   "link": "https://www.news-medical.net/news/20261212/US-teens-maintain-record-high-levels-of-abstinence-from-substance-use.aspx",
+   "time": 1797067626,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "New framework improves 3D imaging of cells across platforms",
+   "link": "https://www.news-medical.net/news/20261212/New-framework-improves-3D-imaging-of-cells-across-platforms.aspx",
+   "time": 1797067381,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "News-Medical",
+   "title": "ES2B-C001 Phase I study shows anti-HER2 immune responses in 18 of 18 evaluable patients and functional antibody activity in samples from all four patients analyzed",
+   "link": "https://www.news-medical.net/news/20261212/ES2B-C001-Phase-I-study-shows-anti-HER2-immune-responses-in-18-of-18-evaluable-patients-and-functional-antibody-activity-in-samples-from-all-four-patients-analyzed.aspx",
+   "time": 1797063000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "GLP-1 demand puts pressure on entire pharmaceutical manufacturing supply chain, says GlobalData",
+   "link": "https://www.news-medical.net/news/20261212/GLP-1-demand-puts-pressure-on-entire-pharmaceutical-manufacturing-supply-chain-says-GlobalData.aspx",
+   "time": 1797062280,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "SingularityHub",
+   "title": "This Week’s Awesome Tech Stories From Around the Web (Through December 12)",
+   "link": "https://singularityhub.com/2026/12/12/this-weeks-awesome-tech-stories-from-around-the-web-through-december-12-2/",
+   "time": 1797087600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "The Debrief",
+   "title": "Researchers Crack the “Casimir Puzzle,” Challenging More Than a Century of Scientific Thinking",
+   "link": "https://thedebrief.org/THEDEBRIEF/physics/researchers-have-solved-the-casimir-puzzle-upending-more-than-a-century-of-thinking-on-electrical-conduction-in-metals",
+   "time": 1797089681,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Physics",
+   "doi": ""
+  },
+  {
+   "source": "The Debrief",
+   "title": "Research Reveals Slime Molds Can Solve Complex Problems Without a Brain—and Sometimes Faster Than Humans",
+   "link": "https://thedebrief.org/THEDEBRIEF/science/research-reveals-slime-molds-can-solve-complex-problems-without-a-brain-and-sometimes-faster-than-humans",
+   "time": 1797089427,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.aeh5542",
+   "author": "Suyash Bajpai"
+  },
+  {
+   "source": "Astrobiology",
+   "title": "NASA’s Asteroid Bennu Sample Yields Phosphorous Critical for Life",
+   "link": "https://astrobiology.com/2026/12/12/nasas-asteroid-bennu-sample-yields-phosphorous-critical-for-life/",
+   "time": 1797100949,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": ""
+  },
+  {
+   "source": "Astrobiology",
+   "title": "In A Star Nursery Close To Earth, Signs Of Three Newborn Moons",
+   "link": "https://astrobiology.com/2026/12/12/in-a-star-nursery-close-to-earth-signs-of-three-newborn-moons/",
+   "time": 1797100361,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/2041-8213/aec1da",
+   "author": "Andrew Vanderburg"
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Beyond Phylogeny: Pervasive Temperature-associated Sequence Patterns In Extremophile Genomes Suggest Links To DNA Physical Properties",
+   "link": "https://astrobiology.com/2026/12/12/beyond-phylogeny-pervasive-temperature-associated-sequence-patterns-in-extremophile-genomes-suggest-links-to-dna-physical-properties/",
+   "time": 1797100028,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.64898/2026.06.16.732181v2",
+   "author": ""
+  },
+  {
+   "source": "Astrobiology",
+   "title": "The Oxygen Fugacity Gradient Of Rocky Worlds",
+   "link": "https://astrobiology.com/2026/12/12/the-oxygen-fugacity-gradient-of-rocky-worlds/",
+   "time": 1797099833,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.48550/arXiv.2612.06151",
+   "author": "Meng Tian"
+  },
+  {
+   "source": "Astrobiology",
+   "title": "A Multibeam Track-Score Filtering Framework for FAST Narrowband Technosignature Searches toward K2-18",
+   "link": "https://astrobiology.com/2026/12/12/a-multibeam-track-score-filtering-framework-for-fast-narrowband-technosignature-searches-toward-k2-18/",
+   "time": 1797099624,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.05154",
+   "author": "Zhen-Zhao Tao"
   }
  ],
  "rejected": []

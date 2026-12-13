@@ -84,6 +84,7 @@ jobs:
           key: minilm-l6-v2-quantized-v1
 
       - name: Embed finished days
+        continue-on-error: true   # a problem here must never stop the news update itself
         run: |
           pip install --quiet onnxruntime tokenizers numpy
           python3 embed_stories.py

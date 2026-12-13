@@ -15,6 +15,8 @@ env:
   OLLAMA_VERSION: v0.32.4
   OLLAMA_APP: ${{ github.workspace }}/../ollama-app
   OLLAMA_MODELS: ${{ github.workspace }}/../ollama-models
+  # How many stories the model screens at the same time (fetch_news.py reads this too)
+  SCREEN_WORKERS: "2"
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -57,7 +59,7 @@ jobs:
           echo "$OLLAMA_APP/bin" >> "$GITHUB_PATH"
           export PATH="$OLLAMA_APP/bin:$PATH"
           mkdir -p "$OLLAMA_MODELS"
-          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          OLLAMA_NUM_PARALLEL="$SCREEN_WORKERS" nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:11434/api/tags > /dev/null && break
             sleep 1

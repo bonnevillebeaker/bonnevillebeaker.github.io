@@ -98,7 +98,17 @@
   var go = el("button", { type: "submit", class: "tt-go", text: "Track topic" });
   var form = el("form", { class: "tt-form", role: "search" }, [input, go]);
   var chips = el("div", { class: "tt-chips", "aria-label": "Example topics" });
-  EXAMPLES.forEach(function (t) { var b = el("button", { type: "button", text: t }); b.addEventListener("click", function () { input.value = t; run(); }); chips.append(b); });
+  function setChips(list, label) {
+    chips.textContent = "";
+    if (label) chips.append(el("span", { text: label, style: "font-size:.85rem;color:#5b6b6e;align-self:center" }));
+    list.forEach(function (t) { var b = el("button", { type: "button", text: t }); b.addEventListener("click", function () { input.value = t; run(); }); chips.append(b); });
+  }
+  setChips(EXAMPLES);                              // shown until (or unless) today's trending topics load
+  getJSON(VEC + "trending.json", true).then(function (t) {
+    var names = ((t && t.topics) || []).map(function (x) { return String(x && x.name || "").trim(); })
+      .filter(function (n) { return n.length >= 3 && n.length <= 40; }).slice(0, 8);
+    if (names.length) setChips(names, "Trending:");
+  }).catch(function () {});
   var range = el("select", { id: "tt-range", "aria-label": "Time range" }, [
     el("option", { value: "30", text: "Last 30 days" }), el("option", { value: "90", text: "Last 90 days", selected: "selected" }),
     el("option", { value: "365", text: "Last year" })]);

@@ -39,6 +39,16 @@ BATCH = 32
 MAX_PER_RUN = 5000      # stories embedded per run; the rest wait for the next run
 TITLE_CHARS, SUMMARY_CHARS = 300, 400
 
+# ---- "Trending" example topics for the Analytics page (rebuilt once a day) ----
+OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
+TREND_FILE = "trending.json"
+TREND_BLOCKLIST = "trending_blocklist.txt"   # optional; one phrase per line to hide, or "old name => new name"
+TREND_DAYS, TREND_RECENT = 14, 4             # look at 14 days; "recent" is the last 4
+TREND_THRESHOLD = 0.55                       # similarity needed to join a topic (MiniLM scale; tune on real data)
+TREND_MIN_STORIES, TREND_MIN_OUTLETS, TREND_MIN_RECENT = 5, 3, 3
+TREND_CANDIDATES, TREND_SHOW = 14, 6         # clusters sent to the model for naming / chips kept
+
 
 def story_text(i):
     summary = (i.get("summary") or "").strip()[:SUMMARY_CHARS]
@@ -204,10 +214,140 @@ def run(embed, now=None):
     return len(todo)
 
 
+# ---------------------------------------------------------------- trending topics
+def group(X, threshold, rounds=2):
+    """Group unit vectors by cosine similarity (each story joins the nearest topic, or starts one)."""
+    n = len(X)
+    cents, sums = [], []
+    labels = np.empty(n, dtype=int)
+    for i in range(n):
+        if cents:
+            sims = np.array(cents) @ X[i]
+            j = int(sims.argmax())
+            if sims[j] >= threshold:
+                labels[i] = j
+                sums[j] += X[i]
+                cents[j] = sums[j] / max(float(np.linalg.norm(sums[j])), 1e-9)
+                continue
+        labels[i] = len(cents)
+        sums.append(X[i].copy())
+        cents.append(X[i].copy())
+    for _ in range(rounds):                  # re-centre and re-assign once or twice
+        k = int(labels.max()) + 1
+        C = np.zeros((k, X.shape[1]), dtype=np.float32)
+        np.add.at(C, labels, X)
+        C /= np.maximum(np.linalg.norm(C, axis=1, keepdims=True), 1e-9)
+        S = X @ C.T
+        best = S.argmax(axis=1)
+        ok = S[np.arange(n), best] >= threshold
+        labels = np.where(ok, best, k + np.arange(n))
+        _, labels = np.unique(labels, return_inverse=True)
+    return labels
+
+
+def name_topic(titles):
+    """Ask the local model for a science concept that fits the headlines, or say it isn't science."""
+    body = {"model": OLLAMA_MODEL, "stream": False, "options": {"temperature": 0},
+            "format": {"type": "object", "required": ["is_science", "concept"],
+                       "properties": {"is_science": {"type": "boolean"}, "concept": {"type": "string"}}},
+            "messages": [
+                {"role": "system", "content":
+                 "You label clusters of science news headlines. Give the specific scientific concept, field, technology, "
+                 "organism, disease or natural phenomenon that the headlines share, as a noun phrase of 2 to 4 words, "
+                 "for example 'Early galaxies', 'GLP-1 drugs' or 'Sodium-ion batteries'. Do NOT name people, companies, "
+                 "news outlets, places, politicians, laws, events or products unless that is the science itself. "
+                 "If the headlines are not mainly about science or research (politics, business, jobs, entertainment, "
+                 "roundups, corrections, press releases), set is_science to false."},
+                {"role": "user", "content": "Headlines:\n" + "\n".join("- " + t[:140] for t in titles)}]}
+    req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        out = json.loads(json.load(r)["message"]["content"])
+    name = " ".join(str(out.get("concept", "")).split()).strip(" .\"'")
+    return bool(out.get("is_science")) and 3 <= len(name) <= 40, name
+
+
+def read_blocklist():
+    block, rename = [], {}
+    try:
+        for line in open(TREND_BLOCKLIST, encoding="utf-8"):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=>" in line:
+                a, b = (x.strip() for x in line.split("=>", 1))
+                rename[a.lower()] = b
+            else:
+                block.append(line.lower())
+    except FileNotFoundError:
+        pass
+    return block, rename
+
+
+def build_trending(now, namer=name_topic, threshold=TREND_THRESHOLD, force=False):
+    """Pick topics that are growing and covered by several outlets; name them as science concepts."""
+    today = now.date().isoformat()
+    path = os.path.join(OUT, TREND_FILE)
+    if not force and load_json(path, {}).get("date") == today:
+        return
+    index = load_json(os.path.join(OUT, "index.json"), {"days": {}})
+    days = sorted(index["days"])[-TREND_DAYS:]
+    rows, mats = [], []
+    for d in days:
+        r, v = read_day(d)
+        rows += [dict(x, _day=d) for x in r]
+        mats.append(v)
+    if len(rows) < 30:
+        print("Trending: not enough stories yet")
+        return
+    X = np.vstack(mats)
+    X = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-9)
+    labels = group(X, threshold)
+    last = dt.date.fromisoformat(days[-1])
+    span = max((last - dt.date.fromisoformat(days[0])).days + 1, 1)
+    cands = []
+    for c in np.unique(labels):
+        idx = np.where(labels == c)[0]
+        if len(idx) < TREND_MIN_STORIES:
+            continue
+        outlets = {rows[i]["s"] for i in idx if rows[i]["s"]}
+        recent = sum((last - dt.date.fromisoformat(rows[i]["_day"])).days < TREND_RECENT for i in idx)
+        if len(outlets) < TREND_MIN_OUTLETS or recent < TREND_MIN_RECENT:
+            continue
+        before_days = max(span - TREND_RECENT, 0)
+        growth = (recent / TREND_RECENT) / ((len(idx) - recent) / before_days + 0.3 if before_days else 0.3)
+        center = X[idx].sum(axis=0)
+        center /= max(float(np.linalg.norm(center)), 1e-9)
+        near = idx[np.argsort(-(X[idx] @ center))][:6]
+        cands.append({"rank": recent * min(growth, 4.0), "stories": len(idx), "outlets": len(outlets),
+                      "titles": [rows[i]["t"] for i in near]})
+    cands.sort(key=lambda c: -c["rank"])
+    print(f"Trending: {len(cands)} candidate topics")
+    block, rename = read_blocklist()
+    topics, seen = [], set()
+    for c in cands[:TREND_CANDIDATES]:
+        try:
+            ok, name = namer(c["titles"])
+        except Exception as e:
+            print("Trending: naming failed, keeping the previous list:", repr(e)[:120])
+            return
+        name = rename.get(name.lower(), name)
+        if not ok or any(b in name.lower() for b in block) or name.lower() in seen:
+            print("  skipped:", name or c["titles"][0][:60])
+            continue
+        seen.add(name.lower())
+        topics.append({"name": name, "stories": c["stories"], "outlets": c["outlets"]})
+        if len(topics) >= TREND_SHOW:
+            break
+    write_atomic(path, json.dumps({"date": today, "topics": topics}, ensure_ascii=False, separators=(",", ":")))
+    print("Trending topics:", [t["name"] for t in topics])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("--trending", action="store_true", help="rebuild the trending topics now, even if done today")
     args = ap.parse_args()
     if args.rebuild and os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -217,6 +357,10 @@ def main():
     if not selftest(model):
         sys.exit("The model does not reproduce the reference vectors; not saving anything.")
     run(model)
+    try:
+        build_trending(dt.datetime.now(TZ), force=args.trending)
+    except Exception as e:                     # trending is optional; never let it break the vectors
+        print("Trending topics skipped:", repr(e)[:160])
     if model.truncated:
         print(model.truncated, "stories were longer than", MAX_TOKENS, "tokens and were cut off")
 

@@ -1,0 +1,7 @@
+# Optional. Put this file in the repo root, next to embed_stories.py.
+# The "Trending" chips on the News page come from topics the model names each day.
+# One phrase per line hides any topic whose name contains it (not case-sensitive).
+# "old name => new name" renames a topic instead.
+# Examples (delete the # to use):
+# election
+# Gene editing tools => Gene editing

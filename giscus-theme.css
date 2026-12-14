@@ -19,16 +19,22 @@
 }
 
 /* Check mark next to each verified username */
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/20mhayden" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/ashk90" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i] > span.link-primary::after,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i] > span.link-primary::after,
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/Heatharnold23-code" i] > span.link-primary::after {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/heatharnold23-code" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i] > span.link-primary::after,
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after {
   content: "\2713";
   display: inline-flex;
   align-items: center;
@@ -47,16 +53,22 @@
 }
 
 /* Real name on a second line under the username */
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i],
+.gsc-reply-author a[href="https://github.com/20mhayden" i],
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i],
+.gsc-reply-author a[href="https://github.com/ashk90" i],
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i],
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i],
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i],
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i],
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i],
-.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i],
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i],
 .gsc-reply-author a[href="https://github.com/chad-hyer" i],
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i],
-.gsc-reply-author a[href="https://github.com/Heatharnold23-code" i] {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i],
+.gsc-reply-author a[href="https://github.com/heatharnold23-code" i],
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i],
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i],
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i],
+.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i],
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i],
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i] {
   display: grid;
   column-gap: 0;
   justify-items: start;
@@ -64,44 +76,59 @@
 }
 
 /* Comments: avatar on the left spanning both lines */
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > img {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i] > img,
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img {
   grid-column: 1;
   grid-row: 1 / span 2;
 }
 
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > span.link-primary {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i] > span.link-primary,
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary {
   grid-column: 2;
   grid-row: 1;
 }
 
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after {
   grid-column: 2;
   grid-row: 2;
 }
 
 /* Style of the real-name line */
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
+.gsc-reply-author a[href="https://github.com/20mhayden" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
+.gsc-reply-author a[href="https://github.com/ashk90" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
 .gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
-.gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
-.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,
-.gsc-reply-author a[href="https://github.com/Heatharnold23-code" i]::after {
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i]::after,
+.gsc-reply-author a[href="https://github.com/heatharnold23-code" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i]::after,
+.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after,
+.gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
+.gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after {
   display: block;
   margin-top: 1px;
   font-size: 12px;
@@ -111,18 +138,19 @@
 }
 
 /* The real names themselves */
+.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
+.gsc-reply-author a[href="https://github.com/20mhayden" i]::after { content: "Marcus Hayden - BS, T Cell Biologist, University of Utah"; }
+.gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
+.gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student, University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist"; }
+.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist, Thermo Fisher Scientific"; }
+.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
+.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering, Stanford"; }
+.gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i]::after,
+.gsc-reply-author a[href="https://github.com/heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher, BYU"; }
+.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS, T Cell Biologist, University of Utah"; }
+.gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i]::after,
+.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after { content: "Ryder Nielsen - ryder, Brigham Young University"; }
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - SPT"; }
-.gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
-.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS, T Cell Biologist"; }
-.gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
-.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Stanford Bioengineering"; }
-.gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,
-.gsc-reply-author a[href="https://github.com/Heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher"; }
-
-/* Replies: match the gap after the check mark to the 6px gap before it */
-.gsc-reply-author a[href^="https://github.com/"]::after {
-  margin-left: 6px;
-}

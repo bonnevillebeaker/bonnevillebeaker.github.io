@@ -41,9 +41,17 @@ def read_users():
     return list(users.values())
 
 
+# In verified-users.txt, " | " in a label starts a new line under the name, e.g.
+#   bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist | Thermo Fisher Scientific
+# shows the institution on its own line.
+LINE_BREAK = " | "
+
+
 def css_string(s):
     s = "".join(ch for ch in s if ch.isprintable())
-    return s.replace("\\", "\\\\").replace('"', '\\"')
+    parts = [p.strip().replace("\\", "\\\\").replace('"', '\\"') for p in s.split(LINE_BREAK)]
+    # \A is a CSS line break; the space after it ends the escape and is not shown.
+    return "\\A ".join(p for p in parts if p)
 
 
 def main():
@@ -143,11 +151,19 @@ def main():
   font-weight: 400;
   line-height: 1.2;
   color: #57606a;
+  white-space: pre-line;
 }
 """)
         parts.append("/* The real names themselves */\n" + "\n".join(
             f'{comment_link(u)}::after,\n{reply_link(u)}::after {{ content: "{css_string(n)}"; }}'
             for u, n in named) + "\n")
+
+    if users:
+        parts.append("""/* Replies: match the gap after the check mark to the 6px gap before it */
+.gsc-reply-author a[href^="https://github.com/"]::after {
+  margin-left: 6px;
+}
+""")
 
     OUT.write_text("\n".join(parts), encoding="utf-8")
     print(f"Wrote {OUT.name}: {len(users)} verified user(s), {len(named)} with a real name.")

@@ -135,6 +135,7 @@
   font-weight: 400;
   line-height: 1.2;
   color: #57606a;
+  white-space: pre-line;
 }
 
 /* The real names themselves */
@@ -154,3 +155,8 @@
 .gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after { content: "Ryder Nielsen - Accounting Student, Brigham Young University"; }
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - SPT"; }
+
+/* Replies: match the gap after the check mark to the 6px gap before it */
+.gsc-reply-author a[href^="https://github.com/"]::after {
+  margin-left: 6px;
+}

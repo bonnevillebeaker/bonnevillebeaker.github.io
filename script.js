@@ -9,6 +9,14 @@
  */
 var SPLASH_MODE = "session";
 
+/* -------- Google Form links --------
+ * Paste each form's "Send" link here. Used by the footer on every page
+ * and by the Community page. */
+var BB_FORMS = {
+  verify: "https://forms.gle/REPLACE_WITH_VERIFICATION_FORM",
+  report: "https://forms.gle/REPLACE_WITH_REPORT_FORM"
+};
+
 (function () {
   var pre = document.getElementById("preloader");
   if (!pre) return;
@@ -121,6 +129,18 @@ document.addEventListener("DOMContentLoaded", function () {
   a.src = "announcements.js";
   a.defer = true;
   document.body.appendChild(a);
+})();
+
+/* ================= Footer: "Report an individual" =================
+ * Added next to YouTube · Instagram on every page, so the HTML pages need no changes. */
+(function () {
+  var links = document.querySelector('footer a[onclick*="openInstagram"]');
+  var p = links && links.parentNode;
+  if (!p || p.querySelector(".report-form-link")) return;
+  var a = document.createElement("a");
+  a.href = BB_FORMS.report; a.target = "_blank"; a.rel = "noopener";
+  a.className = "report-form-link"; a.textContent = "Report an individual";
+  p.append(" \u00B7 ", a);
 })();
 
 /* ================= News menu link =================

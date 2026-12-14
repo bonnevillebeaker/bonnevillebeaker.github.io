@@ -25,8 +25,6 @@
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i] > span.link-primary::after,
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/20mhayden" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > span.link-primary::after,
@@ -55,8 +53,6 @@
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i],
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i],
 .gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i],
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i],
-.gsc-reply-author a[href="https://github.com/20mhayden" i],
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i],
 .gsc-reply-author a[href="https://github.com/chad-hyer" i],
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i],
@@ -71,7 +67,6 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > img {
   grid-column: 1;
@@ -81,7 +76,6 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i] > span.link-primary {
   grid-column: 2;
@@ -91,7 +85,6 @@
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after {
   grid-column: 2;
@@ -105,8 +98,6 @@
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
 .gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
-.gsc-reply-author a[href="https://github.com/20mhayden" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,
@@ -126,8 +117,6 @@
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - SPT"; }
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
 .gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS, T Cell Biologist"; }
-.gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
-.gsc-reply-author a[href="https://github.com/20mhayden" i]::after { content: "Marcus Hayden - BS, T Cell Biologist"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Stanford Bioengineering"; }
 .gsc-comment-author-avatar[href="https://github.com/Heatharnold23-code" i]::after,

@@ -14,11 +14,11 @@
 #
 
 # ---- synced from the Members tab of the verification sheet: do not edit below this line ----
-20mhayden, Marcus Hayden - BS, T Cell Biologist, University of Utah
-ashk90, Ashlyn Kent - DNP Student, University of Utah
-bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist, Thermo Fisher Scientific
-chad-hyer, Chad Hyer - PhD Student, Bioengineering, Stanford
-heatharnold23-code, Heath Arnold - Lipidomics Student Researcher, BYU
-mh-immunoglobulin, Marcus Hayden - BS, T Cell Biologist, University of Utah
-ryderknielsen-sys, Ryder Nielsen - Accounting Student, Brigham Young University
+20mhayden, Marcus Hayden - BS, T Cell Biologist | University of Utah
+ashk90, Ashlyn Kent - DNP Student | University of Utah
+bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist | Thermo Fisher Scientific
+chad-hyer, Chad Hyer - PhD Student, Bioengineering | Stanford
+heatharnold23-code, Heath Arnold - Lipidomics Student Researcher | BYU
+mh-immunoglobulin, Marcus Hayden - BS, T Cell Biologist | University of Utah
+ryderknielsen-sys, Ryder Nielsen - Accounting Student | Brigham Young University
 SavannahPounds, Savannah Pounds - SPT

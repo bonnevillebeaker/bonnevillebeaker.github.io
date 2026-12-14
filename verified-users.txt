@@ -20,5 +20,5 @@ bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist, Thermo Fisher Sci
 chad-hyer, Chad Hyer - PhD Student, Bioengineering, Stanford
 heatharnold23-code, Heath Arnold - Lipidomics Student Researcher, BYU
 mh-immunoglobulin, Marcus Hayden - BS, T Cell Biologist, University of Utah
-ryderknielsen-sys, Ryder Nielsen - ryder, Brigham Young University
+ryderknielsen-sys, Ryder Nielsen - Accounting Student, Brigham Young University
 SavannahPounds, Savannah Pounds - SPT

@@ -13,8 +13,8 @@ var SPLASH_MODE = "session";
  * Paste each form's "Send" link here. Used by the footer on every page
  * and by the Community page. */
 var BB_FORMS = {
-  verify: "https://forms.gle/REPLACE_WITH_VERIFICATION_FORM",
-  report: "https://forms.gle/REPLACE_WITH_REPORT_FORM"
+  verify: "https://docs.google.com/forms/d/e/1FAIpQLSe3sSwx3IO8fWHCDA0mcYkCWAnWWaMQ2v8xUfIUCZXiGigOYA/viewform",
+  report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform"
 };
 
 (function () {

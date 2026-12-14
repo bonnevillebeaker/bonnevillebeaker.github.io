@@ -140,19 +140,19 @@
 
 /* The real names themselves */
 .gsc-comment-author-avatar[href="https://github.com/20mhayden" i]::after,
-.gsc-reply-author a[href="https://github.com/20mhayden" i]::after { content: "Marcus Hayden - BS, T Cell Biologist, University of Utah"; }
+.gsc-reply-author a[href="https://github.com/20mhayden" i]::after { content: "Marcus Hayden - BS, T Cell Biologist\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
-.gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student, University of Utah"; }
+.gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist, Thermo Fisher Scientific"; }
+.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
-.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering, Stanford"; }
+.gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering\A Stanford"; }
 .gsc-comment-author-avatar[href="https://github.com/heatharnold23-code" i]::after,
-.gsc-reply-author a[href="https://github.com/heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher, BYU"; }
+.gsc-reply-author a[href="https://github.com/heatharnold23-code" i]::after { content: "Heath Arnold - Lipidomics Student Researcher\A BYU"; }
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
-.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS, T Cell Biologist, University of Utah"; }
+.gsc-reply-author a[href="https://github.com/mh-immunoglobulin" i]::after { content: "Marcus Hayden - BS, T Cell Biologist\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i]::after,
-.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after { content: "Ryder Nielsen - Accounting Student, Brigham Young University"; }
+.gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after { content: "Ryder Nielsen - Accounting Student\A Brigham Young University"; }
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - SPT"; }
 

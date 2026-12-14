@@ -7,3 +7,4 @@
 #   - To restore someone, set their number to 0 or delete their line, then commit.
 #   - The repository owner is never given strikes.
 #
+ryderknielsen-sys, 1

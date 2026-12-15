@@ -18,6 +18,12 @@
   border-radius: 6px;
 }
 
+/* Hide the "edited" label (still shown on GitHub) */
+.gsc-comment-edited,
+.gsc-reply-edited {
+  display: none !important;
+}
+
 /* Check mark next to each verified username */
 .gsc-comment-author-avatar[href="https://github.com/20mhayden" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/20mhayden" i] > span.link-primary::after,
@@ -161,8 +167,8 @@
   margin-left: 6px;
 }
 
-/* "Official" pill, top right of messages that end in (formal).
-   ::after is the pill, ::before is the sentence shown on hover. */
+/* "Official" badge, top right of messages that end in (formal).
+   ::after is the badge, ::before is the sentence shown on hover. */
 :is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20412344"]) {
   position: relative;
   pointer-events: none;

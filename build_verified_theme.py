@@ -23,9 +23,9 @@ USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 # Roughly 1.5x the height of the smallest (one-line) comment. Raise or lower to taste.
 IMAGE_MAX_HEIGHT_PX = 160
 
-# Teal pill in the top right of a post or reply that ends in (formal), for verified users
+# Teal badge in the top right of a post or reply that ends in (formal), for verified users
 # with an institution. Hovering shows the sentence, with the institution on the line below.
-# Messages without the pill are covered by the statement at the bottom of Community.html.
+# Messages without the badge are covered by the statement in the rules on Community.html.
 FORMAL_BADGE = "Official"
 FORMAL_TEXT = "Speaking in an official capacity for:"
 FORMAL_COLOR = "#2DABBA"
@@ -80,7 +80,7 @@ def read_formal():
 
 
 def capacity_css(users):
-    """The "Official" pill and its hover text, for messages that end in (formal)."""
+    """The "Official" badge and its hover text, for messages that end in (formal)."""
     by_user = {}
     for cid, user in sorted(read_formal().items()):
         by_user.setdefault(user, []).append(cid)
@@ -99,9 +99,9 @@ def capacity_css(users):
         return ",\n".join(h + suffix for h, _ in formal) + " {\n" + body + "}\n"
 
     return "\n".join([
-        "/* \"Official\" pill, top right of messages that end in (formal).\n"
-        "   ::after is the pill, ::before is the sentence shown on hover. */\n" +
-        # Only the pill itself reacts to the mouse, not the empty space around it
+        "/* \"Official\" badge, top right of messages that end in (formal).\n"
+        "   ::after is the badge, ::before is the sentence shown on hover. */\n" +
+        # Only the badge itself reacts to the mouse, not the empty space around it
         rule("", "  position: relative;\n  pointer-events: none;\n") +
         f"{HEADERS} > * {{ pointer-events: auto; }}\n",
         rule("::after", f"""  content: "{css_string(FORMAL_BADGE)}";
@@ -177,6 +177,13 @@ def main():
   object-fit: contain;
   border-radius: 6px;
 }}
+""")
+
+    parts.append("""/* Hide the "edited" label (still shown on GitHub) */
+.gsc-comment-edited,
+.gsc-reply-edited {
+  display: none !important;
+}
 """)
 
     if users:

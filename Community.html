@@ -132,7 +132,7 @@
                 <p>Verified members have a teal check mark next to their GitHub username, with their real name and title shown on a line underneath. If you don’t see those, the person is not verified.</p>
                 <h3>Speaking for your organization</h3>
                 <p><strong>On this website, the assumption is that no one is speaking in an official capacity for their organization unless their message clearly displays the teal <span class="official-badge">Official</span> badge.</strong> However, we encourage everyone to consult their organization’s social media use policy and to add a disclaimer, such as “My views are my own,” as appropriate.</p>
-                <p>If you are a verified member and are authorized to speak for your organization, type <strong>(formal)</strong> at the very end of your message. The badge appears on that one message, usually within several minutes. To undo it, edit your message and remove (formal).</p>
+                <p>If you are a verified member and are authorized to speak for your organization, type <strong>(formal)</strong> at the very end of your message. Within several minutes, the badge appears on that one message and the word (formal) is hidden. To undo it, edit your message on GitHub and delete the <code>&lt;!-- formal --&gt;</code> note at the end.</p>
                 <h3>Not allowed for anyone</h3>
                 <ul>
                     <li>Profanity or slurs. Verified members are not exempt.</li>
@@ -218,7 +218,9 @@
         repoId: "R_kgDOTr5YPg",
         category: "Community",
         categoryId: "DIC_kwDOTr5YPs4DMQex",
-        theme: "https://bonnevillebeaker.github.io/giscus-theme.css"   /* custom theme: light look + verified check marks */
+        /* custom theme: light look, verified check marks and "Official" badges.
+           The ?v= number changes every minute so browsers never hold on to an old copy. */
+        theme: "https://bonnevillebeaker.github.io/giscus-theme.css?v=" + Math.floor(Date.now() / 60000)
       };
       /* ------------------------------------------------------------------ */
 

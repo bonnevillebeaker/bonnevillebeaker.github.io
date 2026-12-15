@@ -23,7 +23,8 @@ Rules:
      owner is never given strikes. Harassment is handled manually.
   6. When a verified user's comment ends in "(formal)", its ID is saved in
      formal-comments.txt and the theme is rebuilt, so that comment gets a teal
-     "Official" pill. Editing "(formal)" out reverses it.
+     "Official" badge. The visible "(formal)" is then swapped for a hidden
+     <!-- formal --> note. Editing that note out removes the badge.
 """
 import re
 import ipaddress
@@ -227,7 +228,20 @@ def write_strikes(strikes):
                             encoding="utf-8")
 
 
-FORMAL_RX = re.compile(r"\(\s*formal\s*\)[\s.!*_]*\Z", re.I)
+FORMAL_RX = re.compile(r"\(\s*formal\s*\)[\s.!*_]*\Z", re.I)   # what people type
+FORMAL_NOTE = "<!-- formal -->"                                  # what the bot leaves, invisible on the page
+FORMAL_NOTE_RX = re.compile(r"<!--\s*formal\s*-->\s*\Z", re.I)
+
+
+def hide_marker(text):
+    """Swap a visible "(formal)" at the end for the hidden note."""
+    # "(formal)" on its own in bold/italics: drop the asterisks too
+    new, n = re.subn(r"\s*(\*\*|__|\*|_)\(\s*formal\s*\)\1(?=[\s.!]*\Z)", "", text, flags=re.I)
+    if not n:
+        new = re.sub(r"\s*\(\s*formal\s*\)(?=[\s.!*_]*\Z)", "", text, flags=re.I)
+    return new.rstrip() + "\n\n" + FORMAL_NOTE
+
+
 FORMAL_HEADER = """# Comments made in an official capacity (maintained automatically by moderate_comment.py)
 #
 # One comment per line, written as:   comment-id, github-username
@@ -283,8 +297,21 @@ elif not is_verified and check_formatting(body):
     reason = "link, image or formatting from a non-verified user"
     gives_strike = check_formatting(body) == "strike"
 
-set_formal(comment["id"], author,
-           is_verified and not reason and bool(FORMAL_RX.search(body)))
+typed_formal = bool(FORMAL_RX.search(body))
+is_formal = is_verified and not reason and (typed_formal or bool(FORMAL_NOTE_RX.search(body)))
+set_formal(comment["id"], author, is_formal)
+
+if is_formal and typed_formal and not os.environ.get("RETRY"):
+    try:
+        # Use the text as it is right now, in case it was edited since this run started
+        now = gql("query($id:ID!){node(id:$id){... on DiscussionComment{body}}}",
+                  {"id": comment["node_id"]})["node"]["body"]
+        if FORMAL_RX.search(now):
+            gql("mutation($id:ID!,$b:String!){updateDiscussionComment(input:{commentId:$id,body:$b}){comment{id}}}",
+                {"id": comment["node_id"], "b": hide_marker(now)})
+            print("Hid the (formal) text.")
+    except (Exception, SystemExit) as e:   # the badge matters more, so carry on
+        print(f"Could not hide the (formal) text: {e}")
 
 if reason:
     if gives_strike and key != owner:

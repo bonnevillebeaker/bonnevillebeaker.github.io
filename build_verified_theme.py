@@ -15,12 +15,20 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "verified-users.txt"
 OUT = ROOT / "giscus-theme.css"
+FORMAL_FILE = ROOT / "formal-comments.txt"   # kept up to date by moderate_comment.py
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 
 # Pictures inside comments are never taller than this many pixels.
 # Roughly 1.5x the height of the smallest (one-line) comment. Raise or lower to taste.
 IMAGE_MAX_HEIGHT_PX = 160
+
+# Teal pill in the top right of a post or reply that ends in (formal), for verified users
+# with an institution. Hovering shows the sentence, with the institution on the line below.
+# Messages without the pill are covered by the statement at the bottom of Community.html.
+FORMAL_BADGE = "Official"
+FORMAL_TEXT = "Speaking in an official capacity for:"
+FORMAL_COLOR = "#2DABBA"
 
 
 def read_users():
@@ -52,6 +60,86 @@ def css_string(s):
     parts = [p.strip().replace("\\", "\\\\").replace('"', '\\"') for p in s.split(LINE_BREAK)]
     # \A is a CSS line break; the space after it ends the escape and is not shown.
     return "\\A ".join(p for p in parts if p)
+
+
+def institution(label):
+    """The part after the last " | ", or "" if there isn't one."""
+    return label.rpartition(LINE_BREAK)[2].strip() if LINE_BREAK in label else ""
+
+
+def read_formal():
+    """formal-comments.txt as {comment id: lowercase username}."""
+    formal = {}
+    if FORMAL_FILE.exists():
+        for raw in FORMAL_FILE.read_text(encoding="utf-8-sig").splitlines():
+            cid, _, user = raw.partition(",")
+            cid, user = cid.strip(), user.strip()
+            if cid.isdigit() and USERNAME_RE.match(user):
+                formal[int(cid)] = user.lower()
+    return formal
+
+
+def capacity_css(users):
+    """The "Official" pill and its hover text, for messages that end in (formal)."""
+    by_user = {}
+    for cid, user in sorted(read_formal().items()):
+        by_user.setdefault(user, []).append(cid)
+
+    HEADERS = ":is(.gsc-comment-header, .gsc-reply-header)"
+    formal = []   # (selector, institution)
+    for u, label in users:
+        ids, place = by_user.get(u.lower()), institution(label)
+        if ids and place:
+            links = ", ".join(f'a[href$="#discussioncomment-{i}"]' for i in ids)
+            formal.append((f'{HEADERS}:has(a[href="https://github.com/{u}" i]):has({links})', place))
+    if not formal:
+        return ""
+
+    def rule(suffix, body):
+        return ",\n".join(h + suffix for h, _ in formal) + " {\n" + body + "}\n"
+
+    return "\n".join([
+        "/* \"Official\" pill, top right of messages that end in (formal).\n"
+        "   ::after is the pill, ::before is the sentence shown on hover. */\n" +
+        # Only the pill itself reacts to the mouse, not the empty space around it
+        rule("", "  position: relative;\n  pointer-events: none;\n") +
+        f"{HEADERS} > * {{ pointer-events: auto; }}\n",
+        rule("::after", f"""  content: "{css_string(FORMAL_BADGE)}";
+  pointer-events: auto;
+  cursor: pointer;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  color: {FORMAL_COLOR};
+"""),
+        rule("::before", f"""  position: absolute;
+  top: 32px;
+  right: 8px;
+  z-index: 20;
+  max-width: calc(100% - 16px);
+  padding: 6px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: right;
+  white-space: pre-line;
+  color: {FORMAL_COLOR};
+  visibility: hidden;
+"""),
+        f"{HEADERS}:hover:not(:has(:hover))::before {{ visibility: visible !important; }}\n",
+        "\n".join(f'{h}::before {{ content: "{css_string(FORMAL_TEXT + LINE_BREAK + place)}"; }}'
+                  for h, place in formal) + "\n"])
 
 
 def main():
@@ -164,6 +252,10 @@ def main():
   margin-left: 6px;
 }
 """)
+
+    capacity = capacity_css(users)
+    if capacity:
+        parts.append(capacity)
 
     OUT.write_text("\n".join(parts), encoding="utf-8")
     print(f"Wrote {OUT.name}: {len(users)} verified user(s), {len(named)} with a real name.")

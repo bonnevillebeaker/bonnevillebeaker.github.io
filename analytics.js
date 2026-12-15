@@ -90,7 +90,7 @@
     ".tt-plot,.tt-axis{position:absolute;left:0;right:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}" +
     ".tt-plot{top:0;cursor:grab}.tt-axis{bottom:0;cursor:ew-resize}.tt-dragging .tt-plot{cursor:grabbing}" +
     ".tt-plot:focus-visible,.tt-axis:focus-visible{outline:2px solid #1f6f7a;outline-offset:1px;border-radius:8px}" +
-    ".tt-about{margin:8px 0 0;font-size:.9rem;color:#4a5b5e}.tt-about summary{cursor:pointer;color:#176b76}.tt-about p{font-size:inherit;margin:6px 0 0}.tt h3{margin:22px 0 0;font-size:1.05rem}" +
+    ".tt-about{margin:8px 0 0;font-size:.9rem;color:#4a5b5e}.tt-about summary{cursor:pointer;color:#176b76}.tt-about ol{margin:8px 0 0;padding-left:20px}.tt-about li{margin:4px 0}.tt h3{margin:22px 0 0;font-size:1.05rem}" +
     "";
   var style = el("style", { text: css }); document.head.append(style);
 
@@ -112,7 +112,9 @@
   box.append(plot, axis, tip);
   var read = el("p", { class: "tt-read" });
   var about = el("details", { class: "tt-about", hidden: "hidden" }, [el("summary", { text: "How this data is collected" }),
-    el("p", { text: "We count stories in our feeds that use the topic\u2019s words. Each point is one day. The line blends 3 days. Wider shading means less certain." })]);
+    el("ol", {}, ["A small AI reads each title and summary, removes what isn\u2019t science, and sorts the rest by field.",
+      "A second AI turns each story into 384 numbers that capture its meaning. Close numbers mean similar stories.",
+      "The chart counts stories that use the topic\u2019s words. Each point is one day. The line blends 3 days. Wider shading means less certain."].map(function (t) { return el("li", { text: t }); }))]);
   var listHead = el("h3", { style: "scroll-margin-top:80px" });
   var jump = el("button", { type: "button", class: "tt-btn", hidden: "hidden", style: "margin:8px 0 2px" });
   var list = el("ul", { class: "news-list" });
@@ -240,10 +242,10 @@
   function trend(R) {
     if (bounds.b - bounds.a < WEEK) return "";
     var now = between(R, bounds.b - WEEK + 1, bounds.b), old = between(R, bounds.a, bounds.b - WEEK);
-    if (now.total < WEEK_MIN || old.total < WEEK_MIN) return "Too few to see a trend.";
-    if (now.hits + old.hits < 10) return "Too few to see a trend.";
+    if (now.total < WEEK_MIN || old.total < WEEK_MIN) return "";
+    if (now.hits + old.hits < 10) return "";
     var x = now.hits / now.total, y = old.hits / old.total, all = (now.hits + old.hits) / (now.total + old.total), z = (x - y) / Math.sqrt(all * (1 - all) * (1 / now.total + 1 / old.total));
-    if (Math.abs(z) < 2.58) return "No clear change."; // 99% level, because people try many topics
+    if (Math.abs(z) < 2.58) return ""; // 99% level, because people try many topics
     return (z > 0 ? "Up" : "Down") + " from " + pct(y) + " to " + pct(x) + " in the last 7 days" +
       (now.total / WEEK > 2 * old.total / (bounds.b - WEEK - bounds.a + 1) ? ", possibly because we added outlets." : ".");
   }

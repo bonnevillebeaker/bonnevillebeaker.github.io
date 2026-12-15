@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   discussions: write
+  pages: write
 
 jobs:
   moderate:
@@ -17,20 +18,27 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install better-profanity
-      - name: Moderate and record strikes
+      - name: Moderate, record strikes and formal comments
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python3 moderate_comment.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          touch formal-comments.txt
+          FILES="strikes.txt formal-comments.txt giscus-theme.css"
           for attempt in 1 2 3 4 5; do
-            if [ -z "$(git status --porcelain strikes.txt)" ]; then exit 0; fi
-            git add strikes.txt
-            git commit -m "Update strikes"
-            if git push; then exit 0; fi
-            # Another run saved first: start from the latest file and re-apply this strike
+            if [ -z "$(git status --porcelain $FILES)" ]; then exit 0; fi
+            git add $FILES
+            git commit -m "Update strikes and formal comments"
+            if git push; then
+              # Pushes made by a workflow don't republish the site, so ask for it
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            # Another run saved first: start from the latest files and re-apply this change
             git fetch origin "$BRANCH"
             git reset --hard FETCH_HEAD
             RETRY=1 python3 moderate_comment.py

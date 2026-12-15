@@ -254,7 +254,7 @@
   function spanLabel(a, b) { return a === b ? dayLabel(a) : dayLabel(a) + " to " + dayLabel(b); }
 
   /* ---------- the trend line ----------
-   * Drag the date axis to stretch or squeeze time (the newest date stays put). Drag the chart to move through time.
+   * Drag the date axis to stretch or squeeze time: its left half moves the start date, its right half the end date. Drag the chart to move through time.
    * Two fingers do both. The dates shown also set the dates for the trending cluster and the story list. */
   var selected = null, last = null, boxWidth = 0, hover = null; // selected = the day that was tapped
   var domain = { a: 0, b: 0 }, bounds = { a: 0, b: 0 };         // all days we can show / whole days shown now
@@ -391,9 +391,11 @@
       if (perPx <= 0) return;
       var a = grip.day - (xs[0] - M.l) * perPx;
       setView(a, a + w * perPx);
-    } else if (grip.axis) {                        // the date under the finger follows it; the right-hand end stays put
-      var edge = M.l + w, from = Math.max(50, edge - grip.x), now = Math.max(20, from - (xs[0] - grip.x));
-      setView(grip.b - Math.min(domain.b - domain.a, (grip.b - grip.a) * from / now), grip.b);
+    } else if (grip.axis) {                        // the date under the finger follows it; the far end stays put
+      var rightHalf = grip.x > M.l + w / 2, from = Math.max(50, rightHalf ? grip.x - M.l : M.l + w - grip.x);
+      var now = Math.max(20, from + (xs[0] - grip.x) * (rightHalf ? 1 : -1));
+      var days = Math.max(MIN_SPAN - 1, Math.min(domain.b - domain.a, (grip.b - grip.a) * from / now));
+      if (rightHalf) setView(grip.a, grip.a + days); else setView(grip.b - days, grip.b); // past the newest day, setView extends the start instead
     } else {                                       // slide through time
       var by = (grip.x - xs[0]) / w * (grip.b - grip.a), span = grip.b - grip.a, b = Math.max(domain.a + span, Math.min(domain.b, grip.b + by));
       setView(b - span, b);

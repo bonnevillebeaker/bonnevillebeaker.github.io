@@ -88,11 +88,11 @@ URL_RE = re.compile(r"https?://[^\s<>)\]]+")
 IMAGE_EXT = re.compile(r"\.(?:png|jpe?g|gif|webp|svg)(?:\?.*)?$", re.I)
 
 
-def gql(query, variables):
+def gql(query, variables, token=None):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": query, "variables": variables}).encode(),
-        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+        headers={"Authorization": f"Bearer {token or os.environ['GITHUB_TOKEN']}",
                  "Content-Type": "application/json"},
     )
     result = json.load(urllib.request.urlopen(req))
@@ -308,10 +308,14 @@ if is_formal and typed_formal and not os.environ.get("RETRY"):
                   {"id": comment["node_id"]})["node"]["body"]
         if FORMAL_RX.search(now):
             gql("mutation($id:ID!,$b:String!){updateDiscussionComment(input:{commentId:$id,body:$b}){comment{id}}}",
-                {"id": comment["node_id"], "b": hide_marker(now)})
+                {"id": comment["node_id"], "b": hide_marker(now)},
+                # GitHub doesn't let the built-in token edit people's comments, so this uses
+                # the EDIT_TOKEN secret (a personal token with only Discussions access)
+                token=os.environ.get("EDIT_TOKEN"))
             print("Hid the (formal) text.")
     except (Exception, SystemExit) as e:   # the badge matters more, so carry on
-        print(f"Could not hide the (formal) text: {e}")
+        print(f"::warning::Could not hide the (formal) text: {e}"
+              + ("" if os.environ.get("EDIT_TOKEN") else " (the EDIT_TOKEN secret is not set)"))
 
 if reason:
     if gives_strike and key != owner:

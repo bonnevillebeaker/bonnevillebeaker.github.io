@@ -1,18 +1,16 @@
 /* ================= Topic tracker (bottom of News.html and Archive.html) =================
- * Type any topic; the page shows how much of the news in our feeds is about it, day by day.
+ * Type any topic, or pick one from the trending cluster, and see how many of our stories mention it.
  *
  * How it works (nothing is sent to a server):
- *  1. vectors/ holds, for every finished day, each story's 384 "meaning numbers" (made by embed_stories.py).
- *  2. A small copy of the SAME model (MiniLM, ~23 MB, downloaded once on first use) turns the typed
- *     phrase into 384 numbers in the same space.
- *  3. Every story gets a smooth weight from 0 to 1 by how close it sits to the phrase, measured against
- *     the phrase's own best matches. There is no yes/no cutoff, so a narrow topic fades faster than a broad one.
- *  4. Each day's share = weighted matches / stories that day, smoothed over nearby days. The smoothing
- *     widens by itself where a topic is rare, and the shaded band comes from the effective sample size.
- *
- * The trending cluster counts phrases in the stories' titles and summaries for the chosen time range.
- * A phrase's size comes from how many stories mention it. Both pages run this same file, so they always match.
- * trending_blocklist.txt hides or renames phrases.
+ *  1. Each point = one day: stories whose title or summary contains the topic's words / all stories that day.
+ *     The line pools each day with the day before and after. Every counted story is listed on the page.
+ *  2. Shares are used, not raw counts, because the number of stories we collect per day keeps growing.
+ *     Where 3 days hold fewer than 15 stories, no line is drawn.
+ *  3. If few stories use the words, a small copy of the model behind vectors/ (MiniLM, ~23 MB, downloaded once)
+ *     suggests similar stories. They are labelled and never counted.
+ *  4. The trending cluster counts phrases for the dates shown on the chart; size comes from how many stories mention one.
+ *     trending_blocklist.txt hides or renames phrases.
+ * Both pages run this same file, so they always match.
  */
 (function () {
   "use strict";
@@ -24,9 +22,7 @@
   var MODEL = "Xenova/all-MiniLM-L6-v2";
   var VEC = "vectors/", DIM = 384;
   var EXAMPLES = ["CRISPR", "CRISPR mice research", "dark matter", "GLP-1 weight loss drugs", "El Niño", "quantum error correction"];
-  var TAU = 0.15;                                  // how quickly a story's weight fades as it sits farther from the query's best matches
-  var BANDWIDTHS = [0.7, 1.5, 2.5, 4, 6, 9, 14, 21]; // smoothing widths tried, in days, narrowest first
-  var TARGET_MATCHES = 6;                          // evidence wanted under each point of the curve
+  var SIMILAR_MIN = 0.35;                          // how close in meaning (0 to 1) a story must be to be suggested as similar
 
   /* ---------- small helpers ---------- */
   function el(tag, props, kids) {
@@ -47,7 +43,6 @@
   function dayLabel(n, long) {
     return new Date(n * 86400000).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: long ? "numeric" : undefined });
   }
-  function pct(v) { return v < 0.1 ? (v * 100).toFixed(1) + "%" : Math.round(v * 100) + "%"; }
   function getJSON(u, fresh) {
     return fetch(u, fresh ? { cache: "no-cache" } : undefined).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
   }
@@ -85,17 +80,18 @@
     ".tt-cloud{min-height:240px;margin:0 0 4px}.tt-cloud svg{display:block;margin:0 auto;max-width:100%}" +
     ".tt-word{cursor:pointer;outline:none}.tt-word text{font-weight:700}.tt-word rect{fill:transparent}" +
     ".tt-word:hover rect,.tt-word[aria-pressed=true] rect{fill:#dff0f2}.tt-word:focus-visible rect{stroke:#1f6f7a;stroke-width:2}" +
-    ".tt-cap{margin:0 0 12px;font-size:.9rem;color:#4a5b5e}.tt-status{scroll-margin-top:80px}" +
+    ".tt-cap:empty{display:none}.tt-cap{margin:12px 0;font-size:.9rem;color:#4a5b5e}.tt-status{scroll-margin-top:80px}" +
     ".tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tt-chips .tt-btn{padding:4px 12px;font-size:.9rem}" +
-    ".tt-ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 10px;font-size:.9rem;color:#4a5b5e}" +
-    ".tt-ctl input[type=range]{vertical-align:middle;width:140px}" +
     ".tt-status{min-height:1.4em;margin:0 0 8px;font-size:.95rem}.tt-status.warn{color:#8a4b00}" +
     ".tt-box{position:relative}.tt-box svg{display:block;width:100%;height:auto;touch-action:pan-y}" +
     ".tt-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #bcd9dd;border-radius:8px;padding:6px 10px;font-size:.85rem;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;z-index:5}" +
     ".tt-tip[hidden]{display:none}" +
-    ".tt-read{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}" +
-    ".tt-stat{background:#eef6f7;border-radius:10px;padding:8px 14px;font-size:.9rem;color:#33474a}.tt-stat b{display:block;font-size:1.15rem;color:#176b76}" +
-    ".tt-note{font-size:.85rem;color:#5b6b6e;margin:10px 0 0}";
+    ".tt-read{margin:6px 0 14px;font-size:1.1rem;line-height:1.5;color:#2b2b2b}.tt-read b{color:#176b76}" +
+    ".tt-plot,.tt-axis{position:absolute;left:0;right:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}" +
+    ".tt-plot{top:0;cursor:grab}.tt-axis{bottom:0;cursor:ew-resize}.tt-dragging .tt-plot{cursor:grabbing}" +
+    ".tt-plot:focus-visible,.tt-axis:focus-visible{outline:2px solid #1f6f7a;outline-offset:1px;border-radius:8px}" +
+    ".tt-about{margin:8px 0 0;font-size:.9rem;color:#4a5b5e}.tt-about summary{cursor:pointer;color:#176b76}.tt-about p{font-size:inherit;margin:6px 0 0}.tt h3{margin:22px 0 0;font-size:1.05rem}" +
+    "";
   var style = el("style", { text: css }); document.head.append(style);
 
   var input = el("input", { type: "search", id: "tt-q", placeholder: "Try: CRISPR mice research", autocomplete: "off", "aria-label": "Topic to track" });
@@ -108,36 +104,35 @@
   }
   var cloud = el("div", { class: "tt-cloud", role: "group", "aria-label": "Trending phrases" });
   var cloudCap = el("p", { class: "tt-cap", text: "Finding trending phrases…" });
-  var range = el("select", { id: "tt-range", "aria-label": "Time range" }, [
-    el("option", { value: "30", text: "Last 30 days" }), el("option", { value: "90", text: "Last 90 days", selected: "selected" }),
-    el("option", { value: "365", text: "Last year" })]);
-  // News and Archive share the chosen range while the browser tab is open
-  try { var kept = sessionStorage.getItem("bb_tt_range"); if (/^(30|90|365)$/.test(kept || "")) range.value = kept; } catch (e) {}
-  var strict = el("input", { type: "range", id: "tt-strict", min: "-2", max: "2", step: "0.1", value: "0", "aria-label": "How closely a story must match" });
-  var ctl = el("div", { class: "tt-ctl" }, [
-    el("label", {}, ["Range ", range]),
-    el("label", {}, ["Broader ", strict, " Stricter"])]);
   var status = el("p", { class: "tt-status", role: "status", "aria-live": "polite" });
-  var box = el("div", { class: "tt-box" });
-  var tip = el("div", { class: "tt-tip", hidden: "hidden" }); box.append(tip);
-  var read = el("div", { class: "tt-read" });
-  var note = el("p", { class: "tt-note" });
-  var listHead = el("h3", { text: "", style: "margin:18px 0 0;font-size:1.05rem" });
+  var box = el("div", { class: "tt-box", hidden: "hidden" });
+  var tip = el("div", { class: "tt-tip", hidden: "hidden" }); 
+  var plot = el("div", { class: "tt-plot", tabindex: "0", role: "slider" });
+  var axis = el("div", { class: "tt-axis", tabindex: "0", role: "slider", "aria-label": "Days shown. Arrow keys show more or fewer days." });
+  box.append(plot, axis, tip);
+  var read = el("p", { class: "tt-read" });
+  var about = el("details", { class: "tt-about", hidden: "hidden" }, [el("summary", { text: "How this data is collected" }),
+    el("p", { text: "We count stories in our feeds that use the topic\u2019s words. Each point is one day. The line blends 3 days. Wider shading means less certain." })]);
+  var listHead = el("h3", { style: "scroll-margin-top:80px" });
+  var jump = el("button", { type: "button", class: "tt-btn", hidden: "hidden", style: "margin:8px 0 2px" });
   var list = el("ul", { class: "news-list" });
+  var more = el("button", { type: "button", class: "tt-btn", hidden: "hidden" });
+  var simHead = el("h3", { text: "Similar stories (not counted)", hidden: "hidden" });
+  var simList = el("ul", { class: "news-list" });
   host.className = "tt";
   host.append(el("h2", { id: "analytics-h", text: "Track a topic" }),
-    el("p", { class: "tt-intro", text: "Type any topic and see how much of the news in our feeds is about it, day by day. It matches on meaning, not exact words." }),
-    form, ctl, cloudCap, cloud, chips, status, box, read, note, listHead, list);
+    el("p", { class: "tt-intro", text: "Type a topic or tap one below." }),
+    form, status, read, box, jump, about, cloudCap, cloud, chips, listHead, list, more, simHead, simList);
 
   /* ---------- data ---------- */
   var meta = null, dayCache = {}, store = null, storeKey = "";
-  function loadStore(rangeDays) {
+  function loadStore(first, until) {
     var p = meta ? Promise.resolve(meta) : getJSON(VEC + "index.json", true).then(function (m) { meta = m; return m; });
     return p.then(function (m) {
       var keys = Object.keys(m.days).filter(function (k) { return m.days[k].n > 0; }).sort();
       if (!keys.length) throw new Error("no days");
-      var lastDay = dayNum(keys[keys.length - 1]), first = lastDay - rangeDays + 1;
-      keys = keys.filter(function (k) { return dayNum(k) >= first; });
+      keys = keys.filter(function (k) { return dayNum(k) >= first && dayNum(k) <= until; });
+      if (!keys.length) throw new Error("no days");
       return mapLimit(keys, 8, function (k) {
         if (dayCache[k]) return Promise.resolve(dayCache[k]);
         return Promise.all([getJSON(VEC + k + ".json"), getBuf(VEC + k + ".bin")]).then(function (r) {
@@ -193,172 +188,272 @@
     return embedP;
   }
 
-  /* ---------- the maths ---------- */
+  /* ---------- closeness in meaning ---------- */
   function unit(v) { var n = 0; for (var i = 0; i < v.length; i++) n += v[i] * v[i]; n = Math.sqrt(n) || 1; var o = new Float32Array(v.length); for (i = 0; i < v.length; i++) o[i] = v[i] / n; return o; }
   function scores(S, q) {
     var out = new Float32Array(S.N), V = S.V;
     for (var i = 0; i < S.N; i++) { var d = 0, o = i * DIM; for (var j = 0; j < DIM; j++) d += V[o + j] * q[j]; out[i] = d; }
     return out;
   }
-  // A phrase alone is vague, so blend it with the 10 stories closest to it: the query then points at
-  // what these feeds actually mean by the phrase.
-  function sharpen(S, q) {
-    var s = scores(S, q), idx = Array.prototype.slice.call(new Int32Array(S.N).map(function (_, i) { return i; }));
-    idx.sort(function (a, b) { return s[b] - s[a]; });
-    var k = Math.min(10, S.N), m = new Float32Array(DIM);
-    for (var t = 0; t < k; t++) for (var j = 0; j < DIM; j++) m[j] += S.V[idx[t] * DIM + j] / k;
-    var mix = new Float32Array(DIM); for (j = 0; j < DIM; j++) mix[j] = q[j] + m[j];
-    return unit(mix);
+  /* ---------- counting stories (the numbers in the chart) ----------
+   * A story counts only if its title or summary contains the topic's words, so every number can be checked
+   * by reading the stories listed underneath. Meaning is used only to suggest similar stories, never to count. */
+  function inWords(text) { return wordsOf({ title: text }).map(function (seg) { return seg.map(stem); }); }
+  function finder(text) {                          // -> { test: function (story), how: "phrase" | "words", words: [...] }
+    var key = [].concat.apply([], inWords(text.replace(/[^A-Za-z0-9\u00c0-\u024f\u0370-\u03ff'\u2019\- ]+/g, " ")).slice(0, 1)).join(" ");
+    var keys = [key];
+    Object.keys(rules.rename).forEach(function (old) { if (rules.rename[old].toLowerCase() === text.toLowerCase()) keys.push(old.split(/\s+/).map(stem).join(" ")); });
+    keys.slice().forEach(function (k) {            // "AI" also finds "artificial intelligence", and the other way round
+      var main = SAME[k] || k; keys.push(main);
+      Object.keys(SAME).forEach(function (o) { if (SAME[o] === main) keys.push(o); });
+    });
+    function phrase(s) { return keys.some(function (k) { return k && s.hay.indexOf(" " + k + " ") !== -1; }); }
+    var parts = key.split(" ").filter(Boolean), main = parts.filter(function (w) { return !SKIP[w] || ONLY_INSIDE[w]; });
+    if (!main.length) main = parts;
+    if (main.length < 2 || corpus.stories.some(phrase)) return { test: phrase, how: "phrase" };
+    // No story has the exact phrase: look for all of its main words, in any order
+    var shown = text.split(/\s+/).filter(function (w) { return main.indexOf(stem(w)) !== -1; });
+    return { test: function (s) { return main.every(function (w) { return s.hay.indexOf(" " + w + " ") !== -1; }); }, how: "words", words: shown.length ? shown : main };
   }
-  // Scale comes from the query itself: "typical" is the score of an average story, "best" is the
-  // score of its closest few stories. A narrow topic has few close stories, so it fades faster.
-  function spreadStats(s) {
-    var n = s.length, idx = new Array(n), i;
-    for (i = 0; i < n; i++) idx[i] = i;
-    idx.sort(function (a, b) { return s[b] - s[a]; });
-    var med = s[idx[n >> 1]], k = Math.min(5, n), top = 0;
-    for (i = 0; i < k; i++) top += s[idx[i]] / k;
-    return { med: med, top: top, span: Math.max(top - med, 1e-4), best: idx.slice(0, Math.min(25, n)) };
+  var WEEK = 7, WEEK_MIN = 50;                     // "up" or "down" compares the last 7 days shown with the days before, if both have 50 stories
+  var BLEND_MIN = 15;                              // the line needs this many stories across its 3 days
+  function tally(text) {                           // find every matching story once; dragging then only re-adds daily totals
+    var f = finder(text), from = domain.a - WEEK, L = corpus.last - from + 1, R = { name: text, how: f.how, words: f.words, all: [], from: from, num: new Float64Array(L), den: new Float64Array(L) };
+    corpus.stories.forEach(function (s) {
+      if (s.day < from) return;
+      var hit = f.test(s); R.den[s.day - from]++;
+      if (hit) { R.num[s.day - from]++; R.all.push(s); }
+    });
+    R.all.sort(function (a, b) { return b.time - a.time; });
+    return R;
   }
-  // Smooth weight: 1 for a story as close as the best matches, fading continuously to 0 for an
-  // average story. No yes/no line anywhere; `strictness` only changes how fast the fade is.
-  function weights(s, st, strictness) {
-    var tau = TAU * Math.pow(2, -strictness / 2), w = new Float32Array(s.length), floor = Math.exp(-1 / tau), i;
-    for (i = 0; i < s.length; i++) {
-      var d = (st.top - s[i]) / st.span, v = (Math.exp(-Math.max(d, 0) / tau) - floor) / (1 - floor);
-      w[i] = v > 0 ? v : 0;
-    }
-    // typical close story counts as 1 (so "share" means share of stories like the best matches)
-    var ref = Array.prototype.map.call(st.best, function (j) { return w[j]; }).sort(function (a, b) { return a - b; })[st.best.length >> 1] || 1;
-    for (i = 0; i < s.length; i++) w[i] = Math.min(1, w[i] / ref);
-    return w;
+  function between(R, a, b) {                      // plain sums from day a to day b
+    var o = { a: a, b: b, hits: 0, total: 0 };
+    for (var d = Math.max(a, R.from), z = Math.min(b, corpus.last); d <= z; d++) { o.hits += R.num[d - R.from]; o.total += R.den[d - R.from]; }
+    return o;
   }
-  function perDay(S, w) {
-    var L = S.d1 - S.d0 + 1, num = new Float64Array(L), den = new Float64Array(L);
-    for (var i = 0; i < S.N; i++) { var d = S.day[i] - S.d0; num[d] += w[i]; den[d] += 1; }
-    return { L: L, num: num, den: den };
-  }
-  function smooth(D, bws) {                       // gaussian smoothing; bws[t] = width for day t (chosen from the data if null)
-    var L = D.L, p = new Float64Array(L), neff = new Float64Array(L), meff = new Float64Array(L), used = new Float64Array(L);
-    for (var t = 0; t < L; t++) {
-      var list = bws ? [bws[t]] : BANDWIDTHS, best = null;
-      for (var bi = 0; bi < list.length; bi++) {
-        var b = list[bi], R = Math.ceil(3 * b), sn = 0, sd = 0, sk2d = 0;
-        for (var k = Math.max(0, t - R); k <= Math.min(L - 1, t + R); k++) {
-          var K = Math.exp(-0.5 * Math.pow((k - t) / b, 2));
-          sn += K * D.num[k]; sd += K * D.den[k]; sk2d += K * K * D.den[k];
-        }
-        var pp = sd > 0 ? sn / sd : 0, ne = sk2d > 0 ? sd * sd / sk2d : 0;
-        best = { b: b, p: pp, ne: ne, me: pp * ne };
-        if (best.me >= TARGET_MATCHES) break;
-      }
-      p[t] = best.p; neff[t] = best.ne; meff[t] = best.me; used[t] = best.b;
-    }
-    return { p: p, neff: neff, meff: meff, bw: used };
-  }
-  function wilson(p, n) {
-    if (n <= 0) return [0, 1];
-    var z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  function wilson(k, n) {                          // 95% range for a share, given k of n stories
+    var p = k / n, z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
     return [Math.max(0, c - h), Math.min(1, c + h)];
   }
-  function analyse(S, qv, strictness) {
-    var s = scores(S, qv), st = spreadStats(s);
-    var w = weights(s, st, strictness), D = perDay(S, w), main = smooth(D, null);
-    var lo = new Float64Array(D.L), hi = new Float64Array(D.L), thin = new Array(D.L);
-    for (var t = 0; t < D.L; t++) { var ci = wilson(main.p[t], main.neff[t]); lo[t] = ci[0]; hi[t] = ci[1]; thin[t] = main.meff[t] < 3; }
-    // how much the line depends on how strict "match" is: same smoothing, softer and harder weights
-    var alt = [-0.75, 0.75].map(function (dz) { return smooth(perDay(S, weights(s, st, strictness + dz)), main.bw).p; });
-    var sLo = new Float64Array(D.L), sHi = new Float64Array(D.L);
-    for (t = 0; t < D.L; t++) { sLo[t] = Math.min(main.p[t], alt[0][t], alt[1][t]); sHi[t] = Math.max(main.p[t], alt[0][t], alt[1][t]); }
-    return { S: S, s: s, w: w, D: D, main: main, lo: lo, hi: hi, thin: thin, sLo: sLo, sHi: sHi };
+  // Is the last week shown really different from the days before it, or could it be chance?
+  function trend(R) {
+    if (bounds.b - bounds.a < WEEK) return "";
+    var now = between(R, bounds.b - WEEK + 1, bounds.b), old = between(R, bounds.a, bounds.b - WEEK);
+    if (now.total < WEEK_MIN || old.total < WEEK_MIN) return "Too few to see a trend.";
+    if (now.hits + old.hits < 10) return "Too few to see a trend.";
+    var x = now.hits / now.total, y = old.hits / old.total, all = (now.hits + old.hits) / (now.total + old.total), z = (x - y) / Math.sqrt(all * (1 - all) * (1 / now.total + 1 / old.total));
+    if (Math.abs(z) < 2.58) return "No clear change."; // 99% level, because people try many topics
+    return (z > 0 ? "Up" : "Down") + " from " + pct(y) + " to " + pct(x) + " in the last 7 days" +
+      (now.total / WEEK > 2 * old.total / (bounds.b - WEEK - bounds.a + 1) ? ", possibly because we added outlets." : ".");
+  }
+  function pct(v) { return v === 0 ? "0%" : v < 0.001 ? "<0.1%" : v < 0.1 ? (v * 100).toFixed(1).replace(/\.0$/, "") + "%" : Math.round(v * 100) + "%"; }
+  function num(n) { return n.toLocaleString("en-US"); }
+  function spanLabel(a, b) { return a === b ? dayLabel(a) : dayLabel(a) + " to " + dayLabel(b); }
+
+  /* ---------- the trend line ----------
+   * Drag the date axis to stretch or squeeze time (the newest date stays put). Drag the chart to move through time.
+   * Two fingers do both. The dates shown also set the dates for the trending cluster and the story list. */
+  var selected = null, last = null, boxWidth = 0, hover = null; // selected = the day that was tapped
+  var domain = { a: 0, b: 0 }, bounds = { a: 0, b: 0 };         // all days we can show / whole days shown now
+  var view = { a: 0, b: 0 }, MIN_SPAN = 5, START_SPAN = 30;     // the same as bounds but with fractions, so dragging is smooth
+  var M = { l: 44, r: 46, t: 14, b: 40 }, AXIS = 34, cur = null;
+  function setDomain() {
+    var days = corpus.stories.map(function (s) { return s.day; }).sort(function (x, y) { return x - y; });
+    domain.b = corpus.last;                        // starts where our coverage starts: the oldest 5% of stories are scattered over many years
+    domain.a = Math.min(days[Math.floor(days.length * 0.05)], domain.b - START_SPAN);
+    var a = domain.b - START_SPAN + 1, b = domain.b;
+    try {
+      var k = JSON.parse(sessionStorage.getItem("bb_tt_dates"));
+      if (k && k.a >= domain.a && k.b <= domain.b && k.b - k.a >= MIN_SPAN - 1) { a = k.a; b = k.b; }
+    } catch (e) {}
+    bounds = { a: a, b: b }; view = { a: a, b: b };
+  }
+  function plotWidth() { return Math.max(1, boxWidth - M.l - M.r); }
+  function X(day) { return M.l + (day - view.a) / (view.b - view.a) * plotWidth(); }
+  function dayAt(x) { return view.a + (x - M.l) / plotWidth() * (view.b - view.a); }
+  function setView(a, b) {                         // kept inside the days we have; span kept between 5 days and everything
+    var span = Math.max(MIN_SPAN - 1, Math.min(domain.b - domain.a, b - a));
+    b = Math.min(domain.b, b); a = b - span;
+    if (a < domain.a) { a = domain.a; b = a + span; }
+    view = { a: a, b: b };
+    bounds = { a: Math.ceil(a - 0.01), b: Math.floor(b + 0.01) };
+    if (selected !== null && (selected < bounds.a || selected > bounds.b)) selected = null;
+    if (last) { draw(last); readout(last); }
+  }
+  var settleTimer;
+  function settle() {                              // dragging finished: line up with whole days, then redo the slower parts
+    clearTimeout(settleTimer);
+    var days = Math.round(view.b - view.a), b = Math.round(view.b);
+    setView(b - days, b);
+    try { sessionStorage.setItem("bb_tt_dates", JSON.stringify(bounds)); } catch (e) {}
+    updateCloud();
+    if (last) { stories(last); remember(); findSimilar(last, qv).catch(function (e) { console.warn("similar stories unavailable:", e); }); }
   }
 
-  /* ---------- drawing ---------- */
-  var W = 760, H = 320, M = { l: 52, r: 14, t: 14, b: 34 };
-  var selectedDay = null, last = null;
-  function draw(R, name) {
-    var S = R.S, L = R.D.L, svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
-    var ymax = 0; for (var t = 0; t < L; t++) ymax = Math.max(ymax, R.hi[t], R.sHi[t]);
-    var steps = [0.005, 0.01, 0.02, 0.03, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 1], top = 1;
-    for (var i = 0; i < steps.length; i++) if (steps[i] >= ymax * 1.05) { top = steps[i]; break; }
-    function X(k) { return M.l + (L > 1 ? k / (L - 1) : 0.5) * (W - M.l - M.r); }
-    function Y(v) { return H - M.b - (v / top) * (H - M.t - M.b); }
-    for (i = 0; i <= 4; i++) {
-      var yv = top * i / 4;
-      svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: Y(yv), y2: Y(yv), stroke: "#dbe5e6", "stroke-width": 1 }));
-      var tx = sv("text", { x: M.l - 8, y: Y(yv) + 4, "text-anchor": "end", "font-size": 12, fill: "#5b6b6e" }); tx.textContent = pct(yv); svg.append(tx);
+  function draw(R) {
+    box.hidden = false;                            // first, because a hidden box has no width to measure
+    var width = Math.floor(box.clientWidth); if (!width) return;
+    boxWidth = width;
+    var H = width < 560 ? 240 : 290, base = H - M.b, pts = [], peak = 0, right = width - M.r, i;
+    for (var d = Math.floor(view.a) - 1; d <= Math.min(domain.b, Math.ceil(view.b) + 1); d++) { // one day past each edge, clipped, so the line runs off smoothly
+      var p = between(R, d, d); p.day = d; p.v = p.total ? p.hits / p.total : 0;
+      var m3 = between(R, d - 1, d + 1);           // the line: the day with its neighbours, all stories pooled (the newest day has only one neighbour)
+      p.ok = m3.total >= BLEND_MIN; p.line = m3.total ? m3.hits / m3.total : 0;
+      if (p.ok) { p.range = wilson(m3.hits, m3.total); peak = Math.max(peak, p.line, p.total >= BLEND_MIN ? p.v : 0); }
+      pts.push(p);
     }
-    var nt = Math.min(6, L);
-    for (i = 0; i < nt; i++) {
-      var k = nt > 1 ? Math.round(i * (L - 1) / (nt - 1)) : 0, lab = sv("text", { x: X(k), y: H - 10, "text-anchor": i === 0 ? "start" : i === nt - 1 ? "end" : "middle", "font-size": 12, fill: "#5b6b6e" });
-      lab.textContent = dayLabel(S.d0 + k); svg.append(lab);
+    // Starts at zero, and never zooms in past 1%, so a rare topic looks rare
+    var top = [0.01, 0.02, 0.04, 0.06, 0.08, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8, 1].filter(function (s) { return s >= Math.min(1, peak * 1.1); })[0];
+    function Y(v) { return base - Math.min(1, v / top) * (base - M.t); }
+    function text(x, y, s, anchor, fill, weight, size) { var t = sv("text", { x: x, y: y, "text-anchor": anchor, "font-size": size || 12, fill: fill || "#5b6b6e", "font-weight": weight || 400, "font-family": "Arial, sans-serif" }); t.textContent = s; return t; }
+    var svg = sv("svg", { width: width, height: H, viewBox: "0 0 " + width + " " + H, "aria-hidden": "true" });
+    var clip = sv("clipPath", { id: "tt-clip" }); clip.append(sv("rect", { x: M.l - 5, y: 0, width: plotWidth() + 10, height: H }));
+    var g = sv("g", { "clip-path": "url(#tt-clip)" });
+    var exact = sv("clipPath", { id: "tt-clip-line" }); exact.append(sv("rect", { x: M.l, y: 0, width: plotWidth(), height: H }));
+    var gl = sv("g", { "clip-path": "url(#tt-clip-line)" }); // line and shading stop exactly at the edges; points may overhang a little
+    svg.append(clip, exact);
+    [0, 0.5, 1].forEach(function (f) {
+      svg.append(sv("line", { x1: M.l, x2: right, y1: Y(top * f), y2: Y(top * f), stroke: f ? "#e3ebec" : "#a9b9bb" }), text(M.l - 7, Y(top * f) + 4, pct(top * f), "end"));
+    });
+    // The axis you drag: ticks sit on fixed dates and spread out or close up as you stretch or squeeze
+    svg.append(sv("rect", { x: M.l, y: H - AXIS, width: plotWidth(), height: AXIS - 2, rx: 8, fill: "#e3f1f3" }));
+    var perDay = plotWidth() / (view.b - view.a), step = [1, 2, 4, 7, 14, 28, 56, 112, 224, 448].filter(function (s) { return s * perDay >= 62; })[0] || 896;
+    for (d = Math.ceil(view.a / step) * step; d <= view.b; d += step) {
+      var x = X(d);
+      svg.append(sv("line", { x1: x, x2: x, y1: base, y2: H - AXIS + 5, stroke: "#7fa9ae" }));
+      if (x > M.l + 20 && x < right - 20) svg.append(text(x, H - 13, dayLabel(d), "middle", "#28484d", 700));
     }
-    function band(a, b, fill, op) {
-      var d = "M" + X(0) + " " + Y(b[0]);
-      for (var q = 1; q < L; q++) d += "L" + X(q) + " " + Y(b[q]);
-      for (q = L - 1; q >= 0; q--) d += "L" + X(q) + " " + Y(a[q]);
-      svg.append(sv("path", { d: d + "Z", fill: fill, "fill-opacity": op }));
-    }
-    band(R.sLo, R.sHi, "#1f6f7a", 0.10);          // sensitivity to strictness (lighter)
-    band(R.lo, R.hi, "#2DABBA", 0.22);            // sampling uncertainty
-    for (t = 0; t < L; t++) if (R.D.den[t] > 0) svg.append(sv("circle", { cx: X(t), cy: Math.max(M.t, Y(R.D.num[t] / R.D.den[t])), r: 2.4, fill: "#1f6f7a", "fill-opacity": 0.28 }));
-    var runs = [], cur = null;                    // the line, faded where there is too little evidence
-    for (t = 0; t < L; t++) {
-      var th = R.thin[t];
-      if (!cur || cur.thin !== th) { cur = { thin: th, pts: cur && cur.pts.length ? [cur.pts[cur.pts.length - 1]] : [] }; runs.push(cur); }
-      cur.pts.push(t);
-    }
+    svg.append(gl, g);
+    // Line and shading: the 3-day blend
+    var solid = pts.filter(function (p) { return p.ok; }), runs = [];
+    solid.forEach(function (p) { var r = runs[runs.length - 1], q = r && r[r.length - 1]; if (!r || p.day - q.day > 1) runs.push(r = []); r.push(p); });
     runs.forEach(function (r) {
-      if (r.pts.length < 2) return;
-      var d = r.pts.map(function (q, j) { return (j ? "L" : "M") + X(q) + " " + Y(R.main.p[q]); }).join("");
-      svg.append(sv("path", { d: d, fill: "none", stroke: "#176b76", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-opacity": r.thin ? 0.35 : 1, "stroke-dasharray": r.thin ? "2 5" : "none" }));
+      if (r.length < 2) return;
+      gl.append(sv("path", { d: "M" + r.map(function (p) { return X(p.day) + " " + Y(p.range[1]); }).join("L") + "L" + r.slice().reverse().map(function (p) { return X(p.day) + " " + Y(p.range[0]); }).join("L") + "Z", fill: "#2DABBA", "fill-opacity": 0.18 }));
     });
-    var guide = sv("line", { y1: M.t, y2: H - M.b, stroke: "#176b76", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" }); svg.append(guide);
-    if (selectedDay !== null) svg.append(sv("line", { x1: X(selectedDay - S.d0), x2: X(selectedDay - S.d0), y1: M.t, y2: H - M.b, stroke: "#176b76", "stroke-width": 2, "stroke-opacity": 0.5 }));
-    var over = sv("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, fill: "transparent", style: "cursor:pointer" }); svg.append(over);
-    function near(ev) {
-      var r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W;
-      return Math.max(0, Math.min(L - 1, Math.round((x - M.l) / (W - M.l - M.r) * (L - 1))));
+    var size = Math.max(1.8, Math.min(4, perDay * 0.25));
+    pts.forEach(function (p) {                     // every day that has stories gets its own point
+      if (!p.total) return;
+      var x = X(p.day), look = { fill: "#86b9bf" };
+      if (p.v > top) look.d = "M" + (x - size - 1) + " " + (M.t + 2 * size) + "h" + (2 * size + 2) + "l" + (-size - 1) + " " + (-2 * size) + "Z"; // off the top: an arrow, not a point
+      else { look.cx = x; look.cy = Y(p.v); look.r = size; }
+      g.append(sv(look.d ? "path" : "circle", look));
+    });
+    runs.forEach(function (r) {
+      if (r.length > 1) gl.append(sv("path", { d: "M" + r.map(function (p) { return X(p.day) + " " + Y(p.line); }).join("L"), fill: "none", stroke: "#176b76", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    });
+    var end = pts.filter(function (p) { return p.day === bounds.b; })[0];
+    if (end && end.ok) svg.append(sv("circle", { cx: X(end.day), cy: Y(end.line), r: 5, fill: "#176b76" }), text(right + 9, Y(end.line) + 5, pct(end.line), "start", "#2b2b2b", 700, 13));
+    if (selected !== null) g.append(sv("rect", { x: X(selected - 0.5), y: M.t, width: X(selected + 0.5) - X(selected - 0.5), height: base - M.t, fill: "#FFD700", "fill-opacity": 0.35 }));
+    var guide = sv("line", { y1: M.t, y2: base, stroke: "#176b76", "stroke-dasharray": "3 3", visibility: "hidden" }), dot = sv("circle", { r: 5, fill: "#fff", stroke: "#176b76", "stroke-width": 2.5, visibility: "hidden" });
+    svg.append(guide, dot);
+    var was = box.querySelector("svg"); if (was) was.remove();
+    box.insertBefore(svg, box.firstChild);
+    cur = { pts: pts, Y: Y, guide: guide, dot: dot };
+    plot.style.height = base + "px"; axis.style.height = AXIS + 6 + "px";
+    tip.hidden = true;
+    plot.setAttribute("aria-label", "Trend line for " + R.name + ". Arrow keys move along the line, Enter lists the stories.");
+    plot.setAttribute("aria-valuemin", bounds.a); plot.setAttribute("aria-valuemax", bounds.b); plot.setAttribute("aria-valuenow", bounds.b);
+    if (end) plot.setAttribute("aria-valuetext", say(end));
+    axis.setAttribute("aria-valuemin", MIN_SPAN); axis.setAttribute("aria-valuemax", domain.b - domain.a + 1);
+    axis.setAttribute("aria-valuenow", bounds.b - bounds.a + 1);
+    axis.setAttribute("aria-valuetext", (bounds.b - bounds.a + 1) + " days, " + spanLabel(bounds.a, bounds.b));
+  }
+  function say(p) { return dayLabel(p.day) + ": " + num(p.hits) + " of " + num(p.total) + (p.total === 1 ? " story" : " stories") + (p.total ? " (" + pct(p.v) + ")" : ""); }
+  function tell(day) {
+    var p = cur && cur.pts.filter(function (q) { return q.day === day; })[0]; if (!p) return;
+    hover = day;
+    cur.guide.setAttribute("x1", X(day)); cur.guide.setAttribute("x2", X(day)); cur.guide.setAttribute("visibility", "visible");
+    cur.dot.setAttribute("cx", X(day)); cur.dot.setAttribute("cy", cur.Y(p.v)); cur.dot.setAttribute("visibility", p.total && cur.Y(p.v) > M.t ? "visible" : "hidden");
+    plot.setAttribute("aria-valuenow", day); plot.setAttribute("aria-valuetext", say(p));
+    tip.textContent = "";
+    tip.append(el("b", { text: dayLabel(day) }), document.createTextNode(p.total ? " \u00b7 " + pct(p.v) + " \u00b7 " + num(p.hits) + " of " + num(p.total) : " \u00b7 no stories"));
+    tip.hidden = false; tip.style.top = "0";
+    tip.style.left = Math.max(0, Math.min(boxWidth - tip.offsetWidth, X(day) > boxWidth / 2 ? X(day) - tip.offsetWidth - 12 : X(day) + 12)) + "px";
+  }
+  function untell() { tip.hidden = true; if (cur) { cur.guide.setAttribute("visibility", "hidden"); cur.dot.setAttribute("visibility", "hidden"); } }
+  function pick(day) { selected = day; draw(last); stories(last); remember(); }
+
+  /* Dragging. The two layers sit over the drawing and are never redrawn, so a finger never loses its grip. */
+  var touches = {}, grip = null;
+  function localX(ev) { return ev.clientX - box.getBoundingClientRect().left; }
+  function hold(onAxis) {                          // (re)start from the fingers that are down now
+    var xs = Object.keys(touches).map(function (id) { return touches[id]; }).sort(function (a, b) { return a - b; });
+    grip = !xs.length ? null : { axis: onAxis, moved: grip ? grip.moved : false, x: xs[0], x2: xs.length > 1 ? xs[xs.length - 1] : null, a: view.a, b: view.b, day: dayAt(xs[0]), day2: xs.length > 1 ? dayAt(xs[xs.length - 1]) : null };
+  }
+  function follow() {
+    var xs = Object.keys(touches).map(function (id) { return touches[id]; }).sort(function (a, b) { return a - b; }), w = plotWidth();
+    if (grip.x2 !== null && xs.length > 1) {       // two fingers: each keeps hold of its own date
+      var perPx = (grip.day2 - grip.day) / Math.max(20, xs[xs.length - 1] - xs[0]);
+      if (perPx <= 0) return;
+      var a = grip.day - (xs[0] - M.l) * perPx;
+      setView(a, a + w * perPx);
+    } else if (grip.axis) {                        // the date under the finger follows it; the right-hand end stays put
+      var edge = M.l + w, from = Math.max(50, edge - grip.x), now = Math.max(20, from - (xs[0] - grip.x));
+      setView(grip.b - Math.min(domain.b - domain.a, (grip.b - grip.a) * from / now), grip.b);
+    } else {                                       // slide through time
+      var by = (grip.x - xs[0]) / w * (grip.b - grip.a), span = grip.b - grip.a, b = Math.max(domain.a + span, Math.min(domain.b, grip.b + by));
+      setView(b - span, b);
     }
-    over.addEventListener("pointermove", function (ev) {
-      var q = near(ev), r = svg.getBoundingClientRect();
-      guide.setAttribute("x1", X(q)); guide.setAttribute("x2", X(q)); guide.setAttribute("visibility", "visible");
-      var n = R.D.den[q];
-      tip.textContent = "";
-      tip.append(el("b", { text: dayLabel(S.d0 + q, true) }), el("br"),
-        document.createTextNode("Share: " + pct(R.main.p[q]) + " (range " + pct(R.lo[q]) + " to " + pct(R.hi[q]) + ")"), el("br"),
-        document.createTextNode(n + (n === 1 ? " story" : " stories") + " that day · smoothed over about " + Math.max(1, Math.round(R.main.bw[q] * 2)) + (Math.round(R.main.bw[q] * 2) <= 1 ? " day" : " days") + (R.thin[q] ? " · little evidence" : "")));
-      tip.hidden = false;
-      var left = X(q) / W * r.width + 12; if (left > r.width - 250) left = X(q) / W * r.width - 250;
-      tip.style.left = Math.max(4, left) + "px"; tip.style.top = "8px";
+  }
+  [plot, axis].forEach(function (layer) {
+    layer.addEventListener("pointerdown", function (ev) {
+      if (ev.button > 0 || !last) return;
+      try { layer.setPointerCapture(ev.pointerId); } catch (e) {}
+      touches[ev.pointerId] = localX(ev); hold(layer === axis);
+      if (grip.x2 !== null) grip.moved = true;
     });
-    over.addEventListener("pointerleave", function () { guide.setAttribute("visibility", "hidden"); tip.hidden = true; });
-    over.addEventListener("click", function (ev) { selectedDay = S.d0 + near(ev); draw(R, name); matches(R, name); remember(); });
-    var old = box.querySelector("svg"); if (old) old.remove();
-    svg.setAttribute("aria-label", "Line chart of the share of stories about " + name + " from " + dayLabel(S.d0, true) + " to " + dayLabel(S.d1, true));
-    box.insertBefore(svg, tip);
-  }
+    layer.addEventListener("pointermove", function (ev) {
+      if (!(ev.pointerId in touches)) { if (layer === plot && !grip && last) tell(Math.max(bounds.a, Math.min(bounds.b, Math.round(dayAt(localX(ev)))))); return; }
+      touches[ev.pointerId] = localX(ev);
+      if (!grip.moved && Math.abs(localX(ev) - grip.x) < 5) return;
+      if (!grip.moved) { grip.moved = true; untell(); box.classList.add("tt-dragging"); }
+      follow();
+    });
+    ["pointerup", "pointercancel"].forEach(function (t) {
+      layer.addEventListener(t, function (ev) {
+        if (!(ev.pointerId in touches)) return;
+        delete touches[ev.pointerId];
+        var was = grip;
+        hold(was.axis);
+        if (grip) return;                          // another finger is still down
+        box.classList.remove("tt-dragging");
+        if (was.moved) settle();
+        else if (t === "pointerup" && layer === plot) { var day = Math.max(bounds.a, Math.min(bounds.b, Math.round(dayAt(localX(ev))))); pick(day); tell(day); }
+      });
+    });
+    layer.addEventListener("wheel", function (ev) { // pinching on a trackpad arrives as ctrl + wheel; plain scrolling is left alone
+      if (!ev.ctrlKey || !last) return;
+      ev.preventDefault();
+      var at = dayAt(localX(ev)), k = Math.exp(ev.deltaY * 0.01);
+      setView(at - (at - view.a) * k, at + (view.b - at) * k);
+      clearTimeout(settleTimer); settleTimer = setTimeout(settle, 250);
+    }, { passive: false });
+  });
+  plot.addEventListener("pointerleave", untell); plot.addEventListener("blur", untell);
+  plot.addEventListener("keydown", function (ev) {
+    if (!last) return;
+    var at = hover === null ? bounds.b : Math.max(bounds.a, Math.min(bounds.b, hover)), step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[ev.key];
+    if (step) { ev.preventDefault(); tell(Math.max(bounds.a, Math.min(bounds.b, at + step))); }
+    else if (ev.key === "Enter") pick(at);
+  });
+  axis.addEventListener("keydown", function (ev) {  // arrows: more or fewer days
+    var step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -7, PageUp: 7 }[ev.key];
+    if (!step || !last) return;
+    ev.preventDefault(); setView(view.a - step, view.b); clearTimeout(settleTimer); settleTimer = setTimeout(settle, 250);
+  });
 
-  function readout(R, name) {
-    var D = R.D, L = D.L, tot = 0, thinN = 0, peak = 0, pk = 0, t;
-    for (t = 0; t < L; t++) { if (R.main.p[t] > peak) { peak = R.main.p[t]; pk = t; } if (R.thin[t]) thinN++; }
-    function share(a, b) { var n = 0, d = 0; for (var q = Math.max(0, a); q < b && q < L; q++) { n += D.num[q]; d += D.den[q]; } return d ? n / d : 0; }
-    var cur = share(L - 7, L), prev = share(L - 14, L - 7), delta = prev > 0 ? (cur - prev) / prev : null;
-    for (t = 0; t < R.S.N; t++) tot += R.w[t];
+  function readout(R) {
+    var n = between(R, bounds.a, bounds.b), what = R.how === "words" ? "mention " + R.words.join(" + ") : "mention “" + R.name + "”";
     read.textContent = "";
-    function stat(label, value) { read.append(el("div", { class: "tt-stat" }, [el("b", { text: value }), document.createTextNode(label)])); }
-    stat("Peak (smoothed), " + dayLabel(R.S.d0 + pk, true), pct(peak));
-    stat("Last 7 days" + (delta === null ? "" : " (" + (delta >= 0 ? "+" : "") + Math.round(delta * 100) + "% vs the 7 before)"), pct(cur));
-    stat("Stories counted, weighted", String(Math.round(tot)));
-    var msg = "Share of the stories in our feeds, not of all science news. Pale band: sampling uncertainty. Lighter band: how much the line moves if matching is a bit looser or stricter.";
-    if (thinN > L * 0.5) msg += " Most days have little evidence for this topic, so the line is faded and wide: treat it as a rough guide.";
-    else if (thinN) msg += " Faded stretches have little evidence.";
-    note.textContent = msg;
+    read.append(el("b", { text: num(n.hits) + " of " + num(n.total) + " stories" }), document.createTextNode((n.total ? " (" + pct(n.hits / n.total) + ") " : " ") + what + ". " + (n.hits ? trend(R) : "")));
+    about.hidden = false;
   }
 
-  // The full story records (summary, image, DOI...) live in news.json and archive.json. They are loaded the
-  // first time stories are listed, then each story is drawn by the News page's own code, so it looks the same.
-  var full = null, fullP = null, shownNow = null;
+  // The full story records (summary, image, DOI...) live in news.json and archive.json. Each story is drawn
+  // by the News page's own code, so it looks the same.
+  var full = null, fullP = null, shown = null, similar = [], SHOW = 8, showMore = SHOW;
   function loadFull() {
     if (!fullP) fullP = Promise.all(["news.json", "archive.json"].map(function (f) {
       return fetch(f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).catch(function () { return { items: [] }; });
@@ -369,29 +464,52 @@
     });
     return fullP;
   }
-  function drawList() {
-    list.textContent = "";
-    if (!shownNow || !full) return;
-    var n = 0, i;
-    for (var k = 0; k < shownNow.idx.length && n < 8; k++) {
-      i = full[shownNow.R.S.rows[shownNow.idx[k]].l];
-      if (!i) continue;                           // no longer in the news files (for example screened out later)
-      if (window.BBNews) list.append(window.BBNews.render(i, "tracker"));
-      else list.append(el("li", {}, [el("a", { href: i.link, text: i.title })]));
-      n++;
-    }
-    if (!n) list.append(el("li", { text: selectedDay === null ? "No stories to show." : "No stories that day." }));
+  function fill(ul, links) {
+    ul.textContent = "";
+    links.forEach(function (l) {
+      var i = full[l]; if (!i) return;
+      ul.append(window.BBNews ? window.BBNews.render(i, "tracker") : el("li", {}, [el("a", { href: i.link, text: i.title })]));
+    });
   }
+  function drawList() {
+    if (!shown || !full) return;
+    fill(list, shown.slice(0, showMore));
+    more.hidden = shown.length <= showMore;
+    more.textContent = "Show more (" + Math.max(0, shown.length - showMore) + " left)";
+    fill(simList, similar); simHead.hidden = !similar.length;
+  }
+  more.addEventListener("click", function () { showMore += 20; drawList(); });
   if (window.BBNews) window.BBNews.hooks.push(drawList);   // redraw when the News page redraws (comments, view counts)
-  function matches(R, name) {
-    var S = R.S, idx = [], i;
-    for (i = 0; i < S.N; i++) if (selectedDay === null || S.day[i] === selectedDay) idx.push(i);
-    idx.sort(function (a, b) { return R.s[b] - R.s[a]; });
-    listHead.textContent = "";
-    listHead.append(document.createTextNode(selectedDay === null ? "Closest stories" : "Closest stories on " + dayLabel(selectedDay, true) + " "));
-    if (selectedDay !== null) { var b = el("button", { type: "button", class: "tt-btn", text: "Show all days", style: "padding:2px 10px;font-size:.85rem" }); b.addEventListener("click", function () { selectedDay = null; draw(R, name); matches(R, name); remember(); }); listHead.append(b); }
-    shownNow = { R: R, idx: idx.slice(0, 60) };       // a few extra, in case some are no longer in the news files
-    if (full) drawList(); else loadFull().then(drawList);
+  function stories(R) {                            // the counted stories, newest first
+    var a = selected === null ? bounds.a : selected, b = selected === null ? bounds.b : selected;
+    shown = R.all.filter(function (s) { return s.day >= a && s.day <= b; }).map(function (s) { return s.link; });
+    showMore = SHOW;
+    listHead.textContent = num(shown.length) + (shown.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b) + " ";
+    jump.hidden = selected === null || !shown.length;
+    jump.textContent = num(shown.length) + (shown.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b) + " \u2193";
+    if (selected !== null) { var c = el("button", { type: "button", class: "tt-btn", text: "Show all", style: "padding:2px 10px;font-size:.85rem" }); c.addEventListener("click", function () { selected = null; draw(R); stories(R); remember(); }); listHead.append(c); }
+    drawList();
+  }
+  jump.addEventListener("click", function () { listHead.scrollIntoView({ block: "start" }); });
+
+  /* ---------- similar stories (by meaning) ----------
+   * Only when few stories use the words. They are labelled as not counted. */
+  function findSimilar(R, kept) {
+    similar = []; drawList();
+    if (between(R, bounds.a, bounds.b).hits >= SHOW) return Promise.resolve();
+    var key = bounds.a + "-" + bounds.b, a = bounds.a, b = bounds.b;
+    return (store && storeKey === key ? Promise.resolve(store) : loadStore(a, b).then(function (s) { store = s; storeKey = key; return s; }))
+      .then(function () { return kept ? kept : getEmbedder().then(function (embed) { if (embed.mismatch) throw new Error("model mismatch"); return embed(R.name); }); })
+      .then(function (v) {
+        if (last !== R || key !== bounds.a + "-" + bounds.b) return; // another topic or other dates were picked meanwhile
+        qv = unit(v);
+        var s = scores(store, qv), have = {}, idx = [];
+        R.all.forEach(function (x) { have[x.link] = true; });
+        for (var i = 0; i < store.N; i++) if (s[i] >= SIMILAR_MIN && !have[store.rows[i].l] && full[store.rows[i].l]) idx.push(i);
+        idx.sort(function (a, b) { return s[b] - s[a]; });
+        similar = idx.slice(0, 5).map(function (i) { return store.rows[i].l; });
+        drawList(); remember();
+      });
   }
 
   /* ---------- trending cluster ---------- */
@@ -406,7 +524,10 @@
    "email newsletter subscribe podcast episode edition interview credit photo doi et al appeared caption nasa").split(" ").forEach(function (w) { SKIP[stem(w)] = SKIP[w] = true; });
   // Fine inside a longer phrase ("dark matter", "clinical trial", "data center"), never alone.
   var ONLY_INSIDE = {};
-  ("base center change condition control cell climate data device effect energy health human image light living loss material matter model nature power pressure public risk room star surface system technology trial life disease food water medicine medical treatment drug clinical mental solar earth space chemical animal body social therapy care age mission machine learning school behavior response industry environment policy international state night member phase function activity growth population structure artificial intelligence genetic molecular ancient astronomer species planet telescope galaxy cellular tissue gene infection surgery station computing native electric electrical disorder blood universe benefit giant camera insight reaction hospital sea war electronic").split(" ").forEach(function (w) { ONLY_INSIDE[stem(w)] = true; });
+  ("base center change condition control cell climate data device effect energy health human image light living loss material matter model nature power pressure public risk room star surface system technology trial life disease food water medicine medical treatment drug clinical mental solar earth space chemical animal body social therapy care age mission machine learning school behavior response industry environment policy international state night member phase function activity growth population structure artificial intelligence genetic molecular ancient astronomer species planet telescope galaxy cellular tissue gene infection surgery station computing native electric electrical disorder blood universe benefit giant camera heat property children damage distinct dependent formation education observation molecule physics spacecraft weight wave hole insight reaction hospital sea war electronic").split(" ").forEach(function (w) { ONLY_INSIDE[stem(w)] = true; });
+  // Always topics, whatever the automatic check below says. Add single words here to keep them in.
+  var ALWAYS = {};
+  "ai brain cancer heart protein quantum robot moon dna battery vaccine bacteria virus ocean fuel memory neuron asteroid satellite mars fossil dinosaur crispr".split(" ").forEach(function (w) { ALWAYS[stem(w)] = true; });
   // Word pairs whose parts are fine but which say nothing about a topic
   var SKIP_PHRASES = {};
   ["research team", "research institute", "public health", "higher risk", "human body", "case study", "health risk", "health care", "health condition", "clinical trial", "space agency", "living thing", "technology company", "food and drug", "nancy grace", "grace roman", "james webb space", "webb space", "disease progression", "ai system", "human brain", "giant planet"].forEach(function (p) { SKIP_PHRASES[p.split(" ").map(stem).join(" ")] = true; });
@@ -417,12 +538,24 @@
     if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
     return w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w;
   }
-  // Every usable phrase (1 to 3 words) in one story: { key: [as written, number of words] }
-  function phrasesIn(story) {
-    var out = {};
+  // A text's words, cut at punctuation. "AI-powered" also gives "AI" and "powered" on their own.
+  function wordsOf(story) {
+    var segs = [];
     [story.summary || "", story.title || ""].forEach(function (text, inTitle) {
-      text.replace(/[‘’]/g, "'").replace(/ /g, " ").split(/[^A-Za-z0-9À-ɏͰ-Ͽ'\- ]+/).forEach(function (seg) {
-        var words = seg.split(/\s+/).map(function (w) { return w.replace(/^['\-]+|['\-]+$/g, ""); }).filter(Boolean), st = words.map(stem);
+      text.replace(/[\u2018\u2019]/g, "'").replace(/\u00a0/g, " ").split(/[^A-Za-z0-9\u00c0-\u024f\u0370-\u03ff'\- ]+/).forEach(function (seg) {
+        var words = seg.split(/\s+/).map(function (w) { return w.replace(/^['\-]+|['\-]+$/g, ""); }).filter(Boolean);
+        if (!words.length) return;
+        words.title = !!inTitle; segs.push(words);
+        words.forEach(function (w) { if (w.indexOf("-") > 0) w.split("-").forEach(function (x) { if (x) { var one = [x]; one.title = !!inTitle; segs.push(one); } }); });
+      });
+    });
+    return segs;
+  }
+  // Every usable phrase (1 to 3 words) in one story: { key: [as written, number of words] }
+  function phrasesIn(segs) {
+    var out = {};
+    segs.forEach(function (words) {
+        var st = words.map(stem);
         for (var a = 0; a < words.length; a++) {
           for (var n = 1; n <= 3 && a + n <= words.length; n++) {
             var k = st[a + n - 1];
@@ -432,10 +565,9 @@
             if (SKIP_PHRASES[key]) continue;
             key = SAME[key] || key;
             // Titles often Capitalize Every Word, so the summary's spelling wins
-            if (!out[key]) out[key] = { text: words.slice(a, a + n).join(" ").replace(/'s$/, ""), n: n, title: !!inTitle };
+            if (!out[key]) out[key] = { text: words.slice(a, a + n).join(" ").replace(/'s$/, ""), n: n, title: words.title };
           }
         }
-      });
     });
     return out;
   }
@@ -446,7 +578,7 @@
     var fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" });
     var today = dayNum(fmt.format(new Date())), fields = {}, byWord = {}, total = 0;
     var stories = Object.keys(full).map(function (l) {
-      var i = full[l], s = { day: dayNum(fmt.format(new Date(i.time * 1000))), source: i.source, p: phrasesIn(i) };
+      var i = full[l], segs = wordsOf(i), s = { day: dayNum(fmt.format(new Date(i.time * 1000))), source: i.source, time: i.time, link: l, p: phrasesIn(segs), hay: " " + segs.map(function (w) { return w.map(stem).join(" "); }).join(" | ") + " " };
       if (i.field && i.field !== "Other") {
         total++; addTo(fields, i.field);
         Object.keys(s.p).forEach(function (k) { if (s.p[k].n === 1) addTo(byWord[k] = byWord[k] || {}, i.field); });
@@ -457,7 +589,7 @@
     // "Quantum" does; "surprising" turns up evenly everywhere.
     function topical(k) {
       var f = byWord[k], n = 0, lean = 0;
-      if (k === "ai") return true;
+      if (ALWAYS[k]) return true;
       if (!f) return false;
       Object.keys(f).forEach(function (x) { n += f[x]; });
       Object.keys(f).forEach(function (x) { lean += f[x] / n * Math.log((f[x] / n) / (fields[x] / total)); });
@@ -466,10 +598,10 @@
     return { stories: stories, topical: topical, last: stories.reduce(function (m, s) { return Math.max(m, s.day); }, 0) };
   }
 
-  function trending(days) {
-    var first = corpus.last - days + 1, seen = {}, used = 0;
+  function trending(first, until) {
+    var seen = {}, used = 0;
     corpus.stories.forEach(function (s, id) {
-      if (s.day < first) return;
+      if (s.day < first || s.day > until) return;
       used++;
       Object.keys(s.p).forEach(function (k) {
         var e = seen[k] || (seen[k] = { key: k, n: s.p[k].n, ids: {}, count: 0, outlets: {}, texts: {} });
@@ -511,7 +643,7 @@
       kept.push(e);
     });
     kept.sort(function (a, b) { return b.count - a.count || (a.key < b.key ? -1 : 1); });
-    return { list: kept, stories: used, first: first, last: corpus.last };
+    return { list: kept, stories: used, first: first, last: until };
   }
 
   var cloudNow = null, cloudWidth = 0, measure = document.createElement("canvas").getContext("2d");
@@ -565,12 +697,12 @@
   }
   function updateCloud() {
     if (!corpus) return;
-    cloudNow = trending(parseInt(range.value, 10) || 90);
+    cloudNow = trending(bounds.a, bounds.b);
     var ok = cloudNow.list.length >= 5;
     cloud.hidden = !ok; cloud.style.display = ok ? "" : "none";
-    if (!ok) { cloudNow = null; cloudCap.textContent = "Not enough stories for trending phrases yet. Some topics to try:"; setChips(EXAMPLES); return; }
+    if (!ok) { cloudNow = null; cloudCap.textContent = "Some topics to try:"; setChips(EXAMPLES); return; }
     chips.textContent = "";
-    cloudCap.textContent = "Trending in " + cloudNow.stories.toLocaleString("en-US") + " stories, " + dayLabel(cloudNow.first, true) + " to " + dayLabel(cloudNow.last, true) + ". Bigger phrases appear in more stories. Pick one to track it.";
+    cloudCap.textContent = "";
     drawCloud();
   }
   function loadRules() {                           // trending_blocklist.txt: "phrase" hides, "old => new" renames
@@ -584,11 +716,16 @@
       });
     }).catch(function () {});
   }
+  var corpusP = null;
+  function loadCorpus() {
+    if (!corpusP) corpusP = Promise.all([loadFull(), loadRules()]).then(function () { corpus = buildCorpus(); });
+    return corpusP;
+  }
   function startCloud() {
     function begin() {
-      restore();
-      Promise.all([loadFull(), loadRules()]).then(function () {
-        corpus = buildCorpus(); updateCloud();
+      loadCorpus().then(function () {
+        setDomain(); updateCloud(); restore();
+        if (!qName && !busy && cloudNow) { input.value = cloudNow.list[0].text; run(); } // start with the biggest phrase, so the chart is there to drag
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCloud);
       }).catch(function (e) { console.error(e); cloud.style.display = "none"; cloudCap.textContent = "Some topics to try:"; setChips(EXAMPLES); });
     }
@@ -600,73 +737,46 @@
     var timer;
     window.addEventListener("resize", function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { if (Math.floor(cloud.clientWidth) !== cloudWidth) drawCloud(); }, 150);
+      timer = setTimeout(function () { if (Math.floor(cloud.clientWidth) !== cloudWidth) drawCloud(); if (last && Math.floor(box.clientWidth) !== boxWidth) draw(last); }, 150);
     });
   }
 
   /* ---------- running a query ---------- */
   var qv = null, qName = "", busy = false;
-  // News and Archive share one workspace: the tracked topic, strictness and chosen day are kept for this
-  // browser tab. The topic's numbers are kept too, so the other page can redraw without loading the model.
-  var restoring = false;
+  // News and Archive share one workspace: the topic and chosen dates are kept for this browser tab.
   function remember() {
-    if (!qv || restoring) return;
-    try { sessionStorage.setItem("bb_tt_topic", JSON.stringify({ name: qName, v: Array.from(qv), range: storeKey, strict: strict.value, day: selectedDay })); } catch (e) {}
+    if (!qName) return;
+    try { sessionStorage.setItem("bb_tt_topic", JSON.stringify({ name: qName, v: qv && Array.from(qv), at: selected })); } catch (e) {}
   }
   function restore() {
     var k = null;
     try { k = JSON.parse(sessionStorage.getItem("bb_tt_topic")); } catch (e) {}
-    if (!k || !k.name || !k.v || k.v.length !== DIM || busy || qv) return;
-    if (!input.value) input.value = k.name;
-    strict.value = k.strict;
-    if (k.range !== range.value) { run(); return; }  // the range changed before the last search finished
-    busy = true; go.disabled = true; status.textContent = "Bringing back your topic…";
-    loadStore(parseInt(k.range, 10)).then(function (s) {
-      store = s; storeKey = k.range; qv = Float32Array.from(k.v); qName = k.name; selectedDay = k.day;
-      restoring = true; try { show(); } finally { restoring = false; }
-      markWord(qName);
-      status.textContent = store.N.toLocaleString("en-US") + " stories searched, " + dayLabel(store.d0, true) + " to " + dayLabel(store.d1, true) + ".";
-    }).catch(function (e) { console.error(e); status.textContent = "Couldn't bring back your last topic. Press Track topic to run it again."; })
-      .then(function () { busy = false; go.disabled = false; });
+    if (!k || !k.name || qName) return;
+    input.value = k.name;
+    run(k);
   }
-  function show() {
-    if (!store || !qv) return;
-    selectedDay = selectedDay !== null && selectedDay >= store.d0 && selectedDay <= store.d1 ? selectedDay : null;
-    last = analyse(store, qv, parseFloat(strict.value) || 0);
-    draw(last, qName); readout(last, qName); matches(last, qName); remember();
-  }
-  function run() {
+  function run(kept) {
     var text = input.value.replace(/\s+/g, " ").trim().slice(0, 200);
     if (!text) { status.className = "tt-status warn"; status.textContent = "Type a topic first, like CRISPR."; return; }
-    if (busy) return; markWord(text); busy = true; go.disabled = true; status.className = "tt-status"; status.textContent = "Loading story data…";
-    var rd = parseInt(range.value, 10) || 90, key = String(rd);
-    (store && storeKey === key ? Promise.resolve(store) : loadStore(rd).then(function (s) { store = s; storeKey = key; return s; }))
-      .then(function () { return getEmbedder(); })
-      .then(function (embed) {
-        status.textContent = "Searching…";
-        return embed(text).then(function (v) {
-          qv = sharpen(store, unit(v)); qName = text; selectedDay = null; show();
-          status.className = "tt-status" + (embed.mismatch ? " warn" : "");
-          status.textContent = embed.mismatch ? "Warning: the browser model doesn't match the one that processed the stories, so these results may be unreliable." :
-            store.N.toLocaleString("en-US") + " stories searched, " + dayLabel(store.d0, true) + " to " + dayLabel(store.d1, true) + ".";
-        });
-      })
-      .catch(function (e) {
-        console.error(e); status.className = "tt-status warn";
-        status.textContent = /index\.json|no days/.test(String(e && e.message)) ?
-          "The topic tracker isn't ready yet: story data is still being prepared. Check back soon." :
-          "Couldn't run the search. Check your connection and try again.";
-      })
-      .then(function () { busy = false; go.disabled = false; });
+    if (busy) return; markWord(text); busy = true; status.className = "tt-status"; status.textContent = "Counting stories…";
+    loadCorpus().then(function () {
+      if (!corpus.stories.length) throw new Error("no stories");
+      if (!domain.b) setDomain();
+      var R = last = tally(text);
+      qName = text; qv = null;
+      selected = kept && kept.at >= bounds.a && kept.at <= bounds.b && kept.at !== null ? kept.at : null; hover = null;
+      draw(R); readout(R); stories(R); remember();
+      busy = false;
+      status.textContent = between(R, bounds.a, bounds.b).hits < SHOW ? "Looking for similar stories…" : "";
+      return findSimilar(R, kept && kept.v && kept.v.length === DIM ? Float32Array.from(kept.v) : null).catch(function (e) {
+        console.warn("similar stories unavailable:", e); // the counts above don't depend on this
+      }).then(function () { if (last === R) status.textContent = ""; });
+    }).catch(function (e) {
+      console.error(e); status.className = "tt-status warn";
+      status.textContent = "Couldn't load the stories. Check your connection and try again.";
+    }).then(function () { busy = false; });
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
-  range.addEventListener("change", function () {
-    try { sessionStorage.setItem("bb_tt_range", range.value); } catch (e) {}
-    updateCloud();
-  });
-  range.addEventListener("change", function () { if (qName) { input.value = qName; run(); } });
-  strict.addEventListener("input", function () { show(); });
-  status.textContent = "Type a topic or pick a phrase. The search model downloads when you first search.";
   startCloud();
-  window.BBAnalytics = { last: function () { return last; }, analyse: analyse, loadStore: loadStore, weights: weights, scores: scores, unit: unit, sharpen: sharpen };
+  window.BBAnalytics = { last: function () { return last; }, tally: tally, between: between, bounds: function () { return { a: bounds.a, b: bounds.b }; }, loadStore: loadStore, scores: scores, unit: unit };
 })();

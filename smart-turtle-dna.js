@@ -55,6 +55,8 @@ const IUPAC = {R:'[AG]',Y:'[CT]',S:'[GC]',W:'[AT]',K:'[GT]',M:'[AC]',
 const toRe = site => new RegExp('(?=' + site.split('').map(c => IUPAC[c] || c).join('') + ')', 'g');
 const clean = s => s.toUpperCase().replace(/[^ACGTRYSWKMBDHVN]/g, '');
 
+const BLUNT_END = e => ({ type: 'blunt', ovh: '', enz: e });
+
 /* ---------- restriction enzymes ----------
    c5 / c3 are cut offsets measured from the START of the recognition
    site on the top strand. c5 = top-strand cut, c3 = bottom-strand cut.
@@ -141,6 +143,34 @@ const endLabel = e => e.type === 'blunt' ? 'blunt' : e.type + ' ' + e.ovh;
    to anneal head-to-head (they cannot) while a CCCC end and a GGGG end would
    be rejected (they do). */
 const flipEnd = e => ({ type: e.type, ovh: rc(e.ovh || ''), enz: e.enz, noP: e.noP });
+
+/* The same fragment, turned round -- ends swapped AND sequence rewritten.
+   Rewriting the sequence is the part that is easy to miss. A fragment's stored
+   top strand runs between the two TOP-strand cuts, which makes it asymmetric
+   about its overhangs: a 5' overhang at the left end sits inside the stored
+   sequence, while a 5' overhang at the right end does not, because those bases
+   belong to the next fragment downstream. Forward joins rely on exactly that --
+   concatenating two stored strands reproduces the overhang once, and a site cut
+   open by an enzyme is rebuilt.
+
+   Reverse-complementing the stored strand alone breaks it: the left overhang
+   travels to the right end, where the convention says it should not be, and the
+   right end arrives bare. Four bases are then lost at every reversed junction,
+   so an inverted dimer came out 8 bp short with none of its sites regenerated,
+   and a clone picked from one could not be cut by the enzymes that made it.
+
+   So the extent is rebuilt whole -- single-stranded parts included -- reverse
+   complemented, and trimmed back to the storage convention for its new ends. */
+function flipFragment(f) {
+  const lOv = (f.l && f.l.ovh) || '', rOv = (f.r && f.r.ovh) || '';
+  const leftIs5 = !!f.l && f.l.type === "5'", rightIs5 = !!f.r && f.r.type === "5'";
+  const full = (!leftIs5 && lOv ? lOv : '') + f.seq + (rightIs5 && rOv ? rOv : '');
+  const l = flipEnd(f.r || BLUNT_END('end')), r = flipEnd(f.l || BLUNT_END('end'));
+  const back = rc(full);
+  const head = (l.type === "3'" && l.ovh) ? l.ovh.length : 0;
+  const tail = (r.type === "5'" && r.ovh) ? r.ovh.length : 0;
+  return Object.assign({}, f, { seq: back.slice(head, back.length - tail), l, r });
+}
 
 /* ---------- digestion ----------
    Complete digestion only: every site that an enzyme recognises is cut.
@@ -271,7 +301,7 @@ function ligate(a, b) {
   }
   // The reversed insert is the flipped molecule: its ends swap sides AND have
   // their overhangs reverse-complemented (see flipEnd).
-  const bRev = { seq: rc(b.seq), l: flipEnd(b.r), r: flipEnd(b.l) };
+  const bRev = flipFragment(b);
   const tries = [
     { s: a.seq + b.seq,    ins: b,    d: 'insert forward' },
     { s: a.seq + bRev.seq, ins: bRev, d: 'insert reversed' }
@@ -786,8 +816,7 @@ function ligationProducts(species) {
       // included, or its weight silently evaluates to NaN. Its ends swap sides
       // AND have their overhangs reverse-complemented (see flipEnd), which is
       // what keeps the end comparison correct rather than coincidental.
-      const flip = { l: flipEnd(b.r), r: flipEnd(b.l), seq: rc(b.seq), len: b.len,
-                     name: b.name, conc: b.conc, ng: b.ng, tube: b.tube };
+      const flip = flipFragment(b);   // copies name, conc, ng, tube and len too
       [[b, 'forward'], [flip, 'reverse']].forEach(([p, dir]) => {
         if (!canJoin(a.r, p.l)) return;
         const joined = { len: a.len + p.len, l: a.l, r: p.r };
@@ -1066,14 +1095,18 @@ function parseProtocolText(text) {
     const comment = hash === -1 ? '' : raw.slice(hash + 1).trim();
     const line = (hash === -1 ? raw : raw.slice(0, hash)).trim();
     if (!line) {
-      if (comment) { pending.push(comment); return; }
-      // A blank line releases whatever has gathered. If nothing has run yet,
-      // that block was the file's header, which is to say its purpose.
-      if (!purpose && !steps.length && pending.length) purpose = pending.join(' ');
+      // A line carrying a "#" is still a comment line even when there is
+      // nothing after it: that is how a paragraph break is written inside a
+      // block, and it must not end the block.
+      if (hash !== -1) { pending.push(comment || '\n'); return; }
+      // A truly blank line releases whatever has gathered. If nothing has run
+      // yet, that block was the file's header, which is to say its purpose.
+      if (!purpose && !steps.length && pending.length)
+        purpose = pending.join(' ').replace(/ *\n */g, '\n').trim();
       pending = [];
       return;
     }
-    const note = pending.concat(comment || []).join(' ').trim();
+    const note = pending.concat(comment || []).join(' ').replace(/\s*\n\s*/g, ' ').trim();
     pending = [];
     const ln = i + 1;
 
@@ -2197,7 +2230,6 @@ function selMolecules(selId) {
                                           topology: f.circular ? 'circular' : 'linear',
                                           l: f.l, r: f.r })) };
 }
-const BLUNT_END = e => ({ type: 'blunt', ovh: '', enz: e });
 /* The contents of a tube chosen for ligation.
    Concentration is given for the tube as a whole (ng/uL); each fragment's
    share of that mass follows its length, which is what you get when you
@@ -2839,30 +2871,53 @@ $('pickWhite').onclick = () => pick('white');
 /* ---------- protocol runner ---------- */
 let PROTO_RESULT = null;
 
-const PROTO_EXAMPLE = `# Take pUC19 apart with two enzymes, put it back together, and prove by a
-# second digest that what grew on the plate is the plasmid we started with.
+/* The built-in example is a real experiment rather than a tour of the
+   syntax: a directional subclone with its no-insert control, which is
+   what most people come to a cloning bench to do. It doubles as the
+   documentation, since it uses every part of the language -- a purpose
+   block, notes above and trailing a line, "as" naming each tube, and
+   settings dropped in as plain words. */
+const PROTO_EXAMPLE = `# The job: paste a chosen piece of DNA into a ring of DNA called a plasmid,
+# which bacteria will copy for us, then prove the piece really got in.
 #
-# This opening block is the protocol's purpose: the report leads with it and
-# counts progress against it. Each line below names what it made, and the next
-# line uses that name. A comment above a line, or trailing it, is that step's
-# own note.
+# Cutting and gluing is the easy part. A ring that closed back up empty looks
+# exactly like one that worked, so most steps below exist to tell them apart.
+#
+# Sizes are in bp: the number of letters of DNA.
 
-import puc19 as vector
+# Our starting plasmid. It survives ampicillin, and turns colonies blue until
+# something breaks that gene.
+import puc19 as puc19
 
-# Two enzymes leaving two different ends, so the backbone cannot close on itself
-digest vector with EcoRI, HindIII as cut
+# Copy the piece we want. Spare letters on the primer ends add the cut sites.
+pcr puc19 with CGCGAATTCCAGTGCTGCAATGATACCGCGA, CGCAAGCTTTGCGGCATTTTGCCTTCCTGT as amplicon
 
-# The M13 pair, which reads out across the cloning site
-pcr vector with GTAAAACGACGGCCAGT, CAGGAAACAGCTATGAC as amplicon
+# Cut there, leaving sticky ends: loose letters that stick only to a match.
+digest amplicon with EcoRI, HindIII as insert
 
-ligate cut as rejoined           # the 51 bp piece goes back in, rebuilding lacZ-alpha
-transform rejoined on ampicillin as plate
-pick blue from plate as clone    # blue means lacZ-alpha is intact, so the piece did return
+# Open the ring with the same pair, so the ends match. Two enzymes rather than
+# one means the piece can only go in one way round.
+digest puc19 with EcoRI, HindIII as vector
 
-# Cut once more inside the backbone, to check the whole map and not just the insert
-digest clone with EcoRI, PvuII as check
+ligate vector with insert 3:1 as ligation   # glue, three pieces per ring so the piece wins the race
+ligate vector as religation                 # same glue, no piece: every colony here is a false alarm
 
-run cut, amplicon, check on gel`;
+# Into bacteria, onto ampicillin. Only cells holding a ring live, and each one
+# grows into a colony.
+transform ligation on ampicillin 5ng as plate
+transform religation on ampicillin 5ng as control   # same treatment, so the two dishes compare
+
+# Blue means the ring closed up empty. White means that gene is broken, which
+# is what our piece does.
+pick white from plate as clone
+
+# The proof: a real one falls into two pieces, 2635 bp and 706 bp. Anything
+# else means we picked wrong.
+digest clone with EcoRI, HindIII as check
+
+# Electricity drags DNA through jelly; smaller pieces travel further, so size
+# reads straight off.
+run vector, insert, ligation, check on gel 1% 100V 45min`;
 
 $('protoExample').onclick = () => { $('protoText').value = PROTO_EXAMPLE; errOff('protoError'); };
 
@@ -2894,7 +2949,7 @@ async function runProto() {
                  : '<strong>' + r.failed + '</strong> step' + (r.failed===1?'':'s') + ' could not run.',
         r.passed ? '#2f5a22' : '#963c32');
     log('Protocol', [
-      r.purpose ? 'Purpose: ' + r.purpose : '',
+      r.purpose ? 'Purpose: ' + r.purpose.replace(/\n/g, '\n         ') : '',
       r.done + ' of ' + r.total + ' steps completed' +
         (r.failed ? ', ' + r.failed + ' could not run.' : '.'),
       '',
@@ -2980,7 +3035,7 @@ $('protoSave').onclick = () => {
   if (!PROTO_RESULT) return;
   const r = PROTO_RESULT;
   const lines = ['Smart Turtle protocol'];
-  if (r.purpose) lines.push('', 'Purpose: ' + r.purpose);
+  if (r.purpose) lines.push('', 'Purpose: ' + r.purpose.replace(/\n/g, '\n         '));
   lines.push('', r.done + ' of ' + r.total + ' steps completed', '');
   r.report.forEach(x => {
     lines.push((x.ok ? '  ' : '! ') + x.n + '/' + r.total + '  ' + (x.src || x.step));
@@ -3115,7 +3170,7 @@ fillPresets(); renderBench(); refreshPickers(); renderViewer(); syncRun(); ligRa
 /* expose the engine for testing and for the companion tools */
 window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, ligate, tm, gc,
                           rc, clean, parseSequence, mobility,
-                          endsOf, compatible, flipEnd, matchSig, PROTEIN_SIGS,
+                          endsOf, compatible, flipEnd, flipFragment, matchSig, PROTEIN_SIGS,
                           collisionRate, uptakeForSize, REF_PLASMID_BP,
                           annotate, findORFs, findMotifs,
                           findMCS, translate, mapSVG, PUC19,

@@ -196,7 +196,7 @@ table.ptab{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
 .pstep .pn{color:#9aabab;font-size:.76rem;min-width:34px}
 /* What the whole run is for. Stated once, above the step list, so the steps
    below read as progress towards it. */
-.ppurpose{margin-bottom:10px;padding:11px 13px;border-left:3px solid #2dabba;background:#f4fafb;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:#2c4347}
+.ppurpose{white-space:pre-line;margin-bottom:10px;padding:11px 13px;border-left:3px solid #2dabba;background:#f4fafb;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:#2c4347}
 .ppurpose b{display:block;color:#1c6872;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
 .pstep .pv{font-weight:700;color:#1c6872}
 .pstep .pas{color:#8a6bd1;font-size:.8rem}

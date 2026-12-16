@@ -6,6 +6,7 @@
      var a=document.createElement("script");a.src="announcements.js";document.body.appendChild(a);
    ============================================================ */
 (function () {
+  return; /* TEMPORARILY DISABLED: delete this line to turn announcements back on */
   var SRC = "announcements.html";
   var SEEN_KEY = "bb-announcements-seen";
 

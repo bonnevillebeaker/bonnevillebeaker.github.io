@@ -33,8 +33,6 @@ header p{margin:0;color:#1c6872;font-size:.85rem;font-weight:700}
 #runInfo b{color:#1c6872}
 .canvas{position:relative;flex:1 1 340px;min-width:0;height:330px;border:1px solid #d7e2e3;border-radius:10px;overflow:hidden;background:#fff}
 canvas{width:100%;height:100%;display:block}
-#empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#7b888b}
-#empty img{width:96px;height:74px;object-fit:contain;opacity:.75}
 [hidden]{display:none!important}
 #readout{margin-top:12px;padding:12px;border:1px solid currentColor;border-left:5px solid currentColor;border-radius:8px;background:#f7fafa;font-weight:700}
 #legend{display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;font-size:.82rem}
@@ -207,35 +205,8 @@ table.ptab{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
 .psum.bad{background:#fff1ef;color:#7a2822}
 .psum b{font-size:1.05rem}
 
-/* ---- NCBI search ---- */
-.ncbi{margin-bottom:14px;padding:12px;border:1px solid #cfe0e2;border-radius:9px;background:#f7fbfb}
-.ncbi>b{color:#1c6872;font-size:.88rem}
-.ncbi-row{display:flex;gap:8px;margin:8px 0}
-.ncbi-row input{flex:1;min-height:38px}
-.ncbi-row button{flex:0 0 auto}
-#ncbiHits{max-height:230px;overflow-y:auto;margin-top:8px}
-.hit{display:flex;gap:9px;align-items:baseline;padding:7px 8px;border-bottom:1px solid #e7efef;cursor:pointer;font-size:.82rem}
-.hit:last-child{border-bottom:0}
-.hit:hover{background:#e8f5f7}
-.hit .acc{flex:0 0 96px;color:#1c6872;font-weight:700;font-family:monospace;font-size:.78rem}
-.hit .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3a4a4c}
-.hit .len{flex:0 0 auto;color:#7b888b;font-size:.76rem;white-space:nowrap}
-.hit.big .len{color:#b5604f}
-.hit.right .len{color:#4a8a35;font-weight:700}
-.ncbi-slice{margin-top:10px;font-size:.8rem;color:#526164}
-.ncbi-slice summary{cursor:pointer;color:#1c6872}
-.ncbi-slice .fields{margin-top:8px}
-.ncbi-manual{margin-top:8px;padding:9px;border-left:3px solid #c47a1f;background:#fdf7ee;border-radius:0 6px 6px 0;font-size:.8rem}
-.ncbi-manual a{color:#1c6872;word-break:break-all}
-
-/* NOTE: .hit is already taken by the NCBI result rows, which are flex
-   containers. A table row given that class collapses, so the plate uses its
-   own name. */
+/* ---- the row on the plate that carries what you were cloning for ---- */
 .ptab tr.want{background:#eef7ea}
 .ptab tr.want td{font-weight:700;color:#2f5a22}
 .plate-sum .good-hit{color:#2f5a22}
 .plate-sum .good-hit b{color:#2f5a22}
-
-/* Context attached to a protocol step: the record's own description, and
-   whether it arrived with any annotation. Quieter than the result line. */
-.pnote { margin: 2px 0 0 28px; font-size: 12px; color: #5b6b6e; font-style: italic; }

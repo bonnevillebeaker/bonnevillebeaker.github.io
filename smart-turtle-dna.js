@@ -36,9 +36,9 @@ const PUC19 =
     'ATGACATTAACCTATAAAAATAGGCGTATCACGAGGCCCTTTCGTC';
 /* ============================================================
    Smart Turtle DNA Toolkit
-   Restriction digests, PCR, CRISPR and ligation, read out on a
-   simulated agarose gel. Runs entirely in the browser: nothing
-   you load or paste is ever sent anywhere.
+   Restriction digests, PCR, ligation and transformation, read out
+   on a simulated agarose gel and a selection plate. Runs entirely
+   in the browser: nothing you load or paste is ever sent anywhere.
    ============================================================ */
 (() => {
 "use strict";
@@ -58,7 +58,12 @@ const clean = s => s.toUpperCase().replace(/[^ACGTRYSWKMBDHVN]/g, '');
 /* ---------- restriction enzymes ----------
    c5 / c3 are cut offsets measured from the START of the recognition
    site on the top strand. c5 = top-strand cut, c3 = bottom-strand cut.
-   Type IIS enzymes simply have offsets past the end of the site.      */
+
+   All of these are Type II: they cut inside their own recognition site,
+   and every overhang they leave is a palindrome. Type IIS enzymes, which
+   cut at a distance and leave arbitrary overhangs, would need offsets
+   past the end of the site; none are listed here, because the workflow
+   that justifies them (Golden Gate) is not modelled.                   */
 const ENZYMES = {
   AatII:{s:'GACGTC',c5:5,c3:1},   AluI:{s:'AGCT',c5:2,c3:2},
   ApaI:{s:'GGGCCC',c5:5,c3:1},    BamHI:{s:'GGATCC',c5:1,c3:5},
@@ -75,10 +80,7 @@ const ENZYMES = {
   ScaI:{s:'AGTACT',c5:3,c3:3},    SmaI:{s:'CCCGGG',c5:3,c3:3},
   SpeI:{s:'ACTAGT',c5:1,c3:5},    SphI:{s:'GCATGC',c5:5,c3:1},
   TaqI:{s:'TCGA',c5:1,c3:3},      XbaI:{s:'TCTAGA',c5:1,c3:5},
-  XhoI:{s:'CTCGAG',c5:1,c3:5},    XmaI:{s:'CCCGGG',c5:1,c3:5},
-  BsaI:{s:'GGTCTC',c5:7,c3:11,IIS:true},
-  BbsI:{s:'GAAGAC',c5:8,c3:12,IIS:true},
-  BsmBI:{s:'CGTCTC',c5:7,c3:11,IIS:true}
+  XhoI:{s:'CTCGAG',c5:1,c3:5},    XmaI:{s:'CCCGGG',c5:1,c3:5}
 };
 
 /* All cut positions for one enzyme. Returns [{top, bot, enz}] in top-strand
@@ -131,15 +133,22 @@ const endLabel = e => e.type === 'blunt' ? 'blunt' : e.type + ' ' + e.ovh;
    only its sequence is read the other way, and a dephosphorylated end stays
    dephosphorylated.
 
-   Leaving this out is invisible for every Type II enzyme here, because AATT,
-   AGCT, GATC, CTAG, TCGA, GTAC and CATG are all palindromes. It is wrong for
-   Type IIS enzymes, whose overhangs are arbitrary: without it, two CCCC ends
-   are judged to anneal head-to-head (they cannot) while a CCCC end and a GGGG
-   end are rejected (they do). */
+   With only Type II enzymes in the table this is invisible, because AATT,
+   AGCT, GATC, CTAG, TCGA, GTAC and CATG are all palindromes and survive
+   reverse-complementing unchanged. It is kept because it is what makes the
+   comparison correct rather than coincidentally right: add one enzyme with a
+   non-palindromic overhang and, without this, two CCCC ends would be judged
+   to anneal head-to-head (they cannot) while a CCCC end and a GGGG end would
+   be rejected (they do). */
 const flipEnd = e => ({ type: e.type, ovh: rc(e.ovh || ''), enz: e.enz, noP: e.noP });
 
-/* ---------- digestion ---------- */
-function digest(dna, enzNames, partial) {
+/* ---------- digestion ----------
+   Complete digestion only: every site that an enzyme recognises is cut.
+   Partial digests were modelled here once, as products spanning two or
+   more complete fragments with abundance falling off per uncut site. They
+   are gone because the extra bands read as noise on the gel rather than
+   as the mapping tool they are meant to be. */
+function digest(dna, enzNames) {
   const seq = dna.seq, L = seq.length, circ = dna.topology === 'circular';
   let cuts = [];
   enzNames.forEach(n => cuts = cuts.concat(cutSites(seq, n, circ)));
@@ -165,7 +174,6 @@ function digest(dna, enzNames, partial) {
         frags.push({ seq: span(a.top, b.top), len, l: endsOf(seq, a), r: endsOf(seq, b),
                      note: a.enz + ' → ' + b.enz });
       }
-      if (partial) addPartials(frags, cuts, seq, L, span, true);
     }
   } else {
     // The outermost ends belong to the substrate, not to this reaction: a
@@ -181,39 +189,9 @@ function digest(dna, enzNames, partial) {
                    r: b.enz === 'end' ? ownR : endsOf(seq, b),
                    note: (a.enz === 'end' ? ownL.enz : a.enz) + ' → ' + (b.enz === 'end' ? ownR.enz : b.enz) });
     }
-    if (partial) addPartials(frags, pts, seq, L, span, false, ownL, ownR);
   }
   frags.forEach(f => { if (f.abund === undefined) f.abund = 1; });
   return { frags, cuts };
-}
-
-/* Partial digests: products spanning two or more complete fragments,
-   falling off in abundance with each site left uncut. */
-function addPartials(frags, pts, seq, L, span, circ, ownL, ownR) {
-  const n = circ ? pts.length : pts.length - 1;
-  if (n > 9) return;
-  const extra = [];
-  // k is how many complete fragments the product spans, so it runs up to and
-  // INCLUDING n: that is the product with only one site cut, which for a circle
-  // is the full-length linear and for a linear substrate is the uncut molecule.
-  // Stopping at n-1 drops it, and a circle with exactly two sites then yields no
-  // partial products at all even though its one-cut linear is the band you
-  // actually look for.
-  for (let i = 0; i < n; i++) {
-    for (let k = 2; k <= n; k++) {
-      const a = pts[i], b = pts[circ ? (i + k) % pts.length : i + k];
-      if (!b) continue;
-      const len = circ ? (((b.top - a.top) % L + L) % L || L) : b.top - a.top;
-      if (len <= 0 || len > L) continue;
-      extra.push({ seq: span(a.top, b.top), len,
-                   l: a.enz === 'end' ? (ownL || { type: 'blunt', ovh: '', enz: 'end' }) : endsOf(seq, a),
-                   r: b.enz === 'end' ? (ownR || { type: 'blunt', ovh: '', enz: 'end' }) : endsOf(seq, b),
-                   note: 'partial (' + (k - 1) + ' site' + (k > 2 ? 's' : '') + ' uncut)',
-                   partial: true, abund: Math.pow(0.4, k - 1) });
-    }
-  }
-  frags.forEach(f => f.abund = 1);
-  extra.forEach(f => frags.push(f));
 }
 
 /* ---------- primer thermodynamics (SantaLucia 1998 unified NN) ---------- */
@@ -282,82 +260,6 @@ function pcr(dna, fwd, rev) {
   });
   products.sort((a, b) => a.len - b.len);
   return { products, fHits, rHits };
-}
-
-/* ---------- CRISPR ---------- */
-const PAMS = { spcas9: { pam: 'NGG', name: 'SpCas9', blunt: 3 },
-               sacas9: { pam: 'NNGRRT', name: 'SaCas9', blunt: 3 } };
-function matchPam(s, pam) {
-  if (s.length !== pam.length) return false;
-  for (let i = 0; i < pam.length; i++) {
-    const p = pam[i];
-    if (p === 'N') continue;
-    if (p === 'R') { if (s[i] !== 'A' && s[i] !== 'G') return false; continue; }
-    if (s[i] !== p) return false;
-  }
-  return true;
-}
-function crispr(dna, guide, nucKey) {
-  const nuc = PAMS[nucKey], seq = clean(dna.seq);
-  guide = clean(guide);
-  const L = seq.length, g = guide.length;
-  const circ = dna.topology === 'circular';
-  const hay = circ ? seq + seq.slice(0, g + nuc.pam.length) : seq;
-  const hits = [];
-  const scan = (strand) => {
-    const target = strand === '+' ? hay : rc(hay);
-    const tl = target.length;
-    for (let i = 0; i + g + nuc.pam.length <= tl; i++) {
-      const proto = target.slice(i, i + g);
-      if (!matchPam(target.slice(i + g, i + g + nuc.pam.length), nuc.pam)) continue;
-      let mm = 0;
-      for (let k = 0; k < g; k++) if (proto[k] !== guide[k]) mm++;
-      if (mm > 3) continue;
-      // cut site, in top-strand coordinates
-      let cutTop;
-      if (strand === '+') cutTop = (i + g - nuc.blunt) % L;
-      else cutTop = (hay.length - (i + g - nuc.blunt)) % L;
-      if (strand === '+' && i >= L) continue;
-      hits.push({ mm, strand, proto, cut: ((cutTop % L) + L) % L,
-                  pam: target.slice(i + g, i + g + nuc.pam.length) });
-    }
-  };
-  scan('+'); scan('-');
-  const seen = new Set();
-  const uniq = hits.filter(h => { const k = h.cut + h.strand; if (seen.has(k)) return false; seen.add(k); return true; })
-                   .sort((a, b) => a.mm - b.mm || a.cut - b.cut);
-  const onTarget = uniq.filter(h => h.mm === 0);
-  const cuts = onTarget.map(h => ({ top: h.cut, bot: h.cut, enz: nuc.name }));
-  return { hits: uniq, onTarget, cuts, nuc };
-}
-
-/* Apply a set of blunt cuts (CRISPR) and return fragments. */
-function fragmentsFromCuts(dna, cuts) {
-  const seq = dna.seq, L = seq.length, circ = dna.topology === 'circular';
-  const cs = cuts.slice().sort((a, b) => a.top - b.top);
-  const blunt = e => ({ type: 'blunt', ovh: '', enz: e });
-  const frags = [];
-  if (circ) {
-    if (cs.length === 1) {
-      frags.push({ seq, len: L, l: blunt(cs[0].enz), r: blunt(cs[0].enz),
-                   note: 'linearized by ' + cs[0].enz, abund: 1 });
-    } else {
-      for (let i = 0; i < cs.length; i++) {
-        const a = cs[i], b = cs[(i + 1) % cs.length];
-        const len = ((b.top - a.top) % L + L) % L || L;
-        const s = b.top > a.top ? seq.slice(a.top, b.top) : seq.slice(a.top) + seq.slice(0, b.top);
-        frags.push({ seq: s, len, l: blunt(a.enz), r: blunt(b.enz), note: 'cut product', abund: 1 });
-      }
-    }
-  } else {
-    const pts = [0].concat(cs.map(c => c.top), [L]);
-    for (let i = 0; i < pts.length - 1; i++) {
-      if (pts[i + 1] - pts[i] <= 0) continue;
-      frags.push({ seq: seq.slice(pts[i], pts[i + 1]), len: pts[i + 1] - pts[i],
-                   l: blunt('end'), r: blunt('end'), note: 'cut product', abund: 1 });
-    }
-  }
-  return frags;
 }
 
 /* ---------- ligation ---------- */
@@ -578,7 +480,7 @@ function findMotifs(seq, circular) {
 function findMCS(seq, circular) {
   const L = seq.length, pts = [];
   Object.keys(ENZYMES).forEach(n => {
-    if (ENZYMES[n].IIS || ENZYMES[n].s.length < 6) return;
+    if (ENZYMES[n].s.length < 6) return;
     const h = cutSites(seq, n, circular);
     if (h.length === 1) pts.push({ pos:h[0].top, enz:n });
   });
@@ -614,21 +516,6 @@ function annotate(dna) {
     out.push(f);
   });
   return out.sort((a,b) => a.start - b.start || b.len - a.len);
-}
-
-/* Census of a GenBank FEATURES table by key, including the keys the feature
-   parser deliberately ignores. A record that lists nothing but "source" has
-   no annotation to inherit, which is worth saying out loud rather than
-   leaving the user to wonder why no gene has a name. */
-function featureKeys(text) {
-  const o = text.indexOf('FEATURES'), e = text.indexOf('ORIGIN');
-  if (o === -1 || e === -1 || e < o) return [];
-  const out = [];
-  text.slice(o, e).split('\n').slice(1).forEach(line => {
-    const m = line.match(/^ {5}(\S+)\s+\S/);
-    if (m && m[1] !== 'source') out.push(m[1]);
-  });
-  return out;
 }
 
 /* ============================================================
@@ -897,8 +784,8 @@ function ligationProducts(species) {
     species.forEach(b => {
       // The flipped copy must carry everything the original had, concentration
       // included, or its weight silently evaluates to NaN. Its ends swap sides
-      // AND have their overhangs reverse-complemented (see flipEnd), without
-      // which non-palindromic Type IIS overhangs are matched wrongly.
+      // AND have their overhangs reverse-complemented (see flipEnd), which is
+      // what keeps the end comparison correct rather than coincidental.
       const flip = { l: flipEnd(b.r), r: flipEnd(b.l), seq: rc(b.seq), len: b.len,
                      name: b.name, conc: b.conc, ng: b.ng, tube: b.tube };
       [[b, 'forward'], [flip, 'reverse']].forEach(([p, dir]) => {
@@ -965,14 +852,23 @@ function ligationProducts(species) {
    measurements, and the linear penalty is approximate.
    ============================================================ */
 
-const STRAINS = {
-  dh5a_chem:  { name:'DH5α, chemically competent',  eff:1e8,  lacZdM15:true },
-  dh5a_high:  { name:'DH5α, high efficiency',       eff:1e9,  lacZdM15:true },
-  dh5a_electro:{name:'DH5α, electrocompetent',      eff:1e10, lacZdM15:true },
-  homemade:   { name:'Homemade CaCl₂ cells',        eff:1e6,  lacZdM15:true },
-  top10:      { name:'TOP10',                            eff:1e9,  lacZdM15:true },
-  bl21:       { name:'BL21(DE3), expression strain',     eff:1e7,  lacZdM15:false }
-};
+/* One cell type, not a menu of them.
+
+   Efficiency is a multiplier on every row of the plate equally, so choosing
+   between 1e6 and 1e10 cells changed the absolute colony count and nothing
+   else: the ratios the plate exists to show — blue against white, insert
+   against background — came out identical either way. The one strain that
+   behaved differently rather than just scaling was an expression strain with
+   no lacZΔM15, where blue/white silently fails for want of the omega
+   fragment; that is a real trap, but not one you fall into by transforming a
+   fresh ligation, so it belongs in prose rather than in a dropdown.
+
+   These are ordinary chemically competent cloning cells: DH5α-like, carrying
+   lacZΔM15 so they supply the omega fragment that alpha-complementation
+   needs. 1e8 cfu/ug is the usual quoted figure for such a prep, measured with
+   supercoiled control plasmid. */
+const CELLS = { name:'Competent cells (DH5α-type, lacZΔM15)',
+                eff:1e8, lacZdM15:true };
 /* Linear DNA does not give colonies. Two reasons, both decisive: host
    exonucleases (RecBCD) degrade free ends, and a linear molecule has no way
    to replicate as a plasmid even if it survives. Recombination into the
@@ -1034,7 +930,7 @@ const survives = (traits, abx) => {
 
 /* Plate out a tube. */
 function transform(sample, opts) {
-  const strain = STRAINS[opts.strain] || STRAINS.dh5a_chem;
+  const cells = CELLS;
   const abx = opts.antibiotic || 'none';
   const ngTotal = Math.max(0, opts.ng || 0);
   const species = mainFrags(sample);
@@ -1050,16 +946,21 @@ function transform(sample, opts) {
     const grows = f.circular && survives(traits, abx);
     // cfu on the plate = ug of DNA * efficiency * uptake * fraction plated,
     // where uptake carries the size terms (see uptakeForSize).
-    const colonies = grows ? (ng / 1000) * strain.eff * uptake * PLATED_FRACTION : 0;
+    const colonies = grows ? (ng / 1000) * cells.eff * uptake * PLATED_FRACTION : 0;
     // Blue needs an intact lacZ-alpha AND a host that supplies the omega
     // fragment. Without alpha-complementation every colony is white.
-    const blue = opts.xgal && strain.lacZdM15 && traits.lacZ;
+    // Plates always carry X-gal/IPTG, so colour turns on the two things that
+    // can actually vary: whether the host supplies the omega fragment, and
+    // whether this product still translates lacZ-alpha. The chromogenic
+    // substrate was never a variable worth exposing -- leaving it out did not
+    // hide the screen, it reported every blue colony as white.
+    const blue = cells.lacZdM15 && traits.lacZ;
     return { frag:f, ng, share, traits, colonies: Math.round(colonies),
              blue, grows, circular: !!f.circular };
   }).filter(r => r.colonies > 0);
 
   const total = rows.reduce((a, r) => a + r.colonies, 0);
-  return { rows, total, strain, abx, xgal: !!opts.xgal,
+  return { rows, total, cells, abx,
            blue: rows.filter(r => r.blue).reduce((a,r) => a + r.colonies, 0),
            white: rows.filter(r => !r.blue).reduce((a,r) => a + r.colonies, 0) };
 }
@@ -1074,119 +975,6 @@ function pickColony(plate, want) {
   return pool[pool.length - 1];
 }
 
-/* ============================================================
-   NCBI import
-
-   Three things make this practical rather than a toy:
-
-     1. esearch finds records by free text, so you never hunt for
-        an accession by hand.
-     2. esummary reports each hit's LENGTH before you download it,
-        which is what separates a 10 kb gene cluster from a 5 Mb
-        genome. Picking by length is the whole game.
-     3. efetch accepts seq_start and seq_stop, so a gene sitting
-        inside a huge contig can be pulled out on its own, with
-        whatever upstream promoter region you ask for. Nothing
-        large is ever downloaded.
-
-   Whether a browser is allowed to call NCBI directly is not
-   documented, so this probes once and says plainly what happened.
-   If the call is blocked, the same URL is offered to open by hand,
-   which always works.
-   ============================================================ */
-
-const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
-const NCBI_TOOL = 'smart-turtle-dna';
-
-function eutilsURL(prog, params) {
-  const q = Object.assign({ tool: NCBI_TOOL }, params);
-  return EUTILS + prog + '.fcgi?' +
-    Object.keys(q).filter(k => q[k] !== undefined && q[k] !== '')
-      .map(k => k + '=' + encodeURIComponent(q[k])).join('&');
-}
-
-async function ncbiGet(url) {
-  const res = await fetch(url, { mode: 'cors' });
-  if (!res.ok) throw new Error('NCBI returned ' + res.status + '.');
-  return res.text();
-}
-
-/* Search, then ask for each hit's length and title in one call. */
-async function ncbiSearch(term, retmax) {
-  const ids = JSON.parse(await ncbiGet(eutilsURL('esearch', {
-    db:'nuccore', term, retmax: retmax || 20, retmode:'json', sort:'relevance'
-  })));
-  const list = (ids.esearchresult && ids.esearchresult.idlist) || [];
-  if (!list.length) return [];
-  const sum = JSON.parse(await ncbiGet(eutilsURL('esummary', {
-    db:'nuccore', id:list.join(','), retmode:'json'
-  })));
-  const r = sum.result || {};
-  return (r.uids || []).map(u => ({
-    uid: u,
-    accession: r[u].accessionversion || r[u].caption || u,
-    title: r[u].title || '',
-    length: +(r[u].slen || 0),
-    organism: r[u].organism || ''
-  }));
-}
-
-/* Fetch a record, or just a slice of one. */
-async function ncbiFetch(accession, opts) {
-  const o = opts || {};
-  const p = { db:'nuccore', id:accession, rettype: o.rettype || 'gb', retmode:'text' };
-  if (o.start) p.seq_start = o.start;
-  if (o.stop)  p.seq_stop  = o.stop;
-  const text = await ncbiGet(eutilsURL('efetch', p));
-  if (/^\s*$/.test(text)) throw new Error('NCBI returned an empty record for ' + accession + '.');
-  if (/Failed to understand id/i.test(text))
-    throw new Error('NCBI does not recognise "' + accession + '".');
-  if (/^LOCUS/m.test(text) && !/^ORIGIN/m.test(text))
-    throw new Error(accession + ' is a project placeholder with no sequence in it. ' +
-      'Whole-genome-shotgun master records (accessions ending in zeros) list contigs rather than bases.');
-  return text;
-}
-
-/* Find a named gene inside a fetched GenBank record and return its
-   coordinates, optionally widened to take in an upstream promoter. */
-function locateGene(gbText, name, upstream, downstream) {
-  const want = String(name).toLowerCase();
-  const feats = parseGenBankFeatures(gbText, Infinity);
-  const hit = feats.find(f => (f.name || '').toLowerCase() === want) ||
-              feats.find(f => (f.name || '').toLowerCase().includes(want));
-  if (!hit) return null;
-  const up = upstream === undefined ? 0 : +upstream;
-  const down = downstream === undefined ? 0 : +downstream;
-  // Upstream means 5' of the gene, which flips with strand.
-  const start = hit.strand === -1 ? hit.start + 1 - down : hit.start + 1 - up;
-  const stop  = hit.strand === -1 ? hit.end + up : hit.end + down;
-  return { name: hit.name, start: Math.max(1, start), stop,
-           strand: hit.strand, length: stop - start + 1 };
-}
-
-/* Span from the first to the last of a list of genes: a cluster.
-   `upstream` is 5' of the cluster, the same meaning it has for a single gene. */
-function locateCluster(gbText, names, upstream, downstream) {
-  const found = names.map(n => locateGene(gbText, n, 0, 0)).filter(Boolean);
-  if (!found.length) return null;
-  const up = upstream === undefined ? 0 : +upstream;
-  const down = downstream === undefined ? 0 : +downstream;
-  const lo = Math.min(...found.map(f => f.start));
-  const hi = Math.max(...found.map(f => f.stop));
-  // 5' of a cluster is whichever end its first gene is transcribed from, so the
-  // upstream region belongs on one side only. nifHDK in X13303 sits on the minus
-  // strand, which puts its promoter at the HIGH-coordinate end: padding both
-  // ends equally therefore misses the promoter's side of the question and drags
-  // a slice of the neighbouring gene in at the other end. A list whose genes do
-  // not share a strand has no single 5' end, so that case still pads both ways.
-  const strands = [...new Set(found.map(f => f.strand))];
-  const dir = strands.length === 1 ? strands[0] : 0;
-  const start = dir === -1 ? lo - down : dir === 1 ? lo - up : lo - Math.max(up, down);
-  const stop  = dir === -1 ? hi + up   : dir === 1 ? hi + down : hi + Math.max(up, down);
-  return { genes: found.map(f => f.name), strand: dir,
-           start: Math.max(1, start), stop, length: stop - Math.max(1, start) + 1,
-           missing: names.filter(n => !found.some(f => f.name.toLowerCase().includes(String(n).toLowerCase()))) };
-}
 
 /* ============================================================
    Protocol runner
@@ -1204,7 +992,6 @@ function locateCluster(gbText, names, upstream, downstream) {
      import puc19 as vector
      digest vector with EcoRI, HindIII as cut
      pcr vector with GTAAAACGACGGCCAGT, CAGGAAACAGCTATGAC as amplicon
-     cut vector with GGCGTAATCATGGTCATAGC as edited     # a 20-mer means CRISPR
      ligate cut as product
      ligate backbone with insert as product
      transform product on ampicillin as plate
@@ -1212,12 +999,12 @@ function locateCluster(gbText, names, upstream, downstream) {
      run cut, amplicon on gel
 
    Extra settings are plain words dropped anywhere on the line:
-   "with cip", "partial", "3:1", "2%", "100V", "30min", "10ng".
+   "with cip", "3:1", "2%", "100V", "30min", "10ng".
 */
 
 const VERBS = {
   import:'load', load:'load', use:'load',
-  digest:'digest', cut:'digest',          // "cut X with <20-mer>" means CRISPR
+  digest:'digest', cut:'digest',
   pcr:'pcr', amplify:'pcr',
   ligate:'ligate', join:'ligate',
   transform:'transform', plate:'transform',
@@ -1238,22 +1025,19 @@ function applyOption(step, word) {
   const w = String(word).trim().toLowerCase();
   if (!w) return true;
   if (/^(cip|dephosphorylated|dephos)$/.test(w)) { step.cip = true; return true; }
-  if (/^partial(?:ly)?$/.test(w)) { step.partial = true; return true; }
   if (/^(\d+(?:\.\d+)?):1$/.test(w)) { step.ratio = parseFloat(w); return true; }
   if (/^(\d+(?:\.\d+)?)\s*%$/.test(w)) { step.agarose = parseFloat(w); return true; }
   if (/^(\d+)\s*ng$/.test(w)) { step.ng = parseFloat(w); return true; }
   if (/^(\d+)\s*v$/.test(w)) { step.volts = parseFloat(w); return true; }
   if (/^(\d+)\s*min/.test(w)) { step.minutes = parseFloat(w); return true; }
   if (ANTIBIOTIC_WORDS[w]) { step.antibiotic = ANTIBIOTIC_WORDS[w]; return true; }
-  if (STRAINS[w]) { step.strain = w; return true; }
-  if (/^(xgal|x-gal)$/.test(w)) { step.xgal = true; return true; }
   return false;
 }
 /* Pull the settings out of a comma-separated list and return what is left.
    Settings are documented as plain words that may sit anywhere on the line, so
-   "EcoRI, HindIII partial" has to yield two enzyme names and partial:true
-   rather than an enzyme called "HindIII partial". Items are therefore split on
-   whitespace as well as commas, and every token a setting claims is removed. */
+   "backbone with insert 3:1" has to yield one insert tube and ratio:3 rather
+   than a tube called "insert 3:1". Items are therefore split on whitespace as
+   well as commas, and every token a setting claims is removed. */
 function splitOptions(step, items) {
   const kept = [];
   items.forEach(item => String(item).split(/\s+/).forEach(tok => {
@@ -1290,10 +1074,6 @@ function parseProtocolText(text) {
     };
 
     if (step.step === 'load') {
-      const up = rest.match(/\s+upstream\s+(\d+)/i);
-      if (up) { step.upstream = +up[1]; rest = rest.replace(up[0], ''); }
-      const gm = rest.match(/(?:^|\s)(?:genes?|only)\s+(.*)$/i);
-      if (gm) { step.genes = listOf(gm[1]); rest = rest.slice(0, gm.index).trim(); }
       step.what = rest.trim().replace(/^["']|["']$/g, '');
       if (!step.what) throw new Error('Line ' + ln + ': import what? Try "import puc19 as vector".');
 
@@ -1302,15 +1082,10 @@ function parseProtocolText(text) {
       step.from = rest.trim();
       if (!step.from) throw new Error('Line ' + ln + ': ' + verb + ' which tube?');
       if (!withPart) throw new Error('Line ' + ln + ': "' + verb + ' ' + step.from +
-        ' with ..." needs enzyme names, or a 20-base guide for CRISPR.');
-      const items = splitOptions(step, listOf(withPart));
-      const guide = items.find(x => /^[ACGTacgt]{20}$/.test(x));
-      if (guide) { step.step = 'crispr'; step.guide = guide; }
-      else {
-        step.enzymes = items;
-        if (!step.enzymes.length) throw new Error('Line ' + ln + ': "' + verb + ' ' + step.from +
-          ' with ..." needs at least one enzyme name, or a 20-base guide for CRISPR.');
-      }
+        ' with ..." needs enzyme names.');
+      step.enzymes = splitOptions(step, listOf(withPart));
+      if (!step.enzymes.length) throw new Error('Line ' + ln + ': "' + verb + ' ' + step.from +
+        ' with ..." needs at least one enzyme name.');
 
     } else if (step.step === 'pcr') {
       const withPart = grab('with');
@@ -1356,10 +1131,10 @@ function parseProtocolText(text) {
     }
 
     // Settings are plain words and may sit anywhere, so scan the whole line.
-    // "partial" must be the whole word: a tube called partial_check is a lane
-    // name, not a setting. Underscore is a word character, so the \b after
-    // "partial" does not match inside "partial_check", which is the point.
-    (line.match(/(?:\d+(?:\.\d+)?\s*%|\d+(?:\.\d+)?:1|\d+\s*ng\b|\d+\s*[vV]\b|\d+\s*min\w*\b|\bcip\b|\bdephosphorylated\b|\bpartial(?:ly)?\b)/gi) || [])
+    // Each is matched as a whole word, so a tube called cip_check stays a tube
+    // name: underscore is a word character, so the \b after "cip" does not
+    // match inside it, which is the point.
+    (line.match(/(?:\d+(?:\.\d+)?\s*%|\d+(?:\.\d+)?:1|\d+\s*ng\b|\d+\s*[vV]\b|\d+\s*min\w*\b|\bcip\b|\bdephosphorylated\b)/gi) || [])
       .forEach(o => applyOption(step, o));
 
     steps.push(step);
@@ -1416,26 +1191,6 @@ async function runProtocol(proto) {
                                       p.name.toLowerCase() === String(what).toLowerCase());
         if (pre) {
           s = { kind:'intact', name: step.as || pre.name, seq: pre.seq, topology: pre.topology };
-        } else if (/^[A-Z]{1,4}_?\d{5,8}(\.\d+)?$/i.test(String(what).trim())) {
-          // Looks like an NCBI accession, so fetch it. If genes were named,
-          // fetch only that slice rather than the whole record.
-          const acc = String(what).trim();
-          let text = await ncbiFetch(acc, { rettype:'gb' });
-          if (step.genes && step.genes.length) {
-            const loc = step.genes.length > 1
-              ? locateCluster(text, step.genes, step.upstream || 0)
-              : locateGene(text, step.genes[0], step.upstream || 0, 0);
-            if (!loc) throw new Error('Could not find ' + step.genes.join(', ') + ' in ' + acc +
-              '. It lists: ' + (parseGenBankFeatures(text, Infinity).map(f=>f.name).slice(0,12).join(', ') || 'no features') + '.');
-            text = await ncbiFetch(acc, { rettype:'gb', start: loc.start, stop: loc.stop });
-            rec.slice = (loc.genes ? loc.genes.join('+') : loc.name) + ' ' +
-                        loc.start.toLocaleString() + '-' + loc.stop.toLocaleString();
-          }
-          const parsed = parseSequence(text, acc);
-          // Carry the flatfile through: the record's own FEATURES table names
-          // the genes, which no amount of ORF finding can recover.
-          s = { kind:'intact', name: step.as || acc, seq: parsed.seq,
-                topology: parsed.topology, gbText: parsed.gbText, desc: parsed.desc };
         } else {
           // Letters like N, S and M are legal IUPAC codes, so a typo such as
           // "nonsenseplasmid" would otherwise survive cleaning and be taken
@@ -1451,22 +1206,7 @@ async function runProtocol(proto) {
         }
         s.feats = annotate(s);
         tubes[step.as || s.name] = s;
-        rec.result = s.seq.length.toLocaleString() + ' bp ' + s.topology +
-                     (rec.slice ? '   [' + rec.slice + ']' : '');
-        // Whether the features below are the submitter's or our own guesses
-        // changes what they are worth, so the log says which. An old record
-        // may carry nothing but a source line, and then every gene shown is
-        // predicted from reading frames alone and none of them has a name.
-        if (s.desc) rec.about = s.desc;
-        if (s.gbText) {
-          const census = {};
-          featureKeys(s.gbText).forEach(k => census[k] = (census[k] || 0) + 1);
-          const keys = Object.keys(census);
-          rec.annot = keys.length
-            ? 'record lists ' + keys.map(k => census[k] + ' ' + k).join(', ')
-            : 'record has no feature table, so every gene below is predicted ' +
-              'from open reading frames and is unnamed';
-        }
+        rec.result = s.seq.length.toLocaleString() + ' bp ' + s.topology;
 
       } else if (step.step === 'digest') {
         const src = tube(step, 'from');
@@ -1474,7 +1214,7 @@ async function runProtocol(proto) {
         enz.forEach(e => { if (!ENZYMES[e]) throw new Error('Unknown enzyme "' + e + '".'); });
         let frags = [], cuts = 0;
         molsOf(src).forEach(m => {
-          const r = digest(m, enz, step.partial === 'true' || step.partial === true);
+          const r = digest(m, enz);
           if (r.frags) { frags = frags.concat(r.frags); cuts += r.cuts.length; }
           else frags.push({ seq:m.seq, len:m.seq.length, l:m.l||BLUNT_END('end'),
                             r:m.r||BLUNT_END('end'), circular:m.topology==='circular',
@@ -1500,29 +1240,12 @@ async function runProtocol(proto) {
         tubes[step.as || s.name] = s;
         rec.result = products.length + ' product(s): ' + products.map(p=>p.len).join(', ') + ' bp';
 
-      } else if (step.step === 'crispr') {
-        const src = tube(step, 'from');
-        const g = clean(need(step,'guide'));
-        if (g.length !== 20) throw new Error('Guide must be 20 nt, got ' + g.length + '.');
-        let frags = [], on = 0;
-        molsOf(src).forEach(m => {
-          const r = crispr(m, g, step.nuclease || 'spcas9');
-          on += r.onTarget.length;
-          frags = frags.concat(r.cuts.length ? fragmentsFromCuts(m, r.cuts)
-                                             : [{ seq:m.seq, len:m.seq.length, l:BLUNT_END('end'),
-                                                  r:BLUNT_END('end'), note:'uncut' }]);
-        });
-        if (!on) throw new Error('Guide has no on-target site with a PAM in "' + step.from + '".');
-        const s = { kind:'fragments', name: step.as || 'crispr', frags };
-        tubes[step.as || s.name] = s;
-        rec.result = on + ' cut(s): ' + mainFrags(s).map(f=>f.len).sort((a,b)=>b-a).join(', ') + ' bp';
-
       } else if (step.step === 'ligate') {
         const A0 = tube(step, 'backbone');
         const conc = step.conc !== undefined ? +step.conc : 2.5;
         const cip = step.cip === 'true' || step.cip === true;
         // A tube may hold digest fragments or a whole molecule imported
-        // straight from a file or NCBI. Both are ligatable; an intact linear
+        // straight from a file. Both are ligatable; an intact linear
         // molecule simply has blunt ends unless a digest gave it others.
         const mk = (s, ng, dephos) => {
           const fr = s.kind === 'intact'
@@ -1551,10 +1274,15 @@ async function runProtocol(proto) {
         }
         const prods = ligationProducts(A.concat(B));
         const total = prods.reduce((a,p)=>a+p.amount,0) || 1;
+        // Which tube each part came from is the only way to tell a product
+        // that took the insert from one that merely joined two backbones; the
+        // text label cannot, since both read "x + y". See hasInsert below.
+        const insTube = B.length ? B[0].tube : null;
         const frags = prods.map(p => {
           const seq = p.parts.map(x=>x.seq).join('');
           const circ = p.kind === 'circle';
           return { seq, len:seq.length, circular:circ,
+                   hasInsert: !!insTube && p.parts.some(x => x.tube === insTube),
                    l: circ ? BLUNT_END('ligated') : p.parts[0].l,
                    r: circ ? BLUNT_END('ligated') : p.parts[p.parts.length-1].r,
                    note: p.kind==='unligated' ? 'unligated '+p.parts[0].name
@@ -1574,16 +1302,14 @@ async function runProtocol(proto) {
               circular: src.topology==='circular', abund:1, note:src.name }], ligation:false }
           : src;
         const plate = transform(sample, {
-          strain: step.strain || 'dh5a_chem',
           antibiotic: step.antibiotic || 'amp',
-          xgal: step.xgal === undefined ? true : (step.xgal === 'true' || step.xgal === true),
           relaxed: !!sample.ligation,
           ng: step.ng !== undefined ? +step.ng : 5
         });
         tubes[step.as || 'plate'] = Object.assign({ kind:'plate' }, plate, { name: step.as || 'plate' });
         rec.plate = tubes[step.as || 'plate'];       // so the plate can be drawn
         rec.result = plate.total.toLocaleString() + ' colonies' +
-          (plate.xgal && plate.total ? ' (' + plate.blue.toLocaleString() + ' blue, ' +
+          (plate.total ? ' (' + plate.blue.toLocaleString() + ' blue, ' +
             plate.white.toLocaleString() + ' white)' : '');
 
       } else if (step.step === 'pick') {
@@ -1697,8 +1423,7 @@ const GEL_THEME = {
   wellEdge:  '#9fb2b0',
   ladderInk: '42,56,58',
   ladderTxt: '#5c6b6d',
-  bandTxt:   'rgba(32,44,46,.78)',
-  footTxt:   '#8a9a9b'
+  bandTxt:   'rgba(32,44,46,.78)'
 };
 
 /* Run conditions. These are what the physics model consumes. */
@@ -1781,8 +1506,7 @@ function drawGel(rec) {
   if (!rec) { cv.width = w*d; cv.height = h*d; c.setTransform(d,0,0,d,0,0); }
   const T = GEL_THEME;
 
-  const run = RUN, pct = run.pct;
-  const E = run.volts / Math.max(0.5, run.gapCm);
+  const run = RUN;
   const lanes = [];
   const ladKey = $('ladder').value;
   if (ladKey !== 'none') {
@@ -1797,7 +1521,11 @@ function drawGel(rec) {
   c.fillStyle = T.bg; c.fillRect(0,0,w,h);
   if (!lanes.length) return;
 
-  const m = { l:40, r:14, t:78, b:30 };
+  // The right margin has to carry a band label, not just a border: every label
+  // is drawn to the right of its lane, so the rightmost lane needs room for
+  // one. 14 px was enough for the gridline and nothing else, which is why
+  // "2.6 kb sc" in the last lane used to run off the canvas.
+  const m = { l:40, r:54, t:78, b:30 };
   const gw = w - m.l - m.r, gh = h - m.t - m.b;
   const lw = gw / lanes.length;
   const wellY = m.t, runH = gh - 12;
@@ -1882,33 +1610,33 @@ function drawGel(rec) {
     }
   });
 
-  // band size labels
-  if ($('showSizes').checked) {
-    c.font = '10px Arial';
-    lanes.forEach((ln, i) => {
-      const cx = m.l + lw*(i+0.5), bw = lw*0.66;
-      const placed = [];
-      ln.bands.forEach(b => {
-        if (!b._mig || b._mig.off) return;
-        const y = yOf(b._mig.d);
-        if (placed.some(p => Math.abs(p - y) < 9)) return;
-        placed.push(y);
-        // All labels sit to the right of their lane: the left margin now
-        // carries the distance scale.
-        c.fillStyle = ln.ladder ? T.ladderTxt : T.bandTxt;
-        c.textAlign = 'left';
-        const x = cx + bw/2 + 3;
-        const suffix = (b.form === 'sc') ? ' sc' : '';
-        if (x > 2 && x < w - 2) c.fillText(fmtBp(b.bp) + suffix, x, y + 3.5);
-      });
+  // Band size labels, always drawn. A band you cannot put a number to tells
+  // you only that something is there, which is the one thing the picture
+  // already said, so this was never a setting worth having.
+  c.font = '10px Arial';
+  lanes.forEach((ln, i) => {
+    const cx = m.l + lw*(i+0.5), bw = lw*0.66;
+    const placed = [];
+    ln.bands.forEach(b => {
+      if (!b._mig || b._mig.off) return;
+      const y = yOf(b._mig.d);
+      if (placed.some(p => Math.abs(p - y) < 9)) return;
+      placed.push(y);
+      // Labels sit to the right of their lane, the left margin being taken by
+      // the distance scale. Where one will not fit -- a wide label in the last
+      // lane, or a narrow canvas -- it goes to the left of the band instead.
+      // Measuring is the point: testing only where the text STARTS let it
+      // begin on the canvas and end past the edge, which is how "2.6 kb" came
+      // out as "2.6 kl".
+      c.fillStyle = ln.ladder ? T.ladderTxt : T.bandTxt;
+      const label = fmtBp(b.bp) + (b.form === 'sc' ? ' sc' : '');
+      const tw = c.measureText(label).width;
+      const xR = cx + bw/2 + 3, xL = cx - bw/2 - 3;
+      if (xR + tw <= w - 2) { c.textAlign = 'left';  c.fillText(label, xR, y + 3.5); }
+      else if (xL - tw >= 2) { c.textAlign = 'right'; c.fillText(label, xL, y + 3.5); }
     });
-  }
+  });
 
-  // footer: the actual run conditions
-  c.font = '10px Arial'; c.textAlign = 'left'; c.fillStyle = T.footTxt;
-  c.fillText(`${pct.toFixed(1)}% agarose \u00b7 ${E.toFixed(1)} V/cm \u00b7 ${run.minutes} min`, m.l, h - 9);
-  c.textAlign = 'right';
-  c.fillText('migration \u2193', w - m.r, h - 9);
 }
 const fmtBp = bp => bp >= 1000 ? (bp/1000).toFixed(bp % 1000 === 0 ? 0 : 1) + ' kb' : bp + ' bp';
 function hexToRgb(h) {
@@ -1920,18 +1648,18 @@ function hexToRgb(h) {
    Viewer: plasmid/linear map (SVG) and annotated sequence (HTML)
    ============================================================ */
 
-let VIEW = 'map', SHOW_TRANS = false, SITE_MODE = 'unique';
+let VIEW = 'map', SHOW_TRANS = false;
 
 /* which enzymes to mark on the map and sequence */
 function viewerSites(dna) {
   const circ = dna.topology === 'circular', out = [];
   Object.keys(ENZYMES).forEach(n => {
-    if (ENZYMES[n].IIS) return;
     const h = cutSites(dna.seq, n, circ);
     if (!h.length) return;
-    if (SITE_MODE === 'unique' && h.length !== 1) return;
-    if (SITE_MODE === 'selected' && !chosenEnz.has(n)) return;
-    if (SITE_MODE === 'unique' && ENZYMES[n].s.length < 6) return;
+    // Only the unique cutters are marked. A site that appears twice is not a
+    // cloning site, and drawing every occurrence of a 4-base cutter buries the
+    // map in ticks: pUC19 alone carries dozens.
+    if (h.length !== 1 || ENZYMES[n].s.length < 6) return;
     h.forEach(c => out.push({ enz:n, pos:c.top }));
   });
   return out.sort((a,b) => a.pos - b.pos);
@@ -2190,10 +1918,9 @@ function stickyHTML(frag, maxFull = 90, flank = 28) {
          rows(d.top.slice(-flank), d.bot.slice(-flank), '<span class="dxe">…</span>', '');
 }
 
-/* The whole fragment panel for a digest / PCR / CRISPR sample. */
+/* The whole fragment panel for a digest or PCR sample. */
 function fragmentsHTML(sample) {
-  const main = sample.frags.filter(f => !f.partial).slice().sort((a,b) => b.len - a.len);
-  const extra = sample.frags.length - main.length;
+  const main = mainFrags(sample);
   return main.map(f => {
     return `<div class="frag">
       <div class="fh"><b>${fmtBp(f.len)}</b>
@@ -2203,7 +1930,7 @@ function fragmentsHTML(sample) {
         <span class="fn">${escHtml(f.note || '')}</span></div>
       ${stickyHTML(f)}
     </div>`;
-  }).join('') + (extra ? `<p class="note">${extra} partial-digest product${extra===1?'':'s'} not shown.</p>` : '');
+  }).join('');
 }
 
 
@@ -2363,7 +2090,7 @@ function refreshPickers() {
     const fr = mainFrags(s), word = s.ligation ? 'product' : 'fragment';
     return `<option value="m:${s.id}" data-color="${s.color}">${escHtml(s.name)} (${fr.length} ${word}${fr.length===1?'':'s'})</option>`;
   }).join('');
-  ['cutDna','pcrDna','crDna','xfDna'].forEach(id => {
+  ['cutDna','pcrDna','xfDna'].forEach(id => {
     const el = $(id), cur = el.value;
     el.innerHTML = dnaOpts || '<option value="">Load a sequence first</option>';
     if (cur) el.value = cur;
@@ -2445,7 +2172,7 @@ const refSpecies = list => list.slice().sort((a,b) => b.len - a.len)[0];
    <select> as the source of truth (hidden) and draw a matching list of
    buttons over it, each with its sample's vial. Every change is pushed
    back through the select so the rest of the code is unchanged. */
-const VIAL_SELECTS = ['cutDna','pcrDna','crDna','ligA','ligB','xfDna'];
+const VIAL_SELECTS = ['cutDna','pcrDna','ligA','ligB','xfDna'];
 function syncVsel(id) {
   const sel = $(id);
   if (!sel) return;
@@ -2498,7 +2225,7 @@ function buildEnzPicker() {
     const c = counts[n], e = ENZYMES[n];
     const lbl = c === null ? '' : c === 0 ? 'none' : c + (c===1?' site':' sites');
     return `<label class="enz${c===0?' none':''}"><input type="checkbox" value="${n}" ${chosenEnz.has(n)?'checked':''}>
-      <b>${n}</b><code>${e.s}${e.IIS?' (IIS)':''}</code><span class="n">${lbl}</span></label>`;
+      <b>${n}</b><code>${e.s}</code><span class="n">${lbl}</span></label>`;
   }).join('');
   box.querySelectorAll('input').forEach(i => i.onchange = () => {
     i.checked ? chosenEnz.add(i.value) : chosenEnz.delete(i.value);
@@ -2550,14 +2277,14 @@ function renderViewer() {
     box.innerHTML = featureTableHTML(f, ACTIVE.seq.length);
   }
 }
-/* Digest / PCR / CRISPR products: no single map, so show the fragments
+/* Digest and PCR products: no single map, so show the fragments
    themselves with their ragged duplex ends. */
-/* The real species in a tube. `partial` marks incomplete-digest byproducts,
-   which are shown faintly on the gel but are not substrates in their own
-   right. Abundance cannot be used for this test: ligation products are all
-   genuine species with fractional shares. */
+/* The species in a tube, largest first. Everything in a tube is a real
+   species: digests are complete, so every fragment is a genuine product, and
+   ligation products are genuine too with fractional shares. Abundance is
+   therefore never a filter here, only a weight on the gel. */
 function mainFrags(s) {
-  return s.frags.filter(f => !f.partial).slice().sort((a,b) => b.len - a.len);
+  return s.frags.slice().sort((a,b) => b.len - a.len);
 }
 /* Each fragment is its own linear molecule, so it gets annotated in its own
    right. Cached on the fragment, since annotation is not free. */
@@ -2622,8 +2349,6 @@ function saveMapSvg() {
 
 /* ---------- redraw ---------- */
 function redraw() {
-  const any = SAMPLES.some(s => s.on);
-  $('empty').hidden = any;
   $('reset').disabled = $('saveSvg').disabled = !SAMPLES.length;
   $('legend').innerHTML = SAMPLES.filter(s => s.on)
     .map(s => `<span class="leg">${vialSVG(s.color, 20)} ${escHtml(s.name)}</span>`).join('');
@@ -2645,17 +2370,11 @@ const PRESETS = [{
 }];
 function fillPresets() {
   $('preset').innerHTML = PRESETS.map(p => `<option value="${p.key}">${p.name} (${p.seq.length.toLocaleString()} bp)</option>`).join('');
-  presetNote();
-}
-function presetNote() {
-  const p = PRESETS.find(x => x.key === $('preset').value) || PRESETS[0];
-  $('presetNote').textContent = p ? p.desc : '';
 }
 
 /* ---------- tabs ---------- */
 const TABS = [['loadTab','loadForm'],['cutTab','cutForm'],['pcrTab','pcrForm'],
-              ['crisprTab','crisprForm'],['ligTab','ligForm'],['xfTab','xfForm'],
-              ['protoTab','protoForm']];
+              ['ligTab','ligForm'],['xfTab','xfForm'],['protoTab','protoForm']];
 function tab(which) {
   TABS.forEach(([b,f]) => {
     $(b).classList.toggle('active', b === which);
@@ -2675,8 +2394,11 @@ $('loadForm').onsubmit = e => {
     const pasted = $('paste').value.trim();
     if (pasted) {
       const p = parseSequence(pasted, $('pasteName').value.trim() || 'Pasted sequence');
-      const topo = /^LOCUS\s/m.test(pasted) || pasted.startsWith('>') ? p.topology : $('pasteTopo').value;
-      addSample({ kind:'intact', name:p.name, seq:p.seq, topology:topo });
+      // A record that declares its own topology keeps it; a bare stretch of
+      // bases is taken as a plasmid, which is the only thing this bench clones.
+      const topo = /^LOCUS\s/m.test(pasted) || pasted.startsWith('>') ? p.topology : 'circular';
+      addSample({ kind:'intact', name:p.name, seq:p.seq, topology:topo,
+                  gbText:p.gbText, desc:p.desc });
       log('Loaded ' + p.name, [
         'Length: ' + p.seq.length.toLocaleString() + ' bp',
         'Topology: ' + topo,
@@ -2706,7 +2428,12 @@ $('file').onchange = ev => {
     try {
       errOff('loadError');
       const p = parseSequence(String(fr.result), f.name.replace(/\.[^.]+$/, ''));
-      addSample({ kind:'intact', name:p.name, seq:p.seq, topology:p.topology });
+      // The flatfile goes on the sample: a GenBank FEATURES table names the
+      // genes, which no amount of ORF finding can recover. Without this the
+      // uploaded record would be re-annotated from scratch and every gene in
+      // it would come back as an unnamed predicted ORF.
+      addSample({ kind:'intact', name:p.name, seq:p.seq, topology:p.topology,
+                  gbText:p.gbText, desc:p.desc });
       log('Loaded ' + p.name + ' from file', [
         'File: ' + f.name,
         'Length: ' + p.seq.length.toLocaleString() + ' bp',
@@ -2728,14 +2455,13 @@ $('cutForm').onsubmit = e => {
     const sel = selMolecules('cutDna');
     if (!sel) throw new Error('Load a sequence first.');
     if (!chosenEnz.size) throw new Error('Select at least one enzyme.');
-    const partial = $('cutPartial').value === 'partial';
     const enz = [...chosenEnz];
 
     // Every molecule in the tube sees the enzyme. Anything without a site
     // survives the reaction unchanged and still shows up on the gel.
     let frags = [], nCuts = 0, nUncut = 0;
     sel.mols.forEach(m => {
-      const r = digest(m, enz, partial);
+      const r = digest(m, enz);
       if (r.frags) { frags = frags.concat(r.frags); nCuts += r.cuts.length; }
       else {
         nUncut++;
@@ -2749,8 +2475,8 @@ $('cutForm').onsubmit = e => {
     const unused = enz.filter(n => used.indexOf(n) === -1);
     if (!used.length) throw new Error('None of the selected enzymes cut ' + sel.name + '. Nothing in the tube is changed.');
 
-    const main = frags.filter(f => (f.abund===undefined?1:f.abund) === 1);
-    const name = sel.name + ' / ' + used.join('+') + (partial ? ' partial' : '');
+    const main = frags;
+    const name = sel.name + ' / ' + used.join('+');
     addSample({ kind:'fragments', name, frags, source:sel.name });
 
     const lines = [
@@ -2767,7 +2493,6 @@ $('cutForm').onsubmit = e => {
     lines.push('', 'Total: ' + main.reduce((s,f)=>s+f.len,0).toLocaleString() + ' bp in ' + main.length + ' fragment' + (main.length===1?'':'s'));
     if (sel.mols.length === 1 && sel.mols[0].topology === 'circular' && nCuts === 1)
       lines.push('', 'One cut in a circle gives one linear band, not two.');
-    if (partial) lines.push('Partial digest: ' + (frags.length - main.length) + ' additional incomplete products shown faintly.');
     log('Digest', lines);
     say('<strong>' + used.join(' + ') + '</strong> on ' + escHtml(sel.name) + ': <strong>' + main.length +
         '</strong> fragment' + (main.length===1?'':'s') + ' — ' +
@@ -2823,63 +2548,6 @@ $('pcrForm').onsubmit = e => {
   } catch (x) { errOn('pcrError', x.message); }
 };
 
-$('crisprForm').onsubmit = e => {
-  e.preventDefault();
-  try {
-    errOff('crError');
-    const sel = selMolecules('crDna');
-    if (!sel) throw new Error('Load a target first.');
-    const g = clean($('guide').value);
-    if (g.length !== 20) throw new Error('Guide must be exactly 20 nt (the protospacer, without the PAM). You gave ' + g.length + '.');
-    const per = sel.mols.map(m => ({ m, r: crispr(m, g, $('nuclease').value) }));
-    const res = { nuc: per[0].r.nuc,
-                  onTarget: per.flatMap(x => x.r.onTarget),
-                  hits: per.flatMap(x => x.r.hits) };
-    const lines = [
-      'Target:   ' + sel.name + ' (' + sel.mols.length + ' molecule' + (sel.mols.length===1?'':'s') + ')',
-      'Nuclease: ' + res.nuc.name + ', PAM ' + res.nuc.pam,
-      'Guide:    ' + g + '   GC ' + gc(g).toFixed(0) + '%',
-      ''
-    ];
-    if (!res.onTarget.length) {
-      lines.push('No perfect match with an adjacent PAM. No cut.');
-      const near = res.hits.filter(h => h.mm > 0).slice(0, 6);
-      if (near.length) {
-        lines.push('', 'Closest near-matches:');
-        near.forEach(h => lines.push('  ' + h.mm + ' mismatch' + (h.mm===1?'':'es') + '  ' + h.proto + '  PAM ' + h.pam + '  strand ' + h.strand));
-      }
-      log('CRISPR', lines);
-      say('No on-target cut for this guide.', '#963c32');
-      return;
-    }
-    lines.push('On-target cuts: ' + res.onTarget.length);
-    res.onTarget.forEach(h => lines.push('  blunt cut at ' + (h.cut+1) + '   strand ' + h.strand + '   PAM ' + h.pam));
-    const off = res.hits.filter(h => h.mm > 0);
-    lines.push('', off.length ? 'Off-target sites within 3 mismatches: ' + off.length : 'No off-target sites within 3 mismatches on this sequence.');
-    off.slice(0, 8).forEach(h => {
-      const seed = h.proto.slice(-8) !== g.slice(-8);
-      lines.push('  ' + h.mm + 'mm  ' + h.proto + '  PAM ' + h.pam + '  @' + (h.cut+1) + (seed ? '' : '   seed-matched, higher risk'));
-    });
-    let frags = [];
-    per.forEach(x => {
-      if (x.r.cuts.length) frags = frags.concat(fragmentsFromCuts(x.m, x.r.cuts));
-      else frags.push({ seq:x.m.seq, len:x.m.seq.length,
-                        l: x.m.l || BLUNT_END('end'), r: x.m.r || BLUNT_END('end'),
-                        form: x.m.topology === 'circular' ? 'sc' : 'lin',
-                        note:'uncut (no on-target site)', abund:1 });
-    });
-    const name = sel.name + ' / ' + res.nuc.name;
-    addSample({ kind:'fragments', name, frags });
-    lines.push('', 'Fragments: ' + frags.map(f => fmtBp(f.len)).join(', ') + '   (blunt ends)');
-    if (sel.mols.length === 1 && sel.mols[0].topology === 'circular' && res.onTarget.length === 1)
-      lines.push('A single cut in a plasmid linearizes it: one band, same size as the supercoiled starting material but running as linear.');
-    log('CRISPR', lines);
-    say('<strong>' + res.onTarget.length + '</strong> on-target cut' + (res.onTarget.length===1?'':'s') +
-        (off.length ? ', <strong>' + off.length + '</strong> off-target site' + (off.length===1?'':'s') : ', no off-targets'),
-        SAMPLES[SAMPLES.length-1].color);
-  } catch (x) { errOn('crError', x.message); }
-};
-
 $('ligForm').onsubmit = e => {
   e.preventDefault();
   try {
@@ -2905,6 +2573,7 @@ $('ligForm').onsubmit = e => {
     if (!prods.length) throw new Error('Nothing ligated. Check that the ends in these tubes are compatible.');
 
     const totalAmt = prods.reduce((a,p) => a + p.amount, 0) || 1;
+    const insTube = B.length ? B[0].tube : null;
     const frags = prods.map(p => {
       const parts = p.parts;
       const seq = parts.map(x => x.seq).join('');
@@ -2914,6 +2583,10 @@ $('ligForm').onsubmit = e => {
                      : 'circle: ' + parts.map(x=>x.name).join(' + ') + (p.dir === 'reverse' ? ', reversed' : ''))
         : 'linear dimer: ' + parts.map(x=>x.name).join(' + ');
       return { seq, len: seq.length, circular,
+               // True only when a part came from the insert tube. A backbone
+               // joined to a second backbone is not a clone, however much its
+               // label looks like one.
+               hasInsert: !!insTube && parts.some(x => x.tube === insTube),
                l: circular ? BLUNT_END('ligated') : p.parts[0].l,
                r: circular ? BLUNT_END('ligated') : p.parts[p.parts.length-1].r,
                form: circular ? 'circ' : 'lin',
@@ -2938,7 +2611,7 @@ $('ligForm').onsubmit = e => {
                '', 'Products:', '  share   size      product');
     frags.forEach(f => lines.push('  ' + (100*f.abund).toFixed(1).padStart(5) + '%  ' +
       fmtBp(f.len).padStart(8) + '   ' + f.note + (f.circular ? '  [circular]' : '')));
-    const wanted = frags.filter(f => f.circular && f.note.includes('+'));
+    const wanted = frags.filter(f => f.circular && f.hasInsert);
     const selfLig = frags.filter(f => f.note.startsWith('self-circle'));
     if (selfLig.length && !cip)
       lines.push('', 'Backbone self-ligation is ' + (100*selfLig.reduce((a,f)=>a+f.abund,0)).toFixed(1) +
@@ -2970,9 +2643,6 @@ function ligRatio() {
 /* ---------- transformation ---------- */
 let PLATE = null;
 
-$('xfStrain').innerHTML = Object.keys(STRAINS)
-  .map(k => `<option value="${k}"${k==='dh5a_chem'?' selected':''}>${STRAINS[k].name} (${STRAINS[k].eff.toExponential(0)} cfu/\u00b5g)</option>`).join('');
-
 $('xfForm').onsubmit = e => {
   e.preventDefault();
   try {
@@ -2992,9 +2662,7 @@ $('xfForm').onsubmit = e => {
     if (!sample) throw new Error('Pick a tube to transform.');
 
     PLATE = transform(sample, {
-      strain: $('xfStrain').value,
       antibiotic: $('xfAbx').value,
-      xgal: $('xfXgal').checked,
       relaxed: !!sample.ligation,        // ligation products are relaxed circles
       ng: Math.max(0.1, +$('xfNg').value || 5)
     });
@@ -3003,17 +2671,17 @@ $('xfForm').onsubmit = e => {
 
     const lines = [
       'Tube:     ' + sample.name,
-      'Cells:    ' + PLATE.strain.name + '   ' + PLATE.strain.eff.toExponential(0) + ' cfu/\u00b5g',
-      'Plate:    ' + ANTIBIOTICS[PLATE.abx].name + (PLATE.xgal ? ' + X-gal/IPTG' : ''),
+      'Cells:    ' + PLATE.cells.name + '   ' + PLATE.cells.eff.toExponential(0) + ' cfu/\u00b5g',
+      'Plate:    ' + ANTIBIOTICS[PLATE.abx].name + ' + X-gal/IPTG',
       'DNA:      ' + (+$('xfNg').value) + ' ng',
       '',
       'Colonies: ' + PLATE.total.toLocaleString() +
-        (PLATE.xgal ? '   (' + PLATE.blue.toLocaleString() + ' blue, ' + PLATE.white.toLocaleString() + ' white)' : ''),
+        '   (' + PLATE.blue.toLocaleString() + ' blue, ' + PLATE.white.toLocaleString() + ' white)',
       '',
       'colonies   colour   product'
     ];
     PLATE.rows.forEach(r => lines.push('  ' + String(r.colonies).padStart(7) + '   ' +
-      (PLATE.xgal ? (r.blue ? 'blue ' : 'white') : '  -  ') + '    ' + r.frag.note +
+      (r.blue ? 'blue ' : 'white') + '    ' + r.frag.note +
       '   [' + (r.traits.resistance.join(', ') || 'no resistance gene') + (r.traits.lacZ ? ', lacZ\u03b1 intact' : ', lacZ\u03b1 disrupted') + ']'));
     if (!PLATE.total) lines.push('', 'Nothing grew. Either no product carries resistance to ' +
       ANTIBIOTICS[PLATE.abx].name + ', or only linear DNA was present.');
@@ -3026,7 +2694,7 @@ $('xfForm').onsubmit = e => {
     lines.push('Counts are for one plate: ' + (100*PLATED_FRACTION) + '% of the recovery was plated.');
     log('Transformation', lines);
     say(PLATE.total ? '<strong>' + PLATE.total.toLocaleString() + '</strong> colonies' +
-         (PLATE.xgal ? ' \u00b7 ' + PLATE.blue.toLocaleString() + ' blue, <strong>' + PLATE.white.toLocaleString() + '</strong> white' : '')
+         ' \u00b7 ' + PLATE.blue.toLocaleString() + ' blue, <strong>' + PLATE.white.toLocaleString() + '</strong> white'
        : 'No colonies.', PLATE.total ? '#1c6872' : '#963c32');
   } catch (x) { errOn('xfError', x.message); }
 };
@@ -3035,8 +2703,8 @@ function renderPlate() {
   const card = $('plateCard');
   if (!PLATE) { card.hidden = true; return; }
   card.hidden = false;
-  $('plateInfo').textContent = PLATE.sourceName + ' \u00b7 ' + PLATE.strain.name +
-    ' \u00b7 ' + ANTIBIOTICS[PLATE.abx].name + (PLATE.xgal ? ' + X-gal' : '');
+  $('plateInfo').textContent = PLATE.sourceName + ' \u00b7 ' + PLATE.cells.name +
+    ' \u00b7 ' + ANTIBIOTICS[PLATE.abx].name + ' + X-gal';
   if (!PLATE.total) {
     $('plateBox').innerHTML = '<div class="lawn">No colonies. Nothing in this tube both survives ' +
       escHtml(ANTIBIOTICS[PLATE.abx].name) + ' and gets taken up efficiently.</div>';
@@ -3050,34 +2718,38 @@ function renderPlate() {
   // No dish drawing. Where colonies sit on a plate is random, and a picture of
   // random dots looks like data without being any. What IS derived is the
   // count per product: the ligation model gives each product's share, that
-  // share sets its mass, mass times the strain's measured efficiency gives
+  // share sets its mass, mass times the cells' quoted efficiency gives
   // colony-forming units, and the circularity and resistance filters remove
   // what cannot grow. So the table is the result; the dish was decoration.
   const pct = n => (100 * n / PLATE.total).toFixed(1) + '%';
-  const wanted = PLATE.rows.filter(r => /\+/.test(r.frag.note) && r.circular);
+  // A colony "carries an insert" only if its plasmid actually contains a piece
+  // from the insert tube. Matching the product's label for a "+" counted the
+  // backbone dimer too, so a religation control with no insert anywhere in it
+  // reported 100% of its colonies as insert-bearing.
+  const wanted = PLATE.rows.filter(r => r.circular && r.frag.hasInsert);
   const wantedN = wanted.reduce((a, r) => a + r.colonies, 0);
 
   $('plateBox').innerHTML =
     `<div class="plate-sum">` +
       `<span>Colonies <b>${PLATE.total.toLocaleString()}</b></span>` +
-      (PLATE.xgal ? `<span>Blue <b>${PLATE.blue.toLocaleString()}</b></span>` +
-                    `<span>White <b>${PLATE.white.toLocaleString()}</b></span>` +
-                    `<span>White <b>${pct(PLATE.white)}</b></span>` : '') +
+      `<span>Blue <b>${PLATE.blue.toLocaleString()}</b></span>` +
+      `<span>White <b>${PLATE.white.toLocaleString()}</b></span>` +
+      `<span>White <b>${pct(PLATE.white)}</b></span>` +
       (wantedN ? `<span class="good-hit">Carrying an insert <b>${wantedN.toLocaleString()}</b> (${pct(wantedN)})</span>` : '') +
     `</div>` +
     `<table class="ptab"><thead><tr>` +
-      (PLATE.xgal ? '<th>Colour</th>' : '') +
+      '<th>Colour</th>' +
       `<th>Product</th><th>Markers</th><th class="n">Colonies</th><th class="n">Share</th>` +
     `</tr></thead><tbody>` +
-    PLATE.rows.map(r => `<tr${/\+/.test(r.frag.note) && r.circular ? ' class="want"' : ''}>` +
-      (PLATE.xgal ? `<td>${r.blue ? 'blue' : 'white'}</td>` : '') +
+    PLATE.rows.map(r => `<tr${r.circular && r.frag.hasInsert ? ' class="want"' : ''}>` +
+      `<td>${r.blue ? 'blue' : 'white'}</td>` +
       `<td>${escHtml(r.frag.note)}</td>
        <td>${escHtml(r.traits.resistance.join(', ') || 'none')}${r.traits.lacZ ? ', lacZ\u03b1' : ''}</td>
        <td class="n">${r.colonies.toLocaleString()}</td>
        <td class="n">${pct(r.colonies)}</td></tr>`).join('') +
     '</tbody></table>' +
     `<p class="note">Counts follow from each product\u2019s share of the ligation, the mass of DNA plated, ` +
-    `and the strain\u2019s efficiency (${PLATE.strain.eff.toExponential(0)} cfu/\u00b5g, a measured value). ` +
+    `and the cells\u2019 efficiency (${PLATE.cells.eff.toExponential(0)} cfu/\u00b5g, a typical quoted value). ` +
     `Only circular DNA carrying ${escHtml(ANTIBIOTICS[PLATE.abx].name)} resistance is counted.</p>`;
 }
 
@@ -3157,8 +2829,7 @@ async function runProto() {
       '',
       ...r.report.map(x => (x.ok ? '  ' : '  ! ') + String(x.n).padStart(2) + '. ' +
         (x.src || x.step) + (x.ok && x.result ? '\n        ' + x.result
-                                              : x.error ? '\n        ' + x.error : '') +
-        stepNotes(x).map(n => '\n        ' + n).join('')),
+                                              : x.error ? '\n        ' + x.error : '')),
       '',
       'Every tube is on the bench. Tick one to run it on the gel, or click its',
       'name to see the map, sequence and features.'
@@ -3166,15 +2837,6 @@ async function runProto() {
   } catch (x) { errOn('protoError', x.message); }
 }
 $('protoForm').onsubmit = e => { e.preventDefault(); runProto(); };
-
-/* A load step can carry context about the record it pulled: what the
-   submitter called it, and whether it came with a feature table at all. */
-function stepNotes(x) {
-  const out = [];
-  if (x.about) out.push(x.about);
-  if (x.annot) out.push(x.annot);
-  return out;
-}
 
 function renderProto() {
   const card = $('protoCard');
@@ -3190,7 +2852,6 @@ function renderProto() {
       <div class="ph"><span class="pn">${x.n}</span><code class="psrc">${escHtml(x.src || x.step)}</code></div>` +
       (x.ok ? (x.result ? `<div class="pres">${escHtml(x.result)}</div>` : '')
             : `<div class="pres pfail">${escHtml(x.error)}</div>`) +
-      stepNotes(x).map(n => `<div class="pnote">${escHtml(n)}</div>`).join('') +
     `</div>`).join('');
 }
 
@@ -3213,8 +2874,11 @@ function applyProtoGel(r) {
   $('agarose').value = RUN.pct;
   $('volts').value   = RUN.volts;
   $('minutes').value = RUN.minutes;
-  $('rig').value     = 'custom';
-  applyRig();
+  // The tank dimensions are part of the run too: without these the boxes keep
+  // their old values and syncRun reads them straight back over the protocol's.
+  $('gapCm').value   = RUN.gapCm;
+  $('gelCm').value   = RUN.gelCm;
+  syncRun();
   // Only the lanes the protocol named are loaded.
   const want = new Set(g.gelLanes || []);
   if (want.size) SAMPLES.forEach(s => { s.on = want.has(s.name); });
@@ -3243,7 +2907,6 @@ $('protoSave').onclick = () => {
     lines.push((x.ok ? '  ' : '! ') + x.n + '. ' + (x.src || x.step));
     if (x.result) lines.push('       ' + x.result);
     if (x.error)  lines.push('       ' + x.error);
-    stepNotes(x).forEach(n => lines.push('       ' + n));
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain'}));
@@ -3252,114 +2915,10 @@ $('protoSave').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
-/* ---------- NCBI search and import ---------- */
-let NCBI_HITS = [];
-
-const fmtLen = n => n >= 1e6 ? (n/1e6).toFixed(1) + ' Mb'
-                  : n >= 1000 ? (n/1000).toFixed(n >= 1e5 ? 0 : 1) + ' kb'
-                  : n + ' bp';
-
-/* Flag records by whether their size suits cloning. A megabase hit is a
-   genome, and taking one whole is almost never what someone means. */
-function sizeClass(n) {
-  if (!n) return '';
-  if (n > 300000) return 'big';
-  if (n >= 500 && n <= 60000) return 'right';
-  return '';
-}
-
-$('ncbiGo').onclick = async () => {
-  const q = $('ncbiQ').value.trim();
-  if (!q) { $('ncbiStatus').textContent = 'Type something to search for.'; return; }
-  $('ncbiStatus').textContent = 'Searching NCBI\u2026';
-  $('ncbiHits').innerHTML = '';
-  try {
-    NCBI_HITS = await ncbiSearch(q, 20);
-    if (!NCBI_HITS.length) { $('ncbiStatus').textContent = 'Nothing found for "' + q + '".'; return; }
-    NCBI_HITS.sort((a,b) => (sizeClass(b.length)==='right') - (sizeClass(a.length)==='right'));
-    $('ncbiStatus').innerHTML = NCBI_HITS.length + ' results. Green lengths are a sensible size to clone; ' +
-      'red ones are whole genomes \u2014 open the slice option below to take only the part you want.';
-    $('ncbiHits').innerHTML = NCBI_HITS.map((h,i) =>
-      `<div class="hit ${sizeClass(h.length)}" data-i="${i}" title="${escHtml(h.title)}">
-        <span class="acc">${escHtml(h.accession)}</span>
-        <span class="ttl">${escHtml(h.title)}</span>
-        <span class="len">${fmtLen(h.length)}</span></div>`).join('');
-    $('ncbiHits').querySelectorAll('.hit').forEach(el =>
-      el.onclick = () => importHit(NCBI_HITS[+el.dataset.i]));
-  } catch (err) {
-    ncbiBlocked(err, eutilsURL('esearch', { db:'nuccore', term:q, retmax:20, retmode:'json' }));
-  }
-};
-$('ncbiQ').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('ncbiGo').click(); } };
-
-async function importHit(hit) {
-  const geneTxt = $('ncbiGene').value.trim();
-  const up = Math.max(0, +$('ncbiUp').value || 0);
-  $('ncbiStatus').textContent = 'Fetching ' + hit.accession + '\u2026';
-  try {
-    let text, note = '';
-    if (geneTxt) {
-      // Fetch the record's annotation first, then pull out only what was asked
-      // for. A big record is fetched again as a slice, so nothing large is kept.
-      const whole = await ncbiFetch(hit.accession, { rettype:'gb' });
-      const names = geneTxt.split(/[\s,]+/).filter(Boolean);
-      const loc = names.length > 1 ? locateCluster(whole, names, up)
-                                   : locateGene(whole, names[0], up, 0);
-      if (!loc) throw new Error('Could not find ' + names.join(', ') + ' in ' + hit.accession +
-        '. Its feature table lists: ' + (parseGenBankFeatures(whole, Infinity).map(f=>f.name).slice(0,12).join(', ') || 'nothing') + '.');
-      text = await ncbiFetch(hit.accession, { rettype:'gb', start: loc.start, stop: loc.stop });
-      note = (loc.genes ? loc.genes.join(' + ') : loc.name) + ', ' +
-             loc.start.toLocaleString() + '\u2013' + loc.stop.toLocaleString() +
-             (up ? ' including ' + up + ' bp upstream' : '');
-      if (loc.missing && loc.missing.length) note += '   (not found: ' + loc.missing.join(', ') + ')';
-    } else {
-      if (hit.length > 300000 && !confirm(hit.accession + ' is ' + fmtLen(hit.length) +
-          '. That is a genome, not a gene. Import all of it anyway?')) {
-        $('ncbiStatus').textContent = 'Cancelled. Name a gene in the slice option to take only part of it.';
-        return;
-      }
-      text = await ncbiFetch(hit.accession, { rettype:'gb' });
-    }
-    const p = parseSequence(text, hit.accession);
-    addSample({ kind:'intact', name: p.name || hit.accession, seq:p.seq,
-                topology:p.topology, gbText: p.gbText, desc: p.desc });
-    const feats = SAMPLES[SAMPLES.length-1].feats || [];
-    $('ncbiStatus').innerHTML = 'Imported <b>' + escHtml(hit.accession) + '</b>, ' +
-      p.seq.length.toLocaleString() + ' bp' + (note ? ' \u2014 ' + escHtml(note) : '') + '.';
-    log('Imported from NCBI', [
-      'Accession: ' + hit.accession,
-      'Title:     ' + hit.title,
-      note ? 'Region:    ' + note : 'Region:    whole record',
-      'Length:    ' + p.seq.length.toLocaleString() + ' bp ' + p.topology,
-      '',
-      'Features found: ' + (feats.length ? feats.map(f => f.name).join(', ') : 'none'),
-      '',
-      'NCBI places no restrictions on redistributing GenBank data, though individual',
-      'submitters may claim rights in what they deposited.'
-    ]);
-  } catch (err) {
-    ncbiBlocked(err, eutilsURL('efetch', { db:'nuccore', id:hit.accession, rettype:'gb', retmode:'text' }));
-  }
-}
-
-/* A browser may refuse the cross-origin call; NCBI does not document whether
-   it allows one. Rather than guess, say what happened and hand over the URL,
-   which always works when opened directly. */
-function ncbiBlocked(err, url) {
-  const looksLikeCORS = err instanceof TypeError || /fetch|network|cors/i.test(err.message || '');
-  $('ncbiStatus').innerHTML = escHtml(looksLikeCORS
-    ? 'Your browser would not let this page call NCBI directly.'
-    : err.message);
-  $('ncbiHits').innerHTML = `<div class="ncbi-manual">` +
-    (looksLikeCORS ? 'Open this link, save the file, then use the upload box below. It is the same request.'
-                   : 'You can also fetch it by hand:') +
-    `<br><a href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(url)}</a></div>`;
-}
-
 /* ---------- exports ----------
-   A record you pulled from NCBI is worth keeping outside the tool: the
-   feature table as CSV for a spreadsheet, the sequence as FASTA text for
-   anything else. Both are built from the same data the viewer shows. */
+   What is on the bench is worth keeping outside the tool: the feature table
+   as CSV for a spreadsheet, the sequence as FASTA text for anything else.
+   Both are built from the same data the viewer shows. */
 function download(name, text, mime) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/plain' }));
@@ -3428,27 +2987,16 @@ $('saveSeq').onclick = () => {
 
 /* ---------- wiring ---------- */
 TABS.forEach(([b]) => $(b).onclick = () => tab(b));
-$('preset').onchange = presetNote;
 $('cutDna').onchange = buildEnzPicker;
-/* Rigs. Gel length is the run direction of the tray, the dimension the
-   manufacturer lists second. Electrode gap is NOT published by either
-   manufacturer, so the Wide Mini-Sub value is back-calculated from
-   Bio-Rad's own figure for that cell, bromophenol blue at ~4.5 cm/hr at
-   75 V, which this model reproduces with an 18.0 cm gap. The Mini-Sub
-   gap has no equivalent published datum and is an estimate. */
-const RIGS = {
-  wide10: { gapCm:18, gelCm:10, est:false },
-  wide7:  { gapCm:18, gelCm:7,  est:false },
-  mini10: { gapCm:15, gelCm:10, est:true  },
-  mini7:  { gapCm:15, gelCm:7,  est:true  }
-};
-function applyRig() {
-  const key = $('rig').value, custom = key === 'custom';
-  $('gapWrap').hidden = !custom;
-  $('gelWrap').hidden = !custom;
-  if (!custom) { $('gapCm').value = RIGS[key].gapCm; $('gelCm').value = RIGS[key].gelCm; }
-  syncRun();
-}
+/* The tank is given by its two measurements rather than picked from a list of
+   named rigs. Gel length is the run direction of the tray, the dimension the
+   manufacturer lists second, and it is the only one you can read off a ruler.
+   Electrode gap is NOT published by either manufacturer, so the 18.0 cm
+   default is back-calculated from Bio-Rad's own figure for the Wide Mini-Sub
+   cell, bromophenol blue at ~4.5 cm/hr at 75 V, which this model reproduces
+   at that gap. Smaller cells run nearer 15 cm, but no published datum pins
+   that down, so there is no list of presets here pretending otherwise: the
+   number is yours to set, and the default is the one with a source. */
 
 /* Run conditions feed the physics model, so any change re-derives every band. */
 const RUN_FIELDS = { agarose:'pct', volts:'volts', gapCm:'gapCm', gelCm:'gelCm', minutes:'minutes' };
@@ -3457,26 +3005,10 @@ function syncRun() {
     const v = parseFloat($(id).value);
     if (isFinite(v) && v > 0) RUN[RUN_FIELDS[id]] = v;
   });
-  const E = RUN.volts / Math.max(0.5, RUN.gapCm);
-  const xo = crossoverBp(RUN.pct);
-  const dye = dyeFront(RUN);
-  const rig = RIGS[$('rig').value];
-  const warn = (E > 8 ? '  \u00b7 above ~8 V/cm real gels lose resolution and heat; this model does not capture that'
-              : E < 1 ? '  \u00b7 very low field, expect a long run' : '')
-             + (rig && rig.est ? '  \u00b7 this rig\u2019s electrode gap is estimated, not published' : '');
-  $('runInfo').innerHTML =
-    // Deliberately NOT called "pore radius": poreAt1pct is a fitted scale
-    // constant, not a measured pore size, and printing it as nanometres of
-    // real gel structure would be inventing a measurement for the reader.
-    `<b>${E.toFixed(1)} V/cm</b> \u00b7 sieving scale ${poreRadius(RUN.pct).toFixed(0)} nm ` +
-    `<span title="Fitted length scale that sets where sieving gives way to reptation. Calibrated against published resolving ranges, not a measured pore size.">(fitted)</span> ` +
-    `\u00b7 Ogston\u2192reptation crossover near <b>${Math.round(xo).toLocaleString()} bp</b> ` +
-    `\u00b7 dye front ${dye > RUN.gelCm ? 'off gel' : dye.toFixed(1) + ' cm'}${warn}`;
   redraw();
 }
 Object.keys(RUN_FIELDS).forEach(id => { $(id).oninput = syncRun; $(id).onchange = syncRun; });
-$('rig').onchange = applyRig;
-['ladder','showSizes'].forEach(id => $(id).onchange = redraw);
+$('ladder').onchange = redraw;
 $('saveSvg').onclick = saveSvg;
 $('reset').onclick = () => {
   SAMPLES.length = 0; uid = 0; ACTIVE = null;
@@ -3494,16 +3026,15 @@ function viewTabs() {
   renderViewer();
 }
 ['ligA','ligB','ligRatioIn','ligConc'].forEach(i => { $(i).oninput = ligRatio; $(i).onchange = ligRatio; });
-$('siteMode').onchange = e => { SITE_MODE = e.target.value; renderViewer(); };
 $('transToggle').onchange = e => { SHOW_TRANS = e.target.checked; renderViewer(); };
 $('saveMap').onclick = saveMapSvg;
 window.addEventListener('resize', () => { redraw(); if (VIEW==='map') renderViewer(); });
 
-fillPresets(); renderBench(); refreshPickers(); renderViewer(); applyRig(); ligRatio();
+fillPresets(); renderBench(); refreshPickers(); renderViewer(); syncRun(); ligRatio();
 
 /* expose the engine for testing and for the companion tools */
-window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, crispr, ligate, tm, gc,
-                          rc, clean, parseSequence, mobility, fragmentsFromCuts,
+window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, ligate, tm, gc,
+                          rc, clean, parseSequence, mobility,
                           endsOf, compatible, flipEnd, matchSig, PROTEIN_SIGS,
                           collisionRate, uptakeForSize, REF_PLASMID_BP,
                           annotate, findORFs, findMotifs,
@@ -3512,11 +3043,10 @@ window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, crispr, ligate, tm, gc
                           dyeFront, RUN, duplexOf, stickyHTML, fragmentsHTML,
                           endLabel, jFactor, molarity, ligationProducts, ligSpecies,
                           canJoin, SAMPLES, selMolecules, refSpecies,
-                          ncbiSearch, ncbiFetch, eutilsURL, locateGene, locateCluster,
-                          parseGenBankFeatures, featureKeys, sizeClass,
+                          parseGenBankFeatures,
                           parseProtocol, parseProtocolText, runProtocol,
                           PROTO_EXAMPLE, PRESETS, VERBS,
-                          STRAINS, ANTIBIOTICS, transform, plasmidTraits,
+                          CELLS, ANTIBIOTICS, transform, plasmidTraits,
                           pickColony, LINEAR_PENALTY, RELAXED_PENALTY,
                           PLATED_FRACTION, getPlate: () => PLATE };
 })();

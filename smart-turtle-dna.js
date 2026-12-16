@@ -1049,10 +1049,32 @@ function splitOptions(step, items) {
 function parseProtocolText(text) {
   const steps = [];
   const listOf = v => String(v).split(/\s*,\s*|\s+and\s+/).map(x => x.trim()).filter(Boolean);
+  /* Comments are kept rather than thrown away, and become the step's note.
+     One sitting on its own line attaches to the step below it; one trailing a
+     step's own line attaches to that step; several stack up in order. A blank
+     line clears what has gathered, which is what keeps a file's opening header
+     block a header instead of a six-line note on step one.
+
+     That opening block is not discarded either: the first comment block in the
+     file, if a blank line separates it from the first instruction, is the
+     protocol's PURPOSE -- what the whole run is for, as opposed to what any one
+     step does. The report leads with it and counts progress against it. */
+  let pending = [], purpose = '';
 
   text.split('\n').forEach((raw, i) => {
-    const line = raw.replace(/#.*$/, '').trim();
-    if (!line) return;
+    const hash = raw.indexOf('#');
+    const comment = hash === -1 ? '' : raw.slice(hash + 1).trim();
+    const line = (hash === -1 ? raw : raw.slice(0, hash)).trim();
+    if (!line) {
+      if (comment) { pending.push(comment); return; }
+      // A blank line releases whatever has gathered. If nothing has run yet,
+      // that block was the file's header, which is to say its purpose.
+      if (!purpose && !steps.length && pending.length) purpose = pending.join(' ');
+      pending = [];
+      return;
+    }
+    const note = pending.concat(comment || []).join(' ').trim();
+    pending = [];
     const ln = i + 1;
 
     let body = line, as = null;
@@ -1064,6 +1086,7 @@ function parseProtocolText(text) {
     if (!VERBS[verb]) throw new Error('Line ' + ln + ': I do not know how to "' + verb +
       '". Try: ' + [...new Set(Object.keys(VERBS))].slice(0,8).join(', ') + '.');
     const step = { step: VERBS[verb], as, _line: ln, _src: line };
+    if (note) step.note = note;
     let rest = words.join(' ');
 
     const grab = kw => {
@@ -1140,7 +1163,39 @@ function parseProtocolText(text) {
     steps.push(step);
   });
   if (!steps.length) throw new Error('That protocol has no instructions.');
-  return { steps };
+  return { steps, purpose };
+}
+
+/* Write a step back out as the line that would have produced it. A JSON
+   protocol carries no source text, so without this its report reads "load",
+   "pcr", "digest" where a written one reads the whole instruction. The report
+   is the thing people check their work against, so both forms earn the same
+   report. */
+const ABX_WORD = { amp:'ampicillin', kan:'kanamycin', cm:'chloramphenicol', none:'none' };
+function stepSource(s) {
+  const as = s.as ? ' as ' + s.as : '';
+  const list = v => Array.isArray(v) ? v.join(', ') : String(v || '');
+  switch (s.step) {
+    case 'load':      return 'import ' + (s.what || s.preset || s.seq || '?') + as;
+    case 'digest':    return 'digest ' + (s.from || '?') + ' with ' + list(s.enzymes) + as;
+    case 'pcr':       return 'pcr ' + (s.from || '?') + ' with ' + (s.fwd || '?') +
+                             ', ' + (s.rev || '?') + as;
+    case 'ligate':    return 'ligate ' + (s.backbone || '?') +
+                             (s.insert ? ' with ' + s.insert : '') +
+                             (s.ratio ? ' ' + s.ratio + ':1' : '') +
+                             (s.cip === true || s.cip === 'true' ? ' cip' : '') + as;
+    case 'transform': return 'transform ' + (s.from || '?') +
+                             // the long name, which the parser also accepts
+                             ' on ' + (ABX_WORD[s.antibiotic] || s.antibiotic || 'ampicillin') +
+                             (s.ng !== undefined ? ' ' + s.ng + 'ng' : '') + as;
+    case 'pick':      return 'pick ' + (s.colour || s.color || 'any') +
+                             ' from ' + (s.from || '?') + as;
+    case 'gel':       return 'run ' + list(s.lanes) + ' on gel' +
+                             (s.agarose ? ' ' + s.agarose + '%' : '') +
+                             (s.volts ? ' ' + s.volts + 'V' : '') +
+                             (s.minutes ? ' ' + s.minutes + 'min' : '');
+    default:          return s.step;
+  }
 }
 
 function parseProtocol(text) {
@@ -1149,6 +1204,8 @@ function parseProtocol(text) {
     const j = JSON.parse(t);
     const p = Array.isArray(j) ? { steps: j } : j;
     if (!Array.isArray(p.steps)) throw new Error('Protocol JSON needs a "steps" array.');
+    p.purpose = p.purpose || p.description || '';
+    p.steps.forEach((s, i) => { if (!s._src) s._src = stepSource(s); s._line = s._line || i + 1; });
     return p;
   }
   return parseProtocolText(t);
@@ -1182,7 +1239,7 @@ async function runProtocol(proto) {
   for (let i = 0; i < proto.steps.length; i++) {
     const step = proto.steps[i];
     const rec = { n: i + 1, step: step.step, as: step.as || null,
-                  line: step._line, src: step._src || '' };
+                  line: step._line, src: step._src || '', note: step.note || '' };
     try {
       if (step.step === 'load') {
         let s;
@@ -1355,7 +1412,9 @@ async function runProtocol(proto) {
     report.push(rec);
   }
 
-  return { report, tubes, failed, passed: report.every(r => r.ok) };
+  return { report, tubes, failed, purpose: proto.purpose || '',
+           done: report.filter(r => r.ok).length, total: report.length,
+           passed: report.every(r => r.ok) };
 }
 
 /* ============================================================
@@ -2780,17 +2839,27 @@ $('pickWhite').onclick = () => pick('white');
 /* ---------- protocol runner ---------- */
 let PROTO_RESULT = null;
 
-const PROTO_EXAMPLE = `# Cut a plasmid, put it back together, and check what you got.
-# Each line names what it made; the next line uses that name.
+const PROTO_EXAMPLE = `# Take pUC19 apart with two enzymes, put it back together, and prove by a
+# second digest that what grew on the plate is the plasmid we started with.
+#
+# This opening block is the protocol's purpose: the report leads with it and
+# counts progress against it. Each line below names what it made, and the next
+# line uses that name. A comment above a line, or trailing it, is that step's
+# own note.
 
 import puc19 as vector
 
+# Two enzymes leaving two different ends, so the backbone cannot close on itself
 digest vector with EcoRI, HindIII as cut
+
+# The M13 pair, which reads out across the cloning site
 pcr vector with GTAAAACGACGGCCAGT, CAGGAAACAGCTATGAC as amplicon
 
-ligate cut as rejoined
+ligate cut as rejoined           # the 51 bp piece goes back in, rebuilding lacZ-alpha
 transform rejoined on ampicillin as plate
-pick blue from plate as clone
+pick blue from plate as clone    # blue means lacZ-alpha is intact, so the piece did return
+
+# Cut once more inside the backbone, to check the whole map and not just the insert
 digest clone with EcoRI, PvuII as check
 
 run cut, amplicon, check on gel`;
@@ -2825,15 +2894,18 @@ async function runProto() {
                  : '<strong>' + r.failed + '</strong> step' + (r.failed===1?'':'s') + ' could not run.',
         r.passed ? '#2f5a22' : '#963c32');
     log('Protocol', [
-      proto.steps.length + ' steps' + (r.failed ? ', ' + r.failed + ' could not run.' : ', all ran.'),
+      r.purpose ? 'Purpose: ' + r.purpose : '',
+      r.done + ' of ' + r.total + ' steps completed' +
+        (r.failed ? ', ' + r.failed + ' could not run.' : '.'),
       '',
       ...r.report.map(x => (x.ok ? '  ' : '  ! ') + String(x.n).padStart(2) + '. ' +
-        (x.src || x.step) + (x.ok && x.result ? '\n        ' + x.result
-                                              : x.error ? '\n        ' + x.error : '')),
+        (x.src || x.step) + (x.note ? '\n        # ' + x.note : '') +
+        (x.ok && x.result ? '\n        ' + x.result
+                          : x.error ? '\n        ' + x.error : '')),
       '',
       'Every tube is on the bench. Tick one to run it on the gel, or click its',
       'name to see the map, sequence and features.'
-    ]);
+    ].filter(x => x !== ''));
   } catch (x) { errOn('protoError', x.message); }
 }
 $('protoForm').onsubmit = e => { e.preventDefault(); runProto(); };
@@ -2843,13 +2915,18 @@ function renderProto() {
   if (!PROTO_RESULT) { card.hidden = true; return; }
   card.hidden = false;
   const r = PROTO_RESULT;
-  $('protoSummary').textContent = r.report.length + ' steps';
+  $('protoSummary').textContent = r.done + ' of ' + r.total + ' steps completed';
+  // What the run was FOR, stated once at the top, so every step below can be
+  // read as progress towards it rather than as an isolated reaction.
+  const aim = r.purpose
+    ? `<div class="ppurpose"><b>Purpose</b>${escHtml(r.purpose)}</div>` : '';
   const head = r.failed
-    ? `<div class="psum bad"><b>${r.failed} step${r.failed===1?'':'s'} could not run</b><span>the rest completed</span></div>`
-    : `<div class="psum good"><b>All ${r.report.length} steps ran</b><span>every tube is on the bench</span></div>`;
-  $('protoBox').innerHTML = head + r.report.map(x =>
+    ? `<div class="psum bad"><b>${r.done} of ${r.total} steps completed</b><span>${r.failed} could not run</span></div>`
+    : `<div class="psum good"><b>${r.done} of ${r.total} steps completed</b><span>every tube is on the bench</span></div>`;
+  $('protoBox').innerHTML = aim + head + r.report.map(x =>
     `<div class="pstep ${x.ok?'good':'bad'}">
-      <div class="ph"><span class="pn">${x.n}</span><code class="psrc">${escHtml(x.src || x.step)}</code></div>` +
+      <div class="ph"><span class="pn">${x.n}/${r.total}</span><code class="psrc">${escHtml(x.src || x.step)}</code></div>` +
+      (x.note ? `<div class="pnote">${escHtml(x.note)}</div>` : '') +
       (x.ok ? (x.result ? `<div class="pres">${escHtml(x.result)}</div>` : '')
             : `<div class="pres pfail">${escHtml(x.error)}</div>`) +
     `</div>`).join('');
@@ -2902,9 +2979,12 @@ function applyProtoTubes() {
 $('protoSave').onclick = () => {
   if (!PROTO_RESULT) return;
   const r = PROTO_RESULT;
-  const lines = ['Smart Turtle protocol', r.report.length + ' steps', ''];
+  const lines = ['Smart Turtle protocol'];
+  if (r.purpose) lines.push('', 'Purpose: ' + r.purpose);
+  lines.push('', r.done + ' of ' + r.total + ' steps completed', '');
   r.report.forEach(x => {
-    lines.push((x.ok ? '  ' : '! ') + x.n + '. ' + (x.src || x.step));
+    lines.push((x.ok ? '  ' : '! ') + x.n + '/' + r.total + '  ' + (x.src || x.step));
+    if (x.note)   lines.push('       # ' + x.note);
     if (x.result) lines.push('       ' + x.result);
     if (x.error)  lines.push('       ' + x.error);
   });
@@ -3044,7 +3124,7 @@ window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, ligate, tm, gc,
                           endLabel, jFactor, molarity, ligationProducts, ligSpecies,
                           canJoin, SAMPLES, selMolecules, refSpecies,
                           parseGenBankFeatures,
-                          parseProtocol, parseProtocolText, runProtocol,
+                          parseProtocol, parseProtocolText, stepSource, runProtocol,
                           PROTO_EXAMPLE, PRESETS, VERBS,
                           CELLS, ANTIBIOTICS, transform, plasmidTraits,
                           pickColony, LINEAR_PENALTY, RELAXED_PENALTY,

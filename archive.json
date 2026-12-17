@@ -42,33 +42,15 @@
   },
   {
    "source": "Phys.org",
-   "title": "Measuring seafood waste not by dollars but by nutrients could encourage more sustainable food systems",
-   "link": "https://phys.org/news/2026-12-seafood-dollars-nutrients-sustainable-food.html",
-   "time": 1796783402,
-   "summary": "A cod caught off the coast of Iceland could end up on two dinner tables thousands of miles apart—its filet served in a restaurant in the United States and its dried head used in a pot of soup in Nigeria. For Nordic fish processors, these heads are as much an exportable product with an established market as filets.",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine"
-  },
-  {
-   "source": "Phys.org",
    "title": "Sands of time: What a single grain of sand can reveal about Earth's ancient past",
    "link": "https://phys.org/news/2026-12-sands-grain-sand-reveal-earth.html",
    "time": 1796781604,
    "summary": "As millions of Australians head to the beach this summer, they may be walking over tiny fragments of history that hold the secrets of vanished mountains, ancient rivers and landscapes that disappeared hundreds of millions of years ago.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Oil spills: Just because contaminants disappear doesn't mean their toxicity does",
-   "link": "https://phys.org/news/2026-12-oil-contaminants-doesnt-toxicity.html",
-   "time": 1796781602,
-   "summary": "As oil production and transport continue to expand in Canada, it's increasingly important to understand the environmental consequences in the event of infrastructure failures or oil spills. Given the sheer molecular complexity of oil, studying its behavior and its toxicity in the environment is no easy task.",
-   "track": true,
-   "image": "",
-   "field": "Chemistry"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -78,7 +60,9 @@
    "summary": "DNA and RNA, the two molecules at the core of life, are intimately interconnected. DNA stores genetic information, while RNA helps decode this genetic information and regulate how it's used.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -88,7 +72,9 @@
    "summary": "What can machine learning reveal about the writing style of Charles Dickens? How can thousands of historical maps help researchers understand the social effects of industrialization? And what can the humanities contribute to the rapidly evolving world of artificial intelligence?",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -98,7 +84,9 @@
    "summary": "Computer science graduate student Sreeya Batta's willingness to explore new fields took her, unexpectedly, onto the baseball field.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -108,7 +96,9 @@
    "summary": "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fundamental equation of quantum mechanics, the Schrödinger equation, can be derived within a single framework from the second law of thermodynamics. Theories so far regarded as independent thus turn out to be special cases of one and the same structure.",
    "track": true,
    "image": "",
-   "field": "Physics"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -118,7 +108,9 @@
    "summary": "With such a long list of things to do at Christmas, renting a tree can look like a good choice. A live, potted Christmas tree is dropped off at your home and picked up afterward, allowing you to check another job off your to-do list while feeling good about not contributing to the tree graveyards that pop up across the country every January.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -128,27 +120,9 @@
    "summary": "With just a single snapshot, NASA's Nancy Grace Roman Space Telescope revealed Monday an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away. With this image, Roman gives us a lively, multilevel portrait of the universe.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Fatal attraction: Popular bug zappers catch few mosquitoes but kill a wide variety of beneficial insects, study finds",
-   "link": "https://phys.org/news/2026-12-fatal-popular-bug-zappers-mosquitoes.html",
-   "time": 1796775601,
-   "summary": "A new study by researchers from the University of Kiryat Shmona Tel-Hai and the University of Haifa found that commonly used electric bug zappers catch surprisingly few mosquitoes while killing a wide variety of other insects, including pollinators and other species that play important ecological roles.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Paper-based bottle stores water for 28 days without a plastic lining",
-   "link": "https://phys.org/news/2026-12-paper-based-bottle-days-plastic.html",
-   "time": 1796775008,
-   "summary": "Researchers at UCL have developed a paper-based bottle that can store water for one month and could transform sustainable packaging.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -158,7 +132,9 @@
    "summary": "In 2025, wild seabream in the Mediterranean showed they could tell two scuba divers apart when the divers wore different clothes, but lost the association once both divers wore matching gear. A follow-up study asks whether, given the chance, these wild fish might perform the more subtle feat of learning who's who using features of the person rather than the equipment, much as people might recognize one another.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -168,7 +144,9 @@
    "summary": "A painted lady butterfly (Vanessa cardui) typically lives for about four weeks as an adult. In that short time, it can migrate thousands of kilometers. Yet when researchers catch one in the wild, even a basic fact about its life is hard to establish: How many days ago did it emerge from its chrysalis?",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -178,7 +156,9 @@
    "summary": "Some air-breathing animals can hold their breath underwater for very long periods of time, but it has been difficult to confirm what makes this possible, as it is challenging to study deep-diving animals in the wild. Researchers at the University of Tokyo have now gathered direct evidence of the behavioral and biological activity that occurs when loggerhead sea turtles dive.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -188,17 +168,9 @@
    "summary": "Somewhere, deep beneath the ocean right now, a snail is carefully selecting an object to attach to its shell. This selection is deliberate—something that, until now, had not been established. But by collecting live samples of carrier snails, a type of deep-sea snail, as well as scoops of sediment from their habitat, a University of Michigan researcher has shown that the snails make careful decisions about what to use to decorate their shells.",
    "track": true,
    "image": "",
-   "field": "Biology"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Science Nobel Prize laureates tend to come from a handful of countries—how the nomination process may help explain why",
-   "link": "https://phys.org/news/2026-12-science-nobel-prize-laureates-tend.html",
-   "time": 1796774401,
-   "summary": "The 2026 Nobel Prizes will be presented on Dec. 10, marking the 125th anniversary of the first Nobel awards ceremony.",
-   "track": true,
-   "image": "",
-   "field": "Other"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -208,7 +180,9 @@
    "summary": "The next best thing to touring the wonders of the universe firsthand is to explore the new sprawling cosmic vistas captured by NASA's Nancy Grace Roman Space Telescope.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -218,7 +192,9 @@
    "summary": "New mission concepts are always fun to cover, and today we're going to look at a new proposal from a team led by Steven Oleson of NASA's Glenn Research Center: the Saturn Enceladus Return Explorer with Nuclear Electric Propulsion—SERENE. This ambitious project answers the decadal survey's call to enable a sample return mission from Enceladus and uses advanced technology to do so in less than 20 years.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -228,7 +204,9 @@
    "summary": "On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood. In one of its first images released Monday, a single field-of-view \"snapshot,\" NASA's Nancy Grace Roman Space Telescope captures the full extent of the galaxy Fornax A, from its faint, extended streams of stars to its bright, dusty core.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -238,7 +216,9 @@
    "summary": "The history of writing likely began with numbers, not words. Long before societies began to write down laws, history or poems, they needed a reliable way of recording quantities, which was vital for trade, bartering and keeping track of goods.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -248,7 +228,9 @@
    "summary": "The holiday season is often pictured as a time filled with joy, family and togetherness. For some people, however, it brings more dread than cheer.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -258,7 +240,9 @@
    "summary": "A research team led by physicists at the University of California, Riverside, has observed the first clear evidence of a 2p orbital state in an excitonic system in a two-dimensional material. The finding demonstrates a new quantum property of these systems that could advance future quantum computing.",
    "track": true,
    "image": "",
-   "field": "Physics"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -268,7 +252,9 @@
    "summary": "Maps may have untapped potential for encouraging people to swap short-distance drives for a bike ride, according to two new studies by researchers at the University of Massachusetts Amherst. The results indicate that 71% of survey respondents agreed or strongly agreed that an easy-to-read schematic map—similar to those used to outline subway networks—would influence their decision to ride their bikes.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -278,7 +264,9 @@
    "summary": "Scientists have developed a more efficient strategy for creating valuable chemicals from simple building blocks. A new study published Dec. 3 in Science presents a framework that shows promise for overcoming obstacles that slow product development in a range of industries.",
    "track": true,
    "image": "",
-   "field": "Chemistry"
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -288,7 +276,9 @@
    "summary": "Kaons are particles made of a quark and an antiquark. They belong to a family called mesons and are produced in high-energy collisions, such as those at CERN. Because their behavior can be precisely predicted by the Standard Model, rare kaon decays offer a powerful probe of the foundations of particle physics. Any deviation from predictions would be a sign of new physics beyond the Standard Model.",
    "track": true,
    "image": "",
-   "field": "Physics"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -298,16 +288,9 @@
    "summary": "Between 1500 and 1800, famine struck Europe repeatedly. Wars, politics and the cold of the Little Ice Age all played a part. A new study points to a more distant driver: El Niño, a recurring warming of sea surface temperatures in the equatorial Pacific.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment"
-  },
-  {
-   "source": "Phys.org",
-   "title": "U.S.–Mexico drug enforcement efforts fell short of reducing violence, report finds",
-   "link": "https://phys.org/news/2026-12-usmexico-drug-efforts-fell-short.html",
-   "time": 1796769001,
-   "summary": "The recent arrest of drug lord Fausto Isidro Meza Flores, known as \"El Chapo Isidro,\" highlights the benefits of intelligence cooperation between the United States and Mexico. But an analysis of more than a decade of bilateral counternarcotics efforts suggests that enforcement successes do not necessarily translate into lasting reductions in violence, drug trafficking and corruption, according to Texas A&M University experts.",
-   "track": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -316,7 +299,9 @@
    "time": 1796768404,
    "summary": "In the nucleus of a cell, the genetic material is wound up tightly in its own special packaging, which opens and closes when certain segments of that material are needed. In stem cells—cells that can turn into heart, or hair, or spleen, or any other kind of cell—a protein complex called FACT is responsible for recycling this packaging when a gene needs to be read or copied.",
    "track": true,
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -325,7 +310,9 @@
    "time": 1796767804,
    "summary": "Horses produce toxic sulfur compounds in their cells that seem to boost energy production, which may support their exceptional physical performance, according to a study published in Nature Communications. This metabolic pathway may provide an explanation for the powerful energy production observed in equine species.",
    "track": true,
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -334,7 +321,9 @@
    "time": 1796767801,
    "summary": "We've talked plenty of times about the dangers of space debris, and that problem is continuing to get worse as we launch more and more payloads into orbit. But the details matter, and while there are plenty of plans for dealing with the larger pieces of junk, like spent rocket fairings, dealing with smaller pieces comes with its own challenges. A new paper by F. Ruiz Vincueria and his co-authors, posted as a preprint on arXiv, describes a project called STRATOLASER, which is essentially exactly as advertised in the name—a giant laser in the stratosphere.",
    "track": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -344,7 +333,9 @@
    "summary": "A parent skips dinner so their children can eat. The money saved helps cover an energy bill that was higher than expected. But there's still the cost of the bus fare to work, replacing a worn-out school uniform, adding credit to a cellphone and paying for internet access. Every item is an ordinary necessity. Every expense competes with the others.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -354,27 +345,9 @@
    "summary": "When an El Niño is in effect, Australia usually gets hotter and drier. This September was the second driest on record for the Murray–Darling Basin.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Why cleaner technology hasn't cut emissions per worker in most countries",
-   "link": "https://phys.org/news/2026-12-cleaner-technology-hasnt-emissions-worker.html",
-   "time": 1796785201,
-   "summary": "Countries are getting better at limiting the pollution that comes with a given amount of production. But only 15 of the 89 countries we studied reduced their carbon dioxide emissions per worker between the early 1960s and the late 2010s.",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering"
-  },
-  {
-   "source": "Phys.org",
-   "title": "Researchers propose ways to move away from pesticide dependency",
-   "link": "https://phys.org/news/2026-12-ways-pesticide.html",
-   "time": 1796784001,
-   "summary": "The European Parliament has paused its vote on the Omnibus proposal aiming to streamline pesticide regulation. \"EU pesticide law must offer a way out of chemical pesticide dependency,\" argue scientists at Leiden University and Wageningen University & Research in a timely Correspondence published in Nature Food.",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -384,7 +357,9 @@
    "summary": "People with schizophrenia have a life expectancy that is 14.5 years shorter than that of the general population. This has long been known, but researchers are now on the trail of potential causes. A new study from NTNU, published in Psychiatry Research, shows that people with schizophrenia die more than twice as often from ischemic heart disease as the general population. Yet they are not diagnosed with the disease nearly as frequently as the mortality rate would suggest. The condition often goes undetected until it is too late, and treatment is not initiated in time.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -394,7 +369,9 @@
    "summary": "Universal health care legislation pending in the New York State Senate and Assembly could provide single-payer coverage to all 20 million New Yorkers and raise payments to doctors and hospitals while reducing health spending by 11.2%, or nearly $45 billion annually, according to an economic analysis released today by the Political Economy Research Institute (PERI) at the University of Massachusetts Amherst.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -404,7 +381,9 @@
    "summary": "For decades, the pyramidalis, a small triangular muscle in the lower abdomen, was thought to serve no purpose. Now, researchers in Australia have shown that it does have a job.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -414,7 +393,9 @@
    "summary": "Closing gambling venues has been linked to a fall in the number of suicides among people living nearby in a study led by a University of Manchester researcher.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -424,7 +405,9 @@
    "summary": "Exercise very likely reduces the risk of relapse in people with multiple sclerosis (MS) and may offer additional benefits beyond symptom management, suggests a pooled data analysis of the current evidence, published online in the Journal of Neurology Neurosurgery & Psychiatry.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -434,7 +417,9 @@
    "summary": "U.K. doctors' safeguarding training hasn't kept up with the risks a growing number of child online gamers face from adult predators on these platforms, suggests an opinion piece published online in the Archives of Disease in Childhood.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -444,7 +429,9 @@
    "summary": "Researchers found that Nsp12, a protein at the core of SARS-CoV-2's RNA-copying machinery, was associated with reduced movement in female mice and mitochondrial abnormalities in the heart and cerebellum, suggesting pathogenic effects beyond its established role in viral replication.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -454,7 +441,9 @@
    "summary": "The temporomandibular joint (TMJ) relies on healthy cartilage to support jaw movement and withstand mechanical stress. Researchers from Science Tokyo have identified p75ᴺᵀᴿ as a key regulator of TMJ development, mechanical adaptation and cartilage maintenance. Reduced p75ᴺᵀᴿ expression in degenerated human TMJs highlights its potential as a therapeutic target for TMJ disorders.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -464,7 +453,9 @@
    "summary": "Scientists at St. Jude Children's Research Hospital have solved structures of the vesicular transporter protein VGAT. GABA and glycine are neurotransmitters that regulate neuronal activity. Before they can be released, these molecules must first be loaded into containers called synaptic vesicles by VGAT. Despite its vital role, little was known about how VGAT functions at the molecular level or how its disruption can lead to diseases such as epilepsy.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -474,7 +465,9 @@
    "summary": "UC Irvine researchers have moved one step closer to modeling how the human brain develops using engineered cerebral organoids. These 3D \"mini-brains\" are grown in the lab from human stem cells and immersed in engineered soft matrix environments that aid in their organized growth. The goal of the new models is to help researchers better understand what goes wrong in diseases.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -484,7 +477,9 @@
    "summary": "Social isolation is associated with substance use and drug overdoses, suicide and negative physical health outcomes, including cardiovascular disease and cancer mortality. Rural areas can be particularly affected by many of these challenges, including elevated risks of harms from drug use resulting from economic distress, limited transportation, stigmatization of drug use and policies that restrict drug treatment services. Additionally, rural residents nationwide are less likely to get tested for HIV and hepatitis C virus (HCV).",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -494,7 +489,9 @@
    "summary": "Infection with the Powassan virus is bad news for humans. While many who are infected are asymptomatic, many others develop neuroinvasive disease. Of those, 10% to 15% die from severe encephalitis, meningitis or other complications, and about 50% of the survivors experience lasting neurological deficits. There is no vaccine to bolster the immune system against the virus, and there is no known treatment for infection.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -504,7 +501,9 @@
    "summary": "Our joints are constantly exposed to physical forces as we walk, run and move. These movements cause tissues to stretch and compress, helping to maintain healthy cartilage and other joint structures. However, much less is understood about how these forces affect the immune cells that live within joints.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -514,7 +513,9 @@
    "summary": "A comprehensive new clinical review provides clinicians, patients and families with an authoritative, up-to-date roadmap for diagnosing and treating attention-deficit/hyperactivity disorder (ADHD) from preschool through older adulthood.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -524,7 +525,9 @@
    "summary": "In animal studies, a vaccine developed at the University of Basel against SARS-CoV-2 protected vaccinated animals from disease and prevented transmission to unvaccinated animals housed with them. The vaccine particles can be quickly adapted to new variants and can also carry components from another virus. This could provide a basis for combination vaccines.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -534,7 +537,9 @@
    "summary": "Mayo Clinic researchers have developed an artificial intelligence tool to map patterns of brain activity across people, an advance that could eventually help physicians anticipate and prevent seizures and other symptoms of brain disorders. The study, published in Communications AI & Computing, moves researchers closer to creating a shared framework for understanding brain activity across individuals instead of starting from scratch with each person.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -544,7 +549,9 @@
    "summary": "Flu cases spiked earlier than usual in 2026, and families are going to their doctors with lots of questions about Tamiflu. It's a safe and widely used flu antiviral prescribed for both adults and children as young as 2 weeks old.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -684,7 +691,9 @@
    "summary": "What if artificial intelligence could process speech more reliably in noisy environments? What if people could tell a recommendation system to stop suggesting certain movies? And what if supposedly efficient AI methods aren't as effective as researchers thought?",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -694,7 +703,9 @@
    "summary": "New technologies have been developed to mitigate slowdowns in artificial intelligence (AI) training caused by temporary delays in individual graphics processing units (GPUs) and to reduce unnecessary waiting during data transmission in AI data centers.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -704,7 +715,9 @@
    "summary": "A new technology has been developed that addresses long-standing challenges in all-solid-state batteries and achieves world-leading charge-discharge cycle life.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -714,7 +727,9 @@
    "summary": "Why does AI get it wrong? A KAIST research team has developed a method for identifying the key computational paths through which AI models arrive at their answers. By tracing these \"decision paths\" back through the model, the method could help researchers identify the causes of incorrect answers and develop ways to correct them.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -944,7 +959,9 @@
    "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider “Lac de Charmes” region. Using its Remote Micro-Imager, […]",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -954,7 +971,9 @@
    "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special Commissioner and Ambassador Mario Cospito signed the agreement during Italian Space Day […]",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -964,7 +983,9 @@
    "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -974,7 +995,9 @@
    "summary": "The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two complementary projects called Sword and Shield will take measurements of space weather as it manifests in very low Earth orbit, helping scientists and mission operators better protect our society from its harmful […]",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -1044,7 +1067,9 @@
    "summary": "Red wine contains antioxidants. The French drink it and apparently have healthy hearts. Surely there's something in that?",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1054,7 +1079,9 @@
    "summary": "New research has found that people experiencing food insecurity have significantly higher levels of modifiable dementia risk, raising concerns that rising living costs and unequal access to nutritious food could have long-term consequences for brain health. The study, a collaboration between UNSW Sydney's Center for Healthy Brain Aging (CHeBA) and the UNSW Aging Futures Institute, found that Australians aged 50 and over experiencing higher-severity food insecurity had greater dementia risk, even after accounting for income, housing circumstances and socioeconomic disadvantage.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1064,7 +1091,9 @@
    "summary": "The U.S. Food and Drug Administration should remove its boxed warning about suicidal thoughts and behaviors in young people taking antidepressants, argue the authors of a new evidence review and policy proposal in The American Journal of Psychiatry. They contend that evidence accumulated over more than two decades warrants reassessing the warning and its effects on access to treatment.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -1074,7 +1103,9 @@
    "summary": "APOD Science APOD APOD: 2026 December 9 – Gaia… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view […]",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -1084,7 +1115,9 @@
    "summary": "NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1322,7 +1355,9 @@
    "summary": "Humans often find taking care of more children more demanding than caring for a single child. Other animals, however, can respond differently to the growth of their families, splitting their care among their offspring instead of increasing the overall effort invested in caring for their young.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1332,7 +1367,9 @@
    "summary": "The environments and functions of the many types of cells in our bodies are incredibly varied, though they all share the same protein recipes encoded in our DNA. To use this same repertoire to achieve so many different goals, cells have specialized RNA-editing enzymes that modify a recipe after it is copied from the DNA source but before it is used to create a protein.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1342,7 +1379,9 @@
    "summary": "While studying the egg-laying behavior of tobacco hawkmoths (Manduca sexta), Markus Knaden and Eduardo Briceño Aguilar of the Department of Evolutionary Neuroethology observed that female moths lay numerous eggs on individual tobacco plants. However, a single plant cannot sustain a voracious caterpillar until it pupates.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1352,7 +1391,9 @@
    "summary": "An international team of researchers from Berlin and the Netherlands has discovered that cells prepare genes for transcription days in advance. The findings, published in Nature Genetics, reveal a missing step in how diverse tissues form during embryonic development.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1362,7 +1403,9 @@
    "summary": "For the first time, scientists have identified the large carbon-ring molecule benzonitrile in the contracting dense core where a new stellar system will be born. Using the U.S. National Science Foundation Green Bank Telescope (NSF GBT), researchers made the detection of benzonitrile in the central dust peak of the prestellar core L1544, located about 550 light-years away in the Taurus Molecular Cloud (TMC). This detection was made during the GBT L1544 Unbiased Complex Organics Survey (GLUCOSE), a project that began in 2022.",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy"
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1372,7 +1415,9 @@
    "summary": "Climate change prolonged forest drought stress by around 18 days in Germany during the extreme drought of 2018, a new study by the Potsdam Institute for Climate Impact Research (PIK) finds. Climate change also more than halved the estimated average interval between events of this severity. An ambitious conversion of coniferous forest into broad-leaved forest could reduce this stress but would not be enough to prevent drought impacts altogether.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1382,7 +1427,9 @@
    "summary": "As fossil fuels heat the planet, the Arctic's frozen lands are greener than ever, its floating winter ice hit a record low and its seas are acidifying fast, a benchmark report abandoned by the Trump administration said Tuesday.",
    "track": true,
    "image": "",
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -1392,7 +1439,9 @@
    "summary": "New research published in Economic Inquiry has found that the presence of universities in counties has led to greater local economic mobility but more income inequality among residents, with the latter primarily due to rising top incomes rather than falling incomes at the bottom of the local income distribution.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1714,7 +1763,9 @@
    "summary": "Patients fill the corridors of a Bangladesh hospital, some sprawled on the floor, as mosquito-borne dengue infections surge after record-breaking heat and rain.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1724,7 +1775,9 @@
    "summary": "Brief 1–2-minute bursts of incidental vigorous physical activity, such as stair climbing, brisk walking or carrying heavy shopping bags, may substantially lower the risk of dementia, with meaningful benefits even when the bursts are infrequent, finds a large study published online in the British Journal of Sports Medicine.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1734,7 +1787,9 @@
    "summary": "Every thought, movement and memory depends on the carefully orchestrated flow of electrically charged particles called ions. Without them, neurons cannot communicate, form connections or properly function.",
    "track": true,
    "image": "",
-   "field": "Biology"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Medical Xpress",
@@ -1744,7 +1799,9 @@
    "summary": "Attention-deficit/hyperactivity disorder (ADHD) is diagnosed and monitored using subjective assessments that have variable accuracy. New research published in Developmental Medicine & Child Neurology found that wearable devices may help reveal how ADHD symptoms manifest in multiple daily life contexts.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -1850,7 +1907,9 @@
    "summary": "Anthropic's CEO on Tuesday welcomed California's latest regulatory efforts on artificial intelligence (AI) development, which could allow the state to block the release of models and embed independent evaluators inside companies.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -1860,7 +1919,9 @@
    "summary": "South Korean chip giant Samsung Electronics said on Wednesday it would buy U.S. cooling systems maker Modexus Solutions for about $14.5 billion, reportedly the largest overseas acquisition by a South Korean company.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Tech Xplore",
@@ -1870,7 +1931,9 @@
    "summary": "Anthropic said Tuesday it is restricting the use of its Claude models to prevent them from breaking cryptography, days after word of AI advances set off alarms over the future vulnerability of some encryption systems designed to keep online information secure.",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NASA",
@@ -6103,7 +6166,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -6114,7 +6178,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -6169,7 +6234,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Journalist's Resource",
@@ -6272,17 +6338,6 @@
   },
   {
    "source": "KFF Health News",
-   "title": "ACA Sign-Ups Expected To Decline Again With Enrollees Encountering New Hurdles",
-   "link": "https://kffhealthnews.org/insurance/obamacare-aca-marketplace-open-enrollment-new-rules-proof-identity/",
-   "time": 1796810400,
-   "summary": "Those challenges, combined with another year of premium hikes, have led to projections that the number of people who opt for Affordable Care Act coverage is likely to be smaller this open enrollment season.",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "KFF Health News",
    "title": "Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?",
    "link": "https://kffhealthnews.org/aging/telehealth-telemedicine-older-patients-virtual-care-congress-authorization-new-old-age/",
    "time": 1796810400,
@@ -6290,7 +6345,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "KFF Health News",
@@ -8113,17 +8169,6 @@
   },
   {
    "source": "Aeon",
-   "title": "The mystery of ‘Green Arabia’",
-   "link": "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
-   "time": 1796814060,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Aeon",
    "title": "The whole of capitalism",
    "link": "https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role",
    "time": 1796727600,
@@ -8615,8 +8660,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Live Science",
@@ -9008,17 +9054,6 @@
   },
   {
    "source": "Eos",
-   "title": "The 3 November 2025 landslide-induced derailment of a passenger train at Shap in northern England",
-   "link": "https://eos.org/thelandslideblog/shap-raib-1",
-   "time": 1796802103,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Eos",
    "title": "The Arctic Report Card Continues to Catalog a Warming World",
    "link": "https://eos.org/assessments/the-arctic-report-card-continues-to-catalog-a-warming-world",
    "time": 1796756400,
@@ -9177,25 +9212,15 @@
   },
   {
    "source": "Universe Today",
-   "title": "Shenzhou-23 Crew Returns Safely to Earth",
-   "link": "https://www.universetoday.com/articles/shenzhou-23-crew-returns-safely-to-earth",
-   "time": 1796770077,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Universe Today",
    "title": "Chinese Researchers Develop a Mathematical Model for Estimating the Age of Lunar Craters",
    "link": "https://www.universetoday.com/articles/chinese-researchers-develop-a-mathematical-model-for-estimating-the-age-of-lunar-craters",
    "time": 1796765089,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Universe Today",
@@ -9205,8 +9230,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Yale Environment 360",
@@ -10505,8 +10531,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science Media Centre",
@@ -10895,7 +10922,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "American Heart Association Newsroom",
@@ -11121,17 +11149,6 @@
   },
   {
    "source": "NASASpaceflight",
-   "title": "Aitech and APL join SR-1 Freedom ahead of NASA update",
-   "link": "https://www.nasaspaceflight.com/2026/12/aitech-apl-sr-1-freedom-nasa-update/",
-   "time": 1796769022,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "NASASpaceflight",
    "title": "Launch Preview: Falcon 9, CZ-4B, and Electron launches scheduled",
    "link": "https://www.nasaspaceflight.com/2026/12/launch-preview-120826/",
    "time": 1796759738,
@@ -11286,39 +11303,6 @@
   },
   {
    "source": "SpacePolicyOnline",
-   "title": "House and Senate Committees Release New NASA Authorization Bill",
-   "link": "https://spacepolicyonline.com/news/house-and-senate-committees-release-new-nasa-authorization-bill/",
-   "time": 1796790708,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "SpacePolicyOnline",
-   "title": "HASC Releases Final FY2027 NDAA",
-   "link": "https://spacepolicyonline.com/news/hasc-releases-final-fy2027-ndaa/",
-   "time": 1796784163,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "SpacePolicyOnline",
-   "title": "House Appropriators Introduce CR Through March 19, 2027",
-   "link": "https://spacepolicyonline.com/news/house-appropriators-introduce-cr-through-march-19-2027/",
-   "time": 1796771525,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "SpacePolicyOnline",
    "title": "NASA Rejoices in First Images from Roman Space Telescope",
    "link": "https://spacepolicyonline.com/news/nasa-rejoices-in-first-images-from-roman-space-telescope/",
    "time": 1796686031,
@@ -11398,25 +11382,15 @@
   },
   {
    "source": "Payload",
-   "title": "European Human Spaceflight Proposal Has Popular Support, ESPI Data Shows",
-   "link": "https://payloadspace.com/european-human-spaceflight-proposal-has-popular-support-espi-data-shows/",
-   "time": 1796796000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Payload",
    "title": "MDA Space Canadarm3 Tech Repurposed For Moon Base",
    "link": "https://payloadspace.com/mda-space-canadarm3-tech-repurposed-for-moon-base/",
    "time": 1796762968,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Anthropocene Magazine",
@@ -11682,8 +11656,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -11693,8 +11668,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -11704,8 +11680,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -11962,7 +11939,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Physics",
@@ -11973,7 +11951,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Physics",
@@ -12093,8 +12072,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Astronomy",
@@ -12196,7 +12176,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Genetics",
@@ -12207,7 +12188,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Genetics",
@@ -12252,7 +12234,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Neuroscience",
@@ -12262,8 +12245,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Neuroscience",
@@ -12322,36 +12306,15 @@
   },
   {
    "source": "Nature Ecology & Evolution",
-   "title": "The poisoned chalice of chasing conservation coverage",
-   "link": "https://www.nature.com/articles/s41559-026-03269-x",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature Ecology & Evolution",
-   "title": "A moral case for conservation",
-   "link": "https://www.nature.com/articles/s41559-026-03258-0",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature Ecology & Evolution",
    "title": "Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals",
    "link": "https://www.nature.com/articles/s41559-026-03239-3",
    "time": 1796774400,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Ecology & Evolution",
@@ -12769,8 +12732,9 @@
    "summary": "Researchers have discovered a promising way to restore the healing power of aging skin by clearing away old, damaged cells that accumulate over time. When applied directly to the skin of older mice, a drug called ABT-263 significantly accelerated wound healing by removing these dysfunctional cells and activating the skin’s natural repair mechanisms. By day 24, 80% of treated mice had fully healed wounds, compared with just 56% of untreated mice.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -12890,8 +12854,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12901,8 +12866,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12913,7 +12879,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12923,8 +12890,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12935,18 +12903,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "These are the top wild creatures living in people’s homes",
-   "link": "https://www.nature.com/articles/d41586-026-03996-y",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12957,7 +12915,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12967,8 +12926,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -12978,8 +12938,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -13113,7 +13074,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Live Science",
@@ -13124,7 +13086,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Live Science",
@@ -13449,8 +13412,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Popular Science",
@@ -13460,8 +13424,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Popular Science",
@@ -13907,8 +13872,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -13919,7 +13885,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -13929,19 +13896,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
-  },
-  {
-   "source": "New Atlas",
-   "title": "Chassis-free hoistable camper cube is base for cheap DIY micro-camping",
-   "link": "https://newatlas.com/camping-trailers/freedom-cuboid-camper-pod/",
-   "time": 1796783820,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -13952,7 +13909,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "New Atlas",
@@ -13962,8 +13920,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CNET Science",
@@ -14997,8 +14956,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -15159,25 +15119,15 @@
   },
   {
    "source": "UW-Madison News",
-   "title": "It’s study time — with permission to pause",
-   "link": "https://news.wisc.edu/its-study-time-with-permission-to-pause/",
-   "time": 1796767940,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UW-Madison News",
    "title": "Computing collaborations drive Nobel-winning discoveries, from proteins to black holes",
    "link": "https://news.wisc.edu/computing-collaborations-drive-nobel-winning-discoveries-from-proteins-to-black-holes/",
    "time": 1796763425,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "UW-Madison News",
@@ -15309,7 +15259,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Africa CDC",
@@ -16035,28 +15986,6 @@
    "field": "Health & Medicine",
    "screened": true,
    "rescreened": true
-  },
-  {
-   "source": "Psyche",
-   "title": "Karl Ove Knausgård: writing for myself",
-   "link": "https://psyche.co/videos/shame-is-a-source-of-beauty-in-the-work-of-karl-ove-knausgard",
-   "time": 1796814060,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Psyche",
-   "title": "What an ancient Chinese parable tells us about caring well",
-   "link": "https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well",
-   "time": 1796814000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
   },
   {
    "source": "Psyche",
@@ -18450,8 +18379,9 @@
    "summary": "A clinical trial found that chewable fish oil supplements delivered 25% greater overall omega-3 absorption and 50% higher peak blood levels than conventional soft-gel capsules. The findings suggest that a simple change in supplement format could help the body absorb omega-3s faster and more efficiently.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -18498,7 +18428,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -18630,7 +18561,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18640,8 +18572,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18652,7 +18585,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18662,8 +18596,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18674,7 +18609,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18685,18 +18621,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "The Patch Man",
-   "link": "https://www.nature.com/articles/d41586-026-03528-8",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18707,7 +18633,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18717,8 +18644,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -18728,8 +18656,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -19056,7 +18985,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Popular Science",
@@ -19475,17 +19405,6 @@
   },
   {
    "source": "Futurism",
-   "title": "Startup Announces Bizarre Plan to Launch Military Attack Drones Into Lake Superior",
-   "link": "https://futurism.com/robots-and-machines/startup-announces-plan-military-drones-lake-superior",
-   "time": 1796768438,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Futurism",
    "title": "Wealth Inequality Hits Worst Point in American History",
    "link": "https://futurism.com/future-society/wealth-inequality-american-history-tech-billionaires",
    "time": 1796762484,
@@ -19531,17 +19450,6 @@
   },
   {
    "source": "Inverse",
-   "title": "Hulu Just Quietly Released A New Riff On Its Most Familiar Crime Drama",
-   "link": "https://www.inverse.com/entertainment/only-murders-in-london-review-hulu",
-   "time": 1796770824,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Inverse",
    "title": "Frank Miller's True Legacy Is That He Changed Two Superhero Icons Forever",
    "link": "https://www.inverse.com/entertainment/frank-miller-rip-batman-daredevil",
    "time": 1796769796,
@@ -19549,7 +19457,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Inverse",
@@ -21294,7 +21203,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21305,18 +21215,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity",
-   "link": "https://www.nature.com/articles/s41586-026-11404-8",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21327,7 +21227,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21337,8 +21238,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21348,8 +21250,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21359,8 +21262,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21371,7 +21275,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21382,7 +21287,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -21393,7 +21299,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -21580,7 +21487,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Space.com",
@@ -21590,8 +21498,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Space.com",
@@ -23002,7 +22911,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -23059,7 +22969,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -23092,7 +23003,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -23169,7 +23081,8 @@
    "track": true,
    "image": "",
    "field": "Chemistry",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23179,8 +23092,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23191,7 +23105,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23202,7 +23117,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23213,7 +23129,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23224,7 +23141,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23235,7 +23153,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23246,7 +23165,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23257,7 +23177,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -23267,8 +23188,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Popular Science",
@@ -25754,7 +25676,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25765,7 +25688,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25775,19 +25699,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Nature",
-   "title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
-   "link": "https://www.nature.com/articles/s41586-026-11361-2",
-   "time": 1796774400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25798,7 +25712,8 @@
    "track": true,
    "image": "",
    "field": "Chemistry",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25808,8 +25723,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25819,8 +25735,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -25831,7 +25748,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -35763,6 +35681,553 @@
    "image": "",
    "field": "Health & Medicine",
    "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Junctional and actomyosin dynamics drive endothelial cell rearrangements during vascular tube formation",
+   "link": "https://elifesciences.org/articles/109264",
+   "time": 1795046400,
+   "summary": "Lumen formation is a key process during the morphogenesis of tubular organs, such as the vertebrate vascular network. At the cellular level, lumen formation can be achieved by cell shape changes or cell rearrangements. We have previously shown that such cell rearrangements are driven by oscillating membrane protrusions, called junction-based lamellipodia (JBL), which provide a ratchet mechanism driving convergent cell movements to connect local lumens, and generate vascular patency. By performing in vivo time-lapse imaging at high spatiotemporal resolution in zebrafish embryos, we have analyzed the cytoskeletal and junctional dynamics, which underlie JBL formation and function. We show that JBL formation requires the activity of the F-actin nucleation complex Arp2/3. We further show that a novel junction is formed at the distal end of the JBL from a pool of VE-cadherin originating from outside the initial JBL area. Subsequently, proximal and distal junctions merge and fuse, a process driven by actomyosin contractility. Prior to this fusion, we observe a specific recruitment of Myl9 within the interjunctional space. Furthermore, inhibition of actomyosin contractility abrogates junctional merging. Taken together, our analyses demonstrate that JBL constitute a module, which, by alternate generation of pushing forces (JBL formation) and pulling forces (junctional merging), provide the physical means for endothelial cells to elongate and to rearrange and thereby generate a continuous vascular lumen.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Decreased astrocytic CCL5 by  Mir324  ameliorates ischemic stroke injury via the CCR5/ERK/CREB pathway",
+   "link": "https://elifesciences.org/articles/101719",
+   "time": 1795046400,
+   "summary": "Following ischemic stroke,  Ccl5  mRNA expression increased, while  Mir324  expression decreased in the peri-infarct cortex of middle cerebral artery occlusion (MCAO) mice. However, the roles of CCL5 and  Mir324  in stroke remained largely unclear. Here, we show that inhibiting CCL5 using antibodies or  Mir324  not only reduced infarct area and preserved neurological function in MCAO mice but also attenuated astrocyte reactivity and microglial activation, protected dendritic structures, and maintained spine density. In an astrocyte-neuron co-culture system after oxygen-glucose deprivation (OGD), inhibiting astrocytic CCL5 by antibody or  Mir324  decreased neuronal apoptosis and preserved dendritic structure. Importantly, the suppression of CCL5 enhanced ERK/CREB pathway signaling both in vivo and in vitro. Consistent with these findings, the application of Maraviroc, a CCR5 antagonist, reduced infarct size, decreased neuronal apoptosis, and upregulated the ERK/CREB pathway in neurons treated with OGD. In conclusion, targeting the CCL5 pathway via  Mir324  represents a promising therapeutic strategy for alleviating ischemic stroke damage through modulation of the neuronal CCR5/ERK/CREB pathway.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Rethinking laboratory sustainability",
+   "link": "https://elifesciences.org/articles/113403",
+   "time": 1795046400,
+   "summary": "Green lab initiatives like  My Green Lab  and  LEAF  (Laboratory Efficiency Assessment Framework), are paving the way towards sustainable research by promoting resource efficiency, energy conservation, and waste reduction through behavioral changes. However, these initiatives focus almost exclusively on material consumption, overlooking deeper facets of scientific waste that stem from questionable research practices: the environmental cost of unnecessary or poorly designed experiments, discarded null results, unreproducible research, and distorted reporting. I argue that a more meaningful discussion of scientific sustainability must look beyond physical resource management to examine the scientific process itself; to rethink the questions we ask, the experiments we do, and how we communicate our findings. To build a truly sustainable scientific ecosystem, Green Lab initiatives must join forces with Open Science and research integrity movements to update not only the hardware, but also the software of science.",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Winding-up of fibrin fibers as a novel mechanism of platelet-mediated fiber compaction",
+   "link": "https://elifesciences.org/articles/110286",
+   "time": 1795046400,
+   "summary": "This study reveals an unrecognized mechanism by which platelets retract and compact fibrin fibers. Using a newly developed 2D fiber-retraction assay, we observed a ‘gearwheel’ pattern of actomyosin in spread platelets with associated, extracellular fibrin patches that appear to initiate fibrin fiber attachment and rearrangement. The outcome of this process results in two morphologically different platelet populations. Spread platelets with coiled fibers around and above their pseudo-nucleus. Other, only partially spread platelets have tightly packed fibers around bulbous protrusions (‘bulbs’), mirroring the architecture of platelets and adjacent fibers within a retracted clot. Thus, the observed compaction process might take place during clot retraction to reduce clot volume, stiffen the clot, and enhance wound repair. Apart from pulling on fibers like on a rope, platelets actively wrap them into compact structures, similar to balls of wool. Using a combination of 3D clot- and 2D fiber-retraction assays, expansion and electron microscopy, live imaging, and mathematical modeling, we show that platelets use an actomyosin-driven motion to loop fibrin fibers around the base of bulbs, which form when platelets get trapped between fibrin fibers during 3D clot- or 2D fiber-retraction assays. These findings complement existing models of platel-mediated fibrin retraction, offering new insight into how platelets mechanically organize fibrin fibers.",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Correction: Uncovering the electrical synapse proteome in retinal neurons via in vivo proximity labeling",
+   "link": "https://elifesciences.org/articles/113746",
+   "time": 1794960000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Human mitochondrial DNA variants influence telomere length",
+   "link": "https://elifesciences.org/articles/111391",
+   "time": 1794960000,
+   "summary": "Telomere shortening is a hallmark of aging, yet telomere length (TL) varies considerably between individuals and is strongly influenced by inheritance. In mice, efficient mitochondrial function and low reactive oxygen species (ROS) production are essential for telomere elongation during early embryogenesis. As mitochondrial DNA (mtDNA) encodes several subunits of the electron transport chain, we investigated whether mtDNA variants influence TL using a transmitochondrial cybrid model. Platelet-derived mitochondria from human donors with varying TL were introduced into mtDNA-depleted cells. Donor blood TL inversely correlated with cybrid ROS levels, suggesting that specific mtDNA variants may support telomere maintenance by enhancing mitochondrial fitness. During cybrid formation, a transient oxidative stress phase precedes cellular adaptation. At this stage, mtDNA variants associated with reduced complex I (CI) activity triggered rapid telomere shortening, which was rescued by antioxidant and NAD +  precursor supplementation. Although these variants occur naturally in some individuals with long telomeres, our findings suggest that, under conditions of acute in vitro oxidative stress, CI activity is critical for preserving telomere integrity, potentially through the regulation of NAD + /NADH balance and PARP1 activity. Overall, our findings support a role for mtDNA variation in human TL regulation and highlight potential therapeutic opportunities involving mitochondrial replacement strategies.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Perceptual glimpses are locally accumulated and globally maintained at distinct processing levels",
+   "link": "https://elifesciences.org/articles/107980",
+   "time": 1794960000,
+   "summary": "Making decisions often requires the integration of multiple pieces of information. An extensive body of research has investigated the neural architecture underpinning evidence accumulation in perceptual tasks where information is continuously present, but less is known about how this neural architecture operates in situations affording only intermittent glimpses of an evidence source. In two electroencephalography experiments, human participants judged the direction of up to two pulses of motion evidence separated by gaps of varying duration. Our behavioural analysis found that participants used both pulses but underutilised the second and showed no systematic decrease in accuracy as a function of gap duration. At the neural level, motor beta lateralisation tracked cumulative evidence across pulses, maintaining a sustained representation of the decision variable through the gap and until response. In contrast, the centroparietal positivity (CPP), a previously characterised signature of evidence accumulation, built up transiently to a peak that scaled with each pulse’s contribution to the decision variable (i.e. the absolute belief update it produced), falling back to baseline in between pulses. These patterns were recapitulated in a model where pulse-information transiently integrated at the CPP level is fed to and maintained at a bounded motor level. In this model, the evidence in the second pulse is only integrated to the extent that the evidence in the first pulse falls short of the bound, or not integrated at all if a bound has already been hit.",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Rhodopsin 7 is an ancestral non-canonical photoreceptor that shapes light-responsive behavior",
+   "link": "https://elifesciences.org/articles/109811",
+   "time": 1794960000,
+   "summary": "Animals rely on light not only for vision but also to adapt behavior to their environment through non-image-forming pathways. In  Drosophila , most rhodopsins mediate retinal image formation, but Rhodopsin 7 (RH7) is widely expressed in the brain and optic lobe, acting as a non-canonical light sensor reminiscent of mammalian melanopsin. We combined expression mapping, behavioral assays, and phylogenetic comparisons to investigate its function. RH7 detects temporal changes in luminance, guiding rapid behavioral responses, and regulating daily activity patterns. Flies lacking RH7 are less active during the dark phase, while strains with constitutively active RH7 show increased activity. Phylogenetic analyses suggest that RH7 is an ancient rhodopsin present across panarthropods, representing an intermediate between G protein–coupled receptors and specialized rhodopsins, highlighting a key step in the evolution of non-visual light perception. These findings show that RH7 functions as a melanopsin-like sensor, shaping behavior, and illuminating the origins of light detection.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "A Gαq/11-IP 3 R1-ANO1 pacemaking axis underlies pressure-induced lymphatic chronotropy",
+   "link": "https://elifesciences.org/articles/109466",
+   "time": 1794960000,
+   "summary": "The frequency of spontaneous lymphatic contractions is exquisitely sensitive to changes in intraluminal pressure, enabling lymph transport to be matched to the filling state of the lymphatic capillary network. The mechanistic basis of this mechanosensitive response was investigated using ex vivo contraction assays of mouse popliteal collecting vessels. Based on electrophysiological and transcriptional similarities between lymphatic muscle cells (LMCs) and arterial smooth muscle, we hypothesized that pressure-dependent chronotropy shares a parallel signaling process with pressure-induced arterial depolarization/constriction. Thus, we probed two potential mechanisms: (1) pressure-induced activation of mechanosensitive cation channels and (2) mechano-activation of GNAQ/GNA11-coupled G-protein receptors (GPCRs) that would generate second messengers to activate those channels. Contraction assays were combined with scRNA-seq analysis of the respective targets and use of transgenic mice. Our findings rule out significant roles for the mechanosensitive channels implicated in arterial myogenic constriction, as well as channels implicated in ionic pacemaking of other tissues. In contrast, smooth-muscle specific knock out or inhibition of ANO1, IP 3 R1, or GNAQ/GNA11 significantly abrogated pressure-induced chronotropy. These results support a scheme whereby mechano-activation of one or more GNAQ/GNA11-coupled GPCRs generates IP 3 , inducing sarcoplasmic reticulum Ca 2+  release through IP 3 R1, which drives depolarization through the activation of ANO1 Cl -  channels. The major GPCRs expressed in LMCs were identified and ranked by scRNAseq analysis, but individual inhibition or knock out of the top 7 candidates failed to significantly impair pressure-induced chronotropy. Our results implicate one or more GNAQ/GNA11-coupled GPCRs in mediating this mechanosensitive process, but the specific GPCRs remain to be identified.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "eLife",
+   "title": "Hierarchical neural circuit theory of normalization and inter-areal communication",
+   "link": "https://elifesciences.org/articles/111297",
+   "time": 1794873600,
+   "summary": "The primate brain exhibits a hierarchical, modular architecture with conserved microcircuits executing canonical computations across reciprocally connected cortical areas. We present a hierarchical neural circuit theory with feedback connections that dynamically implements divisive normalization across its hierarchy. In a two-stage instantiation (V1 ↔ V2), increasing feedback from V2 to V1 amplifies responses in both areas. We analytically derive power spectra (V1) and coherence spectra (V1-V2) as functions of frequency ( f ) and compare them with experimental observations: peaks in both spectra shift to higher frequencies with increased stimulus contrast, and power decays as 1/ f  4  at high frequencies. The closed-form spectra are validated against direct stochastic simulation of the full nonlinear circuit across contrasts. The theory further predicts distinctive spectral signatures of feedback and input gain modulation. Crucially, the theory offers a unified view of inter-areal communication, defined as the ability to linearly predict neural activity in one brain area from neural activity in another, with emergent features consistent with empirical observations of both communication subspaces and inter-areal coherence. It admits a low-dimensional communication subspace, where inter-areal communication is lower-dimensional than within-area communication. It further predicts that: (1) increasing feedback strength enhances inter-areal communication and diminishes within-area communication, without altering the subspace dimensionality; (2) communication is strongest, and the subspace dimensionality lowest, at the frequencies at which V1-V2 coherence peaks; (3) normalization reduces the subspace dimensionality. Finally, a three-area (V1 ↔ V4 and V1 ↔ V5) instantiation of the theory demonstrates that differential feedback from higher to lower cortical areas dictates their dynamic functional connectivity. Altogether, our theory provides a robust and analytically tractable framework for generating experimentally testable predictions about normalization, inter-areal communication, and functional connectivity.",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "‘Alien’s-eye view’ of Earth could be used to find other habitable planets",
+   "link": "https://www.nature.com/articles/d41586-026-03857-8",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "Nature",
+   "title": "Why science needs a new deal with technology companies",
+   "link": "https://www.nature.com/articles/d41586-026-04047-2",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Nature",
+   "title": "An atlas of connections in the mouse brain at a single-neuron resolution",
+   "link": "https://www.nature.com/articles/d41586-026-03690-z",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature",
+   "title": "A mysterious mutational signature in humans arises from resolving DNA damage",
+   "link": "https://www.nature.com/articles/d41586-026-03936-w",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature",
+   "title": "Potent antibiotic that targets tuberculosis-causing bacteria found in farmer’s field",
+   "link": "https://www.nature.com/articles/d41586-026-04104-w",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature",
+   "title": "Gene therapy improves signs of a severe genetic form of autism in animal models",
+   "link": "https://www.nature.com/articles/d41586-026-03955-7",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Nature",
+   "title": "Heat and carbon stored in the ocean could take a shortcut towards the surface",
+   "link": "https://www.nature.com/articles/d41586-026-03856-9",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Nature",
+   "title": "3D printing goes metal: the advance that could show up in your next smartphone or watch",
+   "link": "https://www.nature.com/articles/d41586-026-04111-x",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Nature",
+   "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
+   "link": "https://www.nature.com/articles/s41586-026-11416-4",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Dell Coupon Codes: 20% Off for December 2026",
+   "link": "https://www.wired.com/story/dell-coupon-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Nike Promo Codes and Discounts: 30% for December 2026",
+   "link": "https://www.wired.com/story/nike-promo-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Alo Discount Code: 20% Off December 2026",
+   "link": "https://www.wired.com/story/alo-yoga-discount-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Groupon Promo Codes: 60% Off in December 2026",
+   "link": "https://www.wired.com/story/groupon-promo-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "eBay Coupons: 20% Off in December 2026",
+   "link": "https://www.wired.com/story/ebay-coupon-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Dyson Promo Codes: 25% Off in December 2026",
+   "link": "https://www.wired.com/story/dyson-cordless-vacuum-promo-code/",
+   "time": 1797400800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "26 Best Gifts for Men, Manly Men, and Manly Man Men (2026)",
+   "link": "https://www.wired.com/gallery/best-gifts-for-manly-men-2026/",
+   "time": 1797331500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "The Perfect Tech Travel Kit (2026): 3 Anker Chargers",
+   "link": "https://www.wired.com/story/minimalist-tech-travel-kit-deals-december-2026/",
+   "time": 1797331500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "The Best 3-in-1 Apple Charging Stations After Testing 30+ Models",
+   "link": "https://www.wired.com/gallery/best-apple-3-in-1-wireless-chargers/",
+   "time": 1797329700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "WIRED Science",
+   "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
+   "link": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
+   "time": 1797328800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Rencontres de Moriond turns 60",
+   "link": "https://cerncourier.com/a/rencontres-de-moriond-turns-60/",
+   "time": 1780389852,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Scaling new heights towards Long Shutdown 3",
+   "link": "https://cerncourier.com/a/scaling-new-heights-towards-long-shutdown-3/",
+   "time": 1780389804,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Drilling down on dark matter",
+   "link": "https://cerncourier.com/a/drilling-down-on-dark-matter/",
+   "time": 1780389752,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Garching gathers for the FCC",
+   "link": "https://cerncourier.com/a/garching-gathers-for-the-fcc/",
+   "time": 1780389731,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Big Science and industry meet in Copenhagen",
+   "link": "https://cerncourier.com/a/big-science-and-industry-meet-in-copenhagen/",
+   "time": 1780389703,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Accelerators feel the chill",
+   "link": "https://cerncourier.com/a/accelerators-feel-the-chill/",
+   "time": 1780389590,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "The Standard Model: a practical step-by-step guide",
+   "link": "https://cerncourier.com/a/the-standard-model-a-practical-step-by-step-guide/",
+   "time": 1780389538,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Die urknallmaschine",
+   "link": "https://cerncourier.com/a/die-urknallmaschine/",
+   "time": 1780389519,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Physics with dad jokes",
+   "link": "https://cerncourier.com/a/physics-with-dad-jokes/",
+   "time": 1780389432,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Mark Alastair Rayner 1983–2026",
+   "link": "https://cerncourier.com/a/mark-alastair-rayner-1983-2026/",
+   "time": 1780389373,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Q&A: How federal funding cuts will cost 500,000 New Yorkers their health insurance",
+   "link": "https://www.healthbeat.org/newyork/2026/03/27/essential-plan-health-insurance-cuts/",
+   "time": 1774605600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "No new measles cases in South Carolina for a week, but CDC outbreak models warn about underreporting",
+   "link": "https://www.healthbeat.org/2026/03/27/south-carolina-measles-cdc-unreported-cases/",
+   "time": 1774602000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "State audit: NYC health department needs to improve language access services",
+   "link": "https://www.healthbeat.org/newyork/2026/03/26/health-department-language-services-audit/",
+   "time": 1774564944,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "Four states, four strategies: Lessons for Georgia’s public health review",
+   "link": "https://www.healthbeat.org/atlanta/2026/03/26/georgia-public-health-reform-lessons-indiana-ohio-mississippi-oregon/",
+   "time": 1774545095,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "5 From the Field Q&A: Trust for America’s Health CEO Nadine Gracia on making the case for public health",
+   "link": "https://www.healthbeat.org/2026/03/26/nadine-gracia-public-health-funding-workforce-partnerships/",
+   "time": 1774531873,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "How the Iran war is disrupting the world’s medicine supplies",
+   "link": "https://www.healthbeat.org/2026/03/26/global-health-checkup-iran-war-medical-shipping-argentina-who/",
+   "time": 1774522800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "The vexing challenge with antibiotics: We’re taking too many. And we need to make more.",
+   "link": "https://www.healthbeat.org/2026/03/25/antibiotics-overused-penicllin-shortage/",
+   "time": 1774436400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "From operating room to the Gold Dome: How Georgia’s medical lawmakers shape policy",
+   "link": "https://www.healthbeat.org/atlanta/2026/03/23/medical-professionals-as-georgia-lawmakers/",
+   "time": 1774263600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
+  },
+  {
+   "source": "Healthbeat",
+   "title": "NYC health department submits budget plan while bracing for potential federal funding cuts",
+   "link": "https://www.healthbeat.org/newyork/2026/03/20/health-department-budget-child-care-disease/",
+   "time": 1774034690,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "field_by": "keywords"
   }
  ],
  "rejected": [
@@ -36534,6 +36999,56 @@
   "https://www.wired.com/story/home-depot-promo-code/",
   "https://www.wired.com/story/therabody-promo-code/",
   "https://www.wired.com/story/motorola-coupon-code/",
-  "https://www.wired.com/story/lg-promo-code/"
+  "https://www.wired.com/story/lg-promo-code/",
+  "https://phys.org/news/2026-12-guidance-fermenting-vegetables-youtube-advice.html",
+  "https://phys.org/news/2026-12-green-setbacks-export-success.html",
+  "https://phys.org/news/2026-12-prison-assaults-fall-wings-specially.html",
+  "https://phys.org/news/2026-12-star-december-supermoon.html",
+  "https://phys.org/news/2026-12-company-weakest-lens.html",
+  "https://medicalxpress.com/news/2026-12-christmas.html",
+  "https://www.medpagetoday.com/cardiology/generalcardiology/124309",
+  "https://www.nature.com/articles/s41598-026-79404-2",
+  "https://attheu.utah.edu/facultystaff/bluebird-day-at-the-red-butte-garden/",
+  "https://www.npr.org/2026/12/16/nx-s1-6081351/e-jean-carroll-trump-defamation-supreme-court",
+  "https://gizmodo.com/senate-passes-its-own-version-of-chinese-car-ban-2000853689",
+  "https://gizmodo.com/archaeologists-just-found-a-perfectly-preserved-relic-from-the-first-people-to-greet-columbus-2000853391",
+  "https://gizmodo.com/swiss-city-plans-cocaine-vaping-trial-to-ween-addicted-citizens-off-crack-2000853478",
+  "https://gizmodo.com/howard-lutnick-denies-pressuring-south-korea-for-a-15-stake-in-samsung-2000853242",
+  "https://newatlas.com/campervans/kia-witley-reverse-mini-camper-van/",
+  "https://www.cnet.com/tech/generative-ai-adobe-added-off-switch-photoshop-and-lightroom/",
+  "https://www.cnet.com/tech/gaming/todays-wordle-hints-answer-december-17-puzzle-2007/",
+  "https://www.cnet.com/tech/services-and-software/netflix-review/",
+  "https://retractionwatch.com/2026/12/16/editor-resigned-after-journal-published-paper-authored-by-river/",
+  "https://voiceofsandiego.org/2026/12/16/supervisors-tj-river-plan-would-clean-river-double-countys-debt/",
+  "https://thenarwhal.ca/bc-coal-mine-telkwa-tenas-project/",
+  "https://phys.org/news/2026-12-seafood-dollars-nutrients-sustainable-food.html",
+  "https://phys.org/news/2026-12-oil-contaminants-doesnt-toxicity.html",
+  "https://phys.org/news/2026-12-fatal-popular-bug-zappers-mosquitoes.html",
+  "https://phys.org/news/2026-12-paper-based-bottle-days-plastic.html",
+  "https://phys.org/news/2026-12-science-nobel-prize-laureates-tend.html",
+  "https://phys.org/news/2026-12-usmexico-drug-efforts-fell-short.html",
+  "https://phys.org/news/2026-12-cleaner-technology-hasnt-emissions-worker.html",
+  "https://phys.org/news/2026-12-ways-pesticide.html",
+  "https://kffhealthnews.org/insurance/obamacare-aca-marketplace-open-enrollment-new-rules-proof-identity/",
+  "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
+  "https://eos.org/thelandslideblog/shap-raib-1",
+  "https://www.universetoday.com/articles/shenzhou-23-crew-returns-safely-to-earth",
+  "https://www.nasaspaceflight.com/2026/12/aitech-apl-sr-1-freedom-nasa-update/",
+  "https://spacepolicyonline.com/news/house-and-senate-committees-release-new-nasa-authorization-bill/",
+  "https://spacepolicyonline.com/news/hasc-releases-final-fy2027-ndaa/",
+  "https://spacepolicyonline.com/news/house-appropriators-introduce-cr-through-march-19-2027/",
+  "https://payloadspace.com/european-human-spaceflight-proposal-has-popular-support-espi-data-shows/",
+  "https://www.nature.com/articles/s41559-026-03269-x",
+  "https://www.nature.com/articles/s41559-026-03258-0",
+  "https://www.nature.com/articles/d41586-026-03996-y",
+  "https://newatlas.com/camping-trailers/freedom-cuboid-camper-pod/",
+  "https://news.wisc.edu/its-study-time-with-permission-to-pause/",
+  "https://psyche.co/videos/shame-is-a-source-of-beauty-in-the-work-of-karl-ove-knausgard",
+  "https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well",
+  "https://www.nature.com/articles/d41586-026-03528-8",
+  "https://futurism.com/robots-and-machines/startup-announces-plan-military-drones-lake-superior",
+  "https://www.inverse.com/entertainment/only-murders-in-london-review-hulu",
+  "https://www.nature.com/articles/s41586-026-11404-8",
+  "https://www.nature.com/articles/s41586-026-11361-2"
  ]
 }

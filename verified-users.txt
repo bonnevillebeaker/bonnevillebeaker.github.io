@@ -15,7 +15,7 @@
 
 # ---- synced from the Members tab of the verification sheet: do not edit below this line ----
 ashk90, Ashlyn Kent - DNP Student | University of Utah
-bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist | Thermo Fisher Scientific
+bonnevillebeaker, Coleman Nielsen - PhD, Proteomics Scientist
 chad-hyer, Chad Hyer - PhD Student, Bioengineering | Stanford
 estebangcv, Esteban Colman - PhD Candidate, Proteomics Scientist | Brigham Young University
 heatharnold23-code, Heath Arnold - Lipidomics Student Researcher | Brigham Young University

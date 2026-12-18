@@ -18,22 +18,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install better-profanity
-      - name: Moderate, record strikes and formal comments
+      - name: Moderate, and record formal comments
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           EDIT_TOKEN: ${{ secrets.EDIT_TOKEN }}
+          SHEET_URL: ${{ secrets.SHEET_URL }}
+          SHEET_KEY: ${{ secrets.SHEET_KEY }}
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python3 moderate_comment.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           touch formal-comments.txt
-          FILES="strikes.txt formal-comments.txt giscus-theme.css"
+          FILES="formal-comments.txt giscus-theme.css"
           for attempt in 1 2 3 4 5; do
             if [ -z "$(git status --porcelain $FILES)" ]; then exit 0; fi
             git add $FILES
-            git commit -m "Update strikes and formal comments"
+            git commit -m "Update formal comments"
             if git push; then
               # Pushes made by a workflow don't republish the site, so ask for it
               gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
@@ -44,4 +46,11 @@ jobs:
             git reset --hard FETCH_HEAD
             RETRY=1 python3 moderate_comment.py
           done
+          exit 1
+
+      # Comments are still moderated if the sheet is down. This makes the run fail so you notice.
+      - name: Check the private sheet was reachable
+        if: ${{ always() && env.SHEET_FAILED == 'true' }}
+        run: |
+          echo "::error::The private sheet could not be reached. See the warning in the step above."
           exit 1

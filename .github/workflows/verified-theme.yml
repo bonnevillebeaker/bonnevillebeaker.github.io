@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   build:
@@ -18,11 +19,24 @@ jobs:
       - name: Build theme
         run: python3 build_verified_theme.py
       - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [ -n "$(git status --porcelain giscus-theme.css)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            if [ -z "$(git status --porcelain giscus-theme.css)" ]; then exit 0; fi
             git add giscus-theme.css
             git commit -m "Rebuild giscus theme from verified-users.txt"
-            git push
-          fi
+            if git push; then
+              # Pushes made by a workflow don't republish the site, so ask for it
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            # The comment bot saved first: start from the latest files and rebuild
+            git fetch origin "$BRANCH"
+            git reset --hard FETCH_HEAD
+            python3 build_verified_theme.py
+          done
+          exit 1

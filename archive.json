@@ -6285,36 +6285,15 @@
   },
   {
    "source": "The Journalist's Resource",
-   "title": "Motor vehicle crash fatalities and injuries among young people: What journalists need to know",
-   "link": "https://journalistsresource.org/health/motor-vehicle-crash-fatalities-injuries-young-people/",
-   "time": 1794935951,
-   "summary": "Comparisons across states associate stricter licensing requirements with lower teen crash rates, but they don't account for differences in road conditions and driving culture. \n The post  Motor vehicle crash fatalities and injuries among young people: What journalists need to know  appeared first on  The Journalist's Resource .",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Journalist's Resource",
-   "title": "Closing the budget deficit: Corporate taxes, IRS enforcement and more",
-   "link": "https://journalistsresource.org/economics/budget-deficit/",
-   "time": 1794590166,
-   "summary": "A quick guide to understanding several of the policy tools often discussed as ways to help close the budget deficit — from our recent webinar. \n The post  Closing the budget deficit: Corporate taxes, IRS enforcement and more  appeared first on  The Journalist's Resource .",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Journalist's Resource",
    "title": "Free books and more: 4 ways university presses can help journalists",
    "link": "https://journalistsresource.org/education/university-presses/",
    "time": 1794323373,
    "summary": "University presses publish peer-reviewed work that is often hyper focused on local issues journalists and audiences care about. \n The post  Free books and more: 4 ways university presses can help journalists  appeared first on  The Journalist's Resource .",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Journalist's Resource",
@@ -8641,8 +8620,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -8652,19 +8632,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "IEEE Spectrum",
-   "title": "I Don’t Trust Visual Recordings Anymore. But One Day I Will Again",
-   "link": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
-   "time": 1795183203,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -8674,19 +8644,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "IEEE Spectrum",
-   "title": "Why a Computer Scientist Thinks Superintelligence Won’t Happen",
-   "link": "https://spectrum.ieee.org/ai-superintelligence-debate",
-   "time": 1795089603,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "MedPage Today",
@@ -9098,69 +9058,15 @@
   },
   {
    "source": "Yale Environment 360",
-   "title": "War Reveals a Global Food System Tethered to Fossil Fuels",
-   "link": "https://e360.yale.edu/features/oil-gas-sulfur-fertilizer-energy-transition",
-   "time": 1795508160,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "U.N. Climate Talks End Without a Deal Amid Rift Over Fossil Fuels",
-   "link": "https://e360.yale.edu/digest/cop31-failed-agreement",
-   "time": 1795439760,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "Russia, India, and Saudi Arabia Are Stalling a Key U.N. Climate Report",
-   "link": "https://e360.yale.edu/digest/ipcc-report-stalled",
-   "time": 1795166340,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
    "title": "Troubled Waters: Lake Victoria Faces an Ecological Reckoning",
    "link": "https://e360.yale.edu/features/lake-victoria-photo-essay",
    "time": 1795080360,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "U.S. Fossil Fuel Emissions to Drop This Year, Despite Surging Power Demand",
-   "link": "https://e360.yale.edu/digest/u-s-power-emissions-2026",
-   "time": 1795007280,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "The Best Weather Photography of the Year",
-   "link": "https://e360.yale.edu/digest/best-weather-photography-2026",
-   "time": 1794921300,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Yale Environment 360",
@@ -9170,30 +9076,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "Countries Growing More Ambitious on Climate, Despite U.S. Retreat",
-   "link": "https://e360.yale.edu/digest/global-climate-policy",
-   "time": 1794577380,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "Power Shift: State Election Wins Open Path for Climate Progress",
-   "link": "https://e360.yale.edu/features/2026-midterm-elections-states-environment",
-   "time": 1794482820,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Hakai Magazine",
@@ -9719,18 +9604,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Aeon",
-   "title": "The wind and the song: the treachery of AI",
-   "link": "https://aeon.co/videos/what-does-it-mean-when-humans-and-technology-become-indistinguishable",
-   "time": 1795431660,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science News Explores",
@@ -10576,17 +10451,6 @@
   },
   {
    "source": "CERN Courier",
-   "title": "The many lives of RHIC",
-   "link": "https://cerncourier.com/a/the-many-lives-of-rhic/",
-   "time": 1794576503,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "The accelerator gap in cancer therapy",
    "link": "https://cerncourier.com/a/the-accelerator-gap-in-cancer-therapy/",
    "time": 1794576463,
@@ -10594,29 +10458,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "At the bend in the curve",
-   "link": "https://cerncourier.com/a/at-the-bend-in-the-curve/",
-   "time": 1794575446,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "A century along the fifth dimension",
-   "link": "https://cerncourier.com/a/a-century-along-the-fifth-dimension/",
-   "time": 1794575350,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -10627,18 +10470,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "A shutdown in name only",
-   "link": "https://cerncourier.com/a/a-shutdown-in-name-only/",
-   "time": 1794575045,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -10648,8 +10481,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -10660,7 +10494,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -10670,19 +10505,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "LZ records an intriguing event",
-   "link": "https://cerncourier.com/a/lz-records-an-intriguing-event/",
-   "time": 1794574777,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Astronomy Magazine",
@@ -11207,8 +11032,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "American Institute of Physics",
@@ -11885,7 +11711,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "EarthArXiv",
@@ -11896,7 +11723,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "EarthArXiv",
@@ -11907,7 +11735,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "EarthArXiv",
@@ -11918,7 +11747,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "EarthArXiv",
@@ -11929,18 +11759,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "EarthArXiv",
-   "title": "Authors",
-   "link": "https://journalpub.escholarship.org/aicrj/article/id/70400/",
-   "time": 1795427940,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "EarthArXiv",
@@ -11950,19 +11770,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "EarthArXiv",
-   "title": "Front Matter",
-   "link": "https://journalpub.escholarship.org/aicrj/article/id/70398/",
-   "time": 1795427820,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "University of Washington News",
@@ -11990,25 +11800,15 @@
   },
   {
    "source": "University of Washington News",
-   "title": "UW News wrapped: Top stories of 2026",
-   "link": "https://www.washington.edu/news/2026/11/24/uw-news-wrapped-top-stories-of-2026/",
-   "time": 1795540537,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "University of Washington News",
    "title": "New faculty books: Rhinoceros auklets, the Toda lattice model, environmental harm and more",
    "link": "https://www.washington.edu/news/2026/11/20/new-faculty-books-rhinoceros-auklets-the-toda-lattice-model-environmental-harm-and-more/",
    "time": 1795212278,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "University of Washington News",
@@ -12019,29 +11819,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "University of Washington News",
-   "title": "ArtSci Roundup: December 2026",
-   "link": "https://www.washington.edu/news/2026/11/18/artsci-roundup-december-2026/",
-   "time": 1795038638,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "University of Washington News",
-   "title": "Mid-size mussels fared the worst during the 2021 Pacific Northwest heat dome",
-   "link": "https://www.washington.edu/news/2026/11/17/mid-size-mussels-fared-the-worst-during-the-2021-pacific-northwest-heat-dome/",
-   "time": 1794960405,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "UT Austin News",
@@ -12592,19 +12371,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "IEEE Spectrum",
-   "title": "IEEE Celebrates 10 Years of Incorporating Ethics Into AI Systems",
-   "link": "https://spectrum.ieee.org/ieee-ethics-ai-systems",
-   "time": 1794942003,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12614,8 +12383,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12626,7 +12396,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12637,7 +12408,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12647,19 +12419,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "IEEE Spectrum",
-   "title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
-   "link": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
-   "time": 1794823201,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12882,17 +12644,6 @@
   },
   {
    "source": "Yale Environment 360",
-   "title": "A Rare Fish Found Underground in Death Valley Is Making a Comeback",
-   "link": "https://e360.yale.edu/digest/devils-hole-pupfish-rebound",
-   "time": 1794403740,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Yale Environment 360",
    "title": "As U.N. Climate Negotiations Begin, Report Warns That Warming Is Gaining Pace",
    "link": "https://e360.yale.edu/digest/wmo-climate-report-2026",
    "time": 1794304440,
@@ -13015,28 +12766,6 @@
    "rescreened": true
   },
   {
-   "source": "Harvard Gazette",
-   "title": "Is headlight glare getting worse?",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/is-headlight-glare-getting-worse/",
-   "time": 1795548755,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "A nice, orderly Festival of Drunkenness",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/a-nice-orderly-festival-of-drunkenness/",
-   "time": 1795547728,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
    "source": "The Guardian Science",
    "title": "The secrets to living a long and healthy life",
    "link": "https://www.theguardian.com/lifeandstyle/2026/dec/11/secrets-to-living-long-healthy-life",
@@ -13046,28 +12775,6 @@
    "image": "",
    "screened": true,
    "field": "Health & Medicine"
-  },
-  {
-   "source": "The Guardian Science",
-   "title": "Did you solve it? How Super Mario explains Renaissance art",
-   "link": "https://www.theguardian.com/science/2026/nov/23/did-you-solve-it-how-super-mario-explains-renaissance-art",
-   "time": 1795453252,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Guardian Science",
-   "title": "Can you solve it? How Super Mario explains Renaissance art",
-   "link": "https://www.theguardian.com/science/2026/nov/23/can-you-solve-it-how-super-mario-explains-renaissance-art",
-   "time": 1795417849,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
   },
   {
    "source": "The Guardian Science",
@@ -13347,40 +13054,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science News Explores",
-   "title": "Hydrogels could help stop wildfires from reigniting, teens find",
-   "link": "https://www.snexplores.org/article/hydrogels-stop-wildfire-reigniting-jic",
-   "time": 1795519800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science News Explores",
-   "title": "Scientists Say: Noise",
-   "link": "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
-   "time": 1795433400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science News Explores",
-   "title": "Analyze This: Color might explain baboon’s link to Egyptian god",
-   "link": "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
-   "time": 1795433400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science News Explores",
@@ -13390,8 +13065,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Massive Science",
@@ -13505,47 +13181,15 @@
   },
   {
    "source": "Science-Based Medicine",
-   "title": "Brinda Adhikari:  “Well, Secretary Kennedy, Do I Have an Idea for You …”",
-   "link": "https://sciencebasedmedicine.org/brinda-adhikari-well-secretary-kennedy-do-i-have-an-idea-for-you/?utm_source=rss&utm_medium=rss&utm_campaign=brinda-adhikari-well-secretary-kennedy-do-i-have-an-idea-for-you",
-   "time": 1795507200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
-   "title": "“Podcast Jay” Bhattacharya: Glory Days pass you by",
-   "link": "https://sciencebasedmedicine.org/podcast-jay-bhattacharya-glory-days-pass-you-by/?utm_source=rss&utm_medium=rss&utm_campaign=podcast-jay-bhattacharya-glory-days-pass-you-by",
-   "time": 1795420800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
-   "title": "Is Kennedy to Blame for the Return of Measles?  Yes, Obviously. My YouTube Channel has the Receipts.",
-   "link": "https://sciencebasedmedicine.org/kennedy-proves-orwell-was-right/?utm_source=rss&utm_medium=rss&utm_campaign=kennedy-proves-orwell-was-right",
-   "time": 1795166400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
    "title": "FDA Adds Optic Neuropathy Warning to GLP-1 RA Drug Labels",
    "link": "https://sciencebasedmedicine.org/fda-adds-optic-neuropathy-warning-to-glp-1-ra-drug-labels/?utm_source=rss&utm_medium=rss&utm_campaign=fda-adds-optic-neuropathy-warning-to-glp-1-ra-drug-labels",
    "time": 1795077000,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science-Based Medicine",
@@ -13556,18 +13200,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
-   "title": "LLM for SBM?",
-   "link": "https://sciencebasedmedicine.org/llm-for-sbm/?utm_source=rss&utm_medium=rss&utm_campaign=llm-for-sbm",
-   "time": 1794961190,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science-Based Medicine",
@@ -13577,19 +13211,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
-   "title": "Should Democrats work with Robert F. Kennedy Jr.?",
-   "link": "https://sciencebasedmedicine.org/should-democrats-work-with-robert-f-kennedy-jr/?utm_source=rss&utm_medium=rss&utm_campaign=should-democrats-work-with-robert-f-kennedy-jr",
-   "time": 1794816000,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science Media Centre",
@@ -13831,17 +13455,6 @@
   },
   {
    "source": "CERN Courier",
-   "title": "A headwind for dark matter",
-   "link": "https://cerncourier.com/a/a-headwind-for-dark-matter/",
-   "time": 1794574721,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "A photon probe of B mesons",
    "link": "https://cerncourier.com/a/a-photon-probe-of-b-mesons/",
    "time": 1794574494,
@@ -13849,7 +13462,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -13860,7 +13474,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -13870,30 +13485,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "A genuine three-proton business",
-   "link": "https://cerncourier.com/a/a-genuine-three-proton-business/",
-   "time": 1794574015,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "A new continent for ICHEP",
-   "link": "https://cerncourier.com/a/a-new-continent-for-ichep/",
-   "time": 1794573530,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -13904,7 +13498,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -13915,7 +13510,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -13926,18 +13522,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Keeping time in the canton of Schwyz",
-   "link": "https://cerncourier.com/a/keeping-time-in-the-canton-of-schwyz/",
-   "time": 1794573261,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Payload",
@@ -13965,36 +13551,15 @@
   },
   {
    "source": "Anthropocene Magazine",
-   "title": "The path to net zero matters as much as the destination, scientists say",
-   "link": "https://www.anthropocenemagazine.org/2026/11/the-path-to-net-zero-matters-as-much-as-the-destination-scientists-say/?utm_source=rss&utm_medium=rss&utm_campaign=whats-the-best-pathway-to-a-net-zero-future",
-   "time": 1795528819,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "An all-algae diet could take wild fish out of fish farming",
-   "link": "https://www.anthropocenemagazine.org/2026/11/if-humans-eat-eco-friendly-diets-why-cant-our-seafood-do-the-same/?utm_source=rss&utm_medium=rss&utm_campaign=if-humans-eat-eco-friendly-diets-why-cant-our-seafood-do-the-same",
-   "time": 1795179614,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
    "title": "Wind power has a trash problem. A lightning-fast fix turns old blades into new ones",
    "link": "https://www.anthropocenemagazine.org/2026/11/wind-power-has-a-trash-problem-a-lightning-fast-fix-turns-old-blades-into-graphene/?utm_source=rss&utm_medium=rss&utm_campaign=turning-old-wind-turbine-blades-into-new-ones",
    "time": 1795093259,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Anthropocene Magazine",
@@ -14004,63 +13569,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "The twisted logic of sustainable lightweight packaging",
-   "link": "https://www.anthropocenemagazine.org/2026/11/the-twisted-logic-of-sustainable-lightweight-packaging/?utm_source=rss&utm_medium=rss&utm_campaign=what-happens-when-a-win-win-sustainability-solution-turns-out-to-have-a-backlash",
-   "time": 1794924039,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "Five Fixes for Food Waste",
-   "link": "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-food-waste/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-food-waste",
-   "time": 1794616182,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "Five Fixes for Fresh Water Access",
-   "link": "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-fresh-water-access/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-fresh-water-access",
-   "time": 1794614644,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "Five Fixes for Low Carbon Buildings",
-   "link": "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-low-carbon-buildings/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-low-carbon-buildings",
-   "time": 1794608087,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "Nanoplastics and climate change have an unexpected enemy: Fiber",
-   "link": "https://www.anthropocenemagazine.org/2026/11/nanoplastics-and-climate-change-have-an-unexpected-enemy-fiber/?utm_source=rss&utm_medium=rss&utm_campaign=is-a-low-carbon-diet-also-low-plastic",
-   "time": 1794574831,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Anthropocene Magazine",
@@ -14070,8 +13581,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Environmental Health News",
@@ -14369,36 +13881,15 @@
   },
   {
    "source": "Africa CDC",
-   "title": "CPHIA 2026 Opens with Focus on Health Sovereignty and Action",
-   "link": "https://africacdc.org/news-item/cphia-2026-opens-with-focus-on-health-sovereignty-and-action/",
-   "time": 1795505910,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Africa CDC",
    "title": "Africa CDC Launches Health Law and Preparedness Consortium to Strengthen Preparedness and Response",
    "link": "https://africacdc.org/news-item/africa-cdc-launches-health-law-and-preparedness-consortium-to-strengthen-preparedness-and-response/",
    "time": 1795505254,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Africa CDC",
-   "title": "Africa CDC Youth Pre-Conference and Women in Health Leadership Summit calls for room, budgets and a seat at the table",
-   "link": "https://africacdc.org/news-item/africa-cdc-youth-pre-conference-and-women-in-health-leadership-summit-calls-for-room-budgets-and-a-seat-at-the-table/",
-   "time": 1795437541,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Africa CDC",
@@ -14408,8 +13899,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Planetary Science Institute",
@@ -14443,7 +13935,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Planetary Science Institute",
@@ -14454,7 +13947,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Planetary Science Institute",
@@ -14744,8 +14238,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Sciworthy",
@@ -14756,7 +14251,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Sciworthy",
@@ -14886,17 +14382,6 @@
   },
   {
    "source": "Scienceline",
-   "title": "Make education social again",
-   "link": "https://scienceline.org/2026/11/make-education-social-again/",
-   "time": 1795093242,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Scienceline",
    "title": "Oregon’s state-regulated mushroom therapy linked with mental health improvements",
    "link": "https://scienceline.org/2026/11/oregons-state-regulated-mushroom-therapy-linked-with-mental-health-improvements/",
    "time": 1795006827,
@@ -14904,7 +14389,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Noema",
@@ -14944,36 +14430,15 @@
   },
   {
    "source": "Noema",
-   "title": "The Shenzhen Summit Supplants Yalta",
-   "link": "https://www.noemamag.com/the-shenzhen-summit-supplants-yalta",
-   "time": 1795189900,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Noema",
-   "title": "The End Of Extraction",
-   "link": "https://www.noemamag.com/the-end-of-extraction",
-   "time": 1795096459,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Noema",
    "title": "What China’s Gene-Editing Deaths Reveal About Its Biotech Industry",
    "link": "https://www.noemamag.com/what-chinas-gene-editing-deaths-reveal-about-its-biotech-industry",
    "time": 1795022694,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Noema",
@@ -14983,8 +14448,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Psyche",
@@ -15047,17 +14513,6 @@
   },
   {
    "source": "The Revelator",
-   "title": "Sea Mermaids, Cigarettes, E-Commerce, and the Conservation of Dugongs",
-   "link": "https://therevelator.org/dugongs-cigarettes/",
-   "time": 1795446017,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Revelator",
    "title": "Plastic Propaganda: How Industry Turns School Kids into Plastic Consumers",
    "link": "https://therevelator.org/plastic-propaganda/",
    "time": 1795186839,
@@ -15065,18 +14520,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "The Revelator",
-   "title": "Overfishing Exemplified: The Sad Story of Canadian Cod",
-   "link": "https://therevelator.org/overfishing-exemplified/",
-   "time": 1795014003,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Yale Climate Connections",
@@ -15158,7 +14603,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -15169,29 +14615,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "NYC’s $26 million Teenspace mental health contract in limbo as officials stay quiet",
-   "link": "https://www.healthbeat.org/newyork/2026/11/11/nyc-teenspace-teletherapy-contract-limbo-privacy-concerns/",
-   "time": 1794436224,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "What should Healthbeat investigate next? Tell us what you’re seeing on Medicaid, health costs, and more.",
-   "link": "https://www.healthbeat.org/2026/11/10/what-healthcare-access-and-medicaid-issues-should-healthbeat-investigate/",
-   "time": 1794327488,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -18032,7 +17457,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18043,29 +17469,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "How to reject mediocrity",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
-   "time": 1795466635,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "See you next year",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/see-you-next-year-the-game-harvard-yale-photos/",
-   "time": 1795451882,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18076,7 +17481,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18086,8 +17492,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18097,19 +17504,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "Are you ready for The Game?",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/are-you-ready-for-the-game/",
-   "time": 1795113427,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18119,8 +17516,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -18131,7 +17529,8 @@
    "track": true,
    "image": "",
    "field": "Social Sciences",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Guardian Science",
@@ -18380,36 +17779,15 @@
   },
   {
    "source": "Science-Based Medicine",
-   "title": "Bloggers With No Medical Training Honestly Warned About MAHA/MAGA Doctors. Prominent Medical “Leaders” Glorified Them.",
-   "link": "https://sciencebasedmedicine.org/medical-leaders-enabled-maha/?utm_source=rss&utm_medium=rss&utm_campaign=medical-leaders-enabled-maha",
-   "time": 1794557580,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
-   "title": "What Will Happen to MAHA/MAGA Doctors?  What Should Happen to MAHA/MAGA Doctors?",
-   "link": "https://sciencebasedmedicine.org/whats-next-for-maha-maga-doctors/?utm_source=rss&utm_medium=rss&utm_campaign=whats-next-for-maha-maga-doctors",
-   "time": 1794473400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Science-Based Medicine",
    "title": "Vitamin K Refusal, and Infant Bleeding, Surge",
    "link": "https://sciencebasedmedicine.org/vitamin-k-refusal-and-infant-bleeding-surge/?utm_source=rss&utm_medium=rss&utm_campaign=vitamin-k-refusal-and-infant-bleeding-surge",
    "time": 1794405759,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Science-Based Medicine",
@@ -18490,91 +17868,15 @@
   },
   {
    "source": "CERN Courier",
-   "title": "Where the action is",
-   "link": "https://cerncourier.com/a/where-the-action-is/",
-   "time": 1794573042,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Facing infinity",
-   "link": "https://cerncourier.com/a/facing-infinity/",
-   "time": 1794573008,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Follow the spiral",
-   "link": "https://cerncourier.com/a/follow-the-spiral/",
-   "time": 1794572935,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Daniele Amati 1931–2026",
-   "link": "https://cerncourier.com/a/daniele-amati-1931-2026/",
-   "time": 1794572857,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Fred James 1939–2026",
-   "link": "https://cerncourier.com/a/fred-james-1939-2026/",
-   "time": 1794572821,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Vasily Parkhomchuk 1946–2026",
-   "link": "https://cerncourier.com/a/vasily-parkhomchuk-1946-2026/",
-   "time": 1794572778,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Niels Doble 1938–2026",
    "link": "https://cerncourier.com/a/niels-doble-1938-2026/",
    "time": 1794572724,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Paolo Emilio Strolin 1939–2026",
-   "link": "https://cerncourier.com/a/paolo-emilio-strolin-1939-2026/",
-   "time": 1794572624,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -18596,17 +17898,6 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Anthropocene Magazine",
-   "title": "The research is loud and clear. Human noise is quietly killing wildlife",
-   "link": "https://www.anthropocenemagazine.org/2026/11/the-research-is-loud-and-clear-human-noise-is-quietly-killing-wildlife/?utm_source=rss&utm_medium=rss&utm_campaign=the-research-is-loud-and-clear-human-noise-is-quietly-killing-wildlife",
-   "time": 1794402054,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
    "field_by": "keywords"
   },
   {
@@ -18889,8 +18180,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Penn State News",
@@ -18900,19 +18192,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "STFC software reveals how spinal discs respond to pressure",
-   "link": "https://www.ukri.org/news/stfc-software-reveals-how-spinal-discs-respond-to-pressure/",
-   "time": 1795172851,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "UKRI",
@@ -18922,30 +18204,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "£15 million boost for outstanding new concepts",
-   "link": "https://www.ukri.org/news/15-million-boost-for-outstanding-new-concepts/",
-   "time": 1794998369,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "New policy fellowships for the regions launched",
-   "link": "https://www.ukri.org/news/new-policy-fellowships-for-the-regions-launched/",
-   "time": 1794906031,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "UKRI",
@@ -18955,63 +18216,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "First of a Kind rail projects announced",
-   "link": "https://www.ukri.org/news/first-of-a-kind-rail-awards-announced/",
-   "time": 1794903731,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "Early career scientists awarded prestigious fellowships",
-   "link": "https://www.ukri.org/news/early-career-scientists-awarded-prestigious-fellowships/",
-   "time": 1794833593,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "UKRI invests in 20 Turing AI Fellows to strengthen UK capability",
-   "link": "https://www.ukri.org/news/ukri-invests-in-20-turing-ai-fellows-to-strengthen-uk-capability/",
-   "time": 1794819644,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "Charging towards the battery electric future",
-   "link": "https://www.ukri.org/news/charging-towards-the-battery-electric-future/",
-   "time": 1794474011,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
-  },
-  {
-   "source": "UKRI",
-   "title": "Preferred candidate named for Research England Executive Chair",
-   "link": "https://www.ukri.org/news/preferred-candidate-named-for-research-england-executive-chair/",
-   "time": 1794324604,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "SciTechDaily",
@@ -19229,7 +18436,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scienceline",
@@ -19240,7 +18448,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scienceline",
@@ -19251,7 +18460,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scienceline",
@@ -19275,28 +18485,6 @@
    "field": "Health & Medicine",
    "screened": true,
    "rescreened": true
-  },
-  {
-   "source": "Circle of Blue",
-   "title": "Could AI’s wealth and technology save the Colorado River from escalating crisis?",
-   "link": "https://www.circleofblue.org/2026/opinion/could-ais-wealth-and-technology-save-the-colorado-river-from-escalating-crisis/",
-   "time": 1795458916,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Circle of Blue",
-   "title": "A Big Blue Pivot for Water and the Environment",
-   "link": "https://www.circleofblue.org/2026/water-policy-politics/a-big-blue-pivot-for-water-and-the-environment/",
-   "time": 1794920520,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
   },
   {
    "source": "Healthbeat",
@@ -19488,8 +18676,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -19644,7 +18833,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -19654,8 +18844,9 @@
    "summary": "Chemokines and their receptors mediate cell migration and coordinate immune responses, while dysregulation can lead to inflammation. Therapeutic modulation of the chemokine signaling axis has proven difficult. Most drug discovery efforts target the receptors, whereas natural regulatory mechanisms modulate immune responses by directly binding to or modifying the chemokine ligands. Despite this insight, development of effective chemokine-directed modulators has remained elusive. Recent advances in de novo protein design offer an unprecedented opportunity to produce high-affinity binders that efficiently block protein-protein interactions. We implemented a computational workflow leveraging the BindCraft platform to generate miniprotein binders against CCL25, the chemokine ligand for the receptors CCR9 and ACKR4, and implicated in inflammatory bowel diseases. The unbiased development results in several miniproteins designed to block the receptor N-terminus from wrapping the chemokine and preventing productive engagement. Thus, these proteins suppress CCL25-mediated effector coupling and halt MOLT-4 lymphoblast migration. Another class of miniprotein, represented by VUP25111, is predicted to bind CCL25 along the chemokine β1 strand and retained receptor binding. This complex inhibited arrestin recruitment to CCR9, but not to ACKR4, indicating receptor specificity. Additionally, G protein recruitment to CCR9 was unimpeded by VUP25111, suggesting that the miniprotein biased the native agonist towards G proteins. These results demonstrate the effectiveness of differentially targeting CCL25 to suppress CCR9 signaling and new tools to resolve the structural basis of chemokine receptor activation and bias.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -20285,28 +19476,6 @@
   },
   {
    "source": "Harvard Gazette",
-   "title": "Disagreement doesn’t have to be toxic",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/disagreement-doesnt-have-to-be-toxic-podcast-harvard-thinking/",
-   "time": 1795022420,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "Schools that ban cellphones see uptick in test scores",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/schools-that-ban-cellphones-see-uptick-in-test-scores/",
-   "time": 1794947200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
    "title": "Mourning Manny, the Yard’s go-to guy for just about everything",
    "link": "https://news.harvard.edu/gazette/story/2026/11/mourning-manny-the-yards-go-to-guy-for-just-about-everything/",
    "time": 1794944836,
@@ -20314,7 +19483,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -20324,8 +19494,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -20336,29 +19507,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "Print optimists, sort of",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/print-optimists-sort-of/",
-   "time": 1794607682,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Harvard Gazette",
-   "title": "His family, his patients, and you",
-   "link": "https://news.harvard.edu/gazette/story/2026/11/his-family-his-patients-and-you/",
-   "time": 1794345777,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Harvard Gazette",
@@ -20721,36 +19871,15 @@
   },
   {
    "source": "Canary Media",
-   "title": "North Carolina utility regulators punt on clean transition tariff — again",
-   "link": "https://www.canarymedia.com/articles/clean-energy/north-carolina-clean-transition-tariff-punt",
-   "time": 1795509000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
    "title": "RE+ was huge this year. Here are 3 solar innovations that stood out.",
    "link": "https://www.canarymedia.com/articles/solar/re-convention-solar-innovations",
    "time": 1795474800,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Ohio OKs gas plant for data centers despite local voter backlash",
-   "link": "https://www.canarymedia.com/articles/data-centers/ohio-oks-gas-plant-for-data-centers",
-   "time": 1795460400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -20760,8 +19889,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -20771,30 +19901,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Trump EPA keeps trying to kill Solar for All despite court losses",
-   "link": "https://www.canarymedia.com/articles/solar/trump-epa-solar-for-all",
-   "time": 1795195320,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "New York awards ports $230M in repurposed offshore wind grants",
-   "link": "https://www.canarymedia.com/articles/offshore-wind/new-york-ports-get-230m-boost-for-offshore-wind-other-industries",
-   "time": 1795191300,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -21134,25 +20243,15 @@
   },
   {
    "source": "Atlas Obscura",
-   "title": "Andrew Phung’s Favorite Calgary Spots",
-   "link": "https://www.atlasobscura.com/articles/podcast-andrew-phung-favorite-calgary-spots",
-   "time": 1795090620,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Atlas Obscura",
    "title": "Podcast: Exploring Alberta’s Rich History in Fiction",
    "link": "https://www.atlasobscura.com/articles/podcast-exploring-alberta-s-rich-history-in-fiction",
    "time": 1795090500,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Atlas Obscura",
@@ -21919,47 +21018,15 @@
   },
   {
    "source": "Canary Media",
-   "title": "Senate OKs permitting bill that would boost clean and dirty energy",
-   "link": "https://www.canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy",
-   "time": 1795183200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "It’s official: 2026 is the year of lost solar in North Carolina",
-   "link": "https://www.canarymedia.com/articles/solar/2026-year-of-lost-solar-north-carolina",
-   "time": 1795163400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
    "title": "It’s another banner year for batteries in the US",
    "link": "https://www.canarymedia.com/articles/batteries/another-banner-year-us-energy-storage-installations",
    "time": 1795163400,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "How would Becerra’s solar Power Hour actually work?",
-   "link": "https://www.canarymedia.com/articles/politics/becerra-solar-power-hour",
-   "time": 1795114800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -21970,7 +21037,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -21981,7 +21049,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -21991,30 +21060,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "New net-zero community will become Michigan’s first virtual power plant",
-   "link": "https://www.canarymedia.com/articles/virtual-power-plants/new-net-zero-community-michigan-vpp",
-   "time": 1794990600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Power sector emissions set to fall in US amid lower coal use",
-   "link": "https://www.canarymedia.com/articles/fossil-fuels/us-power-sector-emissions-fall-coal",
-   "time": 1794945600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -22024,8 +21072,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "News-Medical",
@@ -24681,91 +23730,15 @@
   },
   {
    "source": "Canary Media",
-   "title": "In the South, heat pumps are the secret to a more reliable grid",
-   "link": "https://www.canarymedia.com/articles/heat-pumps/south-heat-pumps-reliable-grid",
-   "time": 1794913200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Permitting reform is a big, controversial bet for the energy transition",
-   "link": "https://www.canarymedia.com/articles/politics/permitting-reform-uncertain-bet",
-   "time": 1794868200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Could a data center’s waste heat warm a North Carolina town?",
-   "link": "https://www.canarymedia.com/articles/geothermal/data-center-heat-north-carolina-town",
-   "time": 1794817800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "A year in, New England heat pump program is thriving",
-   "link": "https://www.canarymedia.com/articles/heat-pumps/new-england-heat-pump-program-thriving",
-   "time": 1794817800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "How California Gov.-elect Becerra could be better on climate than Newsom",
-   "link": "https://www.canarymedia.com/articles/politics/california-gov-elect-becerra-climate",
-   "time": 1794600000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
    "title": "‘Electrify everything’ hits the global stage",
    "link": "https://www.canarymedia.com/articles/electrification/electrify-everything-cop31-climate-conference",
    "time": 1794586440,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Solar PAC got revenge on clean energy’s enemies in Congress",
-   "link": "https://www.canarymedia.com/articles/politics/solar-pac-revenge-in-congress",
-   "time": 1794558600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "The Iran war will cause global fossil fuel emissions to fall",
-   "link": "https://www.canarymedia.com/articles/emissions-reduction/turns-out-the-worlds-fossil-fuel-emissions-will-actually-drop-this-year",
-   "time": 1794558600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "SciTechDaily",
@@ -25044,7 +24017,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Debrief",
@@ -25055,7 +24029,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27782,47 +26757,15 @@
   },
   {
    "source": "Canary Media",
-   "title": "Ohio GOP circulates bill that would stymie coal plant closures",
-   "link": "https://www.canarymedia.com/articles/fossil-fuels/ohio-gop-bill-stymie-coal-plant-closures",
-   "time": 1794520800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "The GOP lost its iron grip on Ohio. What’s the outlook for clean energy?",
-   "link": "https://www.canarymedia.com/articles/politics/gop-lost-ohio-outlook-clean-energy",
-   "time": 1794472200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
    "title": "Bay Area finalizes rules to boost heat-pump water heater adoption",
    "link": "https://www.canarymedia.com/articles/heat-pumps/bay-area-heat-pump-water-heater-rules",
    "time": 1794472200,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Leading small modular nuclear reactor will be late and over budget",
-   "link": "https://www.canarymedia.com/articles/nuclear/small-modular-nuclear-reactor-late-canada",
-   "time": 1794423600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -27832,8 +26775,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -27843,19 +26787,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Canary Media",
-   "title": "Another novel nuclear project gets green light to start construction",
-   "link": "https://www.canarymedia.com/articles/nuclear/novel-nuclear-project-green-light-construction",
-   "time": 1794342600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -28725,8 +27659,9 @@
    "summary": "Clarifying the relationship between structure and function is important for understanding the brain. In  Drosophila melanogaster , FlyEM and FlyWire electron microscopy-based connectome data, and whole-brain calcium-imaging data are available. We applied pre-processing methods from functional magnetic resonance imaging to whole-brain calcium-imaging data and comprehensively investigated the optimal parameters. Then, we found that the FC–SC (functional and structural connectivity) correlation decreased linearly with region of interest count, and this trend was the same in flies and humans. We also developed a new, more robust method to quantify the degree of pre- and post-synaptic segregation, and investigated this in the fly whole-brain. This revealed that many neurons have unsegregated synapses. We extracted highly unsegregated synapses and compared them with random-extracted null SC matrices. Their FC–SC correlation was significantly higher, indicating that these synapses contribute to FC well. Conversely, highly segregated synapses showed significantly lower FC–SC correlation and contribute less to FC. Neurons with unsegregated synapses, like non-spiking neurons, are spread throughout the whole-brain, and they are thought to have a significant influence on FC.",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28737,7 +27672,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28748,7 +27684,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28759,7 +27696,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28770,7 +27708,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28781,7 +27720,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -28792,7 +27732,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -33173,7 +32114,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33183,8 +32125,9 @@
    "summary": "A much-replicated finding in human brain imaging is a distributed ‘multiple-demand’ or MD system, increasing in activity for many kinds of cognitive demand, and centrally involved in cognitive control. MD regions are proposed to encode a distributed mental model of critical task events, bound together in the roles and relationships needed to direct action selection. Though previous data hint at a corresponding network in the macaque, there has been no direct comparison to human data. Here we used functional magnetic resonance imaging to measure whole-brain activation in a multi-step saccadic maze task, compared to a control requiring similar moves but without goal-based decisions. Human data were a close match to the canonical MD network, extended to include adjacent regions, and in particular much of the canonical dorsal attention network. Data from two monkeys suggested correspondences in dorsomedial frontal, insula/orbitofrontal, and posterior temporal cortex. In lateral frontal cortex, there was just a single, largely dorsal activation patch, in contrast to multiple distinct human patches. In one animal, as in humans, there was accompanying activation of dorsal and medial parietal cortex. In macaques, as in humans, together with previous data, our findings suggest an extended and strongly interconnected brain network recruited by increased cognitive challenge.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33195,7 +32138,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33205,8 +32149,9 @@
    "summary": "Emerging evidence suggests that the hippocampus contributes to visual short-term memory (VSTM). However, the neural mechanisms through which hippocampal activity supports the maintenance of VSTM representations remain largely unknown. Here, using intracranial EEG recordings from human participants performing a delayed match-to-sample task for naturalistic objects, we investigated the role of hippocampal ripple activity—brief high-frequency oscillations associated with memory replay—in VSTM maintenance and hippocampal-neocortical communication. We found that hippocampal ripple rates progressively ramped up during the maintenance period and supported successful VSTM. More critically, hippocampal ripples were temporally coupled with the ripples in the lateral temporal lobe (LTL), and these coupled ripples were associated with memory reactivation in the LTL. These findings provide direct evidence that hippocampal–neocortical interaction via coupled ripples supports VSTM, extending the role of hippocampal ripples from long-term consolidation to short-term mnemonic processes and offering new insights into the dynamic coding mechanisms of working memory.",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33216,8 +32161,9 @@
    "summary": "Subtropical influenza forecasting is complicated by non-linear meteorological dynamics and surveillance bias stemming from pandemic-era testing fluctuations. Existing approaches either characterize lagged environmental associations without forecasting capacity or apply deep learning without epidemiological interpretability. We analyzed multisite influenza surveillance data from Putian, southeastern China (2018–2023); test positivity was the primary outcome to mitigate testing-related bias. Distributed lag nonlinear models estimated type-specific associations between eight meteorological variables and positivity over a 15-day lag window. A Bayesian-optimized long short-term memory (LSTM) network incorporating meteorological, autoregressive, and socio-behavioral covariates was benchmarked against covariate-matched multivariate autoregressive integrated moving average (ARIMA) and extreme gradient boosting (XGBoost) models. For influenza A, the temperature-associated relative risk (RR) peaked at 15°C (3.01; 95% confidence interval [CI]: 1.03–8.78), and positivity was associated with narrow diurnal temperature ranges. Influenza B positivity was associated with colder conditions (8°C; RR = 26.12, 95% CI: 7.79–87.61), higher humidity (91%; RR = 1.52, 95% CI: 1.00–2.29), and lower solar radiation. The LSTM had lower mean absolute error for influenza A (0.009 vs 0.136 for ARIMA and 0.138 for XGBoost) and B (0.002 vs 0.049 and 0.070); symmetric mean absolute percentage error was 0.521 vs 1.212 and 1.081 for A and 0.484 vs 0.810 and 0.737 for B. Covariate ablation and Shapley additive explanations analyses suggested that historical positivity and testing-related variables contributed to forecast stability. External validation in Sanming provided preliminary evidence of regional portability. This framework combines interpretable meteorological associations with short-horizon forecasting under variable surveillance conditions.",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33228,7 +32174,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33239,7 +32186,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33250,7 +32198,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33261,7 +32210,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -33738,7 +32688,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33749,18 +32700,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "eLife",
-   "title": "Rethinking laboratory sustainability",
-   "link": "https://elifesciences.org/articles/113403",
-   "time": 1795046400,
-   "summary": "Green lab initiatives like  My Green Lab  and  LEAF  (Laboratory Efficiency Assessment Framework), are paving the way towards sustainable research by promoting resource efficiency, energy conservation, and waste reduction through behavioral changes. However, these initiatives focus almost exclusively on material consumption, overlooking deeper facets of scientific waste that stem from questionable research practices: the environmental cost of unnecessary or poorly designed experiments, discarded null results, unreproducible research, and distorted reporting. I argue that a more meaningful discussion of scientific sustainability must look beyond physical resource management to examine the scientific process itself; to rethink the questions we ask, the experiments we do, and how we communicate our findings. To build a truly sustainable scientific ecosystem, Green Lab initiatives must join forces with Open Science and research integrity movements to update not only the hardware, but also the software of science.",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33770,8 +32711,9 @@
    "summary": "This study reveals an unrecognized mechanism by which platelets retract and compact fibrin fibers. Using a newly developed 2D fiber-retraction assay, we observed a ‘gearwheel’ pattern of actomyosin in spread platelets with associated, extracellular fibrin patches that appear to initiate fibrin fiber attachment and rearrangement. The outcome of this process results in two morphologically different platelet populations. Spread platelets with coiled fibers around and above their pseudo-nucleus. Other, only partially spread platelets have tightly packed fibers around bulbous protrusions (‘bulbs’), mirroring the architecture of platelets and adjacent fibers within a retracted clot. Thus, the observed compaction process might take place during clot retraction to reduce clot volume, stiffen the clot, and enhance wound repair. Apart from pulling on fibers like on a rope, platelets actively wrap them into compact structures, similar to balls of wool. Using a combination of 3D clot- and 2D fiber-retraction assays, expansion and electron microscopy, live imaging, and mathematical modeling, we show that platelets use an actomyosin-driven motion to loop fibrin fibers around the base of bulbs, which form when platelets get trapped between fibrin fibers during 3D clot- or 2D fiber-retraction assays. These findings complement existing models of platel-mediated fibrin retraction, offering new insight into how platelets mechanically organize fibrin fibers.",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33781,8 +32723,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33793,7 +32736,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33803,8 +32747,9 @@
    "summary": "Making decisions often requires the integration of multiple pieces of information. An extensive body of research has investigated the neural architecture underpinning evidence accumulation in perceptual tasks where information is continuously present, but less is known about how this neural architecture operates in situations affording only intermittent glimpses of an evidence source. In two electroencephalography experiments, human participants judged the direction of up to two pulses of motion evidence separated by gaps of varying duration. Our behavioural analysis found that participants used both pulses but underutilised the second and showed no systematic decrease in accuracy as a function of gap duration. At the neural level, motor beta lateralisation tracked cumulative evidence across pulses, maintaining a sustained representation of the decision variable through the gap and until response. In contrast, the centroparietal positivity (CPP), a previously characterised signature of evidence accumulation, built up transiently to a peak that scaled with each pulse’s contribution to the decision variable (i.e. the absolute belief update it produced), falling back to baseline in between pulses. These patterns were recapitulated in a model where pulse-information transiently integrated at the CPP level is fed to and maintained at a bounded motor level. In this model, the evidence in the second pulse is only integrated to the extent that the evidence in the first pulse falls short of the bound, or not integrated at all if a bound has already been hit.",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33815,7 +32760,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33826,7 +32772,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -33836,8 +32783,9 @@
    "summary": "The primate brain exhibits a hierarchical, modular architecture with conserved microcircuits executing canonical computations across reciprocally connected cortical areas. We present a hierarchical neural circuit theory with feedback connections that dynamically implements divisive normalization across its hierarchy. In a two-stage instantiation (V1 ↔ V2), increasing feedback from V2 to V1 amplifies responses in both areas. We analytically derive power spectra (V1) and coherence spectra (V1-V2) as functions of frequency ( f ) and compare them with experimental observations: peaks in both spectra shift to higher frequencies with increased stimulus contrast, and power decays as 1/ f  4  at high frequencies. The closed-form spectra are validated against direct stochastic simulation of the full nonlinear circuit across contrasts. The theory further predicts distinctive spectral signatures of feedback and input gain modulation. Crucially, the theory offers a unified view of inter-areal communication, defined as the ability to linearly predict neural activity in one brain area from neural activity in another, with emergent features consistent with empirical observations of both communication subspaces and inter-areal coherence. It admits a low-dimensional communication subspace, where inter-areal communication is lower-dimensional than within-area communication. It further predicts that: (1) increasing feedback strength enhances inter-areal communication and diminishes within-area communication, without altering the subspace dimensionality; (2) communication is strongest, and the subspace dimensionality lowest, at the frequencies at which V1-V2 coherence peaks; (3) normalization reduces the subspace dimensionality. Finally, a three-area (V1 ↔ V4 and V1 ↔ V5) instantiation of the theory demonstrates that differential feedback from higher to lower cortical areas dictates their dynamic functional connectivity. Altogether, our theory provides a robust and analytically tractable framework for generating experimentally testable predictions about normalization, inter-areal communication, and functional connectivity.",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -38802,8 +37750,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38814,7 +37763,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38825,7 +37775,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38836,7 +37787,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38847,7 +37799,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38858,7 +37811,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38869,7 +37823,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38880,7 +37835,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38891,7 +37847,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -38902,7 +37859,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -40506,6 +39464,140 @@
    "image": "",
    "field": "Space & Astronomy",
    "field_by": "keywords"
+  },
+  {
+   "source": "Nature",
+   "title": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
+   "link": "https://www.nature.com/articles/s41586-026-11437-z",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Nature",
+   "title": "Daily Briefing: Deep-sea snails decorate themselves to their own tastes",
+   "link": "https://www.nature.com/articles/d41586-026-04131-7",
+   "time": 1797292800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "George Smoot 1945–2025",
+   "link": "https://cerncourier.com/a/george-smoot-1945-2025/",
+   "time": 1768393101,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "From theories to signals",
+   "link": "https://cerncourier.com/a/from-theories-to-signals/",
+   "time": 1768392895,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Trigger-level search for dijet resonances",
+   "link": "https://cerncourier.com/a/trigger-level-search-for-dijet-resonances/",
+   "time": 1768392753,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Asteroid tests challenge nuclear-deflection models",
+   "link": "https://cerncourier.com/a/asteroid-tests-challenge-nuclear-deflection-models/",
+   "time": 1768392661,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Rohini Godbole 1952–2024",
+   "link": "https://cerncourier.com/a/rohini-godbole-1952-2024/",
+   "time": 1768392624,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "How I learnt to stop worrying and love QCD predictions",
+   "link": "https://cerncourier.com/a/how-i-learnt-to-stop-worrying-and-love-qcd-predictions/",
+   "time": 1768392570,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "There’s more g–2 physics over the horizon",
+   "link": "https://cerncourier.com/a/theres-more-g-2-physics-over-the-horizon/",
+   "time": 1768392504,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Soft clouds probe dark QCD",
+   "link": "https://cerncourier.com/a/soft-clouds-probe-dark-qcd/",
+   "time": 1768392361,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "The beam–bottle debate at PSI",
+   "link": "https://cerncourier.com/a/the-beam-bottle-debate-at-psi/",
+   "time": 1768386118,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "field_by": "keywords"
+  },
+  {
+   "source": "CERN Courier",
+   "title": "Vienna’s new hub for particle physics",
+   "link": "https://cerncourier.com/a/viennas-new-hub-for-particle-physics/",
+   "time": 1768386061,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "field_by": "keywords"
   }
  ],
  "rejected": [
@@ -41663,6 +40755,128 @@
   "https://thedebrief.org/THEDEBRIEF/national-security/new-report-reveals-cia-concealed-years-of-intelligence-gathering-on-lee-harvey-oswald-before-jfk-assassination",
   "https://thedebrief.org/THEDEBRIEF/psychology/the-shocking-horrifying-world-altering-reason-young-people-will-never-read-this-story",
   "https://www.theguardian.com/science/audio/2026/dec/02/did-anthropic-just-break-encryption-podcast",
-  "https://www.nature.com/articles/s41586-026-11371-0"
+  "https://www.nature.com/articles/s41586-026-11371-0",
+  "https://phys.org/news/2026-12-glp1-drugs-retailers-overhaul-policies.html",
+  "https://phys.org/news/2026-12-deextinct-lost-species-distracts-urgency.html",
+  "https://phys.org/news/2026-12-school-gun-violence-health-door.html",
+  "https://phys.org/news/2026-12-tech-centers-insatiable-critical-minerals.html",
+  "https://medicalxpress.com/news/2026-12-firm.html",
+  "https://e360.yale.edu/digest/eskimo-curlew-extinct",
+  "https://www.nature.com/articles/s41467-026-80656-9",
+  "https://www.theguardian.com/australia-news/2026/dec/18/extinction-fears-endangered-birds-southern-launch-whalers-way-orbital-launch-complex-sa",
+  "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+  "https://gizmodo.com/grid-operator-warns-if-power-outages-hit-data-centers-will-get-their-lights-turned-off-2000854013",
+  "https://www.cnet.com/tech/services-and-software/microsoft-retiring-to-do-planner-app/",
+  "https://www.cnet.com/tech/mobile/sony-wf-1000xm5-review/",
+  "https://payloadspace.com/esa-ends-2026-on-a-path-to-independence/",
+  "https://news.wisc.edu/the-young-badgers-go-down-swinging-in-the-semifinals/",
+  "https://www.news-medical.net/news/20261218/MedPharm-announces-seventh-commercial-manufacturing-deal-in-23-months.aspx",
+  "https://www.news-medical.net/news/20261217/Synthetic-spike-in-controls-validate-accuracy-across-sequencing-platforms.aspx",
+  "https://journalistsresource.org/health/motor-vehicle-crash-fatalities-injuries-young-people/",
+  "https://journalistsresource.org/economics/budget-deficit/",
+  "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
+  "https://spectrum.ieee.org/ai-superintelligence-debate",
+  "https://e360.yale.edu/features/oil-gas-sulfur-fertilizer-energy-transition",
+  "https://e360.yale.edu/digest/cop31-failed-agreement",
+  "https://e360.yale.edu/digest/ipcc-report-stalled",
+  "https://e360.yale.edu/digest/u-s-power-emissions-2026",
+  "https://e360.yale.edu/digest/best-weather-photography-2026",
+  "https://e360.yale.edu/digest/global-climate-policy",
+  "https://e360.yale.edu/features/2026-midterm-elections-states-environment",
+  "https://aeon.co/videos/what-does-it-mean-when-humans-and-technology-become-indistinguishable",
+  "https://cerncourier.com/a/the-many-lives-of-rhic/",
+  "https://cerncourier.com/a/at-the-bend-in-the-curve/",
+  "https://cerncourier.com/a/a-century-along-the-fifth-dimension/",
+  "https://cerncourier.com/a/a-shutdown-in-name-only/",
+  "https://cerncourier.com/a/lz-records-an-intriguing-event/",
+  "https://journalpub.escholarship.org/aicrj/article/id/70400/",
+  "https://journalpub.escholarship.org/aicrj/article/id/70398/",
+  "https://www.washington.edu/news/2026/11/24/uw-news-wrapped-top-stories-of-2026/",
+  "https://www.washington.edu/news/2026/11/18/artsci-roundup-december-2026/",
+  "https://www.washington.edu/news/2026/11/17/mid-size-mussels-fared-the-worst-during-the-2021-pacific-northwest-heat-dome/",
+  "https://spectrum.ieee.org/ieee-ethics-ai-systems",
+  "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+  "https://e360.yale.edu/digest/devils-hole-pupfish-rebound",
+  "https://news.harvard.edu/gazette/story/2026/11/is-headlight-glare-getting-worse/",
+  "https://news.harvard.edu/gazette/story/2026/11/a-nice-orderly-festival-of-drunkenness/",
+  "https://www.theguardian.com/science/2026/nov/23/did-you-solve-it-how-super-mario-explains-renaissance-art",
+  "https://www.theguardian.com/science/2026/nov/23/can-you-solve-it-how-super-mario-explains-renaissance-art",
+  "https://www.snexplores.org/article/hydrogels-stop-wildfire-reigniting-jic",
+  "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
+  "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
+  "https://sciencebasedmedicine.org/brinda-adhikari-well-secretary-kennedy-do-i-have-an-idea-for-you/?utm_source=rss&utm_medium=rss&utm_campaign=brinda-adhikari-well-secretary-kennedy-do-i-have-an-idea-for-you",
+  "https://sciencebasedmedicine.org/podcast-jay-bhattacharya-glory-days-pass-you-by/?utm_source=rss&utm_medium=rss&utm_campaign=podcast-jay-bhattacharya-glory-days-pass-you-by",
+  "https://sciencebasedmedicine.org/kennedy-proves-orwell-was-right/?utm_source=rss&utm_medium=rss&utm_campaign=kennedy-proves-orwell-was-right",
+  "https://sciencebasedmedicine.org/llm-for-sbm/?utm_source=rss&utm_medium=rss&utm_campaign=llm-for-sbm",
+  "https://sciencebasedmedicine.org/should-democrats-work-with-robert-f-kennedy-jr/?utm_source=rss&utm_medium=rss&utm_campaign=should-democrats-work-with-robert-f-kennedy-jr",
+  "https://cerncourier.com/a/a-headwind-for-dark-matter/",
+  "https://cerncourier.com/a/a-genuine-three-proton-business/",
+  "https://cerncourier.com/a/a-new-continent-for-ichep/",
+  "https://cerncourier.com/a/keeping-time-in-the-canton-of-schwyz/",
+  "https://www.anthropocenemagazine.org/2026/11/the-path-to-net-zero-matters-as-much-as-the-destination-scientists-say/?utm_source=rss&utm_medium=rss&utm_campaign=whats-the-best-pathway-to-a-net-zero-future",
+  "https://www.anthropocenemagazine.org/2026/11/if-humans-eat-eco-friendly-diets-why-cant-our-seafood-do-the-same/?utm_source=rss&utm_medium=rss&utm_campaign=if-humans-eat-eco-friendly-diets-why-cant-our-seafood-do-the-same",
+  "https://www.anthropocenemagazine.org/2026/11/the-twisted-logic-of-sustainable-lightweight-packaging/?utm_source=rss&utm_medium=rss&utm_campaign=what-happens-when-a-win-win-sustainability-solution-turns-out-to-have-a-backlash",
+  "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-food-waste/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-food-waste",
+  "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-fresh-water-access/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-fresh-water-access",
+  "https://www.anthropocenemagazine.org/2026/11/five-fixes-for-low-carbon-buildings/?utm_source=rss&utm_medium=rss&utm_campaign=five-fixes-for-low-carbon-buildings",
+  "https://www.anthropocenemagazine.org/2026/11/nanoplastics-and-climate-change-have-an-unexpected-enemy-fiber/?utm_source=rss&utm_medium=rss&utm_campaign=is-a-low-carbon-diet-also-low-plastic",
+  "https://africacdc.org/news-item/cphia-2026-opens-with-focus-on-health-sovereignty-and-action/",
+  "https://africacdc.org/news-item/africa-cdc-youth-pre-conference-and-women-in-health-leadership-summit-calls-for-room-budgets-and-a-seat-at-the-table/",
+  "https://scienceline.org/2026/11/make-education-social-again/",
+  "https://www.noemamag.com/the-shenzhen-summit-supplants-yalta",
+  "https://www.noemamag.com/the-end-of-extraction",
+  "https://therevelator.org/dugongs-cigarettes/",
+  "https://therevelator.org/overfishing-exemplified/",
+  "https://www.healthbeat.org/newyork/2026/11/11/nyc-teenspace-teletherapy-contract-limbo-privacy-concerns/",
+  "https://www.healthbeat.org/2026/11/10/what-healthcare-access-and-medicaid-issues-should-healthbeat-investigate/",
+  "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
+  "https://news.harvard.edu/gazette/story/2026/11/see-you-next-year-the-game-harvard-yale-photos/",
+  "https://news.harvard.edu/gazette/story/2026/11/are-you-ready-for-the-game/",
+  "https://sciencebasedmedicine.org/medical-leaders-enabled-maha/?utm_source=rss&utm_medium=rss&utm_campaign=medical-leaders-enabled-maha",
+  "https://sciencebasedmedicine.org/whats-next-for-maha-maga-doctors/?utm_source=rss&utm_medium=rss&utm_campaign=whats-next-for-maha-maga-doctors",
+  "https://cerncourier.com/a/where-the-action-is/",
+  "https://cerncourier.com/a/facing-infinity/",
+  "https://cerncourier.com/a/follow-the-spiral/",
+  "https://cerncourier.com/a/daniele-amati-1931-2026/",
+  "https://cerncourier.com/a/fred-james-1939-2026/",
+  "https://cerncourier.com/a/vasily-parkhomchuk-1946-2026/",
+  "https://cerncourier.com/a/paolo-emilio-strolin-1939-2026/",
+  "https://www.anthropocenemagazine.org/2026/11/the-research-is-loud-and-clear-human-noise-is-quietly-killing-wildlife/?utm_source=rss&utm_medium=rss&utm_campaign=the-research-is-loud-and-clear-human-noise-is-quietly-killing-wildlife",
+  "https://www.ukri.org/news/stfc-software-reveals-how-spinal-discs-respond-to-pressure/",
+  "https://www.ukri.org/news/15-million-boost-for-outstanding-new-concepts/",
+  "https://www.ukri.org/news/new-policy-fellowships-for-the-regions-launched/",
+  "https://www.ukri.org/news/first-of-a-kind-rail-awards-announced/",
+  "https://www.ukri.org/news/early-career-scientists-awarded-prestigious-fellowships/",
+  "https://www.ukri.org/news/ukri-invests-in-20-turing-ai-fellows-to-strengthen-uk-capability/",
+  "https://www.ukri.org/news/charging-towards-the-battery-electric-future/",
+  "https://www.ukri.org/news/preferred-candidate-named-for-research-england-executive-chair/",
+  "https://www.circleofblue.org/2026/opinion/could-ais-wealth-and-technology-save-the-colorado-river-from-escalating-crisis/",
+  "https://www.circleofblue.org/2026/water-policy-politics/a-big-blue-pivot-for-water-and-the-environment/",
+  "https://news.harvard.edu/gazette/story/2026/11/disagreement-doesnt-have-to-be-toxic-podcast-harvard-thinking/",
+  "https://news.harvard.edu/gazette/story/2026/11/schools-that-ban-cellphones-see-uptick-in-test-scores/",
+  "https://news.harvard.edu/gazette/story/2026/11/print-optimists-sort-of/",
+  "https://news.harvard.edu/gazette/story/2026/11/his-family-his-patients-and-you/",
+  "https://www.canarymedia.com/articles/clean-energy/north-carolina-clean-transition-tariff-punt",
+  "https://www.canarymedia.com/articles/data-centers/ohio-oks-gas-plant-for-data-centers",
+  "https://www.canarymedia.com/articles/solar/trump-epa-solar-for-all",
+  "https://www.canarymedia.com/articles/offshore-wind/new-york-ports-get-230m-boost-for-offshore-wind-other-industries",
+  "https://www.atlasobscura.com/articles/podcast-andrew-phung-favorite-calgary-spots",
+  "https://www.canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy",
+  "https://www.canarymedia.com/articles/solar/2026-year-of-lost-solar-north-carolina",
+  "https://www.canarymedia.com/articles/politics/becerra-solar-power-hour",
+  "https://www.canarymedia.com/articles/virtual-power-plants/new-net-zero-community-michigan-vpp",
+  "https://www.canarymedia.com/articles/fossil-fuels/us-power-sector-emissions-fall-coal",
+  "https://www.canarymedia.com/articles/heat-pumps/south-heat-pumps-reliable-grid",
+  "https://www.canarymedia.com/articles/politics/permitting-reform-uncertain-bet",
+  "https://www.canarymedia.com/articles/geothermal/data-center-heat-north-carolina-town",
+  "https://www.canarymedia.com/articles/heat-pumps/new-england-heat-pump-program-thriving",
+  "https://www.canarymedia.com/articles/politics/california-gov-elect-becerra-climate",
+  "https://www.canarymedia.com/articles/politics/solar-pac-revenge-in-congress",
+  "https://www.canarymedia.com/articles/emissions-reduction/turns-out-the-worlds-fossil-fuel-emissions-will-actually-drop-this-year",
+  "https://www.canarymedia.com/articles/fossil-fuels/ohio-gop-bill-stymie-coal-plant-closures",
+  "https://www.canarymedia.com/articles/politics/gop-lost-ohio-outlook-clean-energy",
+  "https://www.canarymedia.com/articles/nuclear/small-modular-nuclear-reactor-late-canada",
+  "https://www.canarymedia.com/articles/nuclear/novel-nuclear-project-green-light-construction",
+  "https://elifesciences.org/articles/113403"
  ]
 }

@@ -322,9 +322,16 @@
 .sme-pane__body--custom { background: #fff; }
 .sme-pane__body--custom iframe { background: #fff; }
 
-/* Fit three toolbar menus when the window is only a little wider than a phone */
+/* Fit the toolbar menus when the window is only a little wider than a phone */
 @media (min-width: 821px) and (max-width: 980px) {
   .sme-toolbar { grid-template-columns: auto 1fr; }
   .sme-toolbar__right { display: none; }
   .sme-menu-group:not(:first-child) .sme-dropdown { left: auto; right: 0; }
+}
+
+/* Four menus do not fit side by side on a phone, so stack them two by two */
+@media (max-width: 560px) {
+  .sme-module-menu { display: grid; grid-template-columns: 1fr 1fr; }
+  .sme-menu-button { min-width: 0; height: 100%; padding: 8px 10px; font-size: 0.88rem; }
+  .sme-dropdown { top: calc(var(--header-h) + 130px); max-height: calc(100vh - var(--header-h) - 154px); }
 }

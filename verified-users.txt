@@ -22,4 +22,4 @@ heatharnold23-code, Heath Arnold - Lipidomics Student Researcher | Brigham Young
 mh-immunoglobulin, Marcus Hayden - BS, T Cell Biologist | University of Utah
 ryderknielsen-sys, Ryder Nielsen - Accounting Student | Brigham Young University
 SavannahPounds, Savannah Pounds - Doctor of Physical Therapy
-Tbskaggs, Tim Skaggs - PhD, Separations Scientist
+tbskaggs, Tim Skaggs - PhD, Separations Scientist

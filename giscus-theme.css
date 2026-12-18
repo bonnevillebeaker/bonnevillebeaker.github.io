@@ -41,8 +41,8 @@
 .gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i] > span.link-primary::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i] > span.link-primary::after,
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i] > span.link-primary::after,
-.gsc-reply-author a[href="https://github.com/Tbskaggs" i] > span.link-primary::after {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i] > span.link-primary::after,
+.gsc-reply-author a[href="https://github.com/tbskaggs" i] > span.link-primary::after {
   content: "\2713";
   display: inline-flex;
   align-items: center;
@@ -77,8 +77,8 @@
 .gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i],
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i],
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i],
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i],
-.gsc-reply-author a[href="https://github.com/Tbskaggs" i] {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i],
+.gsc-reply-author a[href="https://github.com/tbskaggs" i] {
   display: grid;
   column-gap: 0;
   justify-items: start;
@@ -94,7 +94,7 @@
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i] > img,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > img,
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i] > img {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i] > img {
   grid-column: 1;
   grid-row: 1 / span 2;
 }
@@ -107,7 +107,7 @@
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i] > span.link-primary,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i] > span.link-primary,
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i] > span.link-primary {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i] > span.link-primary {
   grid-column: 2;
   grid-row: 1;
 }
@@ -120,7 +120,7 @@
 .gsc-comment-author-avatar[href="https://github.com/mh-immunoglobulin" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/ryderknielsen-sys" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i]::after {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i]::after {
   grid-column: 2;
   grid-row: 2;
 }
@@ -142,8 +142,8 @@
 .gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after,
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after,
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i]::after,
-.gsc-reply-author a[href="https://github.com/Tbskaggs" i]::after {
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i]::after,
+.gsc-reply-author a[href="https://github.com/tbskaggs" i]::after {
   display: block;
   margin-top: 1px;
   font-size: 12px;
@@ -170,8 +170,8 @@
 .gsc-reply-author a[href="https://github.com/ryderknielsen-sys" i]::after { content: "Ryder Nielsen - Accounting Student\A Brigham Young University"; }
 .gsc-comment-author-avatar[href="https://github.com/SavannahPounds" i]::after,
 .gsc-reply-author a[href="https://github.com/SavannahPounds" i]::after { content: "Savannah Pounds - Doctor of Physical Therapy"; }
-.gsc-comment-author-avatar[href="https://github.com/Tbskaggs" i]::after,
-.gsc-reply-author a[href="https://github.com/Tbskaggs" i]::after { content: "Tim Skaggs - PhD, Separations Scientist"; }
+.gsc-comment-author-avatar[href="https://github.com/tbskaggs" i]::after,
+.gsc-reply-author a[href="https://github.com/tbskaggs" i]::after { content: "Tim Skaggs - PhD, Separations Scientist"; }
 
 /* Replies: match the gap after the check mark to the 6px gap before it */
 .gsc-reply-author a[href^="https://github.com/"]::after {

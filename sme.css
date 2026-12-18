@@ -321,3 +321,10 @@
 .sme-custom-embed-input:focus { outline: 3px solid rgba(45,171,186,.2); border-color: #2dabba; }
 .sme-pane__body--custom { background: #fff; }
 .sme-pane__body--custom iframe { background: #fff; }
+
+/* Fit three toolbar menus when the window is only a little wider than a phone */
+@media (min-width: 821px) and (max-width: 980px) {
+  .sme-toolbar { grid-template-columns: auto 1fr; }
+  .sme-toolbar__right { display: none; }
+  .sme-menu-group:not(:first-child) .sme-dropdown { left: auto; right: 0; }
+}

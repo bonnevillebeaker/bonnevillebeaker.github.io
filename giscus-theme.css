@@ -157,7 +157,7 @@
 .gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
 .gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist"; }
+.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering\A Stanford"; }
 .gsc-comment-author-avatar[href="https://github.com/estebangcv" i]::after,
@@ -177,3 +177,52 @@
 .gsc-reply-author a[href^="https://github.com/"]::after {
   margin-left: 6px;
 }
+
+/* "Official" badge, top right of messages that end in (formal).
+   ::after is the badge, ::before is the sentence shown on hover. */
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"]) {
+  position: relative;
+  pointer-events: none;
+}
+:is(.gsc-comment-header, .gsc-reply-header) > * { pointer-events: auto; }
+
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::after {
+  content: "Official";
+  pointer-events: auto;
+  cursor: pointer;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #2DABBA;
+}
+
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before {
+  position: absolute;
+  top: 32px;
+  right: 8px;
+  z-index: 20;
+  max-width: calc(100% - 16px);
+  padding: 6px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: right;
+  white-space: pre-line;
+  color: #2DABBA;
+  visibility: hidden;
+}
+
+:is(.gsc-comment-header, .gsc-reply-header):hover:not(:has(:hover))::before { visibility: visible !important; }
+
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before { content: "Speaking in an official capacity for:\A Thermo Fisher Scientific"; }

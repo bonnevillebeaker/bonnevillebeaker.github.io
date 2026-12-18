@@ -52,7 +52,7 @@
 <form id="xfForm" hidden>
 <label>Tube to transform<select id="xfDna"></select></label>
 <div class="fields"><label>Plate antibiotic<select id="xfAbx"><option value="amp" selected>Ampicillin</option><option value="kan">Kanamycin</option><option value="cm">Chloramphenicol</option><option value="none">No antibiotic</option></select></label><label>DNA plated (ng)<input id="xfNg" type="number" min="0.1" max="1000" step="0.5" value="5"></label></div>
-<p class="note">Plates always carry X-gal/IPTG. Cells are chemically competent, 10<sup>8</sup> cfu/&micro;g, carrying lacZ&Delta;M15 so they supply the &omega; fragment blue/white needs. Resistance and lacZ&alpha; are read from each product's own sequence, so selection and colour are computed, not assumed.</p>
+<p class="note">Plates always carry X-gal, a colourless chemical that goes deep blue once it is cut. The cells make one half of the enzyme that cuts it and the plasmid carries the other half, so a colony only turns blue when both halves are intact: an insert sitting in the plasmid's half leaves the colony white. Chemically competent cells, 10<sup>8</sup> cfu/&micro;g. Resistance and that half-gene are both read from each product's own sequence, so selection and colour are computed, not assumed.</p>
 <p id="xfError" class="error" hidden></p>
 <footer><button>Transform and plate</button></footer>
 </form>

@@ -1,4 +1,4 @@
-/* pUC19 — NCBI GenBank L09137.2, 2686 bp. Public sequence data from NCBI. */
+/* pUC19, NCBI GenBank L09137.2, 2686 bp. Public sequence data from NCBI. */
 const PUC19 =
     'TCGCGCGTTTCGGTGATGACGGTGAAAACCTCTGACACATGCAGCTCCCGGAGACGGTCACAGCTTGTCTGTAAGCGGAT'+
     'GCCGGGAGCAGACAAGCCCGTCAGGGCGCGTCAGCGGGTGTTGGCGGGTGTCGGGGCTGGCTTAACTATGCGGCATCAGA'+
@@ -54,6 +54,24 @@ const IUPAC = {R:'[AG]',Y:'[CT]',S:'[GC]',W:'[AT]',K:'[GT]',M:'[AC]',
                B:'[CGT]',D:'[AGT]',H:'[ACT]',V:'[ACG]',N:'[ACGT]'};
 const toRe = site => new RegExp('(?=' + site.split('').map(c => IUPAC[c] || c).join('') + ')', 'g');
 const clean = s => s.toUpperCase().replace(/[^ACGTRYSWKMBDHVN]/g, '');
+
+/* A synthetic human insulin gene.
+
+   This is a designed coding sequence, not a natural one, and nothing here was
+   copied from a genome: ATG, then the 30 residues of the insulin B chain, then
+   the 21 of the A chain, then a stop, back-translated with common E. coli
+   codons. Mature insulin is those two chains held together by disulfide
+   bridges, and the published protein sequences are what this was built from.
+   Designing rather than isolating the gene is also what was actually done in
+   1978, when the first bacterial insulin came from chemically synthesised DNA.
+
+   Codons were chosen so that no EcoRI or HindIII site falls inside the gene,
+   which is what lets the same pair of enzymes cut it out without cutting it
+   up. */
+const INSULIN_GENE =
+    'ATGTTTGTGAACCAGCATCTGTGCGGCAGCCATCTGGTGGAAGCGCTGTATCTGGTGTGC'+
+    'GGCGAACGTGGCTTTTTTTATACCCCGAAAACCGGCATTGTGGAACAGTGCTGCACCAGC'+
+    'ATTTGCAGCCTGTATCAGCTGGAAAACTATTGCAACTAA';
 
 const BLUNT_END = e => ({ type: 'blunt', ovh: '', enz: e });
 
@@ -144,7 +162,7 @@ const endLabel = e => e.type === 'blunt' ? 'blunt' : e.type + ' ' + e.ovh;
    be rejected (they do). */
 const flipEnd = e => ({ type: e.type, ovh: rc(e.ovh || ''), enz: e.enz, noP: e.noP });
 
-/* The same fragment, turned round -- ends swapped AND sequence rewritten.
+/* The same fragment, turned round, ends swapped AND sequence rewritten.
    Rewriting the sequence is the part that is easy to miss. A fragment's stored
    top strand runs between the two TOP-strand cuts, which makes it asymmetric
    about its overhangs: a 5' overhang at the left end sits inside the stored
@@ -159,7 +177,7 @@ const flipEnd = e => ({ type: e.type, ovh: rc(e.ovh || ''), enz: e.enz, noP: e.n
    so an inverted dimer came out 8 bp short with none of its sites regenerated,
    and a clone picked from one could not be cut by the enzymes that made it.
 
-   So the extent is rebuilt whole -- single-stranded parts included -- reverse
+   So the extent is rebuilt whole, single-stranded parts included, reverse
    complemented, and trimmed back to the storage convention for its new ends. */
 function flipFragment(f) {
   const lOv = (f.l && f.l.ovh) || '', rOv = (f.r && f.r.ovh) || '';
@@ -285,7 +303,7 @@ function pcr(dna, fwd, rev) {
       products.push({ seq: fwd + mid + rc(rev), len,
                       l: { type: 'blunt', ovh: '', enz: 'PCR' },
                       r: { type: 'blunt', ovh: '', enz: 'PCR' },
-                      note: 'amplicon ' + (p + 1) + '–' + ((s + ra.length) % L + 1), abund: 1 });
+                      note: 'amplicon ' + (p + 1) + '-' + ((s + ra.length) % L + 1), abund: 1 });
     });
   });
   products.sort((a, b) => a.len - b.len);
@@ -356,7 +374,9 @@ const PROTEIN_SIGS = [
   { name:'KanR (nptII)',nterm:'MIEQDGLHAGSPAAWVERLFGYDWAQ', kind:'resistance', aa:264, tol:27 },
   { name:'CmR (cat)',   nterm:'MEKKITGYTTVDISQWHRKEHFEAFQSVAQCTYNQT', kind:'resistance', aa:219, tol:22 },
   { name:'GFP',         nterm:'MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATY', kind:'reporter', aa:238, tol:24 },
-  { name:'lacZα',  nterm:'MTMIT', kind:'reporter', aa:107, tol:15 }
+  { name:'lacZα',  nterm:'MTMIT', kind:'reporter', aa:107, tol:15 },
+  { name:'Insulin (B+A chains)', nterm:'MFVNQHLCGSHLVEALYLVCGERG',
+    kind:'product', aa:52, tol:6 }
 ];
 /* Does this ORF match a signature in both sequence and length? */
 function matchSig(prot) {
@@ -386,7 +406,8 @@ const MOTIF_SIGS = [
 
 const KIND_COLOR = {
   resistance:'#d9534f', reporter:'#2f9e68', promoter:'#2f7ad9', regulatory:'#8a6bd1',
-  origin:'#c9881f', primer:'#17a2a2', mcs:'#b5407a', cds:'#4a7a35', misc:'#6d7f82'
+  origin:'#c9881f', primer:'#17a2a2', mcs:'#b5407a', cds:'#4a7a35',
+  product:'#c2407a', misc:'#6d7f82'
 };
 
 /* ---- 1. GenBank FEATURES ---- */
@@ -441,7 +462,14 @@ function guessKind(type, name) {
 }
 
 /* ---- 2. ORFs ---- */
-function findORFs(seq, circular, minBp = 300) {
+/* minBp is the floor on what is even considered a reading frame. It used to
+   be 300, which is long enough that no useful gene could be missed by
+   accident, except that plenty of real genes are shorter: insulin's coding
+   sequence is 159 bp. The floor exists to stop chance ORFs being drawn, and a
+   signature match is not a chance event, so the filter further down still
+   makes an UNNAMED orf clear 453 bp before it is worth showing. Lowering this
+   therefore adds named short genes and nothing else. */
+function findORFs(seq, circular, minBp = 120) {
   const L = seq.length, dbl = circular ? seq + seq : seq, out = [];
   const scan = (tpl, strand) => {
     for (let f = 0; f < 3; f++) {
@@ -469,13 +497,21 @@ function findORFs(seq, circular, minBp = 300) {
   // kept, which is the reading a ribosome takes from the first start. Grouping
   // by start position instead deletes real genes: bacterial neighbours
   // routinely begin within a few bases of one another.
-  const kept = [], seen = new Set();
+  const kept = [], seen = new Map();
   out.forEach(o => {
     const stop = o.strand === 1 ? (o.start + o.len) % seq.length : o.start;
     const key = o.strand + ':' + stop;
-    if (seen.has(key)) return;
-    seen.add(key); kept.push(o);
+    const prev = seen.get(key);
+    if (!prev) { seen.set(key, o); return; }
+    // `out` is sorted longest first, so prev is the longer reading. Longest
+    // usually wins, but a shorter one that matches a known gene beats a longer
+    // one that matches nothing. Without this a real gene can vanish outright:
+    // drop a 159 bp insulin gene into a plasmid and some upstream frame shares
+    // its stop codon, so the longer unnamed reading won the group and was then
+    // discarded by the 453 bp filter below, taking insulin with it.
+    if (!matchSig(prev.prot) && matchSig(o.prot)) seen.set(key, o);
   });
+  seen.forEach(o => kept.push(o));
   // A 118-codon ORF turns up by chance several times in a 2.7 kb sequence,
   // so an unnamed ORF has to clear 150 aa before it is worth drawing.
   return kept.map(o => {
@@ -885,8 +921,8 @@ function ligationProducts(species) {
 
    Efficiency is a multiplier on every row of the plate equally, so choosing
    between 1e6 and 1e10 cells changed the absolute colony count and nothing
-   else: the ratios the plate exists to show — blue against white, insert
-   against background — came out identical either way. The one strain that
+   else: the ratios the plate exists to show (blue against white, insert
+   against background) came out identical either way. The one strain that
    behaved differently rather than just scaling was an expression strain with
    no lacZΔM15, where blue/white silently fails for want of the omega
    fragment; that is a real trap, but not one you fall into by transforming a
@@ -981,7 +1017,7 @@ function transform(sample, opts) {
     // Plates always carry X-gal/IPTG, so colour turns on the two things that
     // can actually vary: whether the host supplies the omega fragment, and
     // whether this product still translates lacZ-alpha. The chromogenic
-    // substrate was never a variable worth exposing -- leaving it out did not
+    // substrate was never a variable worth exposing, leaving it out did not
     // hide the screen, it reported every blue colony as white.
     const blue = cells.lacZdM15 && traits.lacZ;
     return { frag:f, ng, share, traits, colonies: Math.round(colonies),
@@ -994,14 +1030,37 @@ function transform(sample, opts) {
            white: rows.filter(r => !r.blue).reduce((a,r) => a + r.colonies, 0) };
 }
 
-/* Pick one colony at random, weighted by how many of each there are. */
+/* Every colony of one colour, commonest first. */
+const colourPool = (plate, want) => plate.rows
+  .filter(r => want === 'any' || (want === 'blue') === !!r.blue)
+  .slice().sort((a, b) => b.colonies - a.colonies);
+
+/* Pick a colony of the requested colour.
+
+   This used to draw at random, weighted by how many of each kind were on the
+   dish, which is what a hand reaching for a colony really does. The trouble is
+   that a simulator knows the composition exactly, and sampling from it throws
+   that away: the same protocol would narrate a clean result most of the time
+   and a false positive now and then, with no way to tell which you were owed.
+
+   So the pick is the commonest colony of that colour, which is overwhelmingly
+   what a hand would land on, and the odds are reported separately rather than
+   rolled. Saying "6 of these 191 white colonies are not what you want" teaches
+   more than being handed one of the 6 without warning. */
 function pickColony(plate, want) {
-  const pool = plate.rows.filter(r => want === 'any' || (want === 'blue') === !!r.blue);
-  const n = pool.reduce((a, r) => a + r.colonies, 0);
-  if (!n) return null;
-  let x = Math.random() * n;
-  for (const r of pool) { x -= r.colonies; if (x <= 0) return r; }
-  return pool[pool.length - 1];
+  const pool = colourPool(plate, want);
+  return pool.length ? pool[0] : null;
+}
+
+/* What a pick of that colour was worth: how many colonies of it there are, how
+   many are the one picked, and what the rest would have given instead. */
+function pickOdds(plate, want, row) {
+  const pool = colourPool(plate, want);
+  const total = pool.reduce((a, r) => a + r.colonies, 0);
+  const same = row ? row.colonies : 0;
+  return { total, same, wrong: total - same,
+           pct: total ? 100 * same / total : 0,
+           others: pool.filter(r => r !== row) };
 }
 
 
@@ -1038,6 +1097,7 @@ const VERBS = {
   ligate:'ligate', join:'ligate',
   transform:'transform', plate:'transform',
   pick:'pick',
+  screen:'screen',
   run:'gel', gel:'gel'
 };
 const ANTIBIOTIC_WORDS = {
@@ -1086,7 +1146,7 @@ function parseProtocolText(text) {
 
      That opening block is not discarded either: the first comment block in the
      file, if a blank line separates it from the first instruction, is the
-     protocol's PURPOSE -- what the whole run is for, as opposed to what any one
+     protocol's PURPOSE, what the whole run is for, as opposed to what any one
      step does. The report leads with it and counts progress against it. */
   let pending = [], purpose = '';
 
@@ -1106,7 +1166,10 @@ function parseProtocolText(text) {
       pending = [];
       return;
     }
-    const note = pending.concat(comment || []).join(' ').replace(/\s*\n\s*/g, ' ').trim();
+    // A "#" on its own inside a step's comment is a paragraph break, exactly as
+    // it is in the purpose block. A long note needs them as much as a long
+    // purpose does.
+    const note = pending.concat(comment || []).join(' ').replace(/ *\n */g, '\n').trim();
     pending = [];
     const ln = i + 1;
 
@@ -1168,6 +1231,15 @@ function parseProtocolText(text) {
       step.from = rest.trim();
       if (!step.from) throw new Error('Line ' + ln + ': transform which tube?');
       if (onPart) splitOptions(step, listOf(onPart));
+
+    } else if (step.step === 'screen') {
+      const withPart = grab('with');
+      step.from = grab('from');
+      if (!step.from) throw new Error('Line ' + ln + ': screen from which plate?');
+      const m = rest.trim().match(/^(\d+)?\s*([A-Za-z]+)?$/);
+      step.count = m && m[1] ? +m[1] : 12;
+      step.colour = (m && m[2] ? m[2] : 'white').toLowerCase();
+      if (withPart) step.enzymes = splitOptions(step, listOf(withPart));
 
     } else if (step.step === 'pick') {
       const fromPart = grab('from');
@@ -1290,7 +1362,7 @@ async function runProtocol(proto) {
           const looksLikeDNA = raw.length >= 12 && acgt / raw.length > 0.9;
           const seq = looksLikeDNA ? clean(raw) : '';
           if (!seq) throw new Error('I do not know "' + what + '". Try one of: ' +
-            PRESETS.map(p => p.key).join(', ') + ' \u2014 or paste a DNA sequence.');
+            PRESETS.map(p => p.key).join(', ') + '. Or paste a DNA sequence.');
           s = { kind:'intact', name: step.as || 'construct', seq,
                 topology: step.topology === 'circular' ? 'circular' : 'linear' };
         }
@@ -1411,10 +1483,92 @@ async function runProtocol(proto) {
         const s = { kind:'intact', name: step.as || 'colony', seq: r.frag.seq, topology:'circular' };
         s.feats = annotate(s);
         tubes[step.as || s.name] = s;
+        // How often this pick WOULD have gone wrong, counted rather than rolled.
+        const od = pickOdds(p, want, r);
         rec.result = want + ' colony, ' + s.seq.length.toLocaleString() + ' bp: ' + r.frag.note;
+        rec.odds = od.same.toLocaleString() + ' of ' + od.total.toLocaleString() + ' ' + want +
+          ' colonies are this one (' + od.pct.toFixed(1) + '%). ' +
+          (od.wrong ? 'The other ' + od.wrong.toLocaleString() + ' would have given ' +
+                      od.others.map(x => x.frag.note).join(', ') + '.'
+                    : 'Every ' + want + ' colony on this dish is the same thing.');
+
+      } else if (step.step === 'screen') {
+        const pl = tube(step, 'from');
+        if (pl.kind !== 'plate') throw new Error('"screen" needs a plate, but "' + step.from + '" is not one.');
+        const want = step.colour || 'white';
+        const n = Math.max(1, Math.min(96, +step.count || 12));
+        const pool = colourPool(pl, want);
+        const total = pool.reduce((a, r) => a + r.colonies, 0);
+        if (!total) throw new Error('No ' + want + ' colonies on "' + step.from + '" to screen.');
+        // Which candidates you get is settled by counting, not by drawing from
+        // the dish n times. Largest remainder keeps the n picked in the same
+        // proportion as the colonies actually out there.
+        const raw = pool.map(r => n * r.colonies / total);
+        const got = raw.map(Math.floor);
+        const left = n - got.reduce((a, b) => a + b, 0);
+        const order = raw.map((v, i) => ({ i, frac: v - Math.floor(v) }))
+                         .sort((a, b) => b.frac - a.frac || a.i - b.i);
+        for (let k = 0; k < left; k++) got[order[k % order.length].i]++;
+
+        const enz = step.enzymes && step.enzymes.length ? asList(step.enzymes) : null;
+        if (enz) enz.forEach(e => { if (!ENZYMES[e]) throw new Error('Unknown enzyme "' + e + '".'); });
+        const base = step.as || 'candidate';
+        const names = [], tally = [];
+        // One tube per DISTINCT outcome, not one per colony. Two dozen lanes of
+        // the same digest is a picture of its own repetition: the information
+        // is which answers come back and how often, so each answer gets a lane
+        // and its share is written above it.
+        let k = 0;
+        pool.forEach((row, i) => {
+          if (!got[i]) return;
+          const nm = base + (++k);
+          names.push(nm);
+          const share = (100 * row.colonies / total);
+          const common = { share, shareLabel: share.toFixed(1) + '%',
+                           colonies: row.colonies, outOf: got[i] };
+          if (enz) {
+            const d = digest({ seq: row.frag.seq, topology: 'circular' }, enz);
+            tubes[nm] = Object.assign({ kind:'fragments', name:nm, frags: d.frags ||
+              [{ seq:row.frag.seq, len:row.frag.len, circular:true,
+                 l:BLUNT_END('end'), r:BLUNT_END('end'), note:'uncut (no site)' }] }, common);
+          } else {
+            const t = Object.assign({ kind:'intact', name:nm, seq:row.frag.seq,
+                                      topology:'circular' }, common);
+            t.feats = annotate(t); tubes[nm] = t;
+          }
+          tally.push({ row, n: got[i], name: nm, share });
+        });
+        rec.screen = names;
+        const pattern = row => enz
+          ? (digest({ seq: row.frag.seq, topology:'circular' }, enz).frags || [])
+              .map(f => f.len).sort((a, b) => b - a).join(' + ') + ' bp'
+          : row.frag.note;
+        rec.result = n + ' ' + want + ' colonies screened: ' +
+          tally.map(t => t.n + ' give ' + pattern(t.row) +
+                         ' (' + t.name + ', ' + t.share.toFixed(1) + '%)').join(', ');
+        const main = tally.slice().sort((a, b) => b.n - a.n)[0];
+        const off  = tally.filter(t => t !== main).reduce((a, t) => a + t.n, 0);
+        const bad  = total - main.row.colonies;
+        const pct  = (100 * main.row.colonies / total).toFixed(1);
+        rec.odds = off
+          ? off + ' of the ' + n + ' are not what you wanted. ' + pct + '% of the ' +
+            want + ' colonies on this dish are right, so that is the rate you are screening against.'
+          : 'All ' + n + ' came back the same. ' + (bad
+              ? pct + '% of ' + want + ' colonies here are right, so you would screen about ' +
+                Math.round(total / bad) + ' before expecting one that is not.'
+              : 'Every ' + want + ' colony on this dish is identical.');
 
       } else if (step.step === 'gel') {
-        const lanes = asList(step.lanes && step.lanes.length ? step.lanes : Object.keys(tubes).join(','));
+        let lanes = asList(step.lanes && step.lanes.length ? step.lanes : Object.keys(tubes).join(','));
+        // "run cand on gel" after "screen ... as cand" means every one of its
+        // candidates, each in a lane of its own. That is what a screening gel
+        // is: the same digest on a row of colonies, read across.
+        lanes = lanes.reduce((acc, n) => {
+          if (tubes[n]) { acc.push(n); return acc; }
+          const grp = Object.keys(tubes).filter(t => new RegExp('^' + n + '\\d+$').test(t))
+                            .sort((a, b) => (+a.slice(n.length)) - (+b.slice(n.length)));
+          return acc.concat(grp.length ? grp : [n]);
+        }, []);
         const run = { volts:+(step.volts||100), gapCm:18, gelCm:10,
                       pct:+(step.agarose||1), minutes:+(step.minutes||60), loadCm:0.12 };
         // Hand these back so the displayed gel matches what the protocol asked
@@ -1608,7 +1762,8 @@ function drawGel(rec) {
                    mass: L.bright.indexOf(bp) >= 0 ? 90 : 38, note:'' })) });
   }
   SAMPLES.filter(s => s.on).forEach(s =>
-    lanes.push({ name:s.name, color:s.color, bands: mergeBands(bandsFor(s)) }));
+    lanes.push({ name:s.name, color:s.color, caption:s.shareLabel,
+                 bands: mergeBands(bandsFor(s)) }));
 
   c.fillStyle = T.bg; c.fillRect(0,0,w,h);
   if (!lanes.length) return;
@@ -1617,9 +1772,19 @@ function drawGel(rec) {
   // is drawn to the right of its lane, so the rightmost lane needs room for
   // one. 14 px was enough for the gridline and nothing else, which is why
   // "2.6 kb sc" in the last lane used to run off the canvas.
-  const m = { l:40, r:54, t:78, b:30 };
+  // A captioned lane stacks three things above its well: the sample's vial, its
+  // share, then its name. That needs more head room than a plain gel, so the
+  // top margin grows only when something actually carries a caption.
+  const anyCaption = lanes.some(l => l.caption);
+  const m = { l:40, r:54, t: anyCaption ? 102 : 78, b:30 };
   const gw = w - m.l - m.r, gh = h - m.t - m.b;
   const lw = gw / lanes.length;
+  // A screening gel is two dozen lanes of the same digest, and at that width a
+  // vial, a full sample name and a size against every band all land on top of
+  // one another. Past the point where a name fits, lanes carry a number
+  // instead, the vials come off, and only the ladder keeps its sizes: the
+  // ladder is the scale, so per-lane sizes only repeat what it already says.
+  const tight = lw < 46;
   const wellY = m.t, runH = gh - 12;
   const yOf = cm => wellY + (cm / run.gelCm) * runH;   // cm of gel -> pixels
 
@@ -1638,19 +1803,37 @@ function drawGel(rec) {
   c.font = '700 11px Arial'; c.textAlign = 'center';
   lanes.forEach((ln, i) => {
     const cx = m.l + lw*(i+0.5);
-    if (!ln.ladder) {
-      const vh = 30, vw = vh * (5.7210331/12.901598);
-      if (c.vial) c.vial(ln.color, cx - vw/2, m.t - 74, vw, vh);
+    if (!ln.ladder && !tight) {
+      // Pinned to the top of the header rather than measured back from the
+      // wells, so it stays put whether or not the margin grew for captions.
+      const vh = 30, vw = vh * (5.7210331/12.901598), vy = 4;
+      if (c.vial) c.vial(ln.color, cx - vw/2, vy, vw, vh);
       else {
         const img = vialImage(ln.color, () => drawGel());
-        if (img._ready) c.drawImage(img, cx - vw/2, m.t - 74, vw, vh);
+        if (img._ready) c.drawImage(img, cx - vw/2, vy, vw, vh);
       }
     }
     c.fillStyle = ln.ladder ? T.ladderTxt : ln.color;
     let nm = ln.name;
-    const maxc = Math.max(6, Math.floor(lw/6.2));
-    if (nm.length > maxc) nm = nm.slice(0, maxc-1) + '\u2026';
+    if (tight) {
+      // the trailing number where the name has one, since a screen names its
+      // candidates that way, otherwise the lane's position
+      const d = /(\d+)$/.exec(nm);
+      nm = ln.ladder ? 'L' : (d ? d[1] : String(i + 1));
+      c.font = '700 10px Arial';
+    } else {
+      const maxc = Math.max(6, Math.floor(lw/6.2));
+      if (nm.length > maxc) nm = nm.slice(0, maxc-1) + '\u2026';
+    }
     c.fillText(nm, cx, m.t - 24);
+    if (tight) c.font = '700 11px Arial';
+    // How often this lane is what you get. On a screen that is the headline, so
+    // it sits between the vial and the name, set larger than either.
+    if (ln.caption && !tight) {
+      c.font = '700 17px Arial';
+      c.fillText(ln.caption, cx, m.t - 46);
+      c.font = '700 11px Arial';
+    }
     c.fillStyle = T.wellFill;
     c.fillRect(cx - lw*0.33, wellY - 9, lw*0.66, 7);
     c.strokeStyle = T.wellEdge; c.lineWidth = 1;
@@ -1707,6 +1890,7 @@ function drawGel(rec) {
   // already said, so this was never a setting worth having.
   c.font = '10px Arial';
   lanes.forEach((ln, i) => {
+    if (tight && !ln.ladder) return;        // the ladder already carries the scale
     const cx = m.l + lw*(i+0.5), bw = lw*0.66;
     const placed = [];
     ln.bands.forEach(b => {
@@ -1715,8 +1899,8 @@ function drawGel(rec) {
       if (placed.some(p => Math.abs(p - y) < 9)) return;
       placed.push(y);
       // Labels sit to the right of their lane, the left margin being taken by
-      // the distance scale. Where one will not fit -- a wide label in the last
-      // lane, or a narrow canvas -- it goes to the left of the band instead.
+      // the distance scale. Where one will not fit, a wide label in the last
+      // lane, or a narrow canvas, it goes to the left of the band instead.
       // Measuring is the point: testing only where the text STARTS let it
       // begin on the canvas and end past the edge, which is how "2.6 kb" came
       // out as "2.6 kl".
@@ -1957,7 +2141,7 @@ function featureTableHTML(feats, L) {
   return `<table class="ftab"><thead><tr><th></th><th>Feature</th><th>Position</th><th>Size</th><th>Source</th></tr></thead><tbody>` +
     feats.map(f => `<tr><td><span class="dot" style="background:${f.color}"></span></td>
       <td>${escHtml(f.name)}</td>
-      <td>${(f.start+1).toLocaleString()}–${f.end.toLocaleString()}${f.strand===-1?' (c)':''}</td>
+      <td>${(f.start+1).toLocaleString()}-${f.end.toLocaleString()}${f.strand===-1?' (c)':''}</td>
       <td>${f.len.toLocaleString()} bp${f.type==='CDS'?' / '+Math.round(f.len/3-1)+' aa':''}</td>
       <td>${escHtml(f.src)}</td></tr>`).join('') + '</tbody></table>';
 }
@@ -2213,7 +2397,7 @@ function selMolecules(selId) {
     const [, sid, fi] = v.split(':');
     const s = SAMPLES.find(x => x.id === +sid), f = s && s.frags[+fi];
     if (!f) return null;
-    return { name: s.name + ' \u2014 ' + fmtBp(f.len), color: s.color,
+    return { name: s.name + ', ' + fmtBp(f.len), color: s.color,
              mols: [{ name: fmtBp(f.len), seq: f.seq,
                       topology: f.circular ? 'circular' : 'linear', l: f.l, r: f.r }] };
   }
@@ -2381,7 +2565,7 @@ function mainFrags(s) {
    right. Cached on the fragment, since annotation is not free. */
 function fragDna(s, f, i) {
   if (!f._dna) {
-    f._dna = { name: s.name + ' \u2014 ' + fmtBp(f.len), seq: f.seq,
+    f._dna = { name: s.name + ', ' + fmtBp(f.len), seq: f.seq,
                topology: f.circular ? 'circular' : 'linear' };
     f._feats = annotate(f._dna);
   }
@@ -2457,7 +2641,10 @@ function saveSvg() {
 /* ---------- presets ---------- */
 const PRESETS = [{
   key:'puc19', name:'pUC19', topology:'circular', seq:PUC19,
-  desc:'Classic high-copy cloning vector. AmpR, lacZα with the MCS at 391–455; 11 of its 13 classic cutters are in this enzyme table. NCBI L09137.2, 2686 bp.'
+  desc:'Classic high-copy cloning vector. AmpR, lacZα with the MCS at 391-455; 11 of its 13 classic cutters are in this enzyme table. NCBI L09137.2, 2686 bp.'
+}, {
+  key:'insulin', name:'Human insulin gene (synthetic)', topology:'linear', seq:INSULIN_GENE,
+  desc:'The coding sequence for human insulin, written out from the protein: a start, the B chain, the A chain, a stop. 159 bp, with no EcoRI or HindIII site inside it so those enzymes can cut it out without cutting it up.'
 }];
 function fillPresets() {
   $('preset').innerHTML = PRESETS.map(p => `<option value="${p.key}">${p.name} (${p.seq.length.toLocaleString()} bp)</option>`).join('');
@@ -2586,7 +2773,7 @@ $('cutForm').onsubmit = e => {
       lines.push('', 'One cut in a circle gives one linear band, not two.');
     log('Digest', lines);
     say('<strong>' + used.join(' + ') + '</strong> on ' + escHtml(sel.name) + ': <strong>' + main.length +
-        '</strong> fragment' + (main.length===1?'':'s') + ' — ' +
+        '</strong> fragment' + (main.length===1?'':'s') + ': ' +
         main.slice().sort((a,b)=>b.len-a.len).map(f=>fmtBp(f.len)).join(', '),
         SAMPLES[SAMPLES.length-1].color);
   } catch (x) { errOn('cutError', x.message); }
@@ -2635,7 +2822,7 @@ $('pcrForm').onsubmit = e => {
     addSample({ kind:'fragments', name, frags:res.products });
     log('PCR', lines);
     say('Amplicon: <strong>' + res.products.map(p=>fmtBp(p.len)).join(', ') + '</strong>' +
-        (res.products.length>1 ? ' — multiple products' : ''), SAMPLES[SAMPLES.length-1].color);
+        (res.products.length>1 ? ', multiple products' : ''), SAMPLES[SAMPLES.length-1].color);
   } catch (x) { errOn('pcrError', x.message); }
 };
 
@@ -2690,7 +2877,7 @@ $('ligForm').onsubmit = e => {
     const lines = [
       'Backbone: ' + A[0].tube + '   ' + conc.toFixed(2) + ' ng/\u00b5L',
       'Insert:   ' + (B.length ? B[0].tube + '   ' + ratio + ':1 molar vs backbone'
-                                : 'none \u2014 the backbone is ligating with itself (religation control)'),
+                                : 'none, so the backbone is ligating with itself (religation control)'),
       cip ? 'Backbone dephosphorylated (CIP/rSAP)' : 'Backbone not dephosphorylated',
       '',
       'Species in the tube:'
@@ -2839,6 +3026,21 @@ function renderPlate() {
        <td class="n">${r.colonies.toLocaleString()}</td>
        <td class="n">${pct(r.colonies)}</td></tr>`).join('') +
     '</tbody></table>' +
+    // What picking would actually be worth, for each colour on the dish. The
+    // composition is known exactly here, so this is counted rather than
+    // sampled: it says how often a pick WOULD go wrong without making you
+    // find out the hard way.
+    ['white','blue'].map(col => {
+      const pool = colourPool(PLATE, col);
+      if (!pool.length) return '';
+      const od = pickOdds(PLATE, col, pool[0]);
+      if (!od.total) return '';
+      return `<p class="note">Pick a ${col} colony and ${od.pct.toFixed(1)}% of the time ` +
+        `you get <b>${escHtml(pool[0].frag.note)}</b> (${od.same.toLocaleString()} of ` +
+        `${od.total.toLocaleString()}).` +
+        (od.wrong ? ` The other ${od.wrong.toLocaleString()} would give ` +
+                    escHtml(od.others.map(x => x.frag.note).join(', ')) + '.' : '') + '</p>';
+    }).join('') +
     `<p class="note">Counts follow from each product\u2019s share of the ligation, the mass of DNA plated, ` +
     `and the cells\u2019 efficiency (${PLATE.cells.eff.toExponential(0)} cfu/\u00b5g, a typical quoted value). ` +
     `Only circular DNA carrying ${escHtml(ANTIBIOTICS[PLATE.abx].name)} resistance is counted.</p>`;
@@ -2860,6 +3062,13 @@ function pick(which) {
     '',
     'There were ' + r.colonies.toLocaleString() + ' colonies of this kind on the plate, ' +
       (100*r.colonies/PLATE.total).toFixed(1) + '% of the total.',
+    '',
+    (() => { const od = pickOdds(PLATE, which, r);
+      return od.same.toLocaleString() + ' of the ' + od.total.toLocaleString() + ' ' + which +
+        ' colonies are this one (' + od.pct.toFixed(1) + '%).' +
+        (od.wrong ? '  The other ' + od.wrong.toLocaleString() + ' would have given you ' +
+                    od.others.map(x => x.frag.note).join(', ') + ' instead.'
+                  : '  Every ' + which + ' colony here is the same thing.'); })(),
     'It is now on the bench as a plasmid. Digest it to check you picked what you wanted.'
   ]);
   say('Picked a ' + which + ' colony: <strong>' + escHtml(r.frag.note) + '</strong>',
@@ -2874,50 +3083,69 @@ let PROTO_RESULT = null;
 /* The built-in example is a real experiment rather than a tour of the
    syntax: a directional subclone with its no-insert control, which is
    what most people come to a cloning bench to do. It doubles as the
-   documentation, since it uses every part of the language -- a purpose
+   documentation, since it uses every part of the language, a purpose
    block, notes above and trailing a line, "as" naming each tube, and
    settings dropped in as plain words. */
-const PROTO_EXAMPLE = `# The job: paste a chosen piece of DNA into a ring of DNA called a plasmid,
-# which bacteria will copy for us, then prove the piece really got in.
+const PROTO_EXAMPLE = `# The goal: put the human insulin gene into bacteria and prove it got there.
+# Insulin is what diabetics inject, and bacteria carrying this gene are how it
+# is made.
 #
-# Cutting and gluing is the easy part. A ring that closed back up empty looks
-# exactly like one that worked, so most steps below exist to tell them apart.
+# Getting DNA in is the easy half. Knowing which cells took it is not, because
+# no colony shows you what it holds. So the end of this is a screen: two dozen
+# likely colonies, cut the same way, read off one gel.
 #
 # Sizes are in bp: the number of letters of DNA.
 
-# Our starting plasmid. It survives ampicillin, and turns colonies blue until
-# something breaks that gene.
-import puc19 as puc19
+# The carrier: a ring of DNA that bacteria copy as they divide. One gene on it
+# survives ampicillin. The cut sites sit inside a second gene, which is what
+# the dish below reads.
+import puc19 as plasmid
 
-# Copy the piece we want. Spare letters on the primer ends add the cut sites.
-pcr puc19 with CGCGAATTCCAGTGCTGCAATGATACCGCGA, CGCAAGCTTTGCGGCATTTTGCCTTCCTGT as amplicon
+# The gene we want to move. 159 bp, a sliver beside the ring, as the bars show.
+import insulin as gene
 
-# Cut there, leaving sticky ends: loose letters that stick only to a match.
-digest amplicon with EcoRI, HindIII as insert
+# PCR copies one stretch until there are billions. Only a primer's tip has to
+# match, so spare letters on its far end get copied in anyway. That is how the
+# cut sites reach a gene that never had them.
+pcr gene with CGCGAATTCATGTTTGTGAACCAGCATCT, CGCAAGCTTTTAGTTGCAATAGTTTTCCAGC as copies
 
-# Open the ring with the same pair, so the ends match. Two enzymes rather than
-# one means the piece can only go in one way round.
-digest puc19 with EcoRI, HindIII as vector
+# Restriction enzymes cut at one exact run of letters. These two cut the two
+# strands a few places apart, leaving unpaired letters at each end: sticky ends,
+# which pair only with their match.
+digest copies with EcoRI, HindIII as insert
 
-ligate vector with insert 3:1 as ligation   # glue, three pieces per ring so the piece wins the race
-ligate vector as religation                 # same glue, no piece: every colony here is a false alarm
+# The same pair opens the ring, so its ends match the gene's. Two different
+# enzymes leave a different sticky end at each end, so the gene can only go in
+# one way round.
+digest plasmid with EcoRI, HindIII as vector
 
-# Into bacteria, onto ampicillin. Only cells holding a ring live, and each one
-# grows into a colony.
-transform ligation on ampicillin 5ng as plate
-transform religation on ampicillin 5ng as control   # same treatment, so the two dishes compare
+# Ligase seals matching ends. Three genes per ring, so the gene beats the ring's
+# own two ends to the join.
+ligate vector with insert 3:1 as ligation
 
-# Blue means the ring closed up empty. White means that gene is broken, which
-# is what our piece does.
-pick white from plate as clone
+# Only cells holding a ring survive the ampicillin, and each grows into a dot of
+# millions of copies: a colony.
+#
+# A blue-making protein is built in two halves, one from the bacteria and one
+# from the plasmid. With both, the colony turns a dye in the agar blue. Our gene
+# lands in the middle of the plasmid's half and breaks it, so blue means the
+# ring closed up empty and white means something got in.
+transform ligation on ampicillin 5ng as dish
 
-# The proof: a real one falls into two pieces, 2635 bp and 706 bp. Anything
-# else means we picked wrong.
-digest clone with EcoRI, HindIII as check
+# White says something got in, not what. Only cutting the ring open answers
+# that, and one colony proves nothing, so cut two dozen the same way.
+screen 24 white from dish with EcoRI, HindIII as cand
 
-# Electricity drags DNA through jelly; smaller pieces travel further, so size
-# reads straight off.
-run vector, insert, ligation, check on gel 1% 100V 45min`;
+# Keep one whole too, so there is something to look at rather than cut up.
+pick white from dish as clone
+
+# Two answers, so two lanes, each headed by how often it turns up. Two bands
+# means the gene went in, one band means it did not. The 1.2% agarose gel and
+# the longer run spread the 2.6 kb ring and the 165 bp gene far apart.
+#
+# Not a step: click clone and open Features. The gene is named there, read out
+# of the finished sequence.
+run cand on gel 1.2% 100V 75min`;
 
 $('protoExample').onclick = () => { $('protoText').value = PROTO_EXAMPLE; errOff('protoError'); };
 
@@ -2954,9 +3182,10 @@ async function runProto() {
         (r.failed ? ', ' + r.failed + ' could not run.' : '.'),
       '',
       ...r.report.map(x => (x.ok ? '  ' : '  ! ') + String(x.n).padStart(2) + '. ' +
-        (x.src || x.step) + (x.note ? '\n        # ' + x.note : '') +
+        (x.src || x.step) + (x.note ? '\n        # ' + x.note.replace(/\n/g, '\n          ') : '') +
         (x.ok && x.result ? '\n        ' + x.result
-                          : x.error ? '\n        ' + x.error : '')),
+                          : x.error ? '\n        ' + x.error : '') +
+        (x.odds ? '\n        ' + x.odds : '')),
       '',
       'Every tube is on the bench. Tick one to run it on the gel, or click its',
       'name to see the map, sequence and features.'
@@ -2965,12 +3194,67 @@ async function runProto() {
 }
 $('protoForm').onsubmit = e => { e.preventDefault(); runProto(); };
 
+/* ============================================================
+   Step thumbnails
+
+   A protocol is a sequence of changes to a molecule, and the point of
+   watching one run is seeing the molecule change: a closed ring, cut
+   open, a piece added, closed again and longer. Printing "2,800 bp" at
+   the end states that; drawing it shows it.
+
+   Every tube gets a bar to the same scale across the whole run, so a
+   165 bp insert really is a sliver beside a 2,635 bp backbone. A ring
+   is a bar with its two ends tied together above it. Annotated
+   features are filled in, which is what makes a new gene appearing in
+   a plasmid something you can see rather than be told.
+   ============================================================ */
+function sketchMols(t) {
+  if (!t) return [];
+  if (t.kind === 'intact') return [{ seq:t.seq, circular: t.topology === 'circular' }];
+  if (t.kind === 'fragments')
+    return mainFrags(t).map(f => ({ seq:f.seq, circular: !!f.circular }));
+  return [];
+}
+function sketchSVG(mols, maxBp) {
+  if (!mols.length) return '';
+  const W = 330, rowH = 24, pad = 7, x0 = 3, xEnd = W - 70;
+  const H = pad * 2 + mols.length * rowH;
+  const scale = (xEnd - x0) / Math.max(1, maxBp);
+  const o = [];
+  mols.forEach((m, i) => {
+    const L = m.seq.length, y = pad + i * rowH + 11;
+    const w = Math.max(2.5, L * scale);
+    o.push(`<rect x="${x0}" y="${y-5}" width="${w.toFixed(1)}" height="10" rx="2" fill="#dde7e8"/>`);
+    (m.feats || []).forEach(f => {
+      const st = f.start % L, fw = Math.max(1.2, Math.min(f.len, L - st) * scale);
+      o.push(`<rect x="${(x0 + st*scale).toFixed(1)}" y="${y-5}" width="${fw.toFixed(1)}" height="10" fill="${f.color}" opacity=".9"/>`);
+    });
+    if (m.circular)
+      o.push(`<path d="M${x0} ${y-6} C ${x0} ${(y-16).toFixed(1)}, ${(x0+w).toFixed(1)} ${(y-16).toFixed(1)}, ${(x0+w).toFixed(1)} ${y-6}" fill="none" stroke="#8a9a9b" stroke-width="1.1"/>`);
+    o.push(`<text x="${(x0+w+7).toFixed(1)}" y="${(y+3.5).toFixed(1)}" font-size="10.5" fill="#5b6b6e" font-family="Arial">${fmtBp(L)}${m.circular ? ' ring' : ''}</text>`);
+  });
+  return `<svg class="sk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${o.join('')}</svg>`;
+}
+
 function renderProto() {
   const card = $('protoCard');
   if (!PROTO_RESULT) { card.hidden = true; return; }
   card.hidden = false;
   const r = PROTO_RESULT;
   $('protoSummary').textContent = r.done + ' of ' + r.total + ' steps completed';
+  // Work the thumbnails out once, on one scale shared by the whole run: the
+  // comparison between steps is the thing worth seeing.
+  let maxBp = 1;
+  r.report.forEach(x => {
+    // A screen makes several tubes rather than one, so take them all; every
+    // other step names the single tube it produced.
+    const made = x.screen && x.screen.length ? x.screen : (x.as ? [x.as] : []);
+    x._mols = x.ok ? made.reduce((a, n) => a.concat(sketchMols(r.tubes[n])), []).slice(0, 5) : [];
+    x._mols.forEach(m => {
+      if (!m.feats) m.feats = annotate({ seq:m.seq, topology: m.circular ? 'circular' : 'linear' });
+      maxBp = Math.max(maxBp, m.seq.length);
+    });
+  });
   // What the run was FOR, stated once at the top, so every step below can be
   // read as progress towards it rather than as an isolated reaction.
   const aim = r.purpose
@@ -2984,6 +3268,8 @@ function renderProto() {
       (x.note ? `<div class="pnote">${escHtml(x.note)}</div>` : '') +
       (x.ok ? (x.result ? `<div class="pres">${escHtml(x.result)}</div>` : '')
             : `<div class="pres pfail">${escHtml(x.error)}</div>`) +
+      (x.odds ? `<div class="podds">${escHtml(x.odds)}</div>` : '') +
+      sketchSVG(x._mols || [], maxBp) +
     `</div>`).join('');
 }
 
@@ -3025,9 +3311,11 @@ function applyProtoTubes() {
     const t = PROTO_RESULT.tubes[name];
     if (t.kind === 'plate') return;
     if (SAMPLES.some(s => s.name === name)) return;
-    addSample(t.kind === 'intact'
-      ? { kind:'intact', name, seq:t.seq, topology:t.topology }
-      : { kind:'fragments', name, frags:t.frags, ligation:!!t.ligation });
+    addSample(Object.assign(
+      t.kind === 'intact'
+        ? { kind:'intact', name, seq:t.seq, topology:t.topology }
+        : { kind:'fragments', name, frags:t.frags, ligation:!!t.ligation },
+      t.shareLabel ? { shareLabel:t.shareLabel, share:t.share } : {}));
   });
 }
 
@@ -3039,9 +3327,10 @@ $('protoSave').onclick = () => {
   lines.push('', r.done + ' of ' + r.total + ' steps completed', '');
   r.report.forEach(x => {
     lines.push((x.ok ? '  ' : '! ') + x.n + '/' + r.total + '  ' + (x.src || x.step));
-    if (x.note)   lines.push('       # ' + x.note);
+    if (x.note)   lines.push('       # ' + x.note.replace(/\n/g, '\n         '));
     if (x.result) lines.push('       ' + x.result);
     if (x.error)  lines.push('       ' + x.error);
+    if (x.odds)   lines.push('       ' + x.odds);
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain'}));
@@ -3173,15 +3462,16 @@ window.SmartTurtleDNA = { ENZYMES, cutSites, digest, pcr, ligate, tm, gc,
                           endsOf, compatible, flipEnd, flipFragment, matchSig, PROTEIN_SIGS,
                           collisionRate, uptakeForSize, REF_PLASMID_BP,
                           annotate, findORFs, findMotifs,
-                          findMCS, translate, mapSVG, PUC19,
+                          findMCS, translate, mapSVG, PUC19, INSULIN_GENE,
                           PHYS, wlcRg, poreRadius, crossoverBp, mobility, migrate, sieveFactor,
                           dyeFront, RUN, duplexOf, stickyHTML, fragmentsHTML,
                           endLabel, jFactor, molarity, ligationProducts, ligSpecies,
                           canJoin, SAMPLES, selMolecules, refSpecies,
                           parseGenBankFeatures,
                           parseProtocol, parseProtocolText, stepSource, runProtocol,
+                          sketchSVG, sketchMols,
                           PROTO_EXAMPLE, PRESETS, VERBS,
                           CELLS, ANTIBIOTICS, transform, plasmidTraits,
-                          pickColony, LINEAR_PENALTY, RELAXED_PENALTY,
+                          pickColony, pickOdds, colourPool, LINEAR_PENALTY, RELAXED_PENALTY,
                           PLATED_FRACTION, getPlate: () => PLATE };
 })();

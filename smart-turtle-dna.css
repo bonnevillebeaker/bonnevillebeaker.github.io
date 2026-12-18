@@ -1,4 +1,4 @@
-/* Smart Turtle DNA Toolkit — shares the Smart Turtle tool shell (header, cards, forms). */
+/* Smart Turtle DNA Toolkit: shares the Smart Turtle tool shell (header, cards, forms). */
 *{box-sizing:border-box}
 body{margin:0;background:#eef4f4;color:#263335;font-family:Arial,sans-serif}
 main{max-width:1380px;margin:auto;padding:18px}
@@ -192,7 +192,12 @@ table.ptab{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
 .pres.pfail{color:#7a2822}
 /* The step's own comment: why this step is here, as written in the protocol.
    Sits under the command and above the result, quieter than both. */
-.pnote{margin:4px 0 0 31px;color:#5b6b6e;font-size:.82rem;font-style:italic}
+.pnote{white-space:pre-line;margin:4px 0 0 31px;color:#5b6b6e;font-size:.82rem;font-style:italic}
+/* How often that pick would have gone the other way. Counted from the dish,
+   not sampled, so it reads the same every run. */
+/* The molecule this step produced, to the run's shared scale. */
+.sk{display:block;margin:7px 0 2px 31px}
+.podds{margin:4px 0 0 31px;padding:5px 9px;border-left:3px solid #c47a1f;background:#fdf7ee;border-radius:0 5px 5px 0;color:#6b5330;font-size:.8rem}
 .pstep .pn{color:#9aabab;font-size:.76rem;min-width:34px}
 /* What the whole run is for. Stated once, above the step list, so the steps
    below read as progress towards it. */

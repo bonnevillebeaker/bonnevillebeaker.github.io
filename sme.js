@@ -35,6 +35,12 @@
       defaultHeight: 820
     },
 
+    "smart-turtle-dna": {
+      templateId: "smart-turtle-dna-pane-template",
+      defaultWidth: 1180,
+      defaultHeight: 820
+    },
+
     "bonneville-brass": {
       templateId: "bonneville-brass-pane-template",
       defaultWidth: 1040,

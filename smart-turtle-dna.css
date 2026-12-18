@@ -222,3 +222,6 @@ table.ptab{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
 .ptab tr.want td{font-weight:700;color:#2f5a22}
 .plate-sum .good-hit{color:#2f5a22}
 .plate-sum .good-hit b{color:#2f5a22}
+
+/* ---- keep the single-column layout inside narrow screens ---- */
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}

@@ -14,8 +14,13 @@ var SPLASH_MODE = "session";
  * and by the Community page. */
 var BB_FORMS = {
   verify: "https://docs.google.com/forms/d/e/1FAIpQLSe3sSwx3IO8fWHCDA0mcYkCWAnWWaMQ2v8xUfIUCZXiGigOYA/viewform",
-  report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform"
+  report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform",
+  data: "https://docs.google.com/forms/d/e/1FAIpQLSdhsqvE_KtuCfyd8kQi4jeFjUV6jlr4z0UQ_7R1QJG5OyJzow/viewform
+"   // "Your Data" form: shown after running setup in the verification sheet. Until then, links send an email.
 };
+function bbDataLink() {
+  return BB_FORMS.data || "mailto:bonnevillebeaker@gmail.com?subject=My%20data";
+}
 
 (function () {
   var pre = document.getElementById("preloader");
@@ -140,7 +145,23 @@ document.addEventListener("DOMContentLoaded", function () {
   var a = document.createElement("a");
   a.href = BB_FORMS.report; a.target = "_blank"; a.rel = "noopener";
   a.className = "report-form-link"; a.textContent = "Report an individual";
-  p.append(" \u00B7 ", a);
+  var d = document.createElement("a");
+  d.className = "data-form-link"; d.target = "_blank"; d.rel = "noopener"; d.textContent = "Your data";
+  p.append(" \u00B7 ", a, " \u00B7 ", d);
+})();
+
+/* ================= "Your data" links =================
+ * Points every data request link at the form, and opens the rules when a link goes to that section. */
+(function () {
+  document.querySelectorAll(".data-form-link").forEach(function (a) { a.href = bbDataLink(); });
+  function openSection() {
+    var el = location.hash === "#your-data" && document.getElementById("your-data");
+    if (!el) return;
+    el.closest("details").open = true;
+    el.scrollIntoView();
+  }
+  openSection();
+  window.addEventListener("hashchange", openSection);
 })();
 
 /* ================= News menu link =================

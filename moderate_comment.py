@@ -4,8 +4,14 @@ Auto-moderation for giscus comments. Run by .github/workflows/moderate-community
 whenever a Discussion comment is created or edited.
 
 Rules:
-  1. In the "Introductions" and "Research Sharing" threads, only people in
-     verified-users.txt may start a new comment. Anyone may reply. Other top-level
+  0. Who is verified, and who is banned, comes from the owner's private Google Sheet
+     (through its Apps Script, using the SHEET_URL and SHEET_KEY secrets). A member's
+     name goes into the public verified-users.txt only after their first clean comment;
+     the sheet makes that change, emails them, and takes them off again if they are banned.
+     This repo's Actions logs are public, so nothing printed here may say who was
+     moderated, why, or how many strikes they have.
+  1. In the "Introductions" and "Research Sharing" threads, only verified members
+     may start a new comment. Anyone may reply. Other top-level
      comments are deleted (no strike).
   2. Comments containing profanity are deleted for EVERYONE, verified users included.
      The word list comes from the open-source 'better-profanity' package, so no
@@ -16,10 +22,10 @@ Rules:
      with a preview card (image, title, description) built from the page's
      Open Graph tags. Previews containing profanity are skipped.
   5. Strikes: automatic removals for profanity, or for two or more links in one comment,
-     add one strike to the author in strikes.txt. Removals for images, formatting, a single
+     add one strike to the author in the private sheet. Removals for images, formatting, a single
      link, or a non-verified top-level post in Introductions or Research Sharing do not. The first two strikes are graces. At 3 strikes the user is silenced and
      ALL of their comments and replies are removed automatically. To restore someone,
-     set their number in strikes.txt to 0 (or delete their line). The repository
+     lower their number on the sheet's Strikes tab, or use its Unban menu item. The repository
      owner is never given strikes. Harassment is handled manually.
   6. When a verified user's comment ends in "(formal)", its ID is saved in
      formal-comments.txt and the theme is rebuilt, so that comment gets a teal
@@ -33,6 +39,7 @@ import os
 import pathlib
 import socket
 import sys
+import time
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -193,39 +200,39 @@ def card(url, pv):
     return "\n".join(out)
 
 
-STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "strikes.txt"
-SILENCE_AT = 3
-STRIKES_HEADER = """# Strikes (maintained automatically by moderate_comment.py)
-#
-# One person per line, written as:   github-username, number-of-strikes
-#
-#   - Each automatic removal adds 1. The first two strikes are a grace period.
-#   - At 3 or more, ALL of that person's comments and replies are removed.
-#   - To restore someone, set their number to 0 or delete their line, then commit.
-#   - The repository owner is never given strikes.
-#
-"""
+def sheet_problem(why):
+    """Carry on moderating, but have the workflow fail at the end so the owner notices."""
+    print(f"::warning::The private sheet could not be used: {why}")
+    if os.environ.get("GITHUB_ENV"):
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+            f.write("SHEET_FAILED=true\n")
 
 
-def read_strikes():
-    strikes = {}
-    if STRIKES_FILE.exists():
-        for raw in STRIKES_FILE.read_text(encoding="utf-8-sig").splitlines():
-            line = raw.strip()
-            if not line or line.startswith("#"):
-                continue
-            user, _, num = line.partition(",")
-            try:
-                strikes[user.strip().lower()] = int(num.strip())
-            except ValueError:
-                pass
-    return strikes
-
-
-def write_strikes(strikes):
-    lines = [f"{u}, {n}" for u, n in sorted(strikes.items()) if n > 0]
-    STRIKES_FILE.write_text(STRIKES_HEADER + "\n".join(lines) + ("\n" if lines else ""),
-                            encoding="utf-8")
+def ask_sheet(action, user, **more):
+    """Tell the private sheet "check", "strike" or "clean" about a commenter.
+    Returns where they stand: {"banned": bool, "member": str, "publish": bool}, or None if it can't be reached."""
+    url, secret = os.environ.get("SHEET_URL", "").strip(), os.environ.get("SHEET_KEY", "").strip()
+    if not url or not secret:
+        sheet_problem("the SHEET_URL or SHEET_KEY secret is not set")
+        return None
+    data = json.dumps({"key": secret, "action": action, "user": user["login"], "id": str(user["id"]), **more}).encode()
+    why = ""
+    for attempt in range(3):   # trying again is safe: the sheet counts each comment once
+        if attempt:
+            time.sleep(3 * attempt)
+        try:
+            req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                answer = json.load(r)
+            if answer.get("ok"):
+                return answer
+            why = str(answer.get("error"))
+        except ValueError:
+            why = "it did not answer as expected (check the web app's access is set to Anyone)"
+        except Exception as e:
+            why = type(e).__name__   # never the message: it could hold the address
+    sheet_problem(why)
+    return None
 
 
 FORMAL_RX = re.compile(r"\(\s*formal\s*\)[\s.!*_]*\Z", re.I)   # what people type
@@ -274,8 +281,6 @@ author = comment["user"]["login"]
 if comment["user"].get("type") == "Bot":
     sys.exit(0)
 
-verified = {u.lower() for u, _ in read_users()}
-is_verified = author.lower() in verified
 is_reply = comment.get("parent_id") is not None
 
 body = comment.get("body", "")
@@ -283,8 +288,13 @@ profanity.load_censor_words()
 
 owner = event["repository"]["owner"]["login"].lower()
 key = author.lower()
-strikes = read_strikes()
-silenced = strikes.get(key, 0) >= SILENCE_AT and key != owner
+standing = ask_sheet("check", comment["user"])
+listed = key in {u.lower() for u, _ in read_users()}
+if standing is None or standing["member"] == "none":
+    is_verified = listed        # sheet unreachable, or someone added to the public list by hand
+else:
+    is_verified = standing["member"] == "active"
+silenced = key != owner and bool(standing and standing["banned"])
 
 reason, gives_strike = None, True
 if silenced:
@@ -318,16 +328,17 @@ if is_formal and typed_formal and not os.environ.get("RETRY"):
               + ("" if os.environ.get("EDIT_TOKEN") else " (the EDIT_TOKEN secret is not set)"))
 
 if reason:
-    if gives_strike and key != owner:
-        strikes[key] = strikes.get(key, 0) + 1
-        write_strikes(strikes)
-        print(f"{author} now has {strikes[key]} strike(s)"
-              + (" and is silenced." if strikes[key] >= SILENCE_AT else "."))
-    if not os.environ.get("RETRY"):  # a retry only re-applies the strike; the comment is already gone
+    if not os.environ.get("RETRY"):  # on a retry the strike is saved and the comment already gone
+        if gives_strike and key != owner:
+            ask_sheet("strike", comment["user"], comment=str(comment["id"]),
+                      reason="profanity" if reason == "profanity" else "two or more links in one comment")
         gql("mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}",
             {"id": comment["node_id"]})
-        print(f"Deleted comment by {author} ({reason}).")
     sys.exit(0)
+
+# A member's first clean comment: the sheet adds them to verified-users.txt and emails them
+if standing and standing["publish"] and not os.environ.get("RETRY"):
+    ask_sheet("clean", comment["user"])
 
 # ---- Link previews: only for new comments from verified users ----
 # (a retry only re-applies saved files; the preview is already posted)

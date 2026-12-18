@@ -15,8 +15,7 @@ var SPLASH_MODE = "session";
 var BB_FORMS = {
   verify: "https://docs.google.com/forms/d/e/1FAIpQLSe3sSwx3IO8fWHCDA0mcYkCWAnWWaMQ2v8xUfIUCZXiGigOYA/viewform",
   report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform",
-  data: "https://docs.google.com/forms/d/e/1FAIpQLSdhsqvE_KtuCfyd8kQi4jeFjUV6jlr4z0UQ_7R1QJG5OyJzow/viewform
-"   // "Your Data" form: shown after running setup in the verification sheet. Until then, links send an email.
+  data: "https://docs.google.com/forms/d/e/1FAIpQLSdhsqvE_KtuCfyd8kQi4jeFjUV6jlr4z0UQ_7R1QJG5OyJzow/viewform"
 };
 function bbDataLink() {
   return BB_FORMS.data || "mailto:bonnevillebeaker@gmail.com?subject=My%20data";

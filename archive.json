@@ -6568,7 +6568,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ESA/Hubble",
@@ -6579,7 +6580,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ESA/Hubble",
@@ -6590,7 +6592,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ESA/Hubble",
@@ -6601,7 +6604,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Scientific American",
@@ -7424,102 +7428,15 @@
   },
   {
    "source": "Hakai Magazine",
-   "title": "So Long, and Thanks for All the Fish",
-   "link": "https://hakaimagazine.com/article-short/so-long-and-thanks-for-all-the-fish/",
-   "time": 1735286743,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "The First First Responders",
-   "link": "https://hakaimagazine.com/features/the-first-first-responders/",
-   "time": 1735027557,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "How, Exactly, Could Deep-Sea Mining Benefit All of Humanity?",
-   "link": "https://hakaimagazine.com/news/how-exactly-could-deep-sea-mining-benefit-all-of-humanity/",
-   "time": 1734681714,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "The Canoe in the Forest",
-   "link": "https://hakaimagazine.com/features/the-canoe-in-the-forest/",
-   "time": 1734595540,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "What’s Next for Deep-Sea Mining?",
-   "link": "https://hakaimagazine.com/news/whats-next-for-deep-sea-mining/",
-   "time": 1734508919,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
    "title": "The Personal Toll of Canada’s Broken Fishing Promises",
    "link": "https://hakaimagazine.com/features/the-personal-toll-of-canadas-broken-fishing-promises/",
    "time": 1734422710,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "To Speak the Language of the Land",
-   "link": "https://hakaimagazine.com/features/to-speak-the-language-of-the-land/",
-   "time": 1733990723,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "Caviar Pizzas, New Money, and the Death of an Ancient Fish",
-   "link": "https://hakaimagazine.com/features/caviar-pizzas-new-money-and-the-death-of-an-ancient-fish/",
-   "time": 1733817952,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "The Destructive Legacy of Failed Aquaculture",
-   "link": "https://hakaimagazine.com/news/the-destructive-legacy-of-failed-aquaculture/",
-   "time": 1733472074,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Hakai Magazine",
@@ -7529,8 +7446,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Earth & Environment",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Communications",
@@ -7824,8 +7742,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah Geological Survey",
@@ -7836,7 +7755,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah Geological Survey",
@@ -7847,7 +7767,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah Geological Survey",
@@ -7858,7 +7779,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah Geological Survey",
@@ -7868,8 +7790,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah Geological Survey",
@@ -7880,7 +7803,8 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "The Guardian Science",
@@ -9049,36 +8973,15 @@
   },
   {
    "source": "Hakai Magazine",
-   "title": "One Great Shot: Let Us Admire the Lettuce (Slug)",
-   "link": "https://hakaimagazine.com/videos-visuals/one-great-shot-let-us-admire-the-lettuce-slug/",
-   "time": 1733299510,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "The Fleet-Winged Ghosts of Greenland",
-   "link": "https://hakaimagazine.com/features/the-fleet-winged-ghosts-of-greenland/",
-   "time": 1733213127,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
    "title": "For Killer Whales, Saddle Patches are Like Fingerprints",
    "link": "https://hakaimagazine.com/videos-visuals/for-killer-whales-saddle-patches-are-like-fingerprints/",
    "time": 1732867508,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Hakai Magazine",
@@ -9089,40 +8992,8 @@
    "track": true,
    "image": "",
    "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "One Great Shot: Bluebottle Beauty",
-   "link": "https://hakaimagazine.com/videos-visuals/one-great-shot-bluebottle-beauty/",
-   "time": 1732262712,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "For the Love of a Little Sea",
-   "link": "https://hakaimagazine.com/features/for-the-love-a-little-sea/",
-   "time": 1732176303,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "Little Books with Big Subjects",
-   "link": "https://hakaimagazine.com/features/little-books-with-big-subjects/",
-   "time": 1732003543,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Hakai Magazine",
@@ -9132,30 +9003,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "How to Produce Hydrogen Gas as Cleanly as Possible",
-   "link": "https://hakaimagazine.com/news/how-to-produce-hydrogen-gas-as-cleanly-as-possible-green-hydrogen/",
-   "time": 1731533535,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Hakai Magazine",
-   "title": "The Other Side of the World’s Largest Dam Removal",
-   "link": "https://hakaimagazine.com/features/the-other-side-of-the-worlds-largest-dam-removal/",
-   "time": 1731398701,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Communications",
@@ -10937,8 +10787,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Social Sciences",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "American Institute of Physics",
@@ -10949,7 +10800,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature Medicine",
@@ -12247,8 +12099,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12259,7 +12112,8 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "IEEE Spectrum",
@@ -12270,7 +12124,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Space.com",
@@ -17813,8 +17668,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -17824,19 +17680,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Heatmap",
-   "title": "Why Hybrid Cars Still Matter",
-   "link": "https://heatmap.news/why-hybrid-cars-still-matter",
-   "time": 1678254865,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "field": "Other",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Penn State News",
@@ -19450,28 +19296,6 @@
    "rescreened": true
   },
   {
-   "source": "Heatmap",
-   "title": "Where Did All the Surfable Waves Go?",
-   "link": "https://heatmap.news/climate/can-surfing-survive-the-rising-seas",
-   "time": 1678254720,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Heatmap",
-   "title": "Vlad the Decarbonizer",
-   "link": "https://heatmap.news/politics/the-war-criminal-who-accidentally-decarbonized-the-world",
-   "time": 1678254703,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
-  },
-  {
    "source": "SciTechDaily",
    "title": "Mosquitoes Are Learning To Survive Insecticides. Scientists Have Found Out How",
    "link": "https://scitechdaily.com/mosquitoes-are-learning-to-survive-insecticides-scientists-have-found-out-how/",
@@ -19818,39 +19642,6 @@
    "field": "Other",
    "screened": true,
    "rescreened": true
-  },
-  {
-   "source": "Atlas Obscura",
-   "title": "Leigh’s Favorite Oatmeal Chocolate Chip Cookies",
-   "link": "https://www.atlasobscura.com/foods/leighs-favorite-oatmeal-chocolate-chip-cookies",
-   "time": 1775695800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Atlas Obscura",
-   "title": "Joan’s Crunchy Strawberry Shortcakes",
-   "link": "https://www.atlasobscura.com/foods/joans-strawberry-short-cakes",
-   "time": 1774872900,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Atlas Obscura",
-   "title": "Nectar Soda",
-   "link": "https://www.atlasobscura.com/foods/nectar-soda",
-   "time": 1733241600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
   },
   {
    "source": "ScienceDaily",
@@ -23334,7 +23125,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23345,7 +23137,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23355,8 +23148,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23367,7 +23161,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23378,18 +23173,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Trump’s drug strategy aims to bolster addiction services — despite gutting of government support",
-   "link": "https://www.healthbeat.org/2026/05/06/trump-national-drug-control-strategy-addiction/",
-   "time": 1778076062,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23400,18 +23185,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Researchers warn of threats – to humans and native plants – from little-known ant",
-   "link": "https://www.healthbeat.org/atlanta/2026/05/01/asian-needle-ant-georgia-research-climate/",
-   "time": 1777660366,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -23422,7 +23197,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -26532,17 +26308,6 @@
   },
   {
    "source": "Healthbeat",
-   "title": "Dog poo in NYC Council crosshairs after a filthy winter",
-   "link": "https://www.healthbeat.org/newyork/2026/05/01/dog-poop-scoop-city-council/",
-   "time": 1777645451,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
    "title": "New York City Council passes plan to step up education on vaccines",
    "link": "https://www.healthbeat.org/newyork/2026/04/30/vaccine-hesitancy-city-council-schools/",
    "time": 1777585011,
@@ -26550,7 +26315,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26560,8 +26326,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26572,7 +26339,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26583,7 +26351,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26594,7 +26363,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26605,7 +26375,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26616,7 +26387,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -26627,7 +26399,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Atlas Obscura",
@@ -27358,7 +27131,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27369,7 +27143,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27379,8 +27154,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27391,18 +27167,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Georgia public health board goes seventh straight month without meeting",
-   "link": "https://www.healthbeat.org/atlanta/2026/04/22/georgia-dph-board-not-meeting/",
-   "time": 1776893359,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27413,7 +27179,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27424,7 +27191,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -27435,18 +27203,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "To fight heat, NYC sets 2040 tree canopy deadline, with riskiest areas first",
-   "link": "https://www.healthbeat.org/newyork/2026/04/21/tree-planting-shade-extreme-heat-queens/",
-   "time": 1776777847,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -30796,7 +30554,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30807,7 +30566,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30818,7 +30578,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30829,7 +30590,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30840,7 +30602,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30851,7 +30614,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30861,8 +30625,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30873,7 +30638,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -30884,7 +30650,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -31284,25 +31051,15 @@
   },
   {
    "source": "CERN Courier",
-   "title": "The kaon stays on script",
-   "link": "https://cerncourier.com/a/the-kaon-stays-on-script/",
-   "time": 1780390194,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "On the hunt for cosmic clocks",
    "link": "https://cerncourier.com/a/on-the-hunt-for-cosmic-clocks/",
    "time": 1780390130,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31312,8 +31069,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31323,8 +31081,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31334,8 +31093,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31345,8 +31105,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Canary Media",
@@ -31369,7 +31130,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31380,7 +31142,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31391,18 +31154,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Pollen and ticks on the rise, changes to the Essential Plan, and NY bills to protect vaccines",
-   "link": "https://www.healthbeat.org/newyork/2026/04/03/your-local-epidemiologist-climate-allergy-season-meat-allergy/",
-   "time": 1775237215,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31413,18 +31166,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Iran war threatens systems that keep drinking water flowing in Gulf",
-   "link": "https://www.healthbeat.org/2026/04/02/gulf-desalination-plant-iran-war-drinking-water/",
-   "time": 1775127600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31434,19 +31177,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "Healthbeat",
-   "title": "Leadership disruptions at the CDC endanger American health",
-   "link": "https://www.healthbeat.org/2026/04/01/leaderless-cdc-affects-health/",
-   "time": 1775041200,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31457,7 +31190,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "eLife",
@@ -31797,28 +31531,6 @@
   },
   {
    "source": "CERN Courier",
-   "title": "Rencontres de Moriond turns 60",
-   "link": "https://cerncourier.com/a/rencontres-de-moriond-turns-60/",
-   "time": 1780389852,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Scaling new heights towards Long Shutdown 3",
-   "link": "https://cerncourier.com/a/scaling-new-heights-towards-long-shutdown-3/",
-   "time": 1780389804,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Drilling down on dark matter",
    "link": "https://cerncourier.com/a/drilling-down-on-dark-matter/",
    "time": 1780389752,
@@ -31826,29 +31538,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Garching gathers for the FCC",
-   "link": "https://cerncourier.com/a/garching-gathers-for-the-fcc/",
-   "time": 1780389731,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Big Science and industry meet in Copenhagen",
-   "link": "https://cerncourier.com/a/big-science-and-industry-meet-in-copenhagen/",
-   "time": 1780389703,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31858,8 +31549,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -31869,41 +31561,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Die urknallmaschine",
-   "link": "https://cerncourier.com/a/die-urknallmaschine/",
-   "time": 1780389519,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Physics with dad jokes",
-   "link": "https://cerncourier.com/a/physics-with-dad-jokes/",
-   "time": 1780389432,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Mark Alastair Rayner 1983–2026",
-   "link": "https://cerncourier.com/a/mark-alastair-rayner-1983-2026/",
-   "time": 1780389373,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31913,8 +31573,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31925,7 +31586,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31936,7 +31598,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31946,8 +31609,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31958,7 +31622,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31969,7 +31634,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31980,7 +31646,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -31991,7 +31658,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -32002,7 +31670,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -37041,39 +36710,6 @@
   },
   {
    "source": "CERN Courier",
-   "title": "Jan Żylicz 1932–2026",
-   "link": "https://cerncourier.com/a/jan-zylicz-1932-2026/",
-   "time": 1780389355,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Roger Barlow 1951–2026",
-   "link": "https://cerncourier.com/a/roger-barlow-1951-2026/",
-   "time": 1780389340,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Michael Wohlmuther 1975–2025",
-   "link": "https://cerncourier.com/a/michael-wohlmuther-1975-2025/",
-   "time": 1780389320,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Superconductors for the energy frontier",
    "link": "https://cerncourier.com/a/superconductors-for-the-energy-frontier/",
    "time": 1772828395,
@@ -37081,40 +36717,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Execution mode",
-   "link": "https://cerncourier.com/a/execution-mode/",
-   "time": 1772828341,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "The most important tool you’ve never heard of",
-   "link": "https://cerncourier.com/a/the-most-important-tool-youve-never-heard-of/",
-   "time": 1772828276,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "The mystery of the little red dots",
-   "link": "https://cerncourier.com/a/the-mystery-of-the-little-red-dots/",
-   "time": 1772828190,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37125,29 +36729,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "A thousand anomalies hiding in plain sight",
-   "link": "https://cerncourier.com/a/a-thousand-anomalies-hiding-in-plain-sight/",
-   "time": 1772826845,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Policymaking with data",
-   "link": "https://cerncourier.com/a/policymaking-with-data/",
-   "time": 1772826761,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "News-Medical",
@@ -37185,7 +36768,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -37196,7 +36780,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -37207,7 +36792,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -37218,7 +36804,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Healthbeat",
@@ -37229,7 +36816,8 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "ScienceDaily",
@@ -37557,58 +37145,15 @@
   },
   {
    "source": "CERN Courier",
-   "title": "The revolution ahead",
-   "link": "https://cerncourier.com/a/the-revolution-ahead/",
-   "time": 1772825370,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Eiffel honour for women physicists",
-   "link": "https://cerncourier.com/a/eiffel-honour-for-women-physicists/",
-   "time": 1772825082,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "All that antimatters in the universe",
    "link": "https://cerncourier.com/a/all-that-antimatters-in-the-universe/",
    "time": 1772824897,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Antonino Zichichi 1929–2026",
-   "link": "https://cerncourier.com/a/antonino-zichichi-1929-2026/",
-   "time": 1772824824,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "String pilgrimage to Santiago",
-   "link": "https://cerncourier.com/a/string-pilgrimage-to-santiago/",
-   "time": 1772824766,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37619,7 +37164,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37630,18 +37176,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "When accelerators turn into sweaters",
-   "link": "https://cerncourier.com/a/when-accelerators-turn-into-sweaters/",
-   "time": 1772822122,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37651,8 +37187,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37662,8 +37199,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Heatmap",
@@ -37883,36 +37421,15 @@
   },
   {
    "source": "CERN Courier",
-   "title": "ICABU fishes for accelerator innovations in Pohang",
-   "link": "https://cerncourier.com/a/icabu-fishes-for-accelerator-innovations-in-pohang/",
-   "time": 1772821307,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Suppression grows with system size",
-   "link": "https://cerncourier.com/a/suppression-grows-with-system-size/",
-   "time": 1772821208,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Quarkonium experts regroup at CERN",
    "link": "https://cerncourier.com/a/quarkonium-experts-regroup-at-cern/",
    "time": 1772821105,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37923,18 +37440,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "The top turns thirty",
-   "link": "https://cerncourier.com/a/the-top-turns-thirty/",
-   "time": 1772820929,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37944,8 +37451,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37955,8 +37463,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -37967,29 +37476,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Erich Lohrmann 1931–2026",
-   "link": "https://cerncourier.com/a/erich-lohrmann-1931-2026/",
-   "time": 1772820226,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Matts Roos 1931–2025",
-   "link": "https://cerncourier.com/a/matts-roos-1931-2025/",
-   "time": 1772820180,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -38137,36 +37625,15 @@
   },
   {
    "source": "CERN Courier",
-   "title": "Seven colliders for CERN",
-   "link": "https://cerncourier.com/a/seven-colliders-for-cern/",
-   "time": 1768396249,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "What can you do with 380 million Higgs bosons?",
-   "link": "https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/",
-   "time": 1768395139,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Introducing the axion",
    "link": "https://cerncourier.com/a/introducing-the-axion/",
    "time": 1768395080,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38176,30 +37643,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Chen-Ning Yang 1922–2025",
-   "link": "https://cerncourier.com/a/chen-ning-yang-1922-2025/",
-   "time": 1768394107,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "European Strategy Group recommends FCC-ee",
-   "link": "https://cerncourier.com/a/european-strategy-group-recommends-fcc-ee/",
-   "time": 1768393730,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38210,7 +37656,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38221,7 +37668,8 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38231,8 +37679,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38243,7 +37692,8 @@
    "track": true,
    "image": "",
    "field": "Space & Astronomy",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Nature",
@@ -38271,28 +37721,6 @@
   },
   {
    "source": "CERN Courier",
-   "title": "George Smoot 1945–2025",
-   "link": "https://cerncourier.com/a/george-smoot-1945-2025/",
-   "time": 1768393101,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "From theories to signals",
-   "link": "https://cerncourier.com/a/from-theories-to-signals/",
-   "time": 1768392895,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
    "title": "Trigger-level search for dijet resonances",
    "link": "https://cerncourier.com/a/trigger-level-search-for-dijet-resonances/",
    "time": 1768392753,
@@ -38300,29 +37728,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Asteroid tests challenge nuclear-deflection models",
-   "link": "https://cerncourier.com/a/asteroid-tests-challenge-nuclear-deflection-models/",
-   "time": 1768392661,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "Rohini Godbole 1952–2024",
-   "link": "https://cerncourier.com/a/rohini-godbole-1952-2024/",
-   "time": 1768392624,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38332,8 +37739,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38344,7 +37752,8 @@
    "track": true,
    "image": "",
    "field": "Physics",
-   "field_by": "keywords"
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38354,19 +37763,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords"
-  },
-  {
-   "source": "CERN Courier",
-   "title": "The beam–bottle debate at PSI",
-   "link": "https://cerncourier.com/a/the-beam-bottle-debate-at-psi/",
-   "time": 1768386118,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords"
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "CERN Courier",
@@ -38376,8 +37775,9 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Physics",
-   "field_by": "keywords"
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Phys.org",
@@ -44154,6 +43554,18 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology"
+  },
+  {
+   "source": "Nature",
+   "title": "A mystery people lived in Arabia 100,000 years ago — new clues hint at an African origin",
+   "link": "https://www.nature.com/articles/d41586-026-04162-0",
+   "time": 1797552000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
   }
  ],
  "rejected": [
@@ -45644,6 +45056,112 @@
   "https://cerncourier.com/a/final-collisions-for-the-rhic/",
   "https://www.nature.com/articles/d41586-026-04073-0",
   "https://www.nature.com/articles/d41586-026-03912-4",
-  "https://www.theverge.com/games/1058487/hollow-knight-silksong-sea-of-sorrow-review"
+  "https://www.theverge.com/games/1058487/hollow-knight-silksong-sea-of-sorrow-review",
+  "https://phys.org/news/2026-12-irs-taxpayers-due-industry-opposition.html",
+  "https://phys.org/news/2026-12-el-nio-submerges-paraguayan-village.html",
+  "https://phys.org/news/2026-12-odyssey-true-story-greek-mercenaries.html",
+  "https://techxplore.com/news/2026-12-ai-cheaper-global-politics-harder.html",
+  "https://techxplore.com/news/2026-12-iran-war-began-americans-sought.html",
+  "https://www.medpagetoday.com/infectiousdisease/vaccines/124360",
+  "https://www.medpagetoday.com/publichealthpolicy/publichealth/124359",
+  "https://insideclimatenews.org/news/18122026/arizona-utility-major-rate-increase/",
+  "https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/",
+  "https://www.popsci.com/science/mathematician-solves-lego-problem/",
+  "https://www.nature.com/articles/s41598-026-84838-9",
+  "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+  "https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found",
+  "https://www.theguardian.com/australia-news/2026/dec/19/australian-of-the-year-katherine-bennell-pegg-knocked-back-for-mission-to-international-space-station",
+  "https://www.wired.com/story/soldier-acquitted-of-insider-trading-charges-in-landmark-polymarket-case/",
+  "https://www.wired.com/story/verizon-samsung-google-december-2026-promotion/",
+  "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+  "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
+  "https://gizmodo.com/whistleblower-says-faas-ai-tools-are-making-flying-more-dangerous-2000854394",
+  "https://gizmodo.com/nvidia-we-had-no-choice-but-to-bring-back-its-philandering-ceo-2000854425",
+  "https://gizmodo.com/openais-latest-model-sees-the-world-around-you-screams-2000854420",
+  "https://gizmodo.com/disney-gets-its-hands-on-the-tech-behind-chatbots-it-called-harmful-and-dangerous-to-children-2000854298",
+  "https://gizmodo.com/hackers-may-be-making-americas-job-market-look-better-than-it-is-2000854260",
+  "https://futurism.com/artificial-intelligence/grok-gambling-addiction-suicide-lawsuit",
+  "https://www.inverse.com/entertainment/the-fellowship-of-the-ring-25-year-anniversary",
+  "https://newatlas.com/energy/tmf-graphite-production-process/",
+  "https://newatlas.com/tents/amphibious-camper-wedge-doubles-as-quick-launch-survival-boat/",
+  "https://newatlas.com/bicycles/cyclami-am9-tail-light-air-pump/",
+  "https://www.cnet.com/tech/gaming/todays-nyt-connections-hints-answers-december-19-puzzle-1287/",
+  "https://www.cnet.com/tech/gaming/todays-wordle-hints-answer-december-19-puzzle-2009/",
+  "https://www.cnet.com/tech/home-entertainment/best-75-inch-tv/",
+  "https://www.cnet.com/tech/gaming/todays-nyt-sports-connections-hints-answers-december-19-puzzle-817/",
+  "https://www.cnet.com/culture/entertainment/avengers-doomsday-is-what-marvel-deserved/",
+  "https://www.earth.com/earth-science/arches-national-park-visitor-first-clovis-point/",
+  "https://www.earth.com/earth-science/roald-amundsen-south-pole-tent-letter-king-scott/",
+  "https://www.earth.com/earth-science/boston-tea-party-342-chests-one-broken-lock/",
+  "https://www.earth.com/climate/china-builds-most-of-the-worlds-new-coal-plants-and-may-not-need-many-of-them/",
+  "https://dialogue.earth/en/energy/filipino-jeepney-drivers-run-on-empty-amid-the-worlds-longest-christmas-season/",
+  "https://heatmap.news/plus/the-fight/hotspots/coastal-virginia-marl",
+  "https://heatmap.news/plus/the-fight/spotlight/data-centers-nuclear",
+  "https://heatmap.news/energy/wind-permitting-deal-freeze",
+  "https://www.atlasobscura.com/places/fort-de-chartres",
+  "https://hakaimagazine.com/article-short/so-long-and-thanks-for-all-the-fish/",
+  "https://hakaimagazine.com/features/the-first-first-responders/",
+  "https://hakaimagazine.com/news/how-exactly-could-deep-sea-mining-benefit-all-of-humanity/",
+  "https://hakaimagazine.com/features/the-canoe-in-the-forest/",
+  "https://hakaimagazine.com/news/whats-next-for-deep-sea-mining/",
+  "https://hakaimagazine.com/features/to-speak-the-language-of-the-land/",
+  "https://hakaimagazine.com/features/caviar-pizzas-new-money-and-the-death-of-an-ancient-fish/",
+  "https://hakaimagazine.com/news/the-destructive-legacy-of-failed-aquaculture/",
+  "https://hakaimagazine.com/videos-visuals/one-great-shot-let-us-admire-the-lettuce-slug/",
+  "https://hakaimagazine.com/features/the-fleet-winged-ghosts-of-greenland/",
+  "https://hakaimagazine.com/videos-visuals/one-great-shot-bluebottle-beauty/",
+  "https://hakaimagazine.com/features/for-the-love-a-little-sea/",
+  "https://hakaimagazine.com/features/little-books-with-big-subjects/",
+  "https://hakaimagazine.com/news/how-to-produce-hydrogen-gas-as-cleanly-as-possible-green-hydrogen/",
+  "https://hakaimagazine.com/features/the-other-side-of-the-worlds-largest-dam-removal/",
+  "https://heatmap.news/why-hybrid-cars-still-matter",
+  "https://heatmap.news/climate/can-surfing-survive-the-rising-seas",
+  "https://heatmap.news/politics/the-war-criminal-who-accidentally-decarbonized-the-world",
+  "https://www.atlasobscura.com/foods/leighs-favorite-oatmeal-chocolate-chip-cookies",
+  "https://www.atlasobscura.com/foods/joans-strawberry-short-cakes",
+  "https://www.atlasobscura.com/foods/nectar-soda",
+  "https://www.healthbeat.org/2026/05/06/trump-national-drug-control-strategy-addiction/",
+  "https://www.healthbeat.org/atlanta/2026/05/01/asian-needle-ant-georgia-research-climate/",
+  "https://www.healthbeat.org/newyork/2026/05/01/dog-poop-scoop-city-council/",
+  "https://www.healthbeat.org/atlanta/2026/04/22/georgia-dph-board-not-meeting/",
+  "https://www.healthbeat.org/newyork/2026/04/21/tree-planting-shade-extreme-heat-queens/",
+  "https://cerncourier.com/a/the-kaon-stays-on-script/",
+  "https://www.healthbeat.org/newyork/2026/04/03/your-local-epidemiologist-climate-allergy-season-meat-allergy/",
+  "https://www.healthbeat.org/2026/04/02/gulf-desalination-plant-iran-war-drinking-water/",
+  "https://www.healthbeat.org/2026/04/01/leaderless-cdc-affects-health/",
+  "https://cerncourier.com/a/rencontres-de-moriond-turns-60/",
+  "https://cerncourier.com/a/scaling-new-heights-towards-long-shutdown-3/",
+  "https://cerncourier.com/a/garching-gathers-for-the-fcc/",
+  "https://cerncourier.com/a/big-science-and-industry-meet-in-copenhagen/",
+  "https://cerncourier.com/a/die-urknallmaschine/",
+  "https://cerncourier.com/a/physics-with-dad-jokes/",
+  "https://cerncourier.com/a/mark-alastair-rayner-1983-2026/",
+  "https://cerncourier.com/a/jan-zylicz-1932-2026/",
+  "https://cerncourier.com/a/roger-barlow-1951-2026/",
+  "https://cerncourier.com/a/michael-wohlmuther-1975-2025/",
+  "https://cerncourier.com/a/execution-mode/",
+  "https://cerncourier.com/a/the-most-important-tool-youve-never-heard-of/",
+  "https://cerncourier.com/a/the-mystery-of-the-little-red-dots/",
+  "https://cerncourier.com/a/a-thousand-anomalies-hiding-in-plain-sight/",
+  "https://cerncourier.com/a/policymaking-with-data/",
+  "https://cerncourier.com/a/the-revolution-ahead/",
+  "https://cerncourier.com/a/eiffel-honour-for-women-physicists/",
+  "https://cerncourier.com/a/antonino-zichichi-1929-2026/",
+  "https://cerncourier.com/a/string-pilgrimage-to-santiago/",
+  "https://cerncourier.com/a/when-accelerators-turn-into-sweaters/",
+  "https://cerncourier.com/a/icabu-fishes-for-accelerator-innovations-in-pohang/",
+  "https://cerncourier.com/a/suppression-grows-with-system-size/",
+  "https://cerncourier.com/a/the-top-turns-thirty/",
+  "https://cerncourier.com/a/erich-lohrmann-1931-2026/",
+  "https://cerncourier.com/a/matts-roos-1931-2025/",
+  "https://cerncourier.com/a/seven-colliders-for-cern/",
+  "https://cerncourier.com/a/what-can-you-do-with-380-million-higgs-bosons/",
+  "https://cerncourier.com/a/chen-ning-yang-1922-2025/",
+  "https://cerncourier.com/a/european-strategy-group-recommends-fcc-ee/",
+  "https://cerncourier.com/a/george-smoot-1945-2025/",
+  "https://cerncourier.com/a/from-theories-to-signals/",
+  "https://cerncourier.com/a/asteroid-tests-challenge-nuclear-deflection-models/",
+  "https://cerncourier.com/a/rohini-godbole-1952-2024/",
+  "https://cerncourier.com/a/the-beam-bottle-debate-at-psi/"
  ]
 }

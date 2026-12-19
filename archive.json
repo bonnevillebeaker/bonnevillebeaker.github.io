@@ -48020,6 +48020,138 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "AI agents struggle to adapt to their communication partner in a conversation",
+   "link": "https://techxplore.com/news/2026-12-ai-agents-struggle-communication-partner.html",
+   "time": 1797592801,
+   "summary": "AI agents are increasingly relied on as communication partners and sounding boards for ideas. New research by the Max Planck Institute for Psycholinguistics in Nijmegen, the Netherlands, shows that, unlike humans, AI struggles to develop an efficient and shared way of communicating with its conversation partner.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Anthropic offers up to $100 million in grants to help test hundreds of biology 'conjectures'",
+   "link": "https://techxplore.com/news/2026-12-anthropic-million-grants-hundreds-biology.html",
+   "time": 1797589203,
+   "summary": "Anthropic on Thursday published hundreds of biological hypotheses it generated with the help of its AI model Claude and put out a call to scientists to help test them, offering up to $100 million in grant funding.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "AI infrastructure scaling without scientific guardrails risks undermining the energy transition",
+   "link": "https://techxplore.com/news/2026-12-ai-infrastructure-scaling-scientific-guardrails.html",
+   "time": 1797588006,
+   "summary": "As AI infrastructure expands, competition for critical minerals risks undermining the energy transition and locking in new mineral and energy dependencies. In a new comment in Nature Climate Change, researchers call for demand-oriented management of AI infrastructure, enabling policymakers to align its growth with planetary boundaries and companies to implement industry-specific sustainability blueprints.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Chinese researcher chips away at web encryption with AI",
+   "link": "https://techxplore.com/news/2026-12-chinese-chips-web-encryption-ai.html",
+   "time": 1797587104,
+   "summary": "A researcher at China's top university says artificial intelligence helped him find a new way to attack encryption that underpins everything from online banking to bitcoin.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Nature",
+   "title": "100 Years of Attenborough: a festive song by  Nature",
+   "link": "https://www.nature.com/articles/d41586-026-04164-y",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Physiological viscosity enhances cell metabolism and migration via LAT1/mTORC1",
+   "link": "https://www.nature.com/articles/s41467-026-80752-w",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity",
+   "link": "https://www.nature.com/articles/s41467-026-80536-2",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Rapid Clearance of Carbapenem-Resistant  Acinetobacter baumannii  Guided by Epidemiology-Based Virtual PhageBank Susceptibility Testing in a Bronchopleural Fistula Patient",
+   "link": "https://www.nature.com/articles/s41467-026-79419-3",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Selective methanol amination to monomethylamine over cage-based small-pore zeolites",
+   "link": "https://www.nature.com/articles/s41467-026-80989-5",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry"
+  },
+  {
+   "source": "The Verge Science",
+   "title": "The year AI got better, and the backlash got worse",
+   "link": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+   "time": 1797659792,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Heatmap",
+   "title": "What Does ‘Inclusive Abundance’ Mean for Energy?",
+   "link": "https://heatmap.news/plus/the-fight/qa/inclusive-abundance-baillee-brown",
+   "time": 1797625347,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
   }
  ],
  "rejected": [
@@ -49659,6 +49791,18 @@
   "https://www.astronomy.com/today-in-the-history-of-astronomy/dec-19-1714-the-birth-of-john-winthrop/",
   "https://phys.org/news/2026-12-greater-companies-prompt-auditors-issue.html",
   "https://phys.org/news/2026-12-drove-extraordinary-storms-el-nio.html",
-  "https://www.theverge.com/tech/1059462/best-things-installer-2026"
+  "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+  "https://phys.org/news/2026-12-ai-amplifies-injustice-embedded-policing.html",
+  "https://www.popsci.com/environment/international-landscape-photographer-of-the-year-2026-winners/",
+  "https://www.sciencealert.com/metal-recycling-has-a-staggering-carbon-footprint-almost-as-big-as-japans-global-study-finds",
+  "https://gizmodo.com/the-head-of-the-faa-reportedly-wants-human-traffic-control-decisions-to-be-the-exception-2000854549",
+  "https://gizmodo.com/vpn-company-windscribe-leaves-canada-and-trolls-canada-over-surveillance-2000854282",
+  "https://gizmodo.com/over-1-million-circular-saw-blades-recalled-over-detaching-teeth-2000854475",
+  "https://futurism.com/space/planets-drifting-star-systems-solivagant-motherships",
+  "https://futurism.com/artificial-intelligence/gaming-industry-vibe-coders-cloning",
+  "https://futurism.com/future-society/surveillance-powerful-ai-panopticon-ice-chatgpt",
+  "https://www.cnet.com/tech/premier-league-soccer-stream-liverpool-vs-tottenham-live-from-anywhere-2/",
+  "https://www.earth.com/science/ai-chatbots-can-weaken-belief-in-conspiracy-theories-as-they-spread/",
+  "https://thedebrief.org/THEDEBRIEF/science/scientists-just-discovered-a-remarkable-new-way-to-turn-carbon-dioxide-into-high-performance-plastics"
  ]
 }

@@ -45990,7 +45990,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -46003,7 +46003,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -46081,7 +46081,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -47110,7 +47110,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -47222,7 +47222,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -47235,7 +47235,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -47695,6 +47695,331 @@
    "rescreened": true,
    "field": "Space & Astronomy",
    "doi": ""
+  },
+  {
+   "source": "Phys.org",
+   "title": "Birds may use ants as a natural defense against parasites",
+   "link": "https://phys.org/news/2026-12-birds-ants-natural-defense-parasites.html",
+   "time": 1797626403,
+   "summary": "In the wild, the impact of infection with harmful viruses, bacteria and parasites has encouraged the evolution of self-medication and preventive medication in organisms. Anting, the application of ants or ant substitutes to plumage, has been reported in more than 200 bird species worldwide. Several hypotheses have been proposed about the functions of this peculiar behavior. The hypothesis that anting is a form of self-treatment against parasites and bacteria is the most convincing because many ant species eject pungent fluids from their exocrine glands, which might help remove ectoparasites and microparasites from a bird's body.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "AI companion uses digital art to ease loneliness in older adults",
+   "link": "https://phys.org/news/2026-12-ai-companion-digital-art-ease.html",
+   "time": 1797625208,
+   "summary": "Researchers have developed an immersive digital companion system designed to address loneliness among older people by combining artificial intelligence, physiological monitoring and interactive digital art. Details are provided in the International Journal of Information and Communication Technology.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Reading hidden polarization patterns with quantum light",
+   "link": "https://phys.org/news/2026-12-hidden-polarization-patterns-quantum.html",
+   "time": 1797625201,
+   "summary": "Besides brightness and color, light has a polarization, the direction in which its electric field oscillates. In so-called vector beams, this polarization changes from point to point across the beam and forms patterns such as spokes or swirls. Such beams can be focused more tightly than ordinary light and interact with matter in tailored ways. This makes them useful for lithography, microscopy, optical trapping and laser material processing, as well as for quantum technologies, where they can carry (quantum) information.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Artificial cells learn to release their own products as droplets without rupturing",
+   "link": "https://phys.org/news/2026-12-artificial-cells-products-droplets-rupturing.html",
+   "time": 1797624008,
+   "summary": "Living cells continuously manufacture, package and release molecules such as proteins and nucleic acids. To accomplish this, they rely on highly complex molecular machinery that transports cargo across cellular membranes. Recreating such functions in artificial cells has long been a major challenge. Until now, synthetic systems either remained closed reaction vessels or required membrane rupture or elaborate biological fusion mechanisms to release their contents.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Tough hydrogels help soft robotic fish swim faster, more efficiently",
+   "link": "https://techxplore.com/news/2026-12-tough-hydrogels-soft-robotic-fish.html",
+   "time": 1797606006,
+   "summary": "Jaws had sharp teeth. Flipper had a big brain. Now, a soft robotic fish has skin made of stiff-core patterned hydrogel. It may not sound as iconic, but the tough-yet-flexible material enables the robot to swim faster and more efficiently than other swimming machines that have more rigid bodies or soft tails to propel them. The findings are published in Science Advances.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "How AI can help educators generate lesson videos with less production effort",
+   "link": "https://techxplore.com/news/2026-12-ai-generate-lesson-videos-production.html",
+   "time": 1797604802,
+   "summary": "Producing supplementary, pre-class and lecture videos requires considerable time and specialized skills, particularly for narration and recording. Artificial intelligence (AI) can help reduce this burden. However, fully automated content-generation solutions may lack the pedagogical nuance and factual accuracy needed for effective instruction. Although previous studies have explored large language model (LLM)-based slide generation and text-to-speech (TTS) technologies, most focus on academic papers and technical evaluation, often overlooking narration optimization for TTS.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "AI recreates 500 million years of color vision evolution to inspire new cameras",
+   "link": "https://techxplore.com/news/2026-12-ai-recreates-million-years-vision.html",
+   "time": 1797603605,
+   "summary": "What if the best camera for artificial intelligence does not see the world as humans do? By revisiting more than 500 million years of color vision evolution, an international research team has developed a new way to investigate how animals adapted their vision—and to design a new generation of cameras for specific AI tasks.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Typeface choice affects how quickly, accurately drivers read in-car screens",
+   "link": "https://techxplore.com/news/2026-12-typeface-choice-affects-quickly-accurately.html",
+   "time": 1797598201,
+   "summary": "A brief glance at a vehicle's dashboard display can take a driver's attention away from the road. Researchers at the University of Central Florida have found that the typeface on a car's display can affect how quickly and accurately drivers process information.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Self-driving cars could prompt other drivers to take greater risks on the road",
+   "link": "https://techxplore.com/news/2026-12-cars-prompt-drivers-greater-road.html",
+   "time": 1797596406,
+   "summary": "Following too closely, passing dangerously and cutting in front of other vehicles. Self-driving cars are designed to make our roads safer, but they could also prompt other drivers to take greater risks. Researchers at Örebro University in Sweden have now developed a model to understand how people's driving behavior changes when they encounter self-driving cars.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Looking to sheepdogs for lessons in controlling autonomous robot swarms",
+   "link": "https://techxplore.com/news/2026-12-sheepdogs-lessons-autonomous-robot-swarms.html",
+   "time": 1797595839,
+   "summary": "When it comes to discovering new and efficient ways to control swarms of robotic drones in unpredictable environments, University of Florida researcher Eakta Jain looked to an unlikely source for inspiration—sheepdogs.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Which technology could turn Oman's waves into electricity at the lowest cost?",
+   "link": "https://techxplore.com/news/2026-12-technology-oman-electricity-lowest.html",
+   "time": 1797595204,
+   "summary": "How should a coastal community choose a technology to turn waves into electricity? The answer depends on how much electricity a device can generate, how steadily it can produce it, how much it costs and how much electricity ultimately reaches the grid. Using the waters off Sur, Oman, as a case study, researchers at Sultan Qaboos University compared seven wave energy technologies and found that the device with the highest potential output differed from the one with the lowest estimated cost.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Tech Xplore",
+   "title": "Japan favored by AI models when tested on thousands of open-ended cultural questions, study finds",
+   "link": "https://techxplore.com/news/2026-12-japan-favored-ai-thousands-cultural.html",
+   "time": 1797595201,
+   "summary": "AI models do not select cultural references evenly from around the world, favoring instead a small number of countries including Japan and the United States, a new study shows. The paper, \"Why are all LLMs Obsessed with Japanese Culture? On the Hidden Cultural and Regional Biases of LLMs,\" is published in Findings of the Association for Computational Linguistics: EMNLP 2026.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Ecodesigned soft pressure sensors for closed-loop recyclable and digitally traceable electronic-skin platforms",
+   "link": "https://www.nature.com/articles/s41467-026-80566-w",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Cnidarian HOX-DNA binding preferences reveal the shared logic of eumetazoan axial patterning",
+   "link": "https://www.nature.com/articles/s41467-026-81005-6",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Massively parallel reporter assays for  CYP3A4  enhancer variants alongside their native promoter",
+   "link": "https://www.nature.com/articles/s41467-026-80459-y",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Selective small molecule Kv1.3 inhibitors stabilize the channel in a C-type inactive conformation",
+   "link": "https://www.nature.com/articles/s41467-026-80466-z",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "DNAzyme chimera-catalyzed interpeptides’ dityrosine bonding for customized DNA/Peptide assembly",
+   "link": "https://www.nature.com/articles/s41467-026-80068-9",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Hydrothermal mobilization of marine dissolved black carbon from deep subsurface sediments",
+   "link": "https://www.nature.com/articles/s41467-026-80858-1",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Drivers of low-income solar adoption across place, people and perceptions.",
+   "link": "https://www.nature.com/articles/s41598-026-68618-z",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "SFG-Net: a spatial-frequency guided network for skin lesion segmentation",
+   "link": "https://www.nature.com/articles/s41598-026-83990-6",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Partial graph exploration and optimal free-bound hyperplanes for maximally permissive Petri net control",
+   "link": "https://www.nature.com/articles/s41598-026-83684-z",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "The Italian data-driven observatory on pollution and health effects",
+   "link": "https://www.nature.com/articles/s41598-025-34805-7",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Dynamic modeling and control of human arm in forehand and backhand motions using a hybrid DDPG-ASMC",
+   "link": "https://www.nature.com/articles/s41598-026-84130-w",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Physics-guided quantification of seismic core–shell incompatibility in zoned earth dams using a work-based response measure",
+   "link": "https://www.nature.com/articles/s41598-026-84274-9",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Predicting postoperative urinary retention after surgery for benign anorectal diseases using an explainable machine learning model",
+   "link": "https://www.nature.com/articles/s41598-026-80582-2",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "The Verge Science",
+   "title": "Of course AI can’t make GTA VI",
+   "link": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+   "time": 1797641116,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "The Verge Science",
+   "title": "It sure looks like LG tried to cheat on TV benchmarks earlier this year",
+   "link": "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware",
+   "time": 1797638629,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
   }
  ],
  "rejected": [
@@ -49308,6 +49633,32 @@
   "https://www.cnet.com/paid-content/dell-xps-13-and-dell-14s-how-to-pick-the-right-screen-size-for-your-everyday-laptop/",
   "https://www.cnet.com/tech/mobile/apple-watch-series-12-review/",
   "https://retractionwatch.com/2026/12/18/norman-wang-journal-american-heart-association-dei-affirmative-action-retraction-reversal/",
-  "https://spacepolicyonline.com/news/senate-clears-nasa-authorization-now-to-the-president/"
+  "https://spacepolicyonline.com/news/senate-clears-nasa-authorization-now-to-the-president/",
+  "https://phys.org/news/2026-12-litter-fell-canada-plastic-bigger.html",
+  "https://phys.org/news/2026-12-woman-france-years-siberian-dna.html",
+  "https://kffhealthnews.org/on-air/december-19-2026-measles-opioid-settlements-top-stories-2026/",
+  "https://www.scientificamerican.com/article/why-shrinking-like-ant-man-would-not-be-nearly-as-fun-as-it-looks/",
+  "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end",
+  "https://insideclimatenews.org/news/19122026/alabama-attorney-general-utility-advocate-funding/",
+  "https://www.universetoday.com/articles/future-moon-bases-could-look-like-ancient-pyramids",
+  "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
+  "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
+  "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+  "https://www.theguardian.com/science/2026/dec/19/cold-supermoon-christmas-eve",
+  "https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/",
+  "https://www.wired.com/story/best-atandt-plan/",
+  "https://www.wired.com/story/dune-ai-weapons-warfare/",
+  "https://futurism.com/artificial-intelligence/activist-starving-himself-anthropic-headquarters-ai-protest",
+  "https://futurism.com/artificial-intelligence/innocent-man-jail-arrested-ai-facial-recognition",
+  "https://www.inverse.com/entertainment/a-clockwork-orange-55-year-anniversary",
+  "https://newatlas.com/architecture/villa-verde-vertical-forest/",
+  "https://www.cnet.com/tech/premier-league-soccer-stream-man-city-vs-hull-live-from-anywhere/",
+  "https://www.cnet.com/tech/apples-iphone-is-photography-king-for-more-reasons-than-its-cameras/",
+  "https://www.cnet.com/tech/gaming/microsoft-windows-solitaire-subscription-price-increase/",
+  "https://retractionwatch.com/2026/12/19/weekend-reads-ai-audits-of-scientific-studies-alarming-but-not-a-surprise-nature-retracts-gene-editing-paper-linked-to-girls-death-heart-journal-to-reverse-retraction/",
+  "https://www.astronomy.com/today-in-the-history-of-astronomy/dec-19-1714-the-birth-of-john-winthrop/",
+  "https://phys.org/news/2026-12-greater-companies-prompt-auditors-issue.html",
+  "https://phys.org/news/2026-12-drove-extraordinary-storms-el-nio.html",
+  "https://www.theverge.com/tech/1059462/best-things-installer-2026"
  ]
 }

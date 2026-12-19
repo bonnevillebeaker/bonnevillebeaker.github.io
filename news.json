@@ -12,7 +12,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -448,7 +448,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -461,7 +461,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -474,7 +474,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -487,7 +487,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -500,7 +500,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -512,7 +512,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Physics"
+   "field": "Physics",
+   "doi_tries": 1
   },
   {
    "source": "Medical Xpress",
@@ -525,7 +526,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -538,7 +539,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Tech Xplore",
@@ -551,7 +552,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Live Science",
@@ -591,7 +592,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": ""
   },
   {
    "source": "Space.com",
@@ -642,7 +644,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": ""
   },
   {
    "source": "Popular Science",
@@ -667,7 +670,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Other"
+   "field": "Other",
+   "doi": ""
   },
   {
    "source": "ScienceAlert",
@@ -707,7 +711,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": "10.1146/annurev-ecolsys-110617-062306",
+   "author": "Melania E. Cristescu"
   },
   {
    "source": "The Verge Science",
@@ -862,7 +868,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "Neuroscience News",
@@ -1006,7 +1013,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Biology"
+   "field": "Biology",
+   "doi": "10.1016/j.matlit.2026.100169",
+   "author": "Francis W.M.R. Schwarze"
   },
   {
    "source": "Astrobiology",
@@ -1076,6 +1085,334 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.25445",
    "author": "Thomas D. Kennedy"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Protein self-assembly offers clues to how neurons build their synapses",
+   "link": "https://phys.org/news/2026-12-protein-clues-neurons-synapses.html",
+   "time": 1797717608,
+   "summary": "Every thought, memory and movement depends on billions of neurons exchanging signals with each other. For this communication to happen reliably, neurons must build specialized junctions called synapses, where chemical messages are transmitted from one cell to the next.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Gravitational wave discoveries reveal black hole mysteries",
+   "link": "https://phys.org/news/2026-12-gravitational-discoveries-reveal-black-hole.html",
+   "time": 1797717601,
+   "summary": "University of Birmingham astrophysicists are part of an international collaboration that has confirmed 100 new gravitational wave signals—revealing new clues about how black holes form, grow and collide.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "New shrew found hiding out in the Rockies",
+   "link": "https://phys.org/news/2026-12-shrew-rockies.html",
+   "time": 1797712201,
+   "summary": "All of 3 inches (7.6 centimeters) from nose to rump and lighter than a nickel, a tiny new species of shrew has been found in the southern Rocky Mountains, the first land mammal discovered in the United States in nearly nine decades.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "First images from Roman telescope foretell bright future",
+   "link": "https://phys.org/news/2026-12-images-roman-telescope-bright-future.html",
+   "time": 1797710402,
+   "summary": "The first images from NASA's new flagship observatory, the Nancy Grace Roman Space Telescope, demonstrate how productive the telescope is going to be, according to a Cornell researcher who is leading part of the project.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "New optics sharpen a ground-based telescope's view by countering atmospheric blur",
+   "link": "https://phys.org/news/2026-12-optics-sharpen-ground-based-telescope.html",
+   "time": 1797706806,
+   "summary": "Observing the night sky from the ground is like looking at an object at the bottom of a swimming pool: its image becomes blurred due to the turbulence of the water. In the same way, images of celestial bodies lose their sharpness when their light passes through Earth's atmosphere, due to variations in temperature, humidity and pressure.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Two-tesla field shifts exciton energies by a record amount in a layered semiconductor",
+   "link": "https://phys.org/news/2026-12-tesla-field-shifts-exciton-energies.html",
+   "time": 1797706801,
+   "summary": "A team from the Faculty of Physics at the University of Warsaw, in collaboration with scientists from Wrocław University of Science and Technology and from research centers in Münster, Prague and Grenoble, has observed a remarkably strong effect of a magnetic field on excitons in a layered magnetic semiconductor. A relatively modest field, on the order of 2 tesla, is enough to produce the effect. The results have been published in Nature Communications.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Natural antibiotic tackles tuberculosis bacteria by hitting a newfound target",
+   "link": "https://medicalxpress.com/news/2026-12-natural-antibiotic-tackles-tuberculosis-bacteria.html",
+   "time": 1797717605,
+   "summary": "Tuberculosis is the deadliest bacterial infectious disease worldwide, and it is caused by mycobacteria. An international research team has discovered a promising natural antibiotic against this disease and deciphered its mechanism of action. The compound could provide a basis for the development of new drugs.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Barriers to health care after liver transplantation may lead to more emergency room visits and hospitalizations",
+   "link": "https://medicalxpress.com/news/2026-12-barriers-health-liver-transplantation-emergency.html",
+   "time": 1797717603,
+   "summary": "Organ transplantation often is a lifesaving and increasingly long-lasting treatment. Ensuring the best possible outcome, however, requires lifelong vigilance in the form of routine checkups and testing for signs of rejection or other potential complications.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Global patient data helps AI spot rare genetic disorders more accurately",
+   "link": "https://medicalxpress.com/news/2026-12-global-patient-ai-rare-genetic.html",
+   "time": 1797706808,
+   "summary": "Artificial intelligence can assist doctors in diagnosing rare genetic diseases. However, many of the AI systems used for this purpose have so far been developed primarily using data from European or Western populations. An international research team including researchers from the University Hospital Bonn (UKB), the University of Bonn, and the University Hospital Cologne has now shown that this can compromise diagnostic accuracy for people of other ancestral backgrounds—and that more diverse patient data can significantly improve the systems' performance. The findings have been published in the journal Nature Genetics.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Three-state pilot study tracks in-person care after people order abortion pills online",
+   "link": "https://medicalxpress.com/news/2026-12-state-tracks-person-people-abortion.html",
+   "time": 1797706804,
+   "summary": "Today, the Guttmacher Institute released findings from a pilot study that is part of a major new research initiative, the Online Medication Abortion Study (OMAS). Published as a research letter in JAMA Network Open, the study provides insights into the in-person care-seeking behavior of 2,508 people in Florida, Indiana and Louisiana who ordered medication abortion pills online in 2023 and 2024.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Letting Children Taste a Sip of Alcohol Can Backfire Years Later, Study Warns",
+   "link": "https://www.sciencealert.com/letting-children-taste-a-sip-of-alcohol-can-backfire-years-later-study-warns",
+   "time": 1797714000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.15288/jsad.25-00216",
+   "author": "Craig R. Colder"
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "The Mysterious Wow! Signal May Have Been a Rare Quantum Phenomenon in Space",
+   "link": "https://www.sciencealert.com/the-mysterious-wow-signal-may-have-been-a-rare-quantum-phenomenon-in-space",
+   "time": 1797710400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.3847/1538-4357/ae8d24",
+   "author": "Abel Méndez"
+  },
+  {
+   "source": "Futurism",
+   "title": "GM Files Patent for Tech That Watches for Signs of Carjacking, Locks the Thief Inside the Car and Automatically Drives Straight to the Nearest Police Station",
+   "link": "https://futurism.com/advanced-transport/gm-patent-carjacking",
+   "time": 1797706260,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "Inverse",
+   "title": "'Avengers: Doomsday' Never Explains Doom’s Powers — But These Comics Do",
+   "link": "https://www.inverse.com/entertainment/doctor-doom-powers-explained-marvel-comics",
+   "time": 1797706824,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "New Atlas",
+   "title": "Radio-parking system precisely guides EVs onto wireless charging pads",
+   "link": "https://newatlas.com/automotive/osaka-tokai-rika-radio-parking-guide-wireless-charging/",
+   "time": 1797710580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Today’s NYT Wordle Hints, Answer and Help for Sunday, Dec. 20, #2010",
+   "link": "https://www.cnet.com/tech/gaming/todays-wordle-hints-answer-december-20-puzzle-2010/",
+   "time": 1797717606,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Today’s NYT Strands Hints, Spangram and Answers for Sunday, Dec. 20, #1022",
+   "link": "https://www.cnet.com/tech/gaming/todays-nyt-strands-hints-answers-spangram-december-20-puzzle-1022/",
+   "time": 1797717605,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Today’s NYT Connections Hints and Answers for Sunday, Dec. 20, #1288",
+   "link": "https://www.cnet.com/tech/gaming/todays-nyt-connections-hints-answers-december-20-puzzle-1288/",
+   "time": 1797717605,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Crunchyroll Review: Convenient Simulcasts and Immense Catalog Set It Apart",
+   "link": "https://www.cnet.com/tech/services-and-software/crunchyroll-review/",
+   "time": 1797714014,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "You Can Now Get the Nintendo Switch 2 Sports Resort Bundle for Just $479 With This Super Saturday Deal",
+   "link": "https://www.cnet.com/tech/gaming/nintendo-switch-2-sports-resort-bundle-deal-2026/",
+   "time": 1797713404,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Complete Your Gift List: Amazon Super Saturday Is Here With Up to 20% Off Gift Cards",
+   "link": "https://www.cnet.com/tech/gift-card-super-saturday-deals/",
+   "time": 1797706689,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "Neuroscience News",
+   "title": "Frontal Brain Regions Retain Sharp Visual Detail",
+   "link": "https://neurosciencenews.com/frontal-brain-regions-v1-vision-32508/",
+   "time": 1797706587,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41593-026-02520-9",
+   "author": "Anthony D. Lien"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Brain scans reveal a hidden difference in early-onset Alzheimer’s",
+   "link": "https://www.earth.com/science/brain-scans-reveal-a-hidden-difference-in-early-onset-alzheimers/",
+   "time": 1797715960,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1126/scitranslmed.aea2816",
+   "author": "Konstantinos Chiotis"
+  },
+  {
+   "source": "Earth.com",
+   "title": "What BMI leaves out can change the picture of dementia risk",
+   "link": "https://www.earth.com/lifestyle/what-bmi-leaves-out-can-change-the-picture-of-dementia-risk/",
+   "time": 1797681180,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "SingularityHub",
+   "title": "This Week’s Awesome Tech Stories From Around the Web (Through December 19)",
+   "link": "https://singularityhub.com/2026/12/19/this-weeks-awesome-tech-stories-from-around-the-web-through-december-19-2/",
+   "time": 1797692400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
   }
  ],
  "rejected": []

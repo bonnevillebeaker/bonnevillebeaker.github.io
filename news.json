@@ -12,7 +12,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Scientific American",
@@ -475,7 +475,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -488,7 +488,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -501,7 +501,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -514,7 +514,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -527,7 +527,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -540,7 +540,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -553,7 +553,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Tech Xplore",
@@ -566,7 +566,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Space.com",
@@ -915,6 +915,376 @@
    "rescreened": true,
    "field": "Biology",
    "doi": ""
+  },
+  {
+   "source": "Phys.org",
+   "title": "Blind cave shrimp and other strange creatures are hiding underground in WA. How did they get there?",
+   "link": "https://phys.org/news/2026-12-cave-shrimp-strange-creatures-underground.html",
+   "time": 1797804006,
+   "summary": "If you venture deep into Australian caves, you can find strange creatures very few people ever get to see. You might encounter the ancient blind cave shrimp, Stygiocaris stylifera, or the blind cave eel Ophisternon candidum.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Machine learning finds thousands of previously undetected earthquakes off Puerto Rico",
+   "link": "https://phys.org/news/2026-12-machine-thousands-previously-undetected-earthquakes.html",
+   "time": 1797804002,
+   "summary": "An SMU-led research team has more than doubled the number of earthquakes detected in a seismically active zone north of Puerto Rico and the Virgin Islands by combining several existing machine learning tools. Many of the earthquakes were small. The results reveal a gap in deeper seismicity that suggests a possible tear in a tectonic plate beneath the region.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Thousands of new potential planets outside the solar system announced with one huge data drop from the Gaia telescope",
+   "link": "https://phys.org/news/2026-12-thousands-potential-planets-solar-huge.html",
+   "time": 1797798601,
+   "summary": "Every year, astronomers use observatories in space to discover hundreds of exoplanets—planets outside our solar system. But on Dec. 2, 2026, something special happened.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Marine invertebrates offer clues to fertility and aging",
+   "link": "https://phys.org/news/2026-12-marine-invertebrates-clues-fertility-aging.html",
+   "time": 1797796801,
+   "summary": "At first glance, you might be surprised—maybe even offended—to learn that you share close to 75% of your genes with a marine invertebrate called Botryllus. After all, it is a spineless creature that forms colonies on the seafloor, reproduces both asexually and sexually, and cycles rapidly through generations. But tunicates, the group to which Botryllus belongs, are our closest living invertebrate relatives, and the study of this particular invertebrate has been fruitful for decades.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Studying spotted lanternflies' pee could help researchers devise ways to control these invasive insects",
+   "link": "https://phys.org/news/2026-12-lanternflies-pee-ways-invasive-insects.html",
+   "time": 1797793201,
+   "summary": "We know you're supposed to squash these guys if you ever happen to meet one. But not here, at a U.S. Department of Agriculture lab in Massachusetts, where our high-speed cameras with high-magnification lenses focused on spotted lanternflies. These enigmatic red, white and black bugs, native to Asia but invasive in the United States, sat calmly on potted plants in cages while we waited for them to pee.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Phase 3 trial shows unrelated donor transplants outperform standard care in children",
+   "link": "https://medicalxpress.com/news/2026-12-phase-trial-unrelated-donor-transplants.html",
+   "time": 1797804004,
+   "summary": "Failure-free survival was markedly better for children and young adults with newly diagnosed severe aplastic anemia who received a bone marrow transplant from highly matched unrelated donors than for those who received immunosuppressive therapy, the standard of care for patients without a matched related donor. Immunosuppressive therapy has been the standard of care for four decades for this patient group, but this largest-ever prospective, randomized phase 3 trial shows that bone marrow transplant delivers superior results with a low risk of graft-versus-host disease (GVHD). The findings are published in the journal Blood.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "'Shouldn't you be resting?' Why pregnant women struggle to stay active",
+   "link": "https://medicalxpress.com/news/2026-12-shouldnt-resting-pregnant-women-struggle.html",
+   "time": 1797793204,
+   "summary": "Most pregnant women know that physical activity is good for them, yet few get enough of it. Research in Québec suggests motivation isn't the main hurdle. Beliefs, support from those around them and whether they feel they can fit exercise into their daily lives matter just as much.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Space.com",
+   "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
+   "link": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+   "time": 1797802181,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Wild New Theory Suggests The Universe Once Created Its Own Time Machines",
+   "link": "https://www.sciencealert.com/ancient-time-machines-may-once-have-littered-the-universe-physicist-proposes",
+   "time": 1797804000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.48550/arXiv.2612.10509",
+   "author": "Jaime Mendoza Hernández"
+  },
+  {
+   "source": "Gizmodo",
+   "title": "Did the FDA Really Just Approve a Bleach-Injection Trial for Cancer Patients?",
+   "link": "https://gizmodo.com/did-the-fda-really-just-approve-a-bleach-injection-trial-for-cancer-patients-2000854597",
+   "time": 1797804756,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Gizmodo",
+   "title": "Watch the ‘Avengers: Doomsday’ Post-Credits Done in Cardboard",
+   "link": "https://gizmodo.com/watch-the-avengers-doomsday-post-credits-done-in-cardboard-2000854590",
+   "time": 1797801354,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "Gizmodo",
+   "title": "The Big New Trailers and Info From Jump Festa 2027",
+   "link": "https://gizmodo.com/the-big-new-trailers-and-info-from-jump-festa-2027-2000854573",
+   "time": 1797796204,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "Inverse",
+   "title": "Dune’s Most Important Technology Reveals The Real-Life Challenges Of Saving Water",
+   "link": "https://www.inverse.com/entertainment/dune-stillsuits-real-life-science",
+   "time": 1797793224,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.3389/frspt.2024.1391200",
+   "author": "Sofia Etlin"
+  },
+  {
+   "source": "CNET Science",
+   "title": "Today’s NYT Strands Hints, Spangram and Answers for Monday, Dec. 21, #1023",
+   "link": "https://www.cnet.com/tech/gaming/todays-nyt-strands-hints-answers-spangram-december-21-puzzle-1023/",
+   "time": 1797804012,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Today’s NYT Connections Hints and Answers for Monday, Dec. 21, #1289",
+   "link": "https://www.cnet.com/tech/gaming/todays-nyt-connections-hints-answers-december-21-puzzle-1289/",
+   "time": 1797804012,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Are ‘Elf’ and ‘The Grinch’ Giving You Fatigue? Watch These Alternative Christmas Movies Instead",
+   "link": "https://www.cnet.com/culture/entertainment/elf-home-alone-alternative-christmas-movies/",
+   "time": 1797800413,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "Genetic Engineering & Biotechnology News",
+   "title": "10x Genomics Doubles Down on Clinical Collaborations",
+   "link": "https://www.genengnews.com/topics/omics/10x-genomics-doubles-down-on-clinical-collaborations/",
+   "time": 1797801906,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Scientists tested a possible Martian hideout for life using a microbe from Earth",
+   "link": "https://www.earth.com/space/scientists-tested-a-possible-martian-hideout-for-life-using-a-microbe-from-earth/",
+   "time": 1797805297,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1128/aem.01749-26",
+   "author": "Adam Robinson"
+  },
+  {
+   "source": "Earth.com",
+   "title": "NASA’s Roman telescope captured 300 million stars in one of its first images",
+   "link": "https://www.earth.com/space/nasas-roman-telescope-captured-300-million-stars-in-less-than-a-day/",
+   "time": 1797798466,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "Climate change and a super El Niño are bringing deadly drought to Central America",
+   "link": "https://www.latimes.com/world-nation/story/2026-12-20/climate-change-super-el-nino-are-bringing-deadly-drought-to-central-america",
+   "time": 1797794480,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "Recent study reveals Glacier National Park pikas are beating the heat",
+   "link": "https://flatheadbeacon.com/2026/12/19/recent-study-reveals-glacier-national-park-pikas-are-beating-the-heat/",
+   "time": 1797794299,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": ""
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "Environmentalists are warming up to geoengineering",
+   "link": "https://www.motherjones.com/environment/2026/12/geoengineering-climate-change-fossil-fuels-environmentalists/",
+   "time": 1797794041,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "New Mexico regulators unanimously approve methane leak monitoring program",
+   "link": "https://sourcenm.com/2026/12/18/new-mexico-regulators-unanimously-approve-methane-leak-monitoring-program/",
+   "time": 1797792711,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "A traditional Sri Lankan salt pot may hold clues to reducing microplastics",
+   "link": "https://news.mongabay.com/2026/12/a-traditional-sri-lankan-salt-pot-may-hold-clues-to-reducing-microplastics-study-reveals/",
+   "time": 1797792599,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.4038/cjs.v55i5.9956",
+   "author": "R. M. Pabasara Abeywickrama"
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "California adopts nation’s first ban on quartz countertops linked to worker deaths",
+   "link": "https://capitalandmain.com/california-adopts-nations-first-ban-on-quartz-countertops-linked-to-worker-deaths",
+   "time": 1797792338,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Environmental Health News",
+   "title": "What children’s tonsils can reveal about microplastic exposure",
+   "link": "https://www.euronews.com/2026/12/18/what-childrens-tonsils-can-reveal-about-microplastic-exposure",
+   "time": 1797792226,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Could Eating Blueberries Every Day Help Older Adults With Depression?",
+   "link": "https://scitechdaily.com/could-eating-blueberries-every-day-help-older-adults-with-depression/",
+   "time": 1797803481,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.3390/nu18213694",
+   "author": "Courtney L. Millar"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover Compound That May Reverse Age-Related Bone Loss",
+   "link": "https://scitechdaily.com/scientists-discover-compound-that-may-reverse-age-related-bone-loss/",
+   "time": 1797801376,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41413-026-00586-6",
+   "author": "Hema Kalyanaraman"
   }
  ],
  "rejected": []

@@ -50119,7 +50119,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Chemistry"
+   "field": "Chemistry",
+   "doi": "10.1038/s41467-026-80604-7",
+   "author": "Anthony J. Fernandes"
   },
   {
    "source": "Nature Communications",
@@ -50131,7 +50133,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Biology"
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80807-y",
+   "author": "Yifei Jin"
   },
   {
    "source": "Nature Communications",
@@ -50143,7 +50147,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Biology"
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80546-0",
+   "author": "Colin Stok"
   },
   {
    "source": "Nature Communications",
@@ -52131,6 +52137,15 @@
   "https://www.earth.com/animals/ships-can-steer-around-whale-shark-hotspots-with-about-1-more-fuel-on-long-voyages/",
   "https://www.earth.com/science/two-tombs-beneath-spains-dunes-hold-clues-to-a-burial-tradition-that-lingered/",
   "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
-  "https://www.news-medical.net/news/20261218/Discovery-of-synaptic-Kv7-channels-may-advance-treatment-for-childhood-epilepsy.aspx"
+  "https://www.news-medical.net/news/20261218/Discovery-of-synaptic-Kv7-channels-may-advance-treatment-for-childhood-epilepsy.aspx",
+  "https://www.medpagetoday.com/opinion/what-we-heard/124357",
+  "https://www.universetoday.com/articles/new-study-shows-that-3iatlas-is-similar-to-objects-in-the-solar-system",
+  "https://futurism.com/future-society/donald-trump-smart-border-wall-dhs-surveillance-john-carpenter",
+  "https://www.cnet.com/tech/gaming/todays-wordle-hints-answer-december-21-puzzle-2011/",
+  "https://www.cnet.com/tech/services-and-software/best-movies-to-watch-on-prime-video/",
+  "https://www.cnet.com/tech/premier-league-soccer-stream-arsenal-vs-man-united-live-from-anywhere/",
+  "https://www.cnet.com/tech/computing/macbook-pro-proled-xdr-deal/",
+  "https://www.euronews.com/2026/12/18/how-france-is-helping-kazakhstan-to-kick-its-fossil-fuel-addiction-for-good",
+  "https://sentientmedia.org/new-law-could-make-factory-farms-harder-to-hold-accountable/"
  ]
 }

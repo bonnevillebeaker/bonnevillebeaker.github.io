@@ -46094,7 +46094,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -47110,7 +47110,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -47222,7 +47222,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -47235,7 +47235,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -47850,7 +47850,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": "10.1038/s41467-026-80566-w",
+   "author": "Haechan Park"
   },
   {
    "source": "Nature Communications",
@@ -47862,7 +47864,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Biology"
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-81005-6",
+   "author": "Carlos Sanchez-Higueras"
   },
   {
    "source": "Nature Communications",
@@ -48019,7 +48023,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -48139,7 +48144,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "Heatmap",
@@ -48152,6 +48158,18 @@
    "screened": true,
    "rescreened": true,
    "field": "Other"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Scalable and cost-effective crystal violet lactam mechanophores with tunable mechanochromism and reversibility",
+   "link": "https://www.nature.com/articles/s41467-026-80814-z",
+   "time": 1797638400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry"
   }
  ],
  "rejected": [
@@ -49814,6 +49832,10 @@
   "https://www.cnet.com/deals/jbl-tour-pro-3-amazon-deal/",
   "https://www.cnet.com/tech/mobile/bose-quietcomfort-ultra-headphones-deal-2026/",
   "https://www.earth.com/climate/leaving-forests-and-farms-out-of-climate-plans-could-nearly-triple-the-cost/",
-  "https://www.earth.com/science/an-old-sheepdog-trick-offers-a-new-way-to-steer-robots/"
+  "https://www.earth.com/science/an-old-sheepdog-trick-offers-a-new-way-to-steer-robots/",
+  "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
+  "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
+  "https://www.inverse.com/entertainment/little-shop-of-horrors-40-year-anniversary",
+  "https://astrobiology.com/2026/12/19/astrobiologist-dale-andersens-antarctic-field-report-19-december-2026-christmas-weather-in-antarctica/"
  ]
 }

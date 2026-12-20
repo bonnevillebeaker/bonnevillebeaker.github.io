@@ -48170,6 +48170,102 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Los Alamos selected to lead and support additional Genesis Mission projects",
+   "link": "https://www.lanl.gov/media/news/1207-genesis-mission-projects",
+   "time": 1796655960,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Magnetic dopants help hot electrons go the distance in quantum dot solids",
+   "link": "https://www.lanl.gov/media/news/1203-magnetic-dopants",
+   "time": 1796339700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Los Alamos National Laboratory stands up Office of Biology and Biotechnology to strengthen national impact",
+   "link": "https://www.lanl.gov/media/news/1123-biology-and-biotechnology-office",
+   "time": 1795446540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Lab moves high-performance computing to open-source, scalable systems management",
+   "link": "https://www.lanl.gov/media/news/1112-hpc-on-openchami",
+   "time": 1794513540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Rotor returns to Los Alamos to power critical science",
+   "link": "https://www.lanl.gov/media/news/1110-rotor",
+   "time": 1794355200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Los Alamos scientists named American Physical Society fellows",
+   "link": "https://www.lanl.gov/media/news/1110-aps-fellows",
+   "time": 1794322260,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Working wonders with molecules and Super Intelligence",
+   "link": "https://www.lanl.gov/media/news/1109-molecules-and-super-intelligence",
+   "time": 1794255780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Brothers on a mission",
+   "link": "https://www.lanl.gov/media/news/1026-vigil-brothers",
+   "time": 1793027820,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
   }
  ],
  "rejected": [
@@ -49836,6 +49932,10 @@
   "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
   "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
   "https://www.inverse.com/entertainment/little-shop-of-horrors-40-year-anniversary",
-  "https://astrobiology.com/2026/12/19/astrobiologist-dale-andersens-antarctic-field-report-19-december-2026-christmas-weather-in-antarctica/"
+  "https://astrobiology.com/2026/12/19/astrobiologist-dale-andersens-antarctic-field-report-19-december-2026-christmas-weather-in-antarctica/",
+  "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research",
+  "https://newatlas.com/motorcycles/vmoto-ts-street-hunter-s/",
+  "https://www.lanl.gov/media/news/1116-plutonium-facility",
+  "https://www.lanl.gov/media/news/1116-openai-partnership"
  ]
 }

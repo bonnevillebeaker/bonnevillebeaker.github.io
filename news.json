@@ -25,7 +25,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -38,7 +38,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -64,7 +64,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -77,7 +77,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Scientific American",
@@ -513,7 +513,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Physics",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1101,7 +1101,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1114,7 +1114,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Physics",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1127,7 +1127,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1140,7 +1140,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1153,7 +1153,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1166,7 +1166,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Physics",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1179,7 +1179,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1192,7 +1192,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1205,7 +1205,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1218,7 +1218,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "ScienceAlert",
@@ -1472,6 +1472,347 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Phys.org",
+   "title": "Digital transformation together with eco-innovation improves company productivity",
+   "link": "https://phys.org/news/2026-12-digital-eco-company-productivity.html",
+   "time": 1797730201,
+   "summary": "Digital transformation and sustainability are playing an increasingly important role in corporate strategies. However, most research analyzing their impact on productivity has examined these two factors separately. But what happens when the potential of both together is analyzed?",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Researchers develop new ways to understand binding in complex proteins",
+   "link": "https://phys.org/news/2026-12-ways-complex-proteins.html",
+   "time": 1797726601,
+   "summary": "Amyloids, long chains of misfolded proteins associated with diseases like Alzheimer's, clump together to form plaques. These plaques can bind sugars, metals and proteins naturally found in the body, creating amyloid coronas. Rice University's Angel Martí recently published a paper in Biophysical Journal describing an important component of this binding process.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Surviving is not thriving: A perspective on Earth's oxygenation",
+   "link": "https://phys.org/news/2026-12-surviving-perspective-earth-oxygenation.html",
+   "time": 1797722402,
+   "summary": "Oxygen is essential to most complex life on Earth today. Yet our planet's atmosphere was not always rich in oxygen. Billions of years ago, microorganisms capable of producing oxygen through photosynthesis emerged in Earth's oceans. These organisms, including the ancestors of modern cyanobacteria, eventually helped transform the planet's atmosphere and surface environments.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Turning physical activity into power for wearable health monitoring",
+   "link": "https://medicalxpress.com/news/2026-12-physical-power-wearable-health.html",
+   "time": 1797730203,
+   "summary": "What if exercising could not only improve your health but also generate the electricity needed to monitor it? Researchers led by Distinguished Professor Zong-Hong Lin at National Taiwan University's Department of Biomedical Engineering have developed a wearable sensing system that brings this idea a step closer to reality. The findings are published in Advanced Science.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+   "time": 1797743100,
+   "summary": "APOD Science APOD APOD: 2026 December 20 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Solstice: A Year […]",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Space.com",
+   "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
+   "link": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
+   "time": 1797742800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Your Brain's Internal GPS System May Have Led to Abstract Thought, Philosopher Argues",
+   "link": "https://www.sciencealert.com/your-brains-internal-gps-system-may-have-led-to-abstract-thought-philosopher-argues",
+   "time": 1797732000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1007/s10867-026-09726-9",
+   "author": "Gualtiero Piccinini"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Cryo-EM structure of native heterotetrameric vitellogenin from  Bombyx mori  reveals a glycosylated, cargo-loaded nanocage",
+   "link": "https://www.nature.com/articles/s41467-026-79585-4",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-79585-4",
+   "author": "Jiapei Huang"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Directed evolution of multimeric proteins is enabled by dual-compensatory gene duplication",
+   "link": "https://www.nature.com/articles/s41467-026-80874-1",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80874-1",
+   "author": "Rezwan Siddiquee"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Deep learning framework for predicting fumarate hydratase deficient renal cell carcinoma from whole slide images",
+   "link": "https://www.nature.com/articles/s41467-026-80959-x",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41467-026-80959-x",
+   "author": "Jinge Zhao"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Nitrogen trifluoride as an effective and broadly applicable reaction gas for in situ beta-decay geochronology",
+   "link": "https://www.nature.com/articles/s41467-026-81268-z",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41467-026-81268-z",
+   "author": "Hao Wang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Evaluating agreement of large language models with clinician-based cause-of-death determination in Malawi",
+   "link": "https://www.nature.com/articles/s41598-026-84029-6",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-84029-6",
+   "author": "Amelia Taylor"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Bioelectrical impedance analysis in macaques assesses sedative effects and associations with aging and pathological status",
+   "link": "https://www.nature.com/articles/s41598-026-83713-x",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41598-026-83713-x",
+   "author": "Shunya Nakayama"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Transcriptomic immune stratification of LUAD using putative exosome-related genes identifies POSTN as a potential target for anti-PD-1 combination therapy",
+   "link": "https://www.nature.com/articles/s41598-026-82551-1",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-82551-1",
+   "author": "Xiaocang Ren"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "The interaction between cerebral blood volume and arterial blood pressure during the immediate postnatal transition",
+   "link": "https://www.nature.com/articles/s41598-026-83549-5",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-83549-5",
+   "author": "Daniel Pfurtscheller"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Aminogut study: prospective randomized controlled trial assessing dietary tryptophan supplementation in dogs with chronic enteropathy",
+   "link": "https://www.nature.com/articles/s41598-026-85205-4",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-85205-4",
+   "author": "Aarti Kathrani"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Clinical, genetic, and HCC-related characteristics of MASLD subtypes in a Japanese hepatology-based cohort",
+   "link": "https://www.nature.com/articles/s41598-026-85156-w",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-85156-w",
+   "author": "Zijian Yang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Spatio-temporal graph neural network for predicting Red Sea geopolitical shocks on global liner shipping networks and container flows",
+   "link": "https://www.nature.com/articles/s41598-026-85031-8",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1038/s41598-026-85031-8",
+   "author": "Mohammed H. Alshareef"
+  },
+  {
+   "source": "Gizmodo",
+   "title": "‘Dan Da Dan’ Is Getting a Third Season and a Movie",
+   "link": "https://gizmodo.com/dan-da-dan-anime-season-3-release-date-movie-announcement-science-saru-2000854165",
+   "time": 1797741718,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "New Atlas",
+   "title": "RayNeo GT Max Review: An expensive cinema strapped to your face",
+   "link": "https://newatlas.com/consumer-tech/rayneo-gt-max-review-xr-glasses/",
+   "time": 1797742980,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover a Quantum Phenomenon That Challenges Our Understanding of Relativity",
+   "link": "https://scitechdaily.com/scientists-discover-a-quantum-phenomenon-that-challenges-our-understanding-of-relativity/",
+   "time": 1797746624,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1103/51zq-f75g",
+   "author": "Zi Hong Liu"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A Rare Cosmic Coincidence May Have Solved a 50-Year Solar Mystery",
+   "link": "https://scitechdaily.com/a-rare-cosmic-coincidence-may-have-solved-a-50-year-solar-mystery/",
+   "time": 1797744511,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/1538-4357/aeb260",
+   "author": "Yeimy J. Rivera"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Just 2 Minutes of Intense Daily Movement May Cut Dementia Risk by 28%",
+   "link": "https://scitechdaily.com/just-2-minutes-of-intense-daily-movement-may-cut-dementia-risk-by-28/",
+   "time": 1797736679,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1136/bjsports-2026-111776",
+   "author": "Chenlu Hong"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A Tiny Structure Deep in the Brain May Be Key to Intelligent, Flexible Behavior",
+   "link": "https://scitechdaily.com/a-tiny-structure-deep-in-the-brain-may-be-key-to-intelligent-flexible-behavior/",
+   "time": 1797734569,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1016/j.neuron.2026.11.010",
+   "author": "Liu Mengxing"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Find a New Way To Relieve Knee Pain Without Major Surgery",
+   "link": "https://scitechdaily.com/scientists-find-a-new-way-to-relieve-knee-pain-without-major-surgery/",
+   "time": 1797732441,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
    "doi": ""
   }
  ],

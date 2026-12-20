@@ -49751,7 +49751,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -49764,7 +49764,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -49790,7 +49790,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "NASA",
@@ -50091,7 +50091,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Chemistry"
+   "field": "Chemistry",
+   "doi": "10.1038/s41467-026-80460-5",
+   "author": "Nils Gönnheimer"
   },
   {
    "source": "Nature Communications",
@@ -50103,7 +50105,9 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Chemistry"
+   "field": "Chemistry",
+   "doi": "10.1038/s41467-026-80847-4",
+   "author": "Yiwen Guan"
   },
   {
    "source": "Nature Communications",
@@ -50323,6 +50327,90 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine"
+  },
+  {
+   "source": "Space.com",
+   "title": "SpaceX Starship Flight 16 live updates: SpaceX eyes weather for Starship launch today",
+   "link": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt",
+   "time": 1797694890,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "AllerMap enables allergen-independent, epitope-resolved IgE profiling and candidate allergen nomination at population scale",
+   "link": "https://www.nature.com/articles/s41467-026-80748-6",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Nature Communications",
+   "title": "RBD loop 2 plasticity is a key determinant for HKU5 coronavirus emergence in mink",
+   "link": "https://www.nature.com/articles/s41467-026-80697-0",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Graphitic lower crust from mantle-derived carbon-rich fluids and melts in a wide-rift Proterozoic back-arc setting",
+   "link": "https://www.nature.com/articles/s41598-026-84277-6",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "News-Medical",
+   "title": "YAP1/TEAD pathway may prevent prostate cancer from becoming more aggressive",
+   "link": "https://www.news-medical.net/news/20261218/YAP1TEAD-pathway-may-prevent-prostate-cancer-from-becoming-more-aggressive.aspx",
+   "time": 1797643860,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "News-Medical",
+   "title": "New microscopy technique advances three-dimensional imaging of cellular structures",
+   "link": "https://www.news-medical.net/news/20261218/New-microscopy-technique-advances-three-dimensional-imaging-of-cellular-structures.aspx",
+   "time": 1797643320,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Skin mites boost immune responses to cancer immunotherapy in mice",
+   "link": "https://www.news-medical.net/news/20261218/Skin-mites-boost-immune-responses-to-cancer-immunotherapy-in-mice.aspx",
+   "time": 1797642900,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
   }
  ],
  "rejected": [
@@ -52007,6 +52095,42 @@
   "https://www.cnet.com/tech/services-and-software/copy-of-best-free-vpn/",
   "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
   "https://www.theverge.com/column/1057494/car-dependency-trump-mass-transit",
-  "https://www.news-medical.net/news/20261218/Immune-biomarkers-guide-less-intensive-treatment-for-triple-negative-breast-cancer.aspx"
+  "https://www.news-medical.net/news/20261218/Immune-biomarkers-guide-less-intensive-treatment-for-triple-negative-breast-cancer.aspx",
+  "https://phys.org/news/2026-12-lanternfly-sticky-built-catapult.html",
+  "https://phys.org/news/2026-12-delay-global-climate-framework-shipping.html",
+  "https://phys.org/news/2026-12-cursed-cow-unlucky-charm-conviction.html",
+  "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/",
+  "https://www.livescience.com/animals/alligators-crocodiles/watch-worlds-smallest-crocodile-hunt-bats-in-never-before-seen-cave-footage",
+  "https://www.medpagetoday.com/opinion/prescriptionsforabrokensystem/124346",
+  "https://www.medpagetoday.com/publichealthpolicy/medicaid/124356",
+  "https://www.space.com/entertainment/space-movies-shows/after-avengers-doomsday-dr-doom-is-right-it-really-is-time-for-marvels-multiverse-to-die",
+  "https://www.popsci.com/science/fake-signs-life-aliens/",
+  "https://www.sciencealert.com/scientists-used-uv-light-to-completely-and-efficiently-break-down-forever-chemicals",
+  "https://nautil.us/in-car-font-choice-can-affect-response-time-1287774/",
+  "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
+  "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
+  "https://www.npr.org/2026/12/20/g-s1-160583/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine",
+  "https://www.npr.org/2026/12/20/g-s1-160581/hezbollah-supporters-stream-into-beirut-anti-government-protest",
+  "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+  "https://gizmodo.com/open-channel-whatd-you-think-of-avengers-doomsday-and-dune-part-three-2000854554",
+  "https://gizmodo.com/youll-never-guess-what-the-wokest-walmart-heiress-is-speaking-out-against-2000854580",
+  "https://gizmodo.com/flock-moves-to-delete-old-police-searches-as-another-cop-is-charged-with-lpr-based-stalking-2000854575",
+  "https://gizmodo.com/robert-eggers-might-not-scare-up-a-christmas-carol-movie-anymore-2000854487",
+  "https://futurism.com/robots-and-machines/violence-dirt-cheap-drones-warfare",
+  "https://futurism.com/artificial-intelligence/anthropic-no-longer-control-ai",
+  "https://www.inverse.com/entertainment/mysterious-island-65-year-anniversary",
+  "https://www.cnet.com/culture/entertainment/watch-save-the-date-for-christmas-hallmark/",
+  "https://www.cnet.com/deals/samsung-990-pro-ssd-deal/",
+  "https://www.cnet.com/home/security/best-super-sunday-ring-home-security-deals-2026/",
+  "https://www.cnet.com/culture/sports/deportivo-la-coruna-vs-real-madrid-how-to-livestream-la-liga-soccer/",
+  "https://www.cnet.com/tech/anker-christmas-sale-2026/",
+  "https://www.cnet.com/tech/gift-card-super-sunday-deals/",
+  "https://www.cnet.com/tech/mobile/apple-watch-se-3-super-sunday-deal/",
+  "https://www.cnet.com/tech/computing/macbook-neo-deal/",
+  "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-20-31-2026/",
+  "https://www.earth.com/animals/ships-can-steer-around-whale-shark-hotspots-with-about-1-more-fuel-on-long-voyages/",
+  "https://www.earth.com/science/two-tombs-beneath-spains-dunes-hold-clues-to-a-burial-tradition-that-lingered/",
+  "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
+  "https://www.news-medical.net/news/20261218/Discovery-of-synaptic-Kv7-channels-may-advance-treatment-for-childhood-epilepsy.aspx"
  ]
 }

@@ -405,7 +405,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -725,7 +725,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1008,7 +1008,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -1021,7 +1021,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1034,7 +1034,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "ScienceAlert",
@@ -1467,6 +1467,21 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": ""
+  },
+  {
+   "source": "Nature Communications",
+   "title": "A zoning scheme for multiple environmental needs in a changing climate",
+   "link": "https://www.nature.com/articles/s41467-026-81346-2",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41467-026-81346-2",
+   "author": "Philip Audebert",
+   "local_checked": 1797828642
   }
  ],
  "rejected": []

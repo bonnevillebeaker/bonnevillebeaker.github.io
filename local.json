@@ -3389,6 +3389,34 @@
    }
   },
   {
+   "source": "Northern Arizona University News",
+   "title": "This NAU model for predicting flu and other viruses is so effective, it’s won competitions",
+   "link": "https://in.nau.edu/news/kjzz-spencer-fox/",
+   "time": 1795643095,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "University of Utah announces new research Institute for Digital Experience",
+   "link": "https://attheu.utah.edu/facultystaff/university-of-utah-announces-new-research-institute-for-digital-experience/",
+   "time": 1795622850,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "doi": "",
+   "screened": true,
+   "rescreened": true,
+   "region": true
+  },
+  {
    "source": "eLife",
    "title": "Male chickadees with better spatial cognition sire more extra-pair young",
    "link": "https://elifesciences.org/articles/110905",
@@ -3411,6 +3439,59 @@
    }
   },
   {
+   "source": "Utah State University Today",
+   "title": "USU Names New Director of Engineering Math Resource Center and Engineering Tutor Center",
+   "link": "https://www.usu.edu/today/story/usu-names-new-director-of-engineering-math-resource-center-and-engineering-tutor-center",
+   "time": 1795546800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Seasonal migration is a great survival strategy for hoofed mammals…until it’s not",
+   "link": "https://attheu.utah.edu/research/seasonal-migration-is-a-great-survival-strategy-for-hoofed-mammalsuntil-its-not/",
+   "time": 1795470869,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "doi": "10.1371/journal.pbio.3004115",
+   "author": "Gustavo Burin",
+   "local_checked": 1797826102,
+   "screened": true,
+   "rescreened": true,
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Why older adults take longer to bounce back—and what to do about it",
+   "link": "https://attheu.utah.edu/health-medicine/why-older-adults-take-longer-to-bounce-back-and-what-to-do-about-it/",
+   "time": 1795454525,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "doi": "10.1111/acel.70843",
+   "author": "Paul‐Emile Bourrant",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
    "source": "Los Alamos National Laboratory",
    "title": "Los Alamos National Laboratory stands up Office of Biology and Biotechnology to strengthen national impact",
    "link": "https://www.lanl.gov/media/news/1123-biology-and-biotechnology-office",
@@ -3423,6 +3504,93 @@
    "field": "Biology",
    "doi_tries": 1,
    "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "In the Spotlight: Nov. 23-27, 2026",
+   "link": "https://in.nau.edu/news/spotlight-nov-23-27-2026/",
+   "time": 1795215065,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Other",
+   "doi": "10.1080/15456870.2026.2757610",
+   "author": "Amaly Santiago",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Northern Arizona University"
+    ],
+    "utah": false
+   },
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Sociologist Awarded John Templeton Foundation Grant to Study History of Religious Pluralism",
+   "link": "https://www.usu.edu/today/story/usu-sociologist-awarded-john-templeton-foundation-grant-to-study-history-of-religious-pluralism",
+   "time": 1795201200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "New Research Shows Upcoming Shift for Utah Winters and a Better Way to Predict Them",
+   "link": "https://www.usu.edu/today/story/new-research-shows-upcoming-shift-for-utah-winters-and-a-better-way-to-predict-them",
+   "time": 1795201200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "doi": "10.1029/2026EF009943",
+   "author": "Zachary F. Johnson",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Utah State University"
+    ],
+    "utah": true
+   },
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "WyoFile",
+   "title": "Data center impact hotly contested in federal permitting fight",
+   "link": "https://wyofile.com/data-center-impact-hotly-contested-in-federal-permitting-fight/",
+   "time": 1795183620,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true,
+   "screened": true,
+   "rescreened": true
+  },
+  {
+   "source": "WyoFile",
+   "title": "Disease puts white-tailed deer on chopping block",
+   "link": "https://wyofile.com/disease-puts-white-tailed-deer-on-chopping-block/",
+   "time": 1795173780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true,
+   "screened": true,
+   "rescreened": true
   }
  ]
 }

@@ -6594,7 +6594,8 @@
      "New Mexico State University"
     ],
     "utah": false
-   }
+   },
+   "author": "Morgan MacLeod"
   },
   {
    "source": "ESO",
@@ -6608,7 +6609,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1038/s41586-026-10751-w",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Kevin Hoy"
   },
   {
    "source": "ESO",
@@ -6622,7 +6624,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/2041-8213/ae80a0",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Ben J. Sutlieff"
   },
   {
    "source": "ESO",
@@ -6636,7 +6639,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1038/s41550-026-02921-7",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "C. Opitom"
   },
   {
    "source": "ESO",
@@ -6670,7 +6674,8 @@
      "Arizona State University"
     ],
     "utah": false
-   }
+   },
+   "author": "Julia V. Seidel"
   },
   {
    "source": "ESA/Hubble",
@@ -6745,7 +6750,8 @@
      "University of Utah"
     ],
     "utah": true
-   }
+   },
+   "author": "Matthew Whitaker"
   },
   {
    "source": "ESA/Hubble",
@@ -6759,7 +6765,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/1538-4357/ae75b0",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Ilias Goovaerts"
   },
   {
    "source": "ESA/Hubble",
@@ -6786,7 +6793,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/1538-4357/ae2adc",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "William P. Blair"
   },
   {
    "source": "ESA/Hubble",
@@ -6813,7 +6821,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/2041-8213/adddab",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Dayi (David) 大一 Li 李"
   },
   {
    "source": "Scientific American",
@@ -8145,7 +8154,8 @@
    "rescreened": true,
    "doi": "10.34191/SS-178",
    "local_checked": 1797826102,
-   "region": true
+   "region": true,
+   "author": "Tyler R. Knudsen"
   },
   {
    "source": "Utah Geological Survey",
@@ -8201,7 +8211,8 @@
    "rescreened": true,
    "doi": "10.34191/RI-293",
    "local_checked": 1797826102,
-   "region": true
+   "region": true,
+   "author": "Adam I. Hiscock"
   },
   {
    "source": "The Guardian Science",
@@ -9498,7 +9509,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1073/pnas.1802379115",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Ricardo O. Amoroso"
   },
   {
    "source": "Hakai Magazine",
@@ -9512,7 +9524,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1111/ele.13242",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Maria Dornelas"
   },
   {
    "source": "Nature Communications",
@@ -10016,7 +10029,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.2307/2529584",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Oscar Kempthorne"
   },
   {
    "source": "Massive Science",
@@ -10030,7 +10044,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1111/j.1467-3010.2007.00668.x",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "L. Miles"
   },
   {
    "source": "Massive Science",
@@ -10044,7 +10059,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1007/978-3-662-06285-2_1",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "A. M. Gounot"
   },
   {
    "source": "Massive Science",
@@ -10058,7 +10074,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1089/ast.2014.1247",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Robert H. Gray"
   },
   {
    "source": "Massive Science",
@@ -10085,7 +10102,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1002/adma.201805431",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Zhuoyue Chen"
   },
   {
    "source": "Retraction Watch",
@@ -13548,7 +13566,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1186/s40168-016-0168-z",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "The MetaSUB International Consortium"
   },
   {
    "source": "Massive Science",
@@ -13562,7 +13581,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1021/acsomega.9b03352",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Klaus Schmidt-Rohr"
   },
   {
    "source": "Massive Science",
@@ -13576,7 +13596,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1152/physrev.00015.2003",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "BARBARA CANNON"
   },
   {
    "source": "Massive Science",
@@ -13590,7 +13611,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1111/gcb.15811",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Andrés F. Suárez‐Castro"
   },
   {
    "source": "Massive Science",
@@ -13604,7 +13626,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1111/joa.12582",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Arie van der Meijden"
   },
   {
    "source": "Massive Science",
@@ -13618,7 +13641,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1139/er-2014-0041",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Kevin J. Gaston"
   },
   {
    "source": "Massive Science",
@@ -13632,7 +13656,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/2041-8213/ac0437",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "J. Davy Kirkpatrick"
   },
   {
    "source": "Massive Science",
@@ -13646,7 +13671,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1007/s00216-010-3821-6",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Tae Kyung Kim"
   },
   {
    "source": "Massive Science",
@@ -13667,7 +13693,8 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "author": "Pierre N. Tariot"
   },
   {
    "source": "Massive Science",
@@ -13681,7 +13708,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3389/fneur.2017.00732",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Vasiliki Iliadou"
   },
   {
    "source": "Science-Based Medicine",
@@ -18289,7 +18317,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1161/CIRCRESAHA.120.318155",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Huanan Shi"
   },
   {
    "source": "Massive Science",
@@ -18303,7 +18332,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1016/j.virol.2020.07.009",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Matthew L. Goodwin"
   },
   {
    "source": "Massive Science",
@@ -18317,7 +18347,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1371/journal.pone.0244812",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Ivan Nunes"
   },
   {
    "source": "Massive Science",
@@ -18331,7 +18362,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1007/s00359-021-01499-x",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Jessica Bowers"
   },
   {
    "source": "Massive Science",
@@ -18345,7 +18377,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1146/annurev-marine-120709-142731",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Carol Arnosti"
   },
   {
    "source": "Science-Based Medicine",
@@ -18654,7 +18687,8 @@
      "University of Idaho"
     ],
     "utah": false
-   }
+   },
+   "author": "Lauren E Parker"
   },
   {
    "source": "Penn State News",
@@ -20875,7 +20909,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.7554/eLife.00242",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Michael G Hadfield"
   },
   {
    "source": "eLife",
@@ -20889,7 +20924,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.7554/eLife.00270",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Randy Schekman"
   },
   {
    "source": "eLife",
@@ -20903,7 +20939,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.7554/eLife.00243",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Benedict C S Cross"
   },
   {
    "source": "eLife",
@@ -20917,7 +20954,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.7554/eLife.00286",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Cynthia Kenyon"
   },
   {
    "source": "eLife",
@@ -20931,7 +20969,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.7554/eLife.00240",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "John Pickett"
   },
   {
    "source": "Nature",
@@ -24071,7 +24110,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1056/NEJMoa1912514",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Jane R. Zucker"
   },
   {
    "source": "Healthbeat",
@@ -24098,7 +24138,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1002/14651858.CD002855.pub5",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Jing Zhang"
   },
   {
    "source": "Healthbeat",
@@ -27414,7 +27455,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1371/journal.pntd.0009844",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Elise Farley"
   },
   {
    "source": "Healthbeat",
@@ -27428,7 +27470,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1002/14651858.CD016297",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Francesco Nonino"
   },
   {
    "source": "Healthbeat",
@@ -28183,7 +28226,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.5281/zenodo.19470071",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "James Devine"
   },
   {
    "source": "CERN Courier",
@@ -28350,7 +28394,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1056/NEJMoa1912514",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Jane R. Zucker"
   },
   {
    "source": "Healthbeat",
@@ -31312,7 +31357,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1111/btp.13062",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Ashish N. Nerlekar"
   },
   {
    "source": "Yale Environment 360",
@@ -31939,7 +31985,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.1056/NEJMp2515023",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Sandeep P. Kishore"
   },
   {
    "source": "Healthbeat",
@@ -31992,7 +32039,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.2105/AJPH.2009.185652",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Thomas R. Frieden"
   },
   {
    "source": "ScienceDaily",
@@ -32474,7 +32522,8 @@
    "screened": true,
    "rescreened": true,
    "doi": "10.3847/1538-4357/ae336c",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "author": "Karen I. Perez"
   },
   {
    "source": "CERN Courier",
@@ -48688,7 +48737,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -50628,46 +50677,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "A national conversation on student success",
-   "link": "https://attheu.utah.edu/facultystaff/a-national-conversation-on-student-success/",
-   "time": 1796062541,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "University of Utah names 2026 Presidential Scholars",
-   "link": "https://attheu.utah.edu/facultystaff/university-of-utah-names-2026-presidential-scholars/",
-   "time": 1796061813,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "‘Anatomy is your new religion’",
-   "link": "https://attheu.utah.edu/students/anatomy-is-your-new-religion/",
-   "time": 1795623625,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "University of Utah (@theU)",
@@ -50677,9 +50689,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "field": "Technology & Engineering",
+   "doi": "",
+   "screened": true,
+   "rescreened": true,
+   "region": true
   },
   {
    "source": "University of Utah (@theU)",
@@ -50689,11 +50703,13 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords",
+   "field": "Biology",
    "doi": "10.1371/journal.pbio.3004115",
    "author": "Gustavo Burin",
-   "local_checked": 1797826102
+   "local_checked": 1797826102,
+   "screened": true,
+   "rescreened": true,
+   "region": true
   },
   {
    "source": "University of Utah (@theU)",
@@ -50703,8 +50719,7 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords",
+   "field": "Health & Medicine",
    "doi": "10.1111/acel.70843",
    "author": "Paul‐Emile Bourrant",
    "local_checked": 1797826102,
@@ -50715,19 +50730,9 @@
     ],
     "utah": true
    },
-   "region": true
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "University Neighborhood Partners continues to foster community",
-   "link": "https://attheu.utah.edu/sustainability/university-neighborhood-partners-continues-to-foster-community/",
-   "time": 1795207512,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51094,10 +51099,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51107,10 +51112,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51120,10 +51125,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51133,10 +51139,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51146,10 +51152,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51159,10 +51165,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51172,23 +51178,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
-  },
-  {
-   "source": "Utah State University Today",
-   "title": "Know Before You Go: USU, Utah Avalanche Center Offer Avalanche Awareness With Free Presentation",
-   "link": "https://www.usu.edu/today/story/know-before-you-go-usu-utah-avalanche-center-offer-avalanche-awareness-with-free-presentation",
-   "time": 1795201200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51198,10 +51191,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
+   "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51212,7 +51206,6 @@
    "track": true,
    "image": "",
    "field": "Earth & Environment",
-   "field_by": "keywords",
    "doi": "10.1029/2026EF009943",
    "author": "Zachary F. Johnson",
    "local_checked": 1797826102,
@@ -51223,7 +51216,9 @@
     ],
     "utah": true
    },
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51233,10 +51228,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords",
+   "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51246,10 +51242,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51259,10 +51255,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51272,10 +51268,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords",
+   "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51285,10 +51282,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51298,10 +51295,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
+   "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Utah State University Today",
@@ -51312,9 +51310,10 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "KUER Science & Environment",
@@ -51431,56 +51430,6 @@
    "doi": ""
   },
   {
-   "source": "High Country News",
-   "title": "Recovery in the wake of the Aspen Acres Fire",
-   "link": "https://www.hcn.org/issues/58-12/recovery-in-the-wake-of-the-aspen-acres-fire/",
-   "time": 1796029200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "High Country News",
-   "title": "Inside an Iñupiaq sauna custom",
-   "link": "https://www.hcn.org/issues/inside-an-inupiaq-sauna-custom/",
-   "time": 1795510800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "High Country News",
-   "title": "Will Colorado River cuts deplete Tucson’s groundwater savings?",
-   "link": "https://www.hcn.org/articles/will-colorado-river-cuts-deplete-tucsons-groundwater-savings/",
-   "time": 1795425300,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "High Country News",
-   "title": "How Wyoming won the battle against blowing snow",
-   "link": "https://www.hcn.org/issues/58-11/how-wyoming-won-the-battle-against-blowing-snow/",
-   "time": 1795165200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
    "source": "Boise State Public Radio Environment",
    "title": "Super El Niño could supercharge the desert Southwest’s next wildfire season",
    "link": "https://www.boisestatepublicradio.org/environment/2026-12-08/super-el-nino-wildfire-rain",
@@ -51509,41 +51458,16 @@
   },
   {
    "source": "Boise State Public Radio Environment",
-   "title": "Boise High graduate attends UN Climate Change Conference",
-   "link": "https://www.boisestatepublicradio.org/show/idaho-matters/2026-11-16/shiva-rajbhandari-boise-united-nations-climate-change-cop31",
-   "time": 1794865393,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Boise State Public Radio Environment",
    "title": "New name, same mission: 100,000 new trees in Boise (and beyond)",
    "link": "https://www.boisestatepublicradio.org/environment/2026-11-13/trees-idaho-treasure-valley-elaine-clegg",
    "time": 1794587605,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Boise State Public Radio Environment",
-   "title": "Bipartisan bill Northwest Wetlands VIP Act introduced to U.S. House of Representatives",
-   "link": "https://www.boisestatepublicradio.org/show/idaho-matters/2026-11-12/pacific-north-west-wetlands-conservation-ducks-unlimited",
-   "time": 1794517210,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "doi": "",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Boise State Public Radio Environment",
@@ -51553,21 +51477,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State Public Radio Environment",
-   "title": "These scientists are trying to reuse nuclear fuel to reduce waste",
-   "link": "https://www.boisestatepublicradio.org/2026-11-06/these-scientists-are-trying-to-reuse-nuclear-fuel-to-reduce-waste",
-   "time": 1793995999,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "field": "Earth & Environment",
+   "doi": "",
+   "screened": true,
+   "rescreened": true,
+   "region": true
   },
   {
    "source": "Boise State Public Radio Environment",
@@ -51577,10 +51491,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Chemistry",
-   "field_by": "keywords",
+   "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "WyoFile",
@@ -51654,214 +51569,6 @@
   },
   {
    "source": "WyoFile",
-   "title": "Wyoming obituaries, Nov. 29 – Dec. 5",
-   "link": "https://wyofile.com/wyoming-obituaries-nov-29-dec-5-2026/",
-   "time": 1796063400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Spawned by wolf cruelty case, Wyoming Sportsmanship looks to shape the ethical hunters of tomorrow",
-   "link": "https://wyofile.com/spawned-by-wolf-cruelty-case-wyoming-sportsmanship-looks-to-shape-the-ethical-hunters-of-tomorrow/",
-   "time": 1796038020,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Hope for a nuclear energy boom spurs Wyoming mining back into action",
-   "link": "https://wyofile.com/hope-for-a-nuclear-energy-boom-spurs-wyoming-mining-back-into-action/",
-   "time": 1796037900,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Elite female athletes forged on the anvil of the Teton Mountains",
-   "link": "https://wyofile.com/elite-female-athletes-forged-on-the-anvil-of-the-teton-mountains/",
-   "time": 1795778700,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Wyoming education chief ‘baffled’ governor moved to deny school-choice funding",
-   "link": "https://wyofile.com/wyoming-education-chief-baffled-governor-moved-to-deny-school-choice-funding/",
-   "time": 1795638949,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "He once pumped gas at Yellowstone. Now he’s running the park.",
-   "link": "https://wyofile.com/he-once-pumped-gas-at-yellowstone-now-hes-running-the-park/",
-   "time": 1795605780,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "To Wyoming, with thanks",
-   "link": "https://wyofile.com/to-wyoming-with-thanks/",
-   "time": 1795605600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "$6M Boys’ School verdict sparks call for more juvenile justice reforms",
-   "link": "https://wyofile.com/6m-boys-school-verdict-sparks-call-for-more-juvenile-justice-reforms/",
-   "time": 1795565951,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Man killed in I-80 deputy shooting didn’t have gun but went into ‘shooting stance,’ Laramie County Sheriff’s Office says",
-   "link": "https://wyofile.com/man-killed-in-i-80-deputy-shooting-didnt-have-gun-but-went-into-shooting-stance-laramie-county-sheriffs-office-says/",
-   "time": 1795554882,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Nonpartisan government jobs should be open to anyone, despite what the Freedom Caucus says",
-   "link": "https://wyofile.com/nonpartisan-government-jobs-should-be-open-to-anyone-despite-what-the-freedom-caucus-says/",
-   "time": 1795519200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Wyoming AG asks high court to rebuff ruling on 3 abortion laws",
-   "link": "https://wyofile.com/wyoming-ag-asks-high-court-to-rebuff-ruling-on-3-abortion-laws/",
-   "time": 1795479743,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Wyoming obituaries, Nov. 22-28",
-   "link": "https://wyofile.com/wyoming-obituaries-nov-22-28-2026/",
-   "time": 1795461012,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Wyoming GOP selects five priorities for 2027 legislative session",
-   "link": "https://wyofile.com/wyoming-gop-selects-five-priorities-for-2027-legislative-session/",
-   "time": 1795455000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Controversial railroad ties set to be removed from Laramie’s West Side",
-   "link": "https://wyofile.com/controversial-railroad-ties-set-to-be-removed-from-laramies-west-side/",
-   "time": 1795447709,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Armed men, locked doors and a governor who couldn’t wait",
-   "link": "https://wyofile.com/armed-men-locked-doors-and-a-governor-who-couldnt-wait/",
-   "time": 1795432800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Rebecca Bextel, former governor candidate known for Checkgate, arrested for suspected drunk driving",
-   "link": "https://wyofile.com/rebecca-bextel-former-governor-candidate-known-for-checkgate-arrested-for-suspected-drunk-driving/",
-   "time": 1795203439,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
-   "title": "Jury awards $6 million to former Wyoming Boys’ School resident for punitive isolation",
-   "link": "https://wyofile.com/jury-awards-6-million-to-former-wyoming-boys-school-resident-for-punitive-isolation/",
-   "time": 1795183715,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "WyoFile",
    "title": "Data center impact hotly contested in federal permitting fight",
    "link": "https://wyofile.com/data-center-impact-hotly-contested-in-federal-permitting-fight/",
    "time": 1795183620,
@@ -51869,21 +51576,10 @@
    "track": true,
    "image": "",
    "field": "Technology & Engineering",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Why did the porcupine cross the road?",
-   "link": "https://wyofile.com/why-did-the-porcupine-cross-the-road/",
-   "time": 1795173840,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "WyoFile",
@@ -51894,9 +51590,10 @@
    "track": true,
    "image": "",
    "field": "Health & Medicine",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Montana Free Press",
@@ -51925,237 +51622,6 @@
    "field": "Health & Medicine",
    "doi": "",
    "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Elk love private land. What does it mean for the public?",
-   "link": "https://montanafreepress.org/2026/11/30/elk-love-private-land-what-does-it-mean-for-the-public/",
-   "time": 1796047200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
-   "doi": "10.1002/jwmg.70170",
-   "author": "Nicole P. Bealer",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "Montana State University"
-    ],
-    "utah": false
-   },
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Who pays to clean up a coal mine?",
-   "link": "https://montanafreepress.org/2026/11/27/montana-coal-mine-clean-up-costs/",
-   "time": 1795801652,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Finding connection, and treasures, in Montana’s river gravel",
-   "link": "https://montanafreepress.org/2026/11/27/montana-rockhounding-yellowstone-river/",
-   "time": 1795782600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "BAAJA: Can America build bigger and faster without sacrificing environmental laws?",
-   "link": "https://montanafreepress.org/2026/11/26/senate-permitting-reform-montana-baaja/",
-   "time": 1795729130,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Are Greater Yellowstone grizzly bears great enough?",
-   "link": "https://montanafreepress.org/2026/11/25/are-greater-yellowstone-grizzly-bears-great-enough/",
-   "time": 1795652051,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Federal court strikes down Montana law that prohibits drag performances",
-   "link": "https://montanafreepress.org/2026/11/25/federal-court-blocks-montana-drag-ban/",
-   "time": 1795647046,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Montana Democratic campaign consultant gets prison time for stealing from political campaigns, high school",
-   "link": "https://montanafreepress.org/2026/11/24/montana-democratic-campaign-consultant-gets-prison-time-for-stealing-from-political-campaigns-high-school/",
-   "time": 1795566913,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "State Sen. Ellsworth takes plea deal in criminal case, promises appeal",
-   "link": "https://montanafreepress.org/2026/11/24/ellsworth-takes-plea-deal-in-criminal-case/",
-   "time": 1795559994,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Billings residents lament loss as city drops longtime animal shelter provider",
-   "link": "https://montanafreepress.org/2026/11/24/billings-residents-lament-loss-as-city-drops-longtime-animal-shelter-provider/",
-   "time": 1795549454,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Great Falls approves outside manager for lagging Mansfield Theater, convention center",
-   "link": "https://montanafreepress.org/2026/11/23/great-falls-approves-outside-manager-for-lagging-mansfield-theater-convention-center/",
-   "time": 1795458905,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "New property tax laws meant to protect full-time residents are leading to higher bills for some Montanans",
-   "link": "https://montanafreepress.org/2026/11/23/montana-property-tax-laws-go-into-effect/",
-   "time": 1795442400,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Mansfield Theater under new management",
-   "link": "https://montanafreepress.org/2026/11/23/mansfield-theater-under-new-management/",
-   "time": 1795441939,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Helena school officials ponder legislative priorities",
-   "link": "https://montanafreepress.org/2026/11/23/helena-school-officials-ponder-legislative-priorities/",
-   "time": 1795441735,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "State yanks funding for home visiting program for at-risk early mothers",
-   "link": "https://montanafreepress.org/2026/11/20/nurse-family-partnership-montana-cuts/",
-   "time": 1795202369,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Judge sends Great Falls man back to prison for sexually assaulting two girls",
-   "link": "https://montanafreepress.org/2026/11/20/reese-riggin-assault-students/",
-   "time": 1795189403,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "What a difference a committee assignment makes",
-   "link": "https://montanafreepress.org/2026/11/20/what-a-difference-a-committee-assignment-makes/",
-   "time": 1795184735,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Fundraising can begin for wall at Broadwater Elementary",
-   "link": "https://montanafreepress.org/2026/11/20/fundraising-can-begin-for-wall-at-broadwater-elementary/",
-   "time": 1795184617,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Montana Free Press",
-   "title": "Library board cuts hours to help fill budget gap",
-   "link": "https://montanafreepress.org/2026/11/20/library-board-cuts-hours-to-help-fill-budget-gap/",
-   "time": 1795184418,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
   },
   {
    "source": "Boise State News",
@@ -52717,19 +52183,6 @@
   },
   {
    "source": "Boise State News",
-   "title": "Students compete in Global Collegiate Sales Competition in Las Vegas",
-   "link": "https://www.boisestate.edu/news/2026/11/25/students-compete-in-global-collegiate-sales-competition-in-las-vegas/",
-   "time": 1795623491,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Boise State News",
    "title": "Athletics to Academics: Track and field today, dental school tomorrow",
    "link": "https://www.boisestate.edu/news/2026/11/24/athletics-to-academics-track-and-field-today-dental-school-tomorrow/",
    "time": 1795559248,
@@ -52737,43 +52190,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State News",
-   "title": "Focarile elected to serve as President of Professional and Organizational Development Network",
-   "link": "https://www.boisestate.edu/news/2026/11/24/focarile-elected-to-serve-as-president-of-professional-and-organizational-development-network/",
-   "time": 1795555225,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
-  },
-  {
-   "source": "Boise State News",
-   "title": "Math with impact: the models that predict our weather",
-   "link": "https://www.boisestate.edu/news/2026/11/24/math-with-impact-the-models-that-predict-our-weather/",
-   "time": 1795546562,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "10.1007/s10714-026-03547-w",
-   "author": "Jackson Stingley",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "Boise State University"
-    ],
-    "utah": false
-   },
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Boise State News",
@@ -52784,33 +52203,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State News",
-   "title": "Call for nominations: Honorary doctorates",
-   "link": "https://www.boisestate.edu/news/2026/11/23/call-for-nominations-honorary-doctorates/",
-   "time": 1795454792,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State News",
-   "title": "Blue Turf Thinkers: College of Education and Public Service leads through experiential learning",
-   "link": "https://www.boisestate.edu/news/2026/11/23/blue-turf-thinkers-college-of-education-and-public-service-leads-through-experiential-learning/",
-   "time": 1795453948,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Boise State News",
@@ -52821,32 +52216,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State News",
-   "title": "Reeder featured on ‘Untold’ podcast",
-   "link": "https://www.boisestate.edu/news/2026/11/20/reeder-featured-on-untold-podcast/",
-   "time": 1795207868,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Boise State News",
-   "title": "Meierotto invited to discuss ‘How to Feed Boise’ at city symposium",
-   "link": "https://www.boisestate.edu/news/2026/11/20/meierotto-invited-to-discuss-how-to-feed-boise-at-city-symposium/",
-   "time": 1795198950,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "doi": "",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "University of Wyoming News",
@@ -53162,55 +52534,16 @@
   },
   {
    "source": "Colorado State Engineering",
-   "title": "Fort Collins’ first bike roundabout opens",
-   "link": "https://engr.source.colostate.edu/fort-collins-first-bike-roundabout-opens/",
-   "time": 1796062758,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords",
-   "doi_tries": 1,
-   "region": true
-  },
-  {
-   "source": "Colorado State Engineering",
-   "title": "Leading weather organization names first black female president",
-   "link": "https://engr.source.colostate.edu/leading-weather-organization-names-first-black-female-president/",
-   "time": 1796062651,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Colorado State Engineering",
-   "title": "Fort Collins opens trail roundabout",
-   "link": "https://engr.source.colostate.edu/fort-collins-opens-trail-roundabout/",
-   "time": 1796062334,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "field_by": "keywords",
-   "doi_tries": 1,
-   "region": true
-  },
-  {
-   "source": "Colorado State Engineering",
    "title": "Coloradans among Times top 100",
    "link": "https://engr.source.colostate.edu/coloradans-among-times-top-100/",
    "time": 1796061933,
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
+   "field": "Other",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Northern Arizona University News",
@@ -53411,22 +52744,10 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Earth & Environment",
-   "field_by": "keywords",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Northern Arizona University News",
-   "title": "Making a global impact: Five NAU researchers named among the world’s top 1%",
-   "link": "https://in.nau.edu/news/making-a-global-impact/",
-   "time": 1796054278,
-   "summary": "",
-   "track": true,
-   "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
+   "doi": "",
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Northern Arizona University News",
@@ -53436,10 +52757,11 @@
    "summary": "",
    "track": true,
    "image": "",
-   "field": "Biology",
-   "field_by": "keywords",
+   "field": "Health & Medicine",
    "doi": "",
-   "region": true
+   "region": true,
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Northern Arizona University News",
@@ -53450,21 +52772,9 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
-   "doi": ""
-  },
-  {
-   "source": "Northern Arizona University News",
-   "title": "Humans of NAU: Yojanna Cuenca-Carlino",
-   "link": "https://in.nau.edu/news/humans-of-nau-yojanna-cuenca-carlino/",
-   "time": 1795217169,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "field_by": "keywords",
    "doi": "",
-   "region": true
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "Northern Arizona University News",
@@ -53475,7 +52785,6 @@
    "track": true,
    "image": "",
    "field": "Other",
-   "field_by": "keywords",
    "doi": "10.1080/15456870.2026.2757610",
    "author": "Amaly Santiago",
    "local_checked": 1797826102,
@@ -53485,7 +52794,9 @@
      "Northern Arizona University"
     ],
     "utah": false
-   }
+   },
+   "screened": true,
+   "rescreened": true
   },
   {
    "source": "NPR Science",
@@ -56012,6 +55323,68 @@
   "https://www.npr.org/2026/12/15/nx-s1-6075936/science-has-debunked-the-so-called-curse-of-the-drummer",
   "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
   "https://gizmodo.com/pet-raccoon-at-florida-home-daycare-mauled-4-month-old-girl-to-death-authorities-say-2000853259",
-  "https://gizmodo.com/archaeologists-thought-they-knew-where-this-pharaoh-was-buried-they-picked-the-wrong-room-2000852813"
+  "https://gizmodo.com/archaeologists-thought-they-knew-where-this-pharaoh-was-buried-they-picked-the-wrong-room-2000852813",
+  "https://www.ksl.com/article/51653164/5-year-old-utah-wrestling-champion-dreams-of-olympic-gold",
+  "https://www.ksl.com/article/51653384/doomsday-leads-a-box-office-bonanza-despite-bad-reviews-as-dune-scores-with-audiences",
+  "https://attheu.utah.edu/facultystaff/a-national-conversation-on-student-success/",
+  "https://attheu.utah.edu/facultystaff/university-of-utah-names-2026-presidential-scholars/",
+  "https://attheu.utah.edu/students/anatomy-is-your-new-religion/",
+  "https://attheu.utah.edu/sustainability/university-neighborhood-partners-continues-to-foster-community/",
+  "https://www.usu.edu/today/story/know-before-you-go-usu-utah-avalanche-center-offer-avalanche-awareness-with-free-presentation",
+  "https://www.hcn.org/issues/58-12/recovery-in-the-wake-of-the-aspen-acres-fire/",
+  "https://www.hcn.org/issues/inside-an-inupiaq-sauna-custom/",
+  "https://www.hcn.org/articles/will-colorado-river-cuts-deplete-tucsons-groundwater-savings/",
+  "https://www.hcn.org/issues/58-11/how-wyoming-won-the-battle-against-blowing-snow/",
+  "https://www.boisestatepublicradio.org/show/idaho-matters/2026-11-16/shiva-rajbhandari-boise-united-nations-climate-change-cop31",
+  "https://www.boisestatepublicradio.org/show/idaho-matters/2026-11-12/pacific-north-west-wetlands-conservation-ducks-unlimited",
+  "https://www.boisestatepublicradio.org/2026-11-06/these-scientists-are-trying-to-reuse-nuclear-fuel-to-reduce-waste",
+  "https://wyofile.com/wyoming-obituaries-nov-29-dec-5-2026/",
+  "https://wyofile.com/spawned-by-wolf-cruelty-case-wyoming-sportsmanship-looks-to-shape-the-ethical-hunters-of-tomorrow/",
+  "https://wyofile.com/hope-for-a-nuclear-energy-boom-spurs-wyoming-mining-back-into-action/",
+  "https://wyofile.com/elite-female-athletes-forged-on-the-anvil-of-the-teton-mountains/",
+  "https://wyofile.com/wyoming-education-chief-baffled-governor-moved-to-deny-school-choice-funding/",
+  "https://wyofile.com/he-once-pumped-gas-at-yellowstone-now-hes-running-the-park/",
+  "https://wyofile.com/to-wyoming-with-thanks/",
+  "https://wyofile.com/6m-boys-school-verdict-sparks-call-for-more-juvenile-justice-reforms/",
+  "https://wyofile.com/man-killed-in-i-80-deputy-shooting-didnt-have-gun-but-went-into-shooting-stance-laramie-county-sheriffs-office-says/",
+  "https://wyofile.com/nonpartisan-government-jobs-should-be-open-to-anyone-despite-what-the-freedom-caucus-says/",
+  "https://wyofile.com/wyoming-ag-asks-high-court-to-rebuff-ruling-on-3-abortion-laws/",
+  "https://wyofile.com/wyoming-obituaries-nov-22-28-2026/",
+  "https://wyofile.com/wyoming-gop-selects-five-priorities-for-2027-legislative-session/",
+  "https://wyofile.com/controversial-railroad-ties-set-to-be-removed-from-laramies-west-side/",
+  "https://wyofile.com/armed-men-locked-doors-and-a-governor-who-couldnt-wait/",
+  "https://wyofile.com/rebecca-bextel-former-governor-candidate-known-for-checkgate-arrested-for-suspected-drunk-driving/",
+  "https://wyofile.com/jury-awards-6-million-to-former-wyoming-boys-school-resident-for-punitive-isolation/",
+  "https://wyofile.com/why-did-the-porcupine-cross-the-road/",
+  "https://montanafreepress.org/2026/11/30/elk-love-private-land-what-does-it-mean-for-the-public/",
+  "https://montanafreepress.org/2026/11/27/montana-coal-mine-clean-up-costs/",
+  "https://montanafreepress.org/2026/11/27/montana-rockhounding-yellowstone-river/",
+  "https://montanafreepress.org/2026/11/26/senate-permitting-reform-montana-baaja/",
+  "https://montanafreepress.org/2026/11/25/are-greater-yellowstone-grizzly-bears-great-enough/",
+  "https://montanafreepress.org/2026/11/25/federal-court-blocks-montana-drag-ban/",
+  "https://montanafreepress.org/2026/11/24/montana-democratic-campaign-consultant-gets-prison-time-for-stealing-from-political-campaigns-high-school/",
+  "https://montanafreepress.org/2026/11/24/ellsworth-takes-plea-deal-in-criminal-case/",
+  "https://montanafreepress.org/2026/11/24/billings-residents-lament-loss-as-city-drops-longtime-animal-shelter-provider/",
+  "https://montanafreepress.org/2026/11/23/great-falls-approves-outside-manager-for-lagging-mansfield-theater-convention-center/",
+  "https://montanafreepress.org/2026/11/23/montana-property-tax-laws-go-into-effect/",
+  "https://montanafreepress.org/2026/11/23/mansfield-theater-under-new-management/",
+  "https://montanafreepress.org/2026/11/23/helena-school-officials-ponder-legislative-priorities/",
+  "https://montanafreepress.org/2026/11/20/nurse-family-partnership-montana-cuts/",
+  "https://montanafreepress.org/2026/11/20/reese-riggin-assault-students/",
+  "https://montanafreepress.org/2026/11/20/what-a-difference-a-committee-assignment-makes/",
+  "https://montanafreepress.org/2026/11/20/fundraising-can-begin-for-wall-at-broadwater-elementary/",
+  "https://montanafreepress.org/2026/11/20/library-board-cuts-hours-to-help-fill-budget-gap/",
+  "https://www.boisestate.edu/news/2026/11/25/students-compete-in-global-collegiate-sales-competition-in-las-vegas/",
+  "https://www.boisestate.edu/news/2026/11/24/focarile-elected-to-serve-as-president-of-professional-and-organizational-development-network/",
+  "https://www.boisestate.edu/news/2026/11/24/math-with-impact-the-models-that-predict-our-weather/",
+  "https://www.boisestate.edu/news/2026/11/23/call-for-nominations-honorary-doctorates/",
+  "https://www.boisestate.edu/news/2026/11/23/blue-turf-thinkers-college-of-education-and-public-service-leads-through-experiential-learning/",
+  "https://www.boisestate.edu/news/2026/11/20/reeder-featured-on-untold-podcast/",
+  "https://www.boisestate.edu/news/2026/11/20/meierotto-invited-to-discuss-how-to-feed-boise-at-city-symposium/",
+  "https://engr.source.colostate.edu/fort-collins-first-bike-roundabout-opens/",
+  "https://engr.source.colostate.edu/leading-weather-organization-names-first-black-female-president/",
+  "https://engr.source.colostate.edu/fort-collins-opens-trail-roundabout/",
+  "https://in.nau.edu/news/making-a-global-impact/",
+  "https://in.nau.edu/news/humans-of-nau-yojanna-cuenca-carlino/"
  ]
 }

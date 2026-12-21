@@ -475,7 +475,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -488,7 +488,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -540,7 +540,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -566,7 +566,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Space.com",
@@ -927,7 +927,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -940,7 +940,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -953,7 +953,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -966,7 +966,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -979,7 +979,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -992,7 +992,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1005,7 +1005,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Space.com",
@@ -1243,7 +1243,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Environmental Health News",
@@ -1285,6 +1285,411 @@
    "field": "Biology",
    "doi": "10.1038/s41413-026-00586-6",
    "author": "Hema Kalyanaraman"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Sugar transport in plants is key to crop yields and plant protection",
+   "link": "https://phys.org/news/2026-12-sugar-key-crop-yields.html",
+   "time": 1797813001,
+   "summary": "How does sugar travel from a plant's leaves to its fruits, roots or tubers? The phloem is responsible for transporting nutrients. It carries energy-rich substances produced during photosynthesis to the plant's organs and, as a result, also affects yields. However, its nutrient-rich sap also makes it attractive to pests.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Using satellites and traditional knowledge to map nature's grocery store",
+   "link": "https://phys.org/news/2026-12-satellites-traditional-knowledge-nature-grocery.html",
+   "time": 1797809401,
+   "summary": "Wetlands are nature's grocery store, and just as in a grocery store, it's important to know what's in stock and where. Weather conditions, remoteness and accessibility make northern Australia's wetlands notoriously hard to map, but a combination of satellite imagery, Indigenous knowledge and machine learning is creating a clearer picture of this crucial landscape.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Why kids with ADHD are more likely to get injured, and what to do about it",
+   "link": "https://medicalxpress.com/news/2026-12-kids-adhd.html",
+   "time": 1797816601,
+   "summary": "Is it always your child dashing onto the road or falling from a tree and breaking their arm? For parents of children with attention-deficit/hyperactivity disorder (ADHD), this might be a familiar feeling. And there is evidence to back it: Children and adolescents with ADHD are more likely to take risks, and this leads to more accidents.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "World's Oldest Evidence of Elephant Butchery Found – And It Dates Back 2.6 Million Years",
+   "link": "https://www.sciencealert.com/worlds-oldest-evidence-of-elephant-butchery-found-and-it-dates-back-2-6-million-years",
+   "time": 1797814800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41586-026-11386-7",
+   "author": "David R. Braun"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "A dual-channel deep learning model for rapid diagnosis and Gleason grading of prostate cancer",
+   "link": "https://www.nature.com/articles/s41598-026-71985-2",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-71985-2",
+   "author": "Liang Huang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Multi-omics insights on the disease trajectory linking COPD and lung cancer",
+   "link": "https://www.nature.com/articles/s41598-026-67072-1",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-67072-1",
+   "author": "Liangyuan Chen"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "The novel circRNA_0022587/miR-216a-5p/PRKCE axis restricts glioblastoma (GBM) progression",
+   "link": "https://www.nature.com/articles/s41598-026-54199-4",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-54199-4",
+   "author": "Kaiyue Wang"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Au@Ag alloy containing interior hotspots galvanically prepared on an in-vitro diagnostic material for ultrasensitive and rapid detection of plasticizers",
+   "link": "https://www.nature.com/articles/s41598-026-84741-3",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-84741-3",
+   "author": "Soo Hyun Lee"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Accuracy of emergency physicians in estimating cervical dilatation in standardized simulated labour scenarios",
+   "link": "https://www.nature.com/articles/s41598-026-70956-x",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-70956-x",
+   "author": "Charlène Duchanois"
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "A latency-aware lightweight machine learning framework for intrusion detection in IoT network traffic: leakage-aware evaluation and ESP32 enforcement validation",
+   "link": "https://www.nature.com/articles/s41598-026-84391-5",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1038/s41598-026-84391-5",
+   "author": "Yaseen Alduwayl"
+  },
+  {
+   "source": "The Verge Science",
+   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+   "time": 1797818929,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "Inverse",
+   "title": "30 Years Later, Hollywood Is Still Chasing The Shocking Twist Of The '90s Most Iconic Horror Movie",
+   "link": "https://www.inverse.com/entertainment/scream-30-year-anniversary",
+   "time": 1797807624,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "CNET Science",
+   "title": "Standing Too Close to the Microwave? Cancer Doctors Explain the Real Risks",
+   "link": "https://www.cnet.com/health/standing-front-microwave-cancer-doctors-real-risks/",
+   "time": 1797814892,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Spaceflight Now",
+   "title": "Live coverage: Arianespace to launch Metop-SGB1 following ground system issue",
+   "link": "https://spaceflightnow.com/2026/12/20/live-coverage-arianespace-to-launch-metop-sgb1-following-ground-system-issue/",
+   "time": 1797810059,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Most meteor showers last days, but 2027’s first one peaks for only about 6 hours on the night of Jan. 3",
+   "link": "https://www.earth.com/space/most-meteor-showers-last-days-but-2027s-first-one-peaks-for-only-about-6-hours-on-the-night-of-jan-3/",
+   "time": 1797807600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Three friends followed a slight breeze from a hole in France in 1994 and found Chauvet cave, with 435 animal images inside",
+   "link": "https://www.earth.com/science/chauvet-cave-three-friends-breeze-1994-435-animals/",
+   "time": 1797807500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Calvin, a right whale orphaned by a ship strike, has had her fifth calf, one of 5 newborns counted so far in NOAA’s 2027 calving season",
+   "link": "https://www.earth.com/animals/right-whale-calvin-orphan-fifth-calf-2027-season/",
+   "time": 1797807396,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Weaker tropical storms are lingering longer after they come ashore",
+   "link": "https://www.earth.com/earth-science/weaker-tropical-storms-are-lingering-longer-after-they-come-ashore/",
+   "time": 1797806935,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Similar fights leave different patterns of activity across male and female brains",
+   "link": "https://www.earth.com/science/similar-fights-leave-different-patterns-of-activity-across-male-and-female-brains/",
+   "time": 1797804180,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1016/j.neuroscience.2026.06.003",
+   "author": "Susan D. Lee"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Diamond changes in an unexpected way when struck at 6,500 miles per hour",
+   "link": "https://www.earth.com/science/diamond-changes-in-an-unexpected-way-when-struck-at-6500-miles-per-hour/",
+   "time": 1797784440,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Experimental weight-loss shot eased knee arthritis pain in two trials",
+   "link": "https://www.earth.com/lifestyle/experimental-weight-loss-shot-eased-knee-arthritis-pain-in-two-trials/",
+   "time": 1797781740,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Ancient Bread Technology Discovered in the Amazon Rainforest",
+   "link": "https://scitechdaily.com/ancient-bread-technology-discovered-in-the-amazon-rainforest/",
+   "time": 1797817372,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/science.aee9865",
+   "author": "Laura Pereira Furquim"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover First New U.S. Land Mammal Since 1938",
+   "link": "https://scitechdaily.com/scientists-discover-first-new-u-s-land-mammal-since-1938/",
+   "time": 1797813104,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/jmammal/gyag112",
+   "author": "Christy M McCain"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Movement Sends a Powerful Signal to Immune Cells Inside the Knee",
+   "link": "https://scitechdaily.com/movement-sends-a-powerful-signal-to-immune-cells-inside-the-knee/",
+   "time": 1797805580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.immuni.2026.11.008",
+   "author": "Barbora Schonfeldova"
+  },
+  {
+   "source": "News-Medical",
+   "title": "What GLP-1 users eat could matter more for the climate than how much they eat",
+   "link": "https://www.news-medical.net/news/20261220/What-GLP-1-users-eat-could-matter-more-for-the-climate-than-how-much-they-eat.aspx",
+   "time": 1797817800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s43016-026-01466-2",
+   "author": "Steven Lord"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Even a little neighborhood tree cover may matter for happiness in later",
+   "link": "https://www.news-medical.net/news/20261220/Even-a-little-neighborhood-tree-cover-may-matter-for-happiness-in-later.aspx",
+   "time": 1797816540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.envres.2026.126432",
+   "author": "Kazuki Matsumoto"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Children who skip breakfast may be more likely to weigh too much or too little",
+   "link": "https://www.news-medical.net/news/20261220/Children-who-skip-breakfast-may-be-more-likely-to-weigh-too-much-or-too-little.aspx",
+   "time": 1797814620,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1111/mcn.70316",
+   "author": "Rizky Werdaningtyas"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Nutri-Score labels helped diners choose healthier meals with little change in calories",
+   "link": "https://www.news-medical.net/news/20261220/Nutri-Score-labels-helped-diners-choose-healthier-meals-with-little-change-in-calories.aspx",
+   "time": 1797812520,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.lanepe.2026.101951",
+   "author": "Amy Finlay"
+  },
+  {
+   "source": "News-Medical",
+   "title": "NHS records reveal rare disease diagnoses in nearly one in five people in England",
+   "link": "https://www.news-medical.net/news/20261220/NHS-records-reveal-rare-disease-diagnoses-in-nearly-one-in-five-people-in-England.aspx",
+   "time": 1797810840,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/S0140-6736(26)01478-9",
+   "author": "Spiros Denaxas"
+  },
+  {
+   "source": "News-Medical",
+   "title": "Belly fat may explain why ultraprocessed foods are linked to heart disease",
+   "link": "https://www.news-medical.net/news/20261220/Belly-fat-may-explain-why-ultraprocessed-foods-are-linked-to-heart-disease.aspx",
+   "time": 1797809520,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.jacadv.2026.103247",
+   "author": "Amier Haidar"
   }
  ],
  "rejected": []

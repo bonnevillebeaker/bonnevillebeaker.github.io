@@ -17,6 +17,14 @@ except when a late story turns up for an old date (that day's files are then rew
     python3 embed_stories.py              # embed whatever is new
     python3 embed_stories.py --selftest   # check the model is loaded correctly, then stop
     python3 embed_stories.py --rebuild    # throw everything away and start over (e.g. new model)
+    python3 embed_stories.py --months     # only rebuild the monthly signature files (no model needed)
+
+Monthly signatures, for the topic tracker's long-range chart (vectors/m/):
+    index.json      each month's stories per day, plus a table turning a signature distance into closeness
+    2026-12.sig     48 bytes per story: one bit per number, on (1) where the number is above zero.
+                    Same story order as that month's day files, one after another.
+A year of stories is only about 4 MB this way, so the browser can chart a topic over years. The closest
+stories are then checked against the full day files before they are listed.
 """
 import argparse, collections, datetime as dt, hashlib, json, os, shutil, sys, time, urllib.request
 from zoneinfo import ZoneInfo
@@ -155,7 +163,7 @@ def save_day(day, rows, vecs):
     write_atomic(os.path.join(OUT, day + ".bin"), np.asarray(vecs, dtype="<f2").tobytes(), binary=True)
 
 
-MAX_PRUNE_SHARE = 0.2   # never remove more than this share of all vectors in one run (a safety net)
+MAX_PRUNE_SHARE = 0.3   # never remove more than this share of all vectors in one run (a safety net)
 
 
 def prune(index, valid):
@@ -250,6 +258,114 @@ def run(embed, now=None):
     write_atomic(os.path.join(OUT, "index.json"), json.dumps(index, separators=(",", ":")))
     print(f"wrote {len(by_day)} day file(s); {sum(d['n'] for d in index['days'].values())} stories in total")
     return len(todo)
+
+
+# ---------------------------------------------------------------- monthly signatures
+SIG_DIR = os.path.join(OUT, "m")
+SIG_BYTES = DIM // 8
+
+
+def signatures(vecs):
+    """One bit per number (1 where it is above zero), packed 8 to a byte, lowest bit first."""
+    return np.packbits(vecs > 0, axis=1, bitorder="little")
+
+
+def day_fingerprint(day):
+    rows = load_json(os.path.join(OUT, day + ".json"), [])
+    return hashlib.sha1("\n".join(r["l"] for r in rows).encode()).hexdigest()[:12], len(rows)
+
+
+def calibrate(sample):
+    """Average closeness of two stories for each signature distance (0 to 384 differing bits).
+
+    The browser uses it to turn the distance between a topic and a story into an estimated closeness."""
+    rng = np.random.default_rng(0)
+    n = len(sample)
+    if n < 200:
+        return None
+    sig = signatures(sample)
+    a, b = rng.integers(0, n, 300000), rng.integers(0, n, 300000)
+    keep = a != b
+    a, b = a[keep], b[keep]
+    dist = np.unpackbits(sig[a] ^ sig[b], axis=1).sum(1)
+    cos = (sample[a] * sample[b]).sum(1)
+    total, count = np.zeros(DIM + 1), np.zeros(DIM + 1)
+    np.add.at(total, dist, cos)
+    np.add.at(count, dist, 1)
+    guess = np.cos(np.pi * np.arange(DIM + 1) / DIM)       # used where there are too few pairs to measure
+    w = np.minimum(count / 50.0, 1.0)
+    table = w * np.where(count > 0, total / np.maximum(count, 1), 0) + (1 - w) * guess
+    # Closeness can only fall as more bits differ: pool any neighbours that break that rule
+    out = []
+    vals2, wts2, lens = [], [], []
+    for v, c in zip(table, np.maximum(count, 1)):
+        vals2.append(float(v)); wts2.append(float(c)); lens.append(1)
+        while len(vals2) > 1 and vals2[-2] < vals2[-1]:
+            c2 = wts2[-2] + wts2[-1]
+            vals2[-2:] = [(vals2[-2] * wts2[-2] + vals2[-1] * wts2[-1]) / c2]
+            wts2[-2:] = [c2]
+            lens[-2:] = [lens[-2] + lens[-1]]
+    for v, k in zip(vals2, lens):
+        out += [round(v, 4)] * k
+    return out
+
+
+def build_months():
+    """Rewrites the signature file of every month whose stories changed, and the index."""
+    index = load_json(os.path.join(OUT, "index.json"), None)
+    if not index or not index.get("days"):
+        return
+    os.makedirs(SIG_DIR, exist_ok=True)
+    path = os.path.join(SIG_DIR, "index.json")
+    old = load_json(path, {})
+    if old.get("bits") != DIM or old.get("model") != index.get("model"):
+        old = {}
+    months = collections.defaultdict(list)
+    for day in sorted(index["days"]):
+        months[day[:7]].append(day)
+    out = {"model": index.get("model"), "bits": DIM, "months": {}}
+    changed = 0
+    for month, days in sorted(months.items()):
+        prints = {d: day_fingerprint(d) for d in days}
+        before = (old.get("months") or {}).get(month)
+        file = os.path.join(SIG_DIR, month + ".sig")
+        if before and before.get("prints") == {d: p for d, (p, _) in prints.items()} and os.path.exists(file):
+            out["months"][month] = before
+            continue
+        rows, vecs, counts = [], [], {}
+        for d in days:
+            r, v = read_day(d)
+            if len(r) != len(v):
+                v = np.zeros((0, DIM), dtype=np.float32)
+                r = []
+            rows += r
+            vecs.append(v)
+            counts[d] = len(r)
+        mat = np.vstack(vecs) if vecs else np.zeros((0, DIM), dtype=np.float32)
+        write_atomic(file, signatures(mat).tobytes(), binary=True)
+        out["months"][month] = {"n": len(rows), "days": counts, "prints": {d: p for d, (p, _) in prints.items()}}
+        changed += 1
+    for month in set((old.get("months") or {})) - set(out["months"]):
+        try:
+            os.remove(os.path.join(SIG_DIR, month + ".sig"))
+        except FileNotFoundError:
+            pass
+    # The closeness table, measured on up to 4,000 recent stories (refreshed when anything changed)
+    if changed or not old.get("cos"):
+        sample = []
+        for day in sorted(index["days"])[-60:]:
+            sample.append(read_day(day)[1])
+        sample = np.vstack(sample) if sample else np.zeros((0, DIM), dtype=np.float32)
+        if len(sample) > 4000:
+            sample = sample[np.random.default_rng(1).choice(len(sample), 4000, replace=False)]
+        out["cos"] = calibrate(sample) or old.get("cos")
+    else:
+        out["cos"] = old["cos"]
+    if not out.get("cos"):
+        out["cos"] = [round(float(np.cos(np.pi * h / DIM)), 4) for h in range(DIM + 1)]
+    write_atomic(path, json.dumps(out, separators=(",", ":")))
+    print(f"Monthly signatures: {changed} month(s) rewritten, "
+          f"{sum(m['n'] for m in out['months'].values())} stories in {len(out['months'])} month(s)")
 
 
 # ---------------------------------------------------------------- trending topics
@@ -386,7 +502,10 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--trending", action="store_true", help="rebuild the trending topics now, even if done today")
+    ap.add_argument("--months", action="store_true", help="only rebuild the monthly signature files")
     args = ap.parse_args()
+    if args.months:
+        return build_months()
     if args.rebuild and os.path.isdir(OUT):
         shutil.rmtree(OUT)
     model = MiniLM()
@@ -395,6 +514,7 @@ def main():
     if not selftest(model):
         sys.exit("The model does not reproduce the reference vectors; not saving anything.")
     run(model)
+    build_months()
     try:
         build_trending(dt.datetime.now(TZ), force=args.trending)
     except Exception as e:                     # trending is optional; never let it break the vectors

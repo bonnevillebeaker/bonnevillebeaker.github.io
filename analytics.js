@@ -1,15 +1,17 @@
 /* ================= Topic tracker (bottom of News.html and Archive.html) =================
- * Type any topic, or pick one from the trending cluster, and see how many of our stories mention it.
+ * Type any topic, or pick one from the trending cluster, and see how much of our coverage is ABOUT it.
  *
  * How it works (nothing is sent to a server):
- *  1. Each point = one day: stories whose title or summary contains the topic's words / all stories that day.
- *     The line pools each day with the day before and after. Every counted story is listed on the page.
- *  2. Shares are used, not raw counts, because the number of stories we collect per day keeps growing.
- *     Where 3 days hold fewer than 15 stories, no line is drawn.
- *  3. If few stories use the words, a small copy of the model behind vectors/ (MiniLM, ~23 MB, downloaded once)
- *     suggests similar stories. They are labelled and never counted.
- *  4. The trending cluster counts phrases for the dates shown on the chart; size comes from how many stories mention one.
+ *  1. A small AI model (MiniLM, ~23 MB, downloaded once and kept by the browser) turns the topic into
+ *     384 numbers that capture its meaning. Every story was turned into numbers the same way (embed_stories.py).
+ *  2. The chart: each story has a 48-byte "signature" (vectors/m/), so years of stories load quickly.
+ *     A story counts when its signature says it is close enough in meaning (COUNT_MIN). Each point is one day's
+ *     share of stories; the line pools each day with the day before and after.
+ *  3. The list: the closest stories in the dates shown are checked against their full numbers (vectors/*.bin),
+ *     so the list itself is exact. Stories just under the cut are shown as related, not counted.
+ *  4. The trending cluster counts phrases for the dates shown; it only suggests topics.
  *     trending_blocklist.txt hides or renames phrases.
+ * Add ?tt-debug to the page address to see each listed story's closeness score.
  * Both pages run this same file, so they always match.
  */
 (function () {
@@ -22,7 +24,10 @@
   var MODEL = "Xenova/all-MiniLM-L6-v2";
   var VEC = "vectors/", DIM = 384;
   var EXAMPLES = ["CRISPR", "CRISPR mice research", "dark matter", "GLP-1 weight loss drugs", "El Niño", "quantum error correction"];
-  var SIMILAR_MIN = 0.35;                          // how close in meaning (0 to 1) a story must be to be suggested as similar
+  // How close in meaning (0 to 1) a story must be. Raise COUNT_MIN if unrelated stories get counted,
+  // lower it if clearly related ones are missed. ?tt-debug shows each story's score to help choose.
+  var COUNT_MIN = 0.45, RELATED_MIN = 0.38;
+  var DEBUG = /[?&]tt-debug\b/.test(location.search);
 
   /* ---------- small helpers ---------- */
   function el(tag, props, kids) {
@@ -114,12 +119,13 @@
   var about = el("details", { class: "tt-about", hidden: "hidden" }, [el("summary", { text: "How this data is collected" }),
     el("ol", {}, ["A small AI reads each title and summary, removes what isn\u2019t science, and sorts the rest by field.",
       "A second AI turns each story into 384 numbers that capture its meaning. Close numbers mean similar stories.",
-      "The chart counts stories that use the topic\u2019s words. Each point is one day. The line blends 3 days. Wider shading means less certain."].map(function (t) { return el("li", { text: t }); }))]);
+      "Your topic is turned into numbers the same way. A story counts when its meaning is close enough, even if it uses different words.",
+      "Each point is one day\u2019s share of stories. The line blends 3 days. Wider shading means less certain. Long ranges use a compact copy of each story\u2019s numbers, so they are estimates."].map(function (t) { return el("li", { text: t }); }))]);
   var listHead = el("h3", { style: "scroll-margin-top:80px" });
   var jump = el("button", { type: "button", class: "tt-btn", hidden: "hidden", style: "margin:8px 0 2px" });
   var list = el("ul", { class: "news-list" });
   var more = el("button", { type: "button", class: "tt-btn", hidden: "hidden" });
-  var simHead = el("h3", { text: "Similar stories (not counted)", hidden: "hidden" });
+  var simHead = el("h3", { text: "Related stories (not counted)", hidden: "hidden" });
   var simList = el("ul", { class: "news-list" });
   host.className = "tt";
   host.append(el("h2", { id: "analytics-h", text: "Track a topic" }),
@@ -127,36 +133,7 @@
     form, status, read, box, jump, about, cloudCap, cloud, chips, listHead, list, more, simHead, simList);
 
   /* ---------- data ---------- */
-  var meta = null, dayCache = {}, store = null, storeKey = "";
-  function loadStore(first, until) {
-    var p = meta ? Promise.resolve(meta) : getJSON(VEC + "index.json", true).then(function (m) { meta = m; return m; });
-    return p.then(function (m) {
-      var keys = Object.keys(m.days).filter(function (k) { return m.days[k].n > 0; }).sort();
-      if (!keys.length) throw new Error("no days");
-      keys = keys.filter(function (k) { return dayNum(k) >= first && dayNum(k) <= until; });
-      if (!keys.length) throw new Error("no days");
-      return mapLimit(keys, 8, function (k) {
-        if (dayCache[k]) return Promise.resolve(dayCache[k]);
-        return Promise.all([getJSON(VEC + k + ".json"), getBuf(VEC + k + ".bin")]).then(function (r) {
-          var u = new Uint16Array(r[1]);
-          if (u.length !== r[0].length * DIM) { console.warn("vectors for", k, "do not line up; skipped"); return (dayCache[k] = { key: k, rows: [], u: new Uint16Array(0) }); }
-          return (dayCache[k] = { key: k, rows: r[0], u: u });
-        });
-      }).then(function (parts) {
-        var N = parts.reduce(function (a, d) { return a + d.rows.length; }, 0);
-        var V = new Float32Array(N * DIM), rows = new Array(N), dn = new Int32Array(N), at = 0;
-        parts.forEach(function (d) {
-          var n = dayNum(d.key);
-          for (var i = 0; i < d.rows.length; i++, at++) {
-            rows[at] = d.rows[i]; dn[at] = n;
-            for (var j = 0, o = at * DIM, q = i * DIM; j < DIM; j++) V[o + j] = HALF[d.u[q + j]];
-          }
-        });
-        return { N: N, V: V, rows: rows, day: dn, d0: dn[0], d1: dn[N - 1] };
-      });
-    });
-  }
-
+  var meta = null, dayCache = {};
   /* ---------- the model in the browser ---------- */
   var embedP = null;
   function progress(p) {
@@ -192,41 +169,60 @@
 
   /* ---------- closeness in meaning ---------- */
   function unit(v) { var n = 0; for (var i = 0; i < v.length; i++) n += v[i] * v[i]; n = Math.sqrt(n) || 1; var o = new Float32Array(v.length); for (i = 0; i < v.length; i++) o[i] = v[i] / n; return o; }
-  function scores(S, q) {
-    var out = new Float32Array(S.N), V = S.V;
-    for (var i = 0; i < S.N; i++) { var d = 0, o = i * DIM; for (var j = 0; j < DIM; j++) d += V[o + j] * q[j]; out[i] = d; }
+
+  /* ---------- counting stories by meaning (the numbers in the chart) ----------
+   * Signatures: one bit per number, set where the number is above zero. The more bits a story's signature
+   * shares with the topic's, the closer they are; vectors/m/index.json ("cos") turns the count of differing
+   * bits into an estimated closeness. */
+  var POP = new Uint8Array(256);
+  for (var p8 = 1; p8 < 256; p8++) POP[p8] = (p8 & 1) + POP[p8 >> 1];
+  var SIGB = DIM / 8, sigs = null, sigsP = null;
+  function loadSigs() {                            // every month's signatures, oldest first
+    if (!sigsP) sigsP = Promise.all([getJSON(VEC + "m/index.json", true), getJSON(VEC + "index.json", true)]).then(function (r) {
+      var idx = r[0]; meta = meta || r[1];
+      var months = Object.keys(idx.months).sort();
+      return mapLimit(months, 6, function (m) { return getBuf(VEC + "m/" + m + ".sig?n=" + idx.months[m].n); }).then(function (bufs) {
+        var N = 0; months.forEach(function (m) { N += idx.months[m].n; });
+        var bytes = new Uint8Array(N * SIGB), day = new Int32Array(N), key = new Array(N), pos = new Int32Array(N), at = 0;
+        months.forEach(function (m, k) {
+          var b = new Uint8Array(bufs[k]), info = idx.months[m], need = info.n * SIGB;
+          if (b.length !== need) { console.warn("signatures for", m, "do not line up; skipped"); return; }
+          bytes.set(b, at * SIGB);
+          Object.keys(info.days).sort().forEach(function (d) {
+            for (var i = 0; i < info.days[d]; i++, at++) { day[at] = dayNum(d); key[at] = d; pos[at] = i; }
+          });
+        });
+        sigs = { N: at, bytes: bytes, day: day, key: key, pos: pos, cos: Float32Array.from(idx.cos) };
+        return sigs;
+      });
+    }).catch(function (e) { sigsP = null; throw e; });
+    return sigsP;
+  }
+  function signature(v) {
+    var out = new Uint8Array(SIGB);
+    for (var j = 0; j < DIM; j++) if (v[j] > 0) out[j >> 3] |= 1 << (j & 7);
     return out;
   }
-  /* ---------- counting stories (the numbers in the chart) ----------
-   * A story counts only if its title or summary contains the topic's words, so every number can be checked
-   * by reading the stories listed underneath. Meaning is used only to suggest similar stories, never to count. */
-  function inWords(text) { return wordsOf({ title: text }).map(function (seg) { return seg.map(stem); }); }
-  function finder(text) {                          // -> { test: function (story), how: "phrase" | "words", words: [...] }
-    var key = [].concat.apply([], inWords(text.replace(/[^A-Za-z0-9\u00c0-\u024f\u0370-\u03ff'\u2019\- ]+/g, " ")).slice(0, 1)).join(" ");
-    var keys = [key];
-    Object.keys(rules.rename).forEach(function (old) { if (rules.rename[old].toLowerCase() === text.toLowerCase()) keys.push(old.split(/\s+/).map(stem).join(" ")); });
-    keys.slice().forEach(function (k) {            // "AI" also finds "artificial intelligence", and the other way round
-      var main = SAME[k] || k; keys.push(main);
-      Object.keys(SAME).forEach(function (o) { if (SAME[o] === main) keys.push(o); });
-    });
-    function phrase(s) { return keys.some(function (k) { return k && s.hay.indexOf(" " + k + " ") !== -1; }); }
-    var parts = key.split(" ").filter(Boolean), main = parts.filter(function (w) { return !SKIP[w] || ONLY_INSIDE[w]; });
-    if (!main.length) main = parts;
-    if (main.length < 2 || corpus.stories.some(phrase)) return { test: phrase, how: "phrase" };
-    // No story has the exact phrase: look for all of its main words, in any order
-    var shown = text.split(/\s+/).filter(function (w) { return main.indexOf(stem(w)) !== -1; });
-    return { test: function (s) { return main.every(function (w) { return s.hay.indexOf(" " + w + " ") !== -1; }); }, how: "words", words: shown.length ? shown : main };
+  function closeness(S, q) {                       // estimated closeness of every story to the topic
+    var sig = signature(q), out = new Float32Array(S.N), B = S.bytes, C = S.cos;
+    for (var i = 0; i < S.N; i++) {
+      var h = 0, o = i * SIGB;
+      for (var j = 0; j < SIGB; j++) h += POP[B[o + j] ^ sig[j]];
+      out[i] = C[h];
+    }
+    return out;
   }
   var WEEK = 7, WEEK_MIN = 50;                     // "up" or "down" compares the last 7 days shown with the days before, if both have 50 stories
   var BLEND_MIN = 15;                              // the line needs this many stories across its 3 days
-  function tally(text) {                           // find every matching story once; dragging then only re-adds daily totals
-    var f = finder(text), from = domain.a - WEEK, L = corpus.last - from + 1, R = { name: text, how: f.how, words: f.words, all: [], from: from, num: new Float64Array(L), den: new Float64Array(L) };
-    corpus.stories.forEach(function (s) {
-      if (s.day < from) return;
-      var hit = f.test(s); R.den[s.day - from]++;
-      if (hit) { R.num[s.day - from]++; R.all.push(s); }
-    });
-    R.all.sort(function (a, b) { return b.time - a.time; });
+  function tally(text, q) {                        // score every story once; dragging then only re-adds daily totals
+    var S = sigs, est = closeness(S, q), from = domain.a - WEEK, L = corpus.last - from + 1;
+    var R = { name: text, q: q, est: est, from: from, num: new Float64Array(L), den: new Float64Array(L), exact: {} };
+    for (var i = 0; i < S.N; i++) {
+      var d = S.day[i] - from;
+      if (d < 0 || d >= L) continue;
+      R.den[d]++;
+      if (est[i] >= COUNT_MIN) R.num[d]++;
+    }
     return R;
   }
   function between(R, a, b) {                      // plain sums from day a to day b
@@ -290,7 +286,7 @@
     setView(b - days, b);
     try { sessionStorage.setItem("bb_tt_dates", JSON.stringify(bounds)); } catch (e) {}
     updateCloud();
-    if (last) { stories(last); remember(); findSimilar(last, qv).catch(function (e) { console.warn("similar stories unavailable:", e); }); }
+    if (last) { stories(last); remember(); }
   }
 
   function draw(R) {
@@ -449,15 +445,17 @@
   });
 
   function readout(R) {
-    var n = between(R, bounds.a, bounds.b), what = R.how === "words" ? "mention " + R.words.join(" + ") : "mention “" + R.name + "”";
+    var n = between(R, bounds.a, bounds.b);
     read.textContent = "";
-    read.append(el("b", { text: num(n.hits) + " of " + num(n.total) + " stories" }), document.createTextNode((n.total ? " (" + pct(n.hits / n.total) + ") " : " ") + what + ". " + (n.hits ? trend(R) : "")));
+    read.append(el("b", { text: "About " + num(n.hits) + " of " + num(n.total) + " stories" }), document.createTextNode((n.total ? " (" + pct(n.hits / n.total) + ") " : " ") + "are about \u201c" + R.name + "\u201d. " + (n.hits ? trend(R) : "")));
     about.hidden = false;
   }
 
   // The full story records (summary, image, DOI...) live in news.json and archive.json. Each story is drawn
-  // by the News page's own code, so it looks the same.
-  var full = null, fullP = null, shown = null, similar = [], SHOW = 8, showMore = SHOW;
+  // by the News page's own code, so it looks the same. A story missing from those files is drawn from its row
+  // in the day file (title, outlet, field, date).
+  var full = null, fullP = null, shown = [], similar = [], SHOW = 8, showMore = SHOW;
+  var CHECK = 400;                                 // the closest stories checked exactly for the list
   function loadFull() {
     if (!fullP) fullP = Promise.all(["news.json", "archive.json"].map(function (f) {
       return fetch(f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).catch(function () { return { items: [] }; });
@@ -468,15 +466,31 @@
     });
     return fullP;
   }
-  function fill(ul, links) {
+  function loadDay(k) {                            // one day's rows and full numbers
+    if (dayCache[k]) return Promise.resolve(dayCache[k]);
+    return Promise.all([getJSON(VEC + k + ".json"), getBuf(VEC + k + ".bin")]).then(function (r) {
+      var u = new Uint16Array(r[1]);
+      if (u.length !== r[0].length * DIM) { console.warn("vectors for", k, "do not line up; skipped"); r[0] = []; u = new Uint16Array(0); }
+      return (dayCache[k] = { key: k, rows: r[0], u: u });
+    }).catch(function () { return { key: k, rows: [], u: new Uint16Array(0) }; });
+  }
+  function exact(d, p, q) {                        // the story's true closeness to the topic
+    var s = 0, o = p * DIM;
+    for (var j = 0; j < DIM; j++) s += HALF[d.u[o + j]] * q[j];
+    return s;
+  }
+  function storyOf(e) {
+    return (full && full[e.row.l]) || { link: e.row.l, title: e.row.t, source: e.row.s, field: e.row.f, time: e.row.d };
+  }
+  function fill(ul, entries) {
     ul.textContent = "";
-    links.forEach(function (l) {
-      var i = full[l]; if (!i) return;
-      ul.append(window.BBNews ? window.BBNews.render(i, "tracker") : el("li", {}, [el("a", { href: i.link, text: i.title })]));
+    entries.forEach(function (e) {
+      var i = storyOf(e), li = window.BBNews ? window.BBNews.render(i, "tracker") : el("li", {}, [el("a", { href: i.link, text: i.title })]);
+      if (DEBUG) li.append(el("small", { text: " closeness " + e.score.toFixed(3) }));
+      ul.append(li);
     });
   }
   function drawList() {
-    if (!shown || !full) return;
     fill(list, shown.slice(0, showMore));
     more.hidden = shown.length <= showMore;
     more.textContent = "Show more (" + Math.max(0, shown.length - showMore) + " left)";
@@ -484,37 +498,36 @@
   }
   more.addEventListener("click", function () { showMore += 20; drawList(); });
   if (window.BBNews) window.BBNews.hooks.push(drawList);   // redraw when the News page redraws (comments, view counts)
-  function stories(R) {                            // the counted stories, newest first
-    var a = selected === null ? bounds.a : selected, b = selected === null ? bounds.b : selected;
-    shown = R.all.filter(function (s) { return s.day >= a && s.day <= b; }).map(function (s) { return s.link; });
-    showMore = SHOW;
-    listHead.textContent = num(shown.length) + (shown.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b) + " ";
-    jump.hidden = selected === null || !shown.length;
-    jump.textContent = num(shown.length) + (shown.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b) + " \u2193";
-    if (selected !== null) { var c = el("button", { type: "button", class: "tt-btn", text: "Show all", style: "padding:2px 10px;font-size:.85rem" }); c.addEventListener("click", function () { selected = null; draw(R); stories(R); remember(); }); listHead.append(c); }
-    drawList();
+  var listToken = 0;
+  function stories(R) {                            // the counted stories in the dates shown, newest first
+    var a = selected === null ? bounds.a : selected, b = selected === null ? bounds.b : selected, S = sigs, cand = [];
+    for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b && R.est[i] >= RELATED_MIN - 0.1) cand.push(i);
+    cand.sort(function (x, y) { return R.est[y] - R.est[x]; });
+    var capped = cand.length > CHECK; cand = cand.slice(0, CHECK);
+    var token = ++listToken, keys = {};
+    cand.forEach(function (i) { keys[S.key[i]] = true; });
+    listHead.textContent = "Finding the closest stories\u2026";
+    return Promise.all([mapLimit(Object.keys(keys), 8, loadDay), loadFull()]).then(function () {
+      if (token !== listToken) return;              // other dates or another topic were picked meanwhile
+      var hits = [], near = [];
+      cand.forEach(function (i) {
+        var d = dayCache[S.key[i]], p = S.pos[i];
+        if (!d || p >= d.rows.length) return;
+        var e = { row: d.rows[p], score: exact(d, p, R.q) };
+        if (e.score >= COUNT_MIN) hits.push(e); else if (e.score >= RELATED_MIN) near.push(e);
+      });
+      hits.sort(function (x, y) { return y.row.d - x.row.d; });
+      near.sort(function (x, y) { return y.score - x.score; });
+      shown = hits; similar = near.slice(0, 5); showMore = SHOW;
+      var label = num(hits.length) + (capped ? "+" : "") + (hits.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b);
+      listHead.textContent = label + " ";
+      jump.hidden = selected === null || !hits.length;
+      jump.textContent = label + " \u2193";
+      if (selected !== null) { var c = el("button", { type: "button", class: "tt-btn", text: "Show all", style: "padding:2px 10px;font-size:.85rem" }); c.addEventListener("click", function () { selected = null; draw(R); stories(R); remember(); }); listHead.append(c); }
+      drawList();
+    });
   }
   jump.addEventListener("click", function () { listHead.scrollIntoView({ block: "start" }); });
-
-  /* ---------- similar stories (by meaning) ----------
-   * Only when few stories use the words. They are labelled as not counted. */
-  function findSimilar(R, kept) {
-    similar = []; drawList();
-    if (between(R, bounds.a, bounds.b).hits >= SHOW) return Promise.resolve();
-    var key = bounds.a + "-" + bounds.b, a = bounds.a, b = bounds.b;
-    return (store && storeKey === key ? Promise.resolve(store) : loadStore(a, b).then(function (s) { store = s; storeKey = key; return s; }))
-      .then(function () { return kept ? kept : getEmbedder().then(function (embed) { if (embed.mismatch) throw new Error("model mismatch"); return embed(R.name); }); })
-      .then(function (v) {
-        if (last !== R || key !== bounds.a + "-" + bounds.b) return; // another topic or other dates were picked meanwhile
-        qv = unit(v);
-        var s = scores(store, qv), have = {}, idx = [];
-        R.all.forEach(function (x) { have[x.link] = true; });
-        for (var i = 0; i < store.N; i++) if (s[i] >= SIMILAR_MIN && !have[store.rows[i].l] && full[store.rows[i].l]) idx.push(i);
-        idx.sort(function (a, b) { return s[b] - s[a]; });
-        similar = idx.slice(0, 5).map(function (i) { return store.rows[i].l; });
-        drawList(); remember();
-      });
-  }
 
   /* ---------- trending cluster ---------- */
   var CLOUD_MAX = 70;                              // phrases shown at most (fewer on a narrow screen)
@@ -762,25 +775,30 @@
   function run(kept) {
     var text = input.value.replace(/\s+/g, " ").trim().slice(0, 200);
     if (!text) { status.className = "tt-status warn"; status.textContent = "Type a topic first, like CRISPR."; return; }
-    if (busy) return; markWord(text); busy = true; status.className = "tt-status"; status.textContent = "Counting stories…";
-    loadCorpus().then(function () {
-      if (!corpus.stories.length) throw new Error("no stories");
+    if (busy) return; markWord(text); busy = true; status.className = "tt-status"; status.textContent = "Loading stories\u2026";
+    var fail = "Couldn't load the stories. Check your connection and try again.";
+    Promise.all([loadCorpus(), loadSigs()]).then(function () {
+      if (!sigs.N || !corpus.stories.length) throw new Error("no stories");
       if (!domain.b) setDomain();
-      var R = last = tally(text);
-      qName = text; qv = null;
+      if (kept && kept.v && kept.v.length === DIM && kept.name === text) return Float32Array.from(kept.v);
+      fail = "The search model couldn't load. Check your connection and try again.";
+      return getEmbedder().then(function (embed) {
+        if (embed.mismatch) { fail = "The search model doesn't match our stories right now. Please try again later."; throw new Error("model mismatch"); }
+        status.textContent = "Counting stories\u2026";
+        return embed(text);
+      });
+    }).then(function (v) {
+      qv = unit(v); qName = text;
+      var R = last = tally(text, qv);
       selected = kept && kept.at >= bounds.a && kept.at <= bounds.b && kept.at !== null ? kept.at : null; hover = null;
-      draw(R); readout(R); stories(R); remember();
-      busy = false;
-      status.textContent = between(R, bounds.a, bounds.b).hits < SHOW ? "Looking for similar stories…" : "";
-      return findSimilar(R, kept && kept.v && kept.v.length === DIM ? Float32Array.from(kept.v) : null).catch(function (e) {
-        console.warn("similar stories unavailable:", e); // the counts above don't depend on this
-      }).then(function () { if (last === R) status.textContent = ""; });
+      draw(R); readout(R); remember();
+      status.textContent = "";
+      return stories(R);
     }).catch(function (e) {
-      console.error(e); status.className = "tt-status warn";
-      status.textContent = "Couldn't load the stories. Check your connection and try again.";
+      console.error(e); status.className = "tt-status warn"; status.textContent = fail;
     }).then(function () { busy = false; });
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
   startCloud();
-  window.BBAnalytics = { last: function () { return last; }, tally: tally, between: between, bounds: function () { return { a: bounds.a, b: bounds.b }; }, loadStore: loadStore, scores: scores, unit: unit };
+  window.BBAnalytics = { last: function () { return last; }, tally: tally, between: between, bounds: function () { return { a: bounds.a, b: bounds.b }; }, loadSigs: loadSigs, closeness: closeness, unit: unit };
 })();

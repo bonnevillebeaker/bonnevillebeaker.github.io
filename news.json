@@ -1840,7 +1840,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -2683,7 +2683,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -2696,7 +2696,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -2931,6 +2931,183 @@
    "doi": "10.1016/j.clnu.2026.106856",
    "author": "Mario Siervo",
    "local_checked": 1797895922
+  },
+  {
+   "source": "Phys.org",
+   "title": "Silicone oil may influence how reliably disposable sensors detect antibiotics",
+   "link": "https://phys.org/news/2026-12-silicone-oil-reliably-disposable-sensors.html",
+   "time": 1797896401,
+   "summary": "Vancomycin is an antibiotic used to treat a range of serious bacterial infections, including those caused by methicillin-resistant Staphylococcus aureus. It is important to monitor the levels of vancomycin in the body, as too little may be ineffective in treating the infection, while too much can increase the risk of kidney damage. The problem with measuring vancomycin in blood is that it can require special equipment, sample preparation and skilled personnel. Researchers are therefore looking at simpler methods of detection.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "How a zebrafish egg forms its first two cells without splitting the yolk",
+   "link": "https://phys.org/news/2026-12-zebrafish-egg-cells-yolk.html",
+   "time": 1797886801,
+   "summary": "Unlike mammalian egg cells, a zebrafish egg is made up of a large yolk mass topped by a small cap of cytoplasm—the source of the future organism. How this cell cap carries out its first division was not previously understood from a mechanical perspective. Researchers at the Institute of Science and Technology Austria (ISTA) now reveal the underlying process in Nature Cell Biology. During the first cell division, the cell itself forms a \"tool\"—a protein cable—which then detaches to complete the \"cut.\" A partition subsequently forms between the two cells.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "New method nearly halves the time it takes to calculate fuel-saving routes between orbits",
+   "link": "https://phys.org/news/2026-12-method-halves-fuel-routes-orbits.html",
+   "time": 1797886202,
+   "summary": "In the wake of the Artemis II mission, researchers are trying to hone the mechanics that go into jumping between orbits. A lot of calculations go into these trips before a spacecraft even makes it to the launch pad, and those calculations are where Ph.D. student Koya Yamamoto started his research.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Seeing inside cells in 3D with nanometer precision",
+   "link": "https://phys.org/news/2026-12-cells-3d-nanometer-precision.html",
+   "time": 1797885603,
+   "summary": "Understanding how cells function requires knowing precisely where their molecular components are located and how exactly they are arranged in three dimensions. However, imaging multiple structures with nanometer precision remains a major challenge, particularly in the third dimension—height.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Hera asteroid mission versus boulders: What next?",
+   "link": "https://phys.org/news/2026-12-hera-asteroid-mission-boulders.html",
+   "time": 1797885601,
+   "summary": "As the European Space Agency's Hera mission for planetary defense drew near to its target binary asteroid system this fall, its instruments were detecting more than just a pair of asteroids. Numerous bright points became visible: small boulders swarming like bees around these two main bodies.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Reprogrammable signal generators will let Galileo satellites create new navigation signals in orbit",
+   "link": "https://phys.org/news/2026-12-reprogrammable-generators-galileo-satellites-orbit.html",
+   "time": 1797885001,
+   "summary": "Sixteen Galileo Second Generation satellites will join the current fleet in the coming years. They will deliver unprecedented positioning, navigation and timing capabilities thanks to an array of new features, including a new signal generator, the \"brain\" of the spacecraft.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Extinct human relative Homo naledi offers a new clue to the evolution of upright walking",
+   "link": "https://phys.org/news/2026-12-extinct-human-homo-naledi-clue.html",
+   "time": 1797884406,
+   "summary": "Standing upright and walking on two legs is an evolutionary marvel that requires tightly coordinated collaboration between muscles and bones. Billions of people today share this ability, and so did one of our extinct human relatives, Homo naledi. Discovered in 2013 in South Africa's Rising Star Cave system, in Gauteng province's Cradle of Humankind, this archaic human species lived between 335,000 and 236,000 years ago, during the Middle Pleistocene.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Streaming platforms like Tidal have implemented AI music bans, even as some listeners embrace AI‑generated tracks",
+   "link": "https://phys.org/news/2026-12-streaming-platforms-tidal-ai-music.html",
+   "time": 1797884401,
+   "summary": "The scale of the artificial intelligence music ban recently implemented by the streaming service Tidal is enormous. The policy took effect on Dec. 9, 2026, and Tidal has said it expects to remove approximately 29 million tracks from its existing catalog and turn away another 80,000 to 85,000 songs each day.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Mysterious group of dinosaur-era birds more widespread than thought",
+   "link": "https://phys.org/news/2026-12-mysterious-group-dinosaur-era-birds.html",
+   "time": 1797883216,
+   "summary": "A group of prehistoric birds that lived alongside the dinosaurs was far more diverse and widespread than previously thought, according to new research published on Dec. 21 in the journal Proceedings of the National Academy of Sciences.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Widespread misclassification of childhood obesity in Africa may mask millions in medical costs",
+   "link": "https://medicalxpress.com/news/2026-12-widespread-misclassification-childhood-obesity-africa.html",
+   "time": 1797895803,
+   "summary": "The current obesity monitoring standard—body mass index, or BMI as it is more commonly known—misclassifies 70% of urban schoolchildren living with obesity in certain low- and middle-income African countries, likely costing millions of dollars and thousands of healthy life years annually, finds a data analysis published in the open-access journal BMJ Global Health.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Cumulative workplace ionizing radiation exposure linked to heightened Parkinson's disease death risk",
+   "link": "https://medicalxpress.com/news/2026-12-cumulative-workplace-ionizing-exposure-linked.html",
+   "time": 1797895801,
+   "summary": "Cumulative workplace exposure to ionizing radiation is associated with a heightened risk of dying from Parkinson's disease, reveals a study of U.S. radiographers (radiologic technologists) published in Occupational and Environmental Medicine.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Retraction Watch",
+   "title": "Cancer researcher to appeal Swedish board’s misconduct finding as another paper comes under scrutiny",
+   "link": "https://retractionwatch.com/2026/12/21/npof-sweden-research-misconduct-board-chandra-prakash-prasad/",
+   "time": 1797840000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "James Webb Detects Bizarre Planetary Behavior Never Seen Before",
+   "link": "https://scitechdaily.com/james-webb-detects-bizarre-planetary-behavior-never-seen-before/",
+   "time": 1797897302,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/2041-8213/aec003",
+   "author": "Mary Anne Limbach",
+   "local_checked": 1797897520
+  },
+  {
+   "source": "News-Medical",
+   "title": "Living longer with type 2 diabetes may come at a growing cost",
+   "link": "https://www.news-medical.net/news/20261221/Living-longer-with-type-2-diabetes-may-come-at-a-growing-cost.aspx",
+   "time": 1797896040,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.lanepe.2026.101964",
+   "author": "Alessandro Gatti",
+   "local_checked": 1797897520
   }
  ],
  "rejected": []

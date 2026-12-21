@@ -1,10 +1,11 @@
 """Every recent paper with an Intermountain West author, for Papers.html.
 
 Asks OpenAlex once a day for works from the places in local_authors.py and writes
-    papers_utah.json     papers with a Utah author, last 45 days
+    papers_utah.json     papers with a Utah author, last 31 days
     papers_region.json   papers with an author elsewhere in the region (and none in Utah), last 31 days
     papers_dissertations.json   dissertations and theses from Utah and the region, last 365 days
                                 (universities post them late, often with only a rough date)
+The page shows the first two together as one list.
 These stay out of news.json and archive.json, so they never crowd the news or skew the topic tracker.
 Titles, authors and journals only: no abstracts. OpenAlex data is CC0.
 
@@ -27,7 +28,7 @@ import local_authors as la
 API = "https://api.openalex.org"
 UTAH_FILE, REGION_FILE = "papers_utah.json", "papers_region.json"
 THESIS_FILE = "papers_dissertations.json"
-UTAH_DAYS, REGION_DAYS, THESIS_DAYS = 45, 31, 365
+UTAH_DAYS, REGION_DAYS, THESIS_DAYS = 31, 31, 365
 TYPES = {"article", "preprint", "review", "conference-paper", "data-paper"}
 IDS_PER_QUERY = 4          # institutions asked about together
 MAX_PER_QUERY = 20000      # a bigger answer means OpenAlex ignored the filter, so stop

@@ -2,10 +2,11 @@
  * The lists are built once a day by local_papers.py. Short keys: t title, u DOI link, d date, f field,
  * j journal, p places, a local authors, n how many local authors, l led locally, pre preprint. */
 (function () {
-  var PAGE = 25, FILES = { utah: "papers_utah.json", region: "papers_region.json", dissertations: "papers_dissertations.json" };
+  // The paper list comes in two files, shown together as one list
+  var PAGE = 25, FILES = { papers: ["papers_utah.json", "papers_region.json"], dissertations: ["papers_dissertations.json"] };
   var list = document.getElementById("papers-list"), status = document.getElementById("papers-status");
   var more = document.getElementById("papers-more"), box = document.getElementById("papers");
-  var cache = {}, papers = [], limit = PAGE, area = "utah", timer;
+  var cache = {}, papers = [], limit = PAGE, area = "papers", timer;
 
   var style = document.createElement("style");
   style.textContent =
@@ -19,7 +20,7 @@
   function el(tag, props) { return Object.assign(document.createElement(tag), props || {}); }
   function row() { var r = el("div", { className: "papers-row" }); box.append(r); return r; }
 
-  var r1 = row(), areaButtons = [["utah", "Utah"], ["region", "Rest of the region"], ["dissertations", "Dissertations"]].map(function (o) {
+  var r1 = row(), areaButtons = [["papers", "Papers"], ["dissertations", "Dissertations"]].map(function (o) {
     var b = el("button", { type: "button", className: "news-tab", textContent: o[1] });
     b.addEventListener("click", function () { area = o[0]; load(); });
     b.dataset.area = o[0]; r1.append(b); return b;
@@ -83,13 +84,18 @@
     var want = area;
     areaButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.area === want)); });
     status.textContent = "Loading papers\u2026";
-    if (!cache[want]) cache[want] = fetch(FILES[want], { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
+    if (!cache[want]) cache[want] = Promise.all(FILES[want].map(function (file) {
+      return fetch(file, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+    })).then(function (files) {
+      var all = [].concat.apply([], files.map(function (f) { return f.papers; }));
+      return all.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }); // newest first
     });
-    cache[want].then(function (f) {
+    cache[want].then(function (all) {
       if (want !== area) return; // another button was pressed meanwhile
-      papers = f.papers;
+      papers = all;
       leadLabel.hidden = want === "dissertations"; // one author each, so the filter means nothing
       if (leadLabel.hidden) lead.checked = false;
       fill(place, "All institutions", count("p")); fill(field, "All fields", count("f"));

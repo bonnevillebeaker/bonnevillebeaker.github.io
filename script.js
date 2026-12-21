@@ -411,7 +411,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---- Local: stories from Intermountain West outlets, or with an author from the region (local.json, last 31 days) ----
    * On the Archive page the button covers every past local story.
    * The Local button swaps the list for those stories. Up to 3 "Local research" stories from the last
-   * 14 days are also pinned on top, Utah first. */
+   * 14 days are also pinned on top, newest first. */
   var PINS = 3, PIN_DAYS = 14, locals = [], todays = null, localOn = false;
   style.textContent +=
     ".news-local-tag{display:inline-block;margin:0 6px 0 0;padding:4px 12px;border:1px solid #1f6f7a;border-radius:999px;" +
@@ -461,7 +461,7 @@ document.addEventListener("DOMContentLoaded", function () {
     pinList.textContent = "";
     if (!isArchive && !localOn && !field && !source && !terms.length) {
       locals.filter(function (i) { return i.local && i.local.tier === "lead" && i.time * 1000 > Date.now() - PIN_DAYS * 864e5; })
-        .sort(function (a, b) { return !!b.local.utah - !!a.local.utah || b.time - a.time; }).slice(0, PINS)
+        .sort(function (a, b) { return b.time - a.time; }).slice(0, PINS)
         .forEach(function (i) { pinList.append(renderStory(i, "pin")); });
     }
     pins.hidden = !pinList.children.length;

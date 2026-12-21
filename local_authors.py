@@ -3,7 +3,7 @@
 Each story with a DOI is looked up in OpenAlex (Crossref if OpenAlex doesn't have the paper
 yet) and EVERY author is checked. A story with a match gets:
     "local": {"tier": "lead" or "contributor", "places": ["University of Utah", ...], "utah": true or false}
-"utah" is true when one of the places is in Utah; those stories are pinned first.
+"utah" is true when one of the places is in Utah.
 lead         a local author is first, last or corresponding: badge, and can be pinned
 contributor  local authors are only in the middle: badge, never pinned
 Papers with BIG_PAPER or more authors and only middle local authors get no badge.

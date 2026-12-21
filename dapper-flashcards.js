@@ -145,7 +145,6 @@ function grade(good){
  save();face();study();decks();
 }
 function back(){const h=ses.hist.pop();if(!h)return;touch();Object.assign(h.c,{x:h.x,d:h.d});ses.q=h.q;ses.miss=h.m;ses.done=h.done;ses.on=false;ses.hint=false;ses.side=h.side;save();study();decks()}
-const TIE='<svg class="tie" viewBox="0 0 72 34" aria-hidden="true"><path d="M31 12 6 1Q1 0 1 6v22q0 6 5 5l25-11zM41 12 66 1q5-1 5 5v22q0 6-5 5L41 22z"/><rect class="k" x="29" y="9" width="14" height="16" rx="4"/></svg>';
 const txt=s=>{const n=s.replace(/\]\([^)]*\)/g,'').length;return'<div class="txt'+(n>220||s.split('\n').length>7?' l':n>60||/^\s*([-*+] |\d+[.)] |#|>|\||```|!\[)/m.test(s)?' m':'')+'"><div class="md">'+md(s)+'</div></div>'};
 function flip(){if(!ses.q.length)return;ses.on=!ses.on;const f=$('flip');f.classList.toggle('on',ses.on);sides();foot();f.focus({preventScroll:true})}
 function sides(){const f=$('flip'),[a,z]=f.querySelectorAll('.face');a.inert=ses.on;z.inert=!ses.on}
@@ -165,7 +164,7 @@ function study(){
  if(c){
   const a=ses.side=='b'?c.b:c.f,z=ses.side=='b'?c.f:c.b;
   $('status').textContent=ses.done+' of '+ses.total+' done'+(ses.miss.has(c)?', second look':'');
-  st.innerHTML='<div class="flip" id="flip" tabindex="-1"><div class="turn"><div class="face a">'+TIE+txt(a)+'<span class="cue">Tap to flip</span></div><div class="face z">'+TIE+txt(z)+'<span class="cue">Did you know it?</span></div></div></div><div class="hint md" id="hint"></div><div class="answers" id="answers"></div>';
+  st.innerHTML='<div class="flip" id="flip" tabindex="-1"><div class="turn"><div class="face a">'+txt(a)+'<span class="cue">Tap to flip</span></div><div class="face z">'+txt(z)+'<span class="cue">Did you know it?</span></div></div></div><div class="hint md" id="hint"></div><div class="answers" id="answers"></div>';
   if(ses.on)$('flip').classList.add('on');
   sides();foot();if(had)$('flip').focus({preventScroll:true});return;
  }

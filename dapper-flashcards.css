@@ -26,10 +26,13 @@ body.drop{outline:4px dashed #e8731a;outline-offset:-10px}
 .face{grid-area:1/1;display:flex;flex-direction:column;height:clamp(300px,48vh,420px);padding:26px 28px 18px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;overflow:hidden}
 .face.a{background:#bb590f;color:#fff;border:2px solid #bb590f;box-shadow:0 10px 26px #a84e0c40}
 .face.z{background:#fff;border:2px solid #e8731a;transform:rotateX(180deg);box-shadow:0 10px 26px #a84e0c26}
-.txt{position:relative;z-index:1;flex:1;overflow:auto;display:flex}
+/* Safari on iPhone can draw a turned-away side through the card, so each side is also hidden as the card passes edge-on. */
+.face{transition:visibility 0s .09s}
+.flip:not(.on) .face.z,.flip.on .face.a{visibility:hidden}
+.txt{flex:1;overflow:auto;display:flex}
 .txt .md{margin:auto;max-width:100%;line-height:1.3;font-size:clamp(1.5rem,4vw,2.3rem)}
 .txt.m .md{font-size:1.25rem;line-height:1.45}.txt.l .md{font-size:1.02rem;line-height:1.5}
-.cue{position:relative;z-index:1;padding-top:8px;font-size:.85rem;color:#7a6a5e}.a .cue{color:#fff}
+.cue{padding-top:8px;font-size:.85rem;color:#7a6a5e}.a .cue{color:#fff}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .answers button{min-height:54px;font-size:1.05rem}
 .answers .wide{grid-column:1/-1}
@@ -84,4 +87,4 @@ textarea{min-height:60px;resize:vertical;line-height:1.4}
 @media(max-width:980px){.app{grid-template-areas:'viewer' 'controls' 'output'}.controls{position:static}}
 @media(min-width:981px){.controls{max-height:calc(100vh - 28px);overflow:auto}}
 @media(max-width:640px){main{padding:12px}.card{padding:14px}.stats{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.fields:not(.meta){grid-template-columns:1fr 1fr}.output .top{flex-wrap:wrap}.face{padding:20px 18px 14px}button{min-height:44px}}
-@media(prefers-reduced-motion:reduce){.turn,.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.turn,.face,.bar i{transition:none}}

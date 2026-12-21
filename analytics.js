@@ -178,25 +178,46 @@
   for (var p8 = 1; p8 < 256; p8++) POP[p8] = (p8 & 1) + POP[p8 >> 1];
   var SIGB = DIM / 8, sigs = null, sigsP = null;
   function loadSigs() {                            // every month's signatures, oldest first
-    if (!sigsP) sigsP = Promise.all([getJSON(VEC + "m/index.json", true), getJSON(VEC + "index.json", true)]).then(function (r) {
-      var idx = r[0]; meta = meta || r[1];
-      var months = Object.keys(idx.months).sort();
-      return mapLimit(months, 6, function (m) { return getBuf(VEC + "m/" + m + ".sig?n=" + idx.months[m].n); }).then(function (bufs) {
-        var N = 0; months.forEach(function (m) { N += idx.months[m].n; });
-        var bytes = new Uint8Array(N * SIGB), day = new Int32Array(N), key = new Array(N), pos = new Int32Array(N), at = 0;
-        months.forEach(function (m, k) {
-          var b = new Uint8Array(bufs[k]), info = idx.months[m], need = info.n * SIGB;
-          if (b.length !== need) { console.warn("signatures for", m, "do not line up; skipped"); return; }
-          bytes.set(b, at * SIGB);
-          Object.keys(info.days).sort().forEach(function (d) {
-            for (var i = 0; i < info.days[d]; i++, at++) { day[at] = dayNum(d); key[at] = d; pos[at] = i; }
-          });
-        });
-        sigs = { N: at, bytes: bytes, day: day, key: key, pos: pos, cos: Float32Array.from(idx.cos) };
-        return sigs;
+    if (!sigsP) sigsP = getJSON(VEC + "index.json", true).then(function (m) {
+      meta = meta || m;
+      return getJSON(VEC + "m/index.json", true).then(fromMonths, function () {
+        console.warn("vectors/m/ is missing; building signatures from the day files");
+        return fromDays(m);
       });
-    }).catch(function (e) { sigsP = null; throw e; });
+    }).then(function (S) { sigs = S; return S; }).catch(function (e) { sigsP = null; throw e; });
     return sigsP;
+  }
+  function fromMonths(idx) {
+    var months = Object.keys(idx.months).sort();
+    return mapLimit(months, 6, function (m) { return getBuf(VEC + "m/" + m + ".sig?n=" + idx.months[m].n); }).then(function (bufs) {
+      var N = 0; months.forEach(function (m) { N += idx.months[m].n; });
+      var bytes = new Uint8Array(N * SIGB), day = new Int32Array(N), key = new Array(N), pos = new Int32Array(N), at = 0;
+      months.forEach(function (m, k) {
+        var b = new Uint8Array(bufs[k]), info = idx.months[m];
+        if (b.length !== info.n * SIGB) { console.warn("signatures for", m, "do not line up; skipped"); return; }
+        bytes.set(b, at * SIGB);
+        Object.keys(info.days).sort().forEach(function (d) {
+          for (var i = 0; i < info.days[d]; i++, at++) { day[at] = dayNum(d); key[at] = d; pos[at] = i; }
+        });
+      });
+      return { N: at, bytes: bytes, day: day, key: key, pos: pos, cos: Float32Array.from(idx.cos) };
+    });
+  }
+  function fromDays(m) {                           // backup: the same signatures, made from the full day files
+    var keys = Object.keys(m.days).filter(function (k) { return m.days[k].n > 0; }).sort();
+    return mapLimit(keys, 8, loadDay).then(function (days) {
+      var N = 0; days.forEach(function (d) { N += d.rows.length; });
+      var bytes = new Uint8Array(N * SIGB), day = new Int32Array(N), key = new Array(N), pos = new Int32Array(N), at = 0;
+      days.forEach(function (d) {
+        for (var i = 0; i < d.rows.length; i++, at++) {
+          for (var j = 0, o = i * DIM; j < DIM; j++) { var u = d.u[o + j]; if (u && !(u & 0x8000)) bytes[at * SIGB + (j >> 3)] |= 1 << (j & 7); }
+          day[at] = dayNum(d.key); key[at] = d.key; pos[at] = i;
+        }
+      });
+      var cos = new Float32Array(DIM + 1);
+      for (var h = 0; h <= DIM; h++) cos[h] = Math.cos(Math.PI * h / DIM) - 0.035; // roughly what the measured table gives
+      return { N: at, bytes: bytes, day: day, key: key, pos: pos, cos: cos };
+    });
   }
   function signature(v) {
     var out = new Uint8Array(SIGB);

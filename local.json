@@ -1,0 +1,3428 @@
+{
+ "items": [
+  {
+   "source": "ScienceAlert",
+   "title": "World's Oldest Evidence of Elephant Butchery Found – And It Dates Back 2.6 Million Years",
+   "link": "https://www.sciencealert.com/worlds-oldest-evidence-of-elephant-butchery-found-and-it-dates-back-2-6-million-years",
+   "time": 1797814800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41586-026-11386-7",
+   "author": "David R. Braun",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover First New U.S. Land Mammal Since 1938",
+   "link": "https://scitechdaily.com/scientists-discover-first-new-u-s-land-mammal-since-1938/",
+   "time": 1797813104,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/jmammal/gyag112",
+   "author": "Christy M McCain",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "Blood drive honors Pleasant Grove father battling leukemia while giving back to others",
+   "link": "https://www.ksl.com/article/51653403/blood-drive-honors-pleasant-grove-father-battling-leukemia-while-giving-back-to-others",
+   "time": 1797794820,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "A water crisis in the Amazon tests Brazil's reliance on hydropower as data centers expand",
+   "link": "https://www.ksl.com/article/news/world/a-water-crisis-in-the-amazon-tests-brazils-reliance-on-hydropower-as-data-centers-expand/51653357",
+   "time": 1797793380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Iguanas Have a Secret Weapon – And It Slashed Viral Replication in Human Cells by Up to 99.99%",
+   "link": "https://www.sciencealert.com/iguanas-have-a-secret-weapon-and-it-slashed-viral-replication-in-human-cells-by-up-to-99-99",
+   "time": 1797778800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/science.adz8341",
+   "author": "Ian N. Boys",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Britain can cut its own air pollution and still breathe smoke from fires abroad",
+   "link": "https://www.earth.com/environment/britain-can-cut-its-own-air-pollution-and-still-breathe-smoke-from-fires-abroad/",
+   "time": 1797774120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1029/2026JD047280",
+   "author": "Zhiyi Song",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "NCAR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "3 rules for navigating health advice on social media",
+   "link": "https://www.ksl.com/article/51651101/3-rules-for-navigating-health-advice-on-social-media",
+   "time": 1797759120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A Rare Cosmic Coincidence May Have Solved a 50-Year Solar Mystery",
+   "link": "https://scitechdaily.com/a-rare-cosmic-coincidence-may-have-solved-a-50-year-solar-mystery/",
+   "time": 1797744511,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/1538-4357/aeb260",
+   "author": "Yeimy J. Rivera",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Interpreting Kepler-12b’s Asymmetric NIRSpec/PRISM Transmission Spectrum with 2-D Microphysical Cloud Modeling",
+   "link": "https://astrobiology.com/2026/12/19/interpreting-kepler-12bs-asymmetric-nirspec-prism-transmission-spectrum-with-2-d-microphysical-cloud-modeling/",
+   "time": 1797702398,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.25445",
+   "author": "Thomas D. Kennedy",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "This 100-Million-Year-Old Crocodile Relative Was Nothing Like Today’s Crocs",
+   "link": "https://scitechdaily.com/this-100-million-year-old-crocodile-relative-was-nothing-like-todays-crocs/",
+   "time": 1797641659,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1080/02724634.2026.2744124",
+   "author": "L. J. Krumenacker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Idaho State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Zufall co-authors journal article on groundwater governance",
+   "link": "https://www.boisestate.edu/news/2026/12/18/zufall-co-authors-journal-article-on-groundwater-governance/",
+   "time": 1797626148,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1111/psj.70184",
+   "author": "Aaron Guerra",
+   "local_checked": 1797826102,
+   "region": true
+  },
+  {
+   "source": "Space.com",
+   "title": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars",
+   "link": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars",
+   "time": 1797620400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1051/0004-6361/202659959",
+   "author": "H. Übler",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "Blue Plate Research Event Explores New Approach to Hearing Tests",
+   "link": "https://www.usu.edu/today/story/blue-plate-research-event-explores-new-approach-to-hearing-tests",
+   "time": 1797620400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Montana Free Press",
+   "title": "Montana’s largest healthcare insurer cuts Medicare program",
+   "link": "https://montanafreepress.org/2026/12/18/montana-healthcare-insurer-cuts-medicare-program/",
+   "time": 1797619582,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Boise State alum lives conservation dream at San Diego Zoo Safari Park",
+   "link": "https://www.boisestate.edu/news/2026/12/18/boise-state-alum-lives-conservation-dream-at-san-diego-zoo-safari-park/",
+   "time": 1797615557,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Boise State physicist is first to complete Research Commercialization Certificate",
+   "link": "https://www.boisestate.edu/news/2026/12/18/boise-state-physicist-is-first-to-complete-research-commercialization-certificate/",
+   "time": 1797615316,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Neuroscience News",
+   "title": "Dog DNA Reveals Personality Genes Shared With Humans",
+   "link": "https://neurosciencenews.com/dog-genetics-personality-psychology-32502/",
+   "time": 1797615276,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1371/journal.pgen.1012368",
+   "author": "Gitanjali E. Gnanadesikan",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW's Zander Receives Grant for Project on Westward Expansion History",
+   "link": "https://www.uwyo.edu/news/2026/12/uws-zander-receives-grant-for-project-on-westward-expansion-history.html",
+   "time": 1797609951,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW's Wyoming Motorsports Students Compete in SAE Baja Competition",
+   "link": "https://www.uwyo.edu/news/2026/12/uws-wyoming-motosports-students-compete-in-sae-baja-competition.html",
+   "time": 1797609760,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Earth.com",
+   "title": "From bold to bashful, dogs carry clues to their personalities in their DNA",
+   "link": "https://www.earth.com/animals/from-bold-to-bashful-dogs-carry-clues-to-their-personalities-in-their-dna/",
+   "time": 1797605760,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1371/journal.pgen.1012368",
+   "author": "Gitanjali E. Gnanadesikan",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Christmas king tides could break water-level records in California",
+   "link": "https://www.earth.com/earth-science/christmas-king-tides-could-break-water-level-records-in-california/",
+   "time": 1797602320,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1029/2026GL127813",
+   "author": "Stefan A. Talke",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Pacific Northwest National Laboratory"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "After More Than 80 Years, Researchers Have Discovered a New Land Mammal From The US",
+   "link": "https://www.sciencealert.com/after-more-than-80-years-researchers-have-discovered-a-new-land-mammal-from-the-us",
+   "time": 1797588000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/jmammal/gyag112",
+   "author": "Christy M McCain",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KUER Science & Environment",
+   "title": "Data centers’ growing electricity demand could strain Western water, says study",
+   "link": "https://www.kuer.org/science-environment/2026-12-18/data-centers-growing-electricity-demand-could-strain-western-water-says-study",
+   "time": 1797584400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "News-Medical",
+   "title": "Outreach self-swabs uncover high-risk HPV beyond clinic reach",
+   "link": "https://www.news-medical.net/news/20261218/Outreach-self-swabs-uncover-high-risk-HPV-beyond-clinic-reach.aspx",
+   "time": 1797580189,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1158/1940-6207.capr-26-0247",
+   "author": "Dina J. Inzunza-Uysal",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "News-Medical",
+   "title": "Harvard researchers reveal an overlooked signal from NAD+ breakdown",
+   "link": "https://www.news-medical.net/news/20261217/Harvard-researchers-reveal-an-overlooked-signal-from-NAD2b-breakdown.aspx",
+   "time": 1797569239,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41586-026-11443-1",
+   "author": "Song-Hua Hu",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "BYU"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Nature Communications",
+   "title": "More equable past and future warm climates in unprecedented high-resolution simulations",
+   "link": "https://www.nature.com/articles/s41467-026-80069-8",
+   "time": 1797552000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41467-026-80069-8",
+   "author": "Jiang Zhu",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "NCAR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nautilus",
+   "title": "We’ve Never Seen a Galaxy as Chemically “Pristine” as This One Before",
+   "link": "https://nautil.us/weve-never-seen-a-galaxy-as-chemically-pristine-as-this-one-before-1287703/",
+   "time": 1797534000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "News-Medical",
+   "title": "Study links higher healthy food sales to better health outcomes",
+   "link": "https://www.news-medical.net/news/20261217/Study-links-higher-healthy-food-sales-to-better-health-outcomes.aspx",
+   "time": 1797530670,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.foodpol.2026.103212",
+   "author": "Qingwei Qiao",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Washington State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "TESS Mission Update. I. Science Overview",
+   "link": "https://astrobiology.com/2026/12/17/tess-mission-update-i-science-overview/",
+   "time": 1797524424,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.19254",
+   "author": "George R. Ricker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of New Mexico"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "MedPage Today",
+   "title": "Multiple Sclerosis Burden Is Growing Throughout the U.S.",
+   "link": "https://www.medpagetoday.com/neurology/multiplesclerosis/124328",
+   "time": 1797521314,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1212/WNL.0000000000218772",
+   "author": "Yusang Jung",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Xcimer Energy and Platte River Power Authority launch collaboration",
+   "link": "https://engr.source.colostate.edu/xcimer-energy-and-platte-river-power-authority-launch-collaboration/",
+   "time": 1797518776,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "WIRED Science",
+   "title": "A New ‘Pristine Galaxy’ Is Challenging Astronomers’ Ideas About How Stars Form",
+   "link": "https://www.wired.com/story/pristine-galaxy-challenging-astronomers-ideas-about-how-stars-form/",
+   "time": 1797507000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "One Diabetes Drug Seems to Also Protect Against Heart Attack And Stroke. Here's Why.",
+   "link": "https://www.sciencealert.com/one-diabetes-drug-seems-to-also-protect-against-heart-attack-and-stroke-heres-why",
+   "time": 1797498000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/s2213-8587(24)00362-0",
+   "author": "Rahul Aggarwal",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261217005624.htm",
+   "time": 1797495408,
+   "summary": "Astronomers have stumbled upon an extraordinarily primitive galaxy containing almost nothing but hydrogen and helium from the Big Bang. The unexpected discovery could unlock the secrets of how the earliest stars formed and reshape our understanding of the young Universe.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "News-Medical",
+   "title": "Four-drug combination improves disease control in multiple myeloma trial",
+   "link": "https://www.news-medical.net/news/20261216/Four-drug-combination-improves-disease-control-in-multiple-myeloma-trial.aspx",
+   "time": 1797476649,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1001/jamaoncol.2026.5351",
+   "author": "Ola Landgren",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Huntsman Cancer Institute",
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "KUER Science & Environment",
+   "title": "Utah’s wild 2026 weather may be a ‘tipping point’ for its future",
+   "link": "https://www.kuer.org/science-environment/2026-12-16/2026-utah-wild-weather-year-heatwaves-drought-wildfires-floods",
+   "time": 1797467300,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Warhead verification with neutron beams and an analog information barrier",
+   "link": "https://www.nature.com/articles/s41467-026-80336-8",
+   "time": 1797465600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41467-026-80336-8",
+   "author": "Nolan Kowitt",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Pacific Northwest National Laboratory"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Be There: The David Randall Symposium",
+   "link": "https://engr.source.colostate.edu/be-there-the-david-randall-symposium/",
+   "time": 1797464327,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "NASA",
+   "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
+   "link": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+   "time": 1797462199,
+   "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by the rover. About one […]",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1029/2025JE009471",
+   "author": "M. C. Deahn",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University",
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "NAU scientist to help guide nation’s Earth science priorities",
+   "link": "https://in.nau.edu/news/goetz-decadal-survey/",
+   "time": 1797455771,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "Nine CEHHS Scholars Ranked in the Top 2% of Global Researchers in Their Fields",
+   "link": "https://www.usu.edu/today/story/nine-cehhs-scholars-ranked-in-the-top-2-of-global-researchers-in-their-fields",
+   "time": 1797447600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1111/mbe.70024",
+   "author": "Ronald B. Gillam",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Utah State University"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "Popular Science",
+   "title": "Astronomers find the most pristine galaxy ever observed",
+   "link": "https://www.popsci.com/science/new-pristine-galaxy-big-bang/",
+   "time": 1797436800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Researchers are getting better at linking climate change and extreme weather",
+   "link": "https://engr.source.colostate.edu/researchers-are-getting-better-at-linking-climate-change-and-extreme-weather/",
+   "time": 1797436587,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "Two Papers from UW Researcher's Dissertation Recognized by Prestigious Organizations' Journals",
+   "link": "https://www.uwyo.edu/news/2026/12/two-papers-from-uw-researchers-dissertation-recognizied-by-prestigious-organizations-journals.html",
+   "time": 1797436474,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1109/ACCESS.2026.3700048",
+   "author": "Sajjad H. Shah",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Wyoming"
+    ],
+    "utah": false
+   },
+   "region": true
+  },
+  {
+   "source": "Live Science",
+   "title": "How did Jonathan the tortoise, the world's oldest living land animal, live to 194?",
+   "link": "https://www.livescience.com/animals/turtles-tortoises/how-did-jonathan-the-tortoise-the-worlds-oldest-living-land-animal-live-to-194",
+   "time": 1797435000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.adw8887",
+   "author": "Benjamin Vaisvil",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Los Alamos National Laboratory"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Atomic Clocks in Space Could Catch Stars Before They Collide",
+   "link": "https://scitechdaily.com/atomic-clocks-in-space-could-catch-stars-before-they-collide/",
+   "time": 1797433019,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1103/PhysRevD.94.124043",
+   "author": "S. Kolkowitz",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Eos",
+   "title": "Atmospheric Explosions Reveal Venusian Volcanic History",
+   "link": "https://eos.org/research-spotlights/atmospheric-explosions-reveal-venusian-volcanic-history",
+   "time": 1797430076,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1029/2026AV002558",
+   "author": "T. J. Austin",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Boise State leads four grants to improve Idaho’s rural healthcare workforce pipeline",
+   "link": "https://www.boisestate.edu/news/2026/12/16/boise-state-leads-four-grants-to-improve-idahos-rural-healthcare-workforce-pipeline/",
+   "time": 1797429956,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "WyoFile",
+   "title": "Wyoming’s top officials will again weigh massive data center near Cheyenne",
+   "link": "https://wyofile.com/wyomings-top-officials-will-again-weigh-massive-data-center-near-cheyenne/",
+   "time": 1797420300,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "There's One Thing Almost All of Us Should Be Eating More Of, Massive Global Health Study Reveals",
+   "link": "https://www.sciencealert.com/theres-one-thing-almost-all-of-us-should-be-eating-more-of-massive-global-health-study-reveals",
+   "time": 1797403109,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/S2468-2667(26)00254-9",
+   "author": "Kassandra L Harding",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "UNR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "News-Medical",
+   "title": "Diagnostic discrepancies linked to higher hospital costs and longer stays",
+   "link": "https://www.news-medical.net/news/20261215/Diagnostic-discrepancies-linked-to-higher-hospital-costs-and-longer-stays.aspx",
+   "time": 1797390391,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1287/msom.2025.0603",
+   "author": "Seokjun Youn",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature",
+   "title": "Spectral observations of Earth as a habitable exoplanet analogue",
+   "link": "https://www.nature.com/articles/s41586-026-11395-6",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41586-026-11395-6",
+   "author": "A. A. Simon",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature",
+   "title": "O -Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
+   "link": "https://www.nature.com/articles/s41586-026-11443-1",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41586-026-11443-1",
+   "author": "Song-Hua Hu",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "BYU"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Nature",
+   "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
+   "link": "https://www.nature.com/articles/s41586-026-11349-y",
+   "time": 1797379200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nautilus",
+   "title": "Seasonal Eating May Have Given Our Prehistoric Ancestors an Evolutionary Edge",
+   "link": "https://nautil.us/seasonal-eating-may-have-given-our-prehistoric-ancestors-an-evolutionary-edge-1287644/",
+   "time": 1797377400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1073/pnas.2617141123",
+   "author": "Scott A. Blumenthal",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "A single quake could break two major California faults at once, and stress there is near a 1,000-year high",
+   "link": "https://www.earth.com/earth-science/a-single-quake-could-break-two-major-california-faults-at-once-and-stress-there-is-near-a-1000-year-high/",
+   "time": 1797375600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1029/2025JB033213",
+   "author": "Liliane M. L. Burkhard",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Northern Arizona University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Universe Today",
+   "title": "Lightning on Venus? Good Question",
+   "link": "https://www.universetoday.com/articles/lightning-on-venus-good-question",
+   "time": 1797368873,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1029/2026JA035680",
+   "author": "David M. Malaspina",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Revolutionizing weather prediction with generative AI",
+   "link": "https://engr.source.colostate.edu/revolutionizing-weather-prediction-with-generative-ai/",
+   "time": 1797367377,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Fertility awareness methods of birth control are more common than thought",
+   "link": "https://attheu.utah.edu/health-medicine/fertility-awareness-methods-of-birth-control-are-more-common-than-thought/",
+   "time": 1797366056,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Evolution of Bennu From A Closed Aqueous-multiphase System: A Thermochemical Model Of Carbonaceous Parent-asteroid Chemistry",
+   "link": "https://astrobiology.com/2026/12/15/evolution-of-bennu-from-a-closed-aqueous-multiphase-system-a-thermochemical-model-of-carbonaceous-parent-asteroid-chemistry/",
+   "time": 1797361419,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.18720",
+   "author": "V. R. Manga",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "Bleeding Blue: USU Biology Doctoral Scholar Receives American Red Cross Rising Star Award",
+   "link": "https://www.usu.edu/today/story/bleeding-blue-usu-biology-doctoral-scholar-receives-american-red-cross-rising-star-award",
+   "time": 1797361200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Exploring The Precision Limits Of Activity Tracer Measurements In Spectra From The Habitable Zone Planet Finder",
+   "link": "https://astrobiology.com/2026/12/15/exploring-the-precision-limits-of-activity-tracer-measurements-in-spectra-from-the-habitable-zone-planet-finder/",
+   "time": 1797360510,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.17626",
+   "author": "Roan Arendtsz",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "AI could help prevent rheumatoid arthritis before the pain begins",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261213004652.htm",
+   "time": 1797341042,
+   "summary": "Rheumatoid arthritis begins developing years before painful joint symptoms emerge, leaving behind hidden biological clues that scientists are learning to recognize. Researchers hope artificial intelligence can connect these signals to predict who is most likely to develop the disease. Their ultimate goal is to intervene early enough to delay or even prevent rheumatoid arthritis, potentially transforming the way autoimmune diseases are treated.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41584-026-01449-4",
+   "author": "V. Michael Holers",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Physicists Have 'Squeezed' The Largest Object Yet to The Edge of The Quantum Realm",
+   "link": "https://www.sciencealert.com/physicists-have-squeezed-the-largest-object-yet-to-the-edge-of-the-quantum-realm",
+   "time": 1797314400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41567-026-03537-4",
+   "author": "Benjamin B. Lane",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Bizarre “fire amoeba” thrives at temperatures once thought impossible for complex life",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261211205703.htm",
+   "time": 1797306578,
+   "summary": "A newly discovered “fire amoeba” living in California’s volcanic hot springs can thrive at temperatures previously thought impossible for organisms with complex cells. The microscopic creature reproduces at 145°F and can survive exposure to 158°F by forming a protective outer layer. Scientists uncovered special genetic and molecular adaptations that may explain its extraordinary heat tolerance.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1016/j.cell.2026.08.043",
+   "author": "H. Beryl Rappaport",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Gonzaga University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "WyoFile",
+   "title": "Measles outbreak in eastern Wyoming jumps to 29 infections",
+   "link": "https://wyofile.com/measles-outbreak-in-eastern-wyoming-jumps-to-29-infections/",
+   "time": 1797294343,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "UT Austin News",
+   "title": "Linking Up",
+   "link": "https://newsletter.jsg.utexas.edu/2026/linking-up/",
+   "time": 1797282993,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": "10.1007/s40789-024-00710-z",
+   "author": "Robert C. Reedy",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Wyoming"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Semiconductor snowball: Microelectronics research and education gain serious momentum at Boise State",
+   "link": "https://www.boisestate.edu/news/2026/12/14/semiconductor-snowball-microelectronics-research-and-education-gain-serious-momentum-at-boise-state/",
+   "time": 1797281113,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "The long way in: How one alum found her dream career in cybersecurity",
+   "link": "https://www.boisestate.edu/news/2026/12/14/the-long-way-in-how-one-alum-found-her-dream-career-in-cybersecurity/",
+   "time": 1797279551,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "From Boise…to the world",
+   "link": "https://www.boisestate.edu/news/2026/12/14/from-boise-to-the-world/",
+   "time": 1797279265,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Nearly 90% of Americans Believe This Outdated Rule About Antibiotics",
+   "link": "https://scitechdaily.com/nearly-90-of-americans-believe-this-outdated-rule-about-antibiotics/",
+   "time": 1797278747,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1093/ofid/ofag407",
+   "author": "Alistair Thorpe",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Boise State launches connected effort to build better mechanical engineers",
+   "link": "https://www.boisestate.edu/news/2026/12/14/boise-state-launches-connected-effort-to-build-better-mechanical-engineers/",
+   "time": 1797276759,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU's SDL Helps NASA Study the Sun and Intense Space Weather Storms",
+   "link": "https://www.usu.edu/today/story/usus-sdl-helps-nasa-study-the-sun-and-intense-space-weather-storms",
+   "time": 1797274800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Foresters' Guide: Christmas Tree Picks That Leave Behind Healthier Forests",
+   "link": "https://www.usu.edu/today/story/usu-foresters-guide-christmas-tree-picks-that-leave-behind-healthier-forests",
+   "time": 1797274800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Eos",
+   "title": "Shifting Growing Seasons Modulate Climate Change",
+   "link": "https://eos.org/editor-highlights/shifting-growing-seasons-modulate-climate-change",
+   "time": 1797273766,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1029/2026AV002665",
+   "author": "Alexander J. Winkler",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona",
+     "Northern Arizona University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Eos",
+   "title": "Corals in the Tropical Indo-Pacific are Vulnerable to Climate Change",
+   "link": "https://eos.org/editor-highlights/corals-in-the-tropical-indo-pacific-are-vulnerable-to-climate-change",
+   "time": 1797273120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1029/2026AV002833",
+   "author": "Diane M. Thompson",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Unlocking HST’s Stellar Treasure Trove: Long-term Near-infrared Spectral Variability of TRAPPIST-1 Suggests Evolving Stellar Activity",
+   "link": "https://astrobiology.com/2026/12/14/unlocking-hsts-stellar-treasure-trove-long-term-near-infrared-spectral-variability-of-trappist-1-suggests-evolving-stellar-activity/",
+   "time": 1797269900,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.17311",
+   "author": "Rachael C. Amaro",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Cosmic ray neutron sensors sound like sci-fi",
+   "link": "https://engr.source.colostate.edu/cosmic-ray-neutron-sensors-sound-like-sci-fi/",
+   "time": 1797265476,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Universe Today",
+   "title": "This Galaxy Has Lots of Gas, But Refuses to Form Stars",
+   "link": "https://www.universetoday.com/articles/this-galaxy-has-lots-of-gas-but-refuses-to-form-stars",
+   "time": 1797264996,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1051/0004-6361/202661551",
+   "author": "F. Valentino",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW's Biodiversity Institute Helps Coordinate Winter Moose Day Weekend Feb. 6-7",
+   "link": "https://www.uwyo.edu/news/2026/12/uws-biodiversity-institute-helps-coordinate-winter-moose-day-weekend-feb-6-7.html",
+   "time": 1797264635,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW Pilots Technology Intake, Review Process",
+   "link": "https://www.uwyo.edu/news/2026/12/uw-pilots-technology-intake-review-process.html",
+   "time": 1797264308,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "High Country News",
+   "title": "As wetland protections fade, a Montana tribe takes the lead",
+   "link": "https://www.hcn.org/articles/as-wetland-protections-fade-a-montana-tribe-takes-the-lead/",
+   "time": 1797238800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1002/eap.2225",
+   "author": "Emily Fairfax",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Colorado School of Mines"
+    ],
+    "utah": false
+   },
+   "region": true
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Have a Clever New Idea for How Aliens Might Contact Earth",
+   "link": "https://scitechdaily.com/scientists-have-a-clever-new-idea-for-how-aliens-might-contact-earth/",
+   "time": 1797209144,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/1538-3881/aeaa59",
+   "author": "Sofia Z. Sheikh",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Six Million Gamers Help Scientists Uncover New Clues To Gut Disease",
+   "link": "https://scitechdaily.com/six-million-gamers-help-scientists-uncover-new-clues-to-gut-disease/",
+   "time": 1797200531,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1002/imt2.70181",
+   "author": "Parham Ghasemloo Gheidari",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "In red squirrels, a hard first year can change a lifetime of breeding",
+   "link": "https://www.earth.com/animals/in-red-squirrels-a-hard-first-year-can-change-a-lifetime-of-breeding/",
+   "time": 1797181594,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/science.aed6509",
+   "author": "Lauren Petrullo",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Antarctica’s Melting Ice Is Making the Earth Rise at Astonishing Speed",
+   "link": "https://scitechdaily.com/antarcticas-melting-ice-is-making-the-earth-rise-at-astonishing-speed/",
+   "time": 1797166991,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/science.aeh5525",
+   "author": "Donna L. dePolo",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Ants may have been farming fungi ever since the asteroid that killed the dinosaurs struck Earth 66 million years ago",
+   "link": "https://www.earth.com/animals/ants-may-have-been-farming-fungi-ever-since-the-asteroid-that-killed-the-dinosaurs-struck-earth-66-million-years-ago/",
+   "time": 1797163860,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/science.adn7179",
+   "author": "Ted R. Schultz",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Utah",
+     "Arizona State University"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Rocks Have a Strange Form of 'Memory' That Can Make Them Stronger",
+   "link": "https://www.sciencealert.com/rocks-have-a-strange-form-of-memory-that-can-make-them-stronger",
+   "time": 1797163200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1029/2026JF009275",
+   "author": "M. C. Eppes",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "New Mexico Tech"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "A forgotten part of the female body may hold clues to infertility and cancer",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261212075347.htm",
+   "time": 1797123340,
+   "summary": "Scientists have uncovered an unexpected role for a long-forgotten ovarian structure in the formation of cells that protect and nurture developing eggs. The discovery reveals a previously unknown aspect of female reproductive biology that could have important implications for fertility and cancer research.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2615939123",
+   "author": "Cyril Djari",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "The Oxygen Fugacity Gradient Of Rocky Worlds",
+   "link": "https://astrobiology.com/2026/12/12/the-oxygen-fugacity-gradient-of-rocky-worlds/",
+   "time": 1797099833,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.48550/arXiv.2612.06151",
+   "author": "Meng Tian",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Why is one of Yellowstone’s most famous pools no longer blue? Part of the answer was thrown in by tourists",
+   "link": "https://www.earth.com/earth-science/why-is-one-of-yellowstones-most-famous-pools-no-longer-blue-part-of-the-answer-was-thrown-in-by-tourists/",
+   "time": 1797080400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1364/AO.54.00B128",
+   "author": "Paul W. Nugent",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Montana State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "2 Annoying Dog Habits Are Linked to Longer Lives, Major Study Finds",
+   "link": "https://www.sciencealert.com/2-annoying-dog-habits-are-linked-to-longer-lives-major-study-finds",
+   "time": 1797040800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "screened": true,
+   "doi": "10.1038/s41586-021-04282-9",
+   "author": "Kate E. Creevy",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Santa Fe Institute",
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Venus’ scorching surface may be hiding evidence of a lost watery world",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261209060238.htm",
+   "time": 1797036098,
+   "summary": "Venus may be a scorching, inhospitable world today, but its rocks could hold hidden clues to a much wetter past. Using a sophisticated NASA simulation chamber, researchers recreated the planet’s extreme surface conditions and discovered that its atmosphere can transform water-bearing minerals into new minerals capable of surviving intense heat and pressure. These minerals could preserve evidence of a time when Venus had more abundant water, potentially even on its surface.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.3847/PSJ/aea909",
+   "author": "Sara Taeko Port",
+   "rescreened": true,
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Transient and persistent ensemble encoding of eating behaviors by central amygdala PKC-δ neurons in female mice",
+   "link": "https://www.nature.com/articles/s41467-026-80279-0",
+   "time": 1797033600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80279-0",
+   "author": "Matthew B. Schmit",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "New Research Reveals a Serious Flaw in Earth’s Nuclear Asteroid Defense Plan",
+   "link": "https://scitechdaily.com/new-research-reveals-a-serious-flaw-in-earths-nuclear-asteroid-defense-plan/",
+   "time": 1797032440,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1016/j.icarus.2026.117364",
+   "author": "Nathan W. Moore",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Sandia National Laboratories"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Gizmodo",
+   "title": "Scientists Are Sounding the Alarm Over Next Year’s Hurricane Season—You Can Guess Why",
+   "link": "https://gizmodo.com/scientists-are-sounding-the-alarm-over-next-years-hurricane-season-you-can-guess-why-2000851832",
+   "time": 1797017749,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "screened": true,
+   "doi": "10.1073/pnas.2628740123",
+   "author": "Nicolas Bruneau",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "NCAR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Engineering students build cars and futures in Baja Racing Club",
+   "link": "https://www.boisestate.edu/news/2026/12/11/engineering-students-build-cars-and-futures-in-baja-racing-club/",
+   "time": 1797016038,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Mars’ Dynamic Habitability, Past And Present",
+   "link": "https://astrobiology.com/2026/12/11/mars-dynamic-habitability-past-and-present/",
+   "time": 1797014510,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/science.adp0865",
+   "author": "B. L. Ehlmann",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Old questions in philosophy find new relevance amid AI boom",
+   "link": "https://www.boisestate.edu/news/2026/12/11/old-questions-in-philosophy-find-new-relevance-amid-ai-boom/",
+   "time": 1797013351,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "SingularityHub",
+   "title": "AI Might Be Skewing Intelligence Analysts’ Thinking",
+   "link": "https://singularityhub.com/2026/12/11/ai-might-be-skewing-intelligence-analysts-thinking/",
+   "time": 1797001205,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Social Sciences",
+   "doi": "10.1080/02684527.2019.1703487",
+   "author": "Michael Landon-Murray",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "UCCS",
+     "UTEP"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nautilus",
+   "title": "Two New Bizarre Species of Crocodilians Discovered in Idaho",
+   "link": "https://nautil.us/two-new-bizarre-species-of-crocodilians-discovered-in-idaho-1287541/",
+   "time": 1797001200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "doi": "10.1080/02724634.2026.2744124",
+   "author": "L. J. Krumenacker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Idaho State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KUER Science & Environment",
+   "title": "Scientists are studying groundwater as demand grows across the West",
+   "link": "https://www.kuer.org/science-environment/2026-12-11/scientists-are-studying-groundwater-as-demand-grows-across-the-west",
+   "time": 1796999881,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1002/hyp.70229",
+   "author": "Laurel Saito",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Desert Research Institute"
+    ],
+    "utah": false
+   },
+   "region": true
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Chemists Develop a Hydrogen Fuel Cell Catalyst 18 Times More Active Than Platinum",
+   "link": "https://scitechdaily.com/chemists-develop-a-hydrogen-fuel-cell-catalyst-18-times-more-active-than-platinum/",
+   "time": 1796989784,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "field": "Chemistry",
+   "doi": "10.1073/pnas.2619662123",
+   "author": "Can Li",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "The Guardian Science",
+   "title": "Rare cat-sized crocodile roamed land in North America 100m years ago, study finds",
+   "link": "https://www.theguardian.com/us-news/2026/dec/11/crocodile-ancestor-cat-idaho-discovery",
+   "time": 1796979610,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "doi": "10.1080/02724634.2026.2744124",
+   "author": "L. J. Krumenacker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Idaho State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Astronomy",
+   "title": "Polyphosphates in samples from asteroid Bennu",
+   "link": "https://www.nature.com/articles/s41550-026-03037-8",
+   "time": 1796947200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "doi": "10.1038/s41550-026-03037-8",
+   "author": "Hiroshi Naraoka",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Universe Today",
+   "title": "The Asteroids That Brought Water to Earth Created Their Own Carbon, Says Yale Study",
+   "link": "https://www.universetoday.com/articles/the-asteroids-that-brought-water-to-earth-created-their-own-carbon-says-yale-study",
+   "time": 1796941696,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "screened": true,
+   "doi": "10.1126/sciadv.aeg2831",
+   "author": "Surjyendu Bhattacharjee",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Space.com",
+   "title": "The mystery of a distant 'dead' galaxy deepens as its cause of death is called into question",
+   "link": "https://www.space.com/astronomy/galaxies/the-mystery-of-a-distant-dead-galaxy-deepens-as-its-cause-of-death-is-called-into-question",
+   "time": 1796940000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "doi": "10.1051/0004-6361/202661551",
+   "author": "F. Valentino",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Boise State News",
+   "title": "Meierotto joins panel on H-2A program and Idaho dairy workforce",
+   "link": "https://www.boisestate.edu/news/2026/12/10/meierotto-joins-panel-on-h-2a-program-and-idaho-dairy-workforce/",
+   "time": 1796936722,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Nursing students on the road",
+   "link": "https://www.boisestate.edu/news/2026/12/10/nursing-students-on-the-road/",
+   "time": 1796936452,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Universe Today",
+   "title": "Mars Has A Lot To Teach Us About Exoplanet Habitability",
+   "link": "https://www.universetoday.com/articles/mars-has-a-lot-to-teach-us-about-exoplanet-habitability",
+   "time": 1796930703,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Earth & Environment",
+   "screened": true,
+   "doi": "10.1126/science.adp0865",
+   "author": "B. L. Ehlmann",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "Snowbird Play Forever Wednesdays to Support USU Mountain Futures Research",
+   "link": "https://www.usu.edu/today/story/snowbird-play-forever-wednesdays-to-support-usu-mountain-futures-research",
+   "time": 1796929200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Futurity",
+   "title": "How asteroids may have cooked up unusually heavy carbon",
+   "link": "https://www.futurity.org/asteroids-carbon-3356282/?utm_source=rss&utm_medium=rss&utm_campaign=asteroids-carbon-3356282",
+   "time": 1796927187,
+   "summary": "A new study suggests that water reacting with organic material inside asteroids produced the heavy carbon found in their minerals.",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "screened": true,
+   "doi": "10.1126/sciadv.aeg2831",
+   "author": "Surjyendu Bhattacharjee",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Futurity",
+   "title": "Iguana protein could protect against dengue, Zika, and yellow fever",
+   "link": "https://www.futurity.org/iguana-antiviral-protein-dengue-zika-yellow-fever-3356272/?utm_source=rss&utm_medium=rss&utm_campaign=iguana-antiviral-protein-dengue-zika-yellow-fever-3356272",
+   "time": 1796924771,
+   "summary": "Researchers have discovered a new class of virus-fighting proteins in iguanas and other reptiles.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "doi": "10.1126/science.adz8341",
+   "author": "Ian N. Boys",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "CSU students develop flexible robots inspired by elephant trunks",
+   "link": "https://engr.source.colostate.edu/csu-students-develop-flexible-robots-inspired-by-elephant-trunks/",
+   "time": 1796917378,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi_tries": 1,
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Rare Idaho crocodilian fossils reveal ancient links between continents",
+   "link": "https://attheu.utah.edu/facultystaff/rare-idaho-crocodilian-fossils-reveal-ancient-links-between-continents/",
+   "time": 1796917196,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "doi": "10.1080/02724634.2026.2744124",
+   "author": "L. J. Krumenacker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Idaho State University"
+    ],
+    "utah": false
+   },
+   "region": true
+  },
+  {
+   "source": "Eos",
+   "title": "Salton Sea Dust Raises Preterm Birth Risks",
+   "link": "https://eos.org/articles/salton-sea-dust-raises-preterm-birth-risks",
+   "time": 1796912680,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "screened": true,
+   "doi": "10.1086/737530",
+   "author": "Benjamin A. Jones",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of New Mexico"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "The Debrief",
+   "title": "Air Force-Funded Synthetic Pulse Research Captures Images of Light’s Journey Through Space",
+   "link": "https://thedebrief.org/THEDEBRIEF/physics/air-force-funded-synthetic-pulse-research-captures-images-of-light-s-journey-through-space",
+   "time": 1796908684,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1186/s43593-026-00144-x",
+   "author": "Patrick Cornwall",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "High Country News",
+   "title": "Who pays when someone starts a destructive wildfire?",
+   "link": "https://www.hcn.org/articles/who-pays-when-someone-starts-a-destructive-wildfire/",
+   "time": 1796893200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "ESO",
+   "title": "Gas found in youngest \"dead\" galaxy deepens cosmic mystery",
+   "link": "https://www.eso.org/public/news/eso2615/",
+   "time": 1796889600,
+   "summary": "Astronomers have discovered that a galaxy that shut down when the Universe was still young had plenty to keep it going. Using the Atacama Large Millimeter/submillimeter Array (ALMA), the team found a large reservoir of gas in this galaxy. The gas provides the raw material needed to form new stars, yet this galaxy is \"dead\" — it is creating no new stars. The finding raises questions about what causes galaxies to shut down so soon after being formed.",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1051/0004-6361/202661551",
+   "author": "F. Valentino",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "WyoFile",
+   "title": "Measles outbreak hits Weston County, Wyoming Health Department says",
+   "link": "https://wyofile.com/measles-outbreak-hits-weston-county-wyoming-health-department-says/",
+   "time": 1796870372,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Geoscience and civil engineering faculty honored by American Geophysical Union",
+   "link": "https://www.boisestate.edu/news/2026/12/09/geoscience-and-civil-engineering-faculty-honored-by-american-geophysical-union/",
+   "time": 1796847074,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "U researchers win six Utah AI Moonshot awards",
+   "link": "https://attheu.utah.edu/facultystaff/u-researchers-win-six-utah-ai-moonshot-awards/",
+   "time": 1796843275,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Technology & Engineering",
+   "screened": true,
+   "rescreened": true,
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "Starlet Grijalva: Finding belonging through mentorship",
+   "link": "https://in.nau.edu/news/starlet-grijalva/",
+   "time": 1796835947,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "NAU Biomechatronics Lab taking new rehab device to clinical trials",
+   "link": "https://in.nau.edu/news/lerner-clinical-trials/",
+   "time": 1796835621,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "U spinout Avulux gains FDA migraine lens nod",
+   "link": "https://attheu.utah.edu/facultystaff/u-spinout-avulux-gains-fda-migraine-lens-nod/",
+   "time": 1796834231,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true,
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Popular Science",
+   "title": "Earliest known elephant hunt discovered in Ethiopia",
+   "link": "https://www.popsci.com/science/earliest-known-elephant-hunt-ethiopia/",
+   "time": 1796832000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41586-026-11386-7",
+   "author": "David R. Braun",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "NASA",
+   "title": "NASA’s EXCITE Balloon Mission Ready for Antarctic Flight",
+   "link": "https://science.nasa.gov/missions/scientific-balloons/nasas-excite-balloon-mission-ready-for-antarctic-flight/",
+   "time": 1796830627,
+   "summary": "NASA’s EXCITE scientific balloon mission has completed preparations for a multiday flight from Antarctica.",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.3847/1538-3881/aac3df",
+   "author": "Laura Kreidberg",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University",
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Scientific American",
+   "title": "Physicists squeeze a tiny mirror toward the quantum realm",
+   "link": "https://www.scientificamerican.com/article/physicists-squeeze-a-tiny-mirror-toward-the-quantum-realm/",
+   "time": 1796816700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41567-026-03537-4",
+   "author": "Benjamin B. Lane",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "WyoFile",
+   "title": "Wyoming steers more federal money to maternity and emergency healthcare",
+   "link": "https://wyofile.com/wyoming-steers-more-federal-money-to-maternity-care-emergency-services/",
+   "time": 1796815440,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Nature Astronomy",
+   "title": "Detection of the aromatic molecule benzonitrile towards an accreting prestellar core",
+   "link": "https://www.nature.com/articles/s41550-026-03023-0",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41550-026-03023-0",
+   "author": "Samantha Scibelli",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature",
+   "title": "The oldest known elephant butchery event",
+   "link": "https://www.nature.com/articles/s41586-026-11386-7",
+   "time": 1796774400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41586-026-11386-7",
+   "author": "David R. Braun",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Montana Free Press",
+   "title": "Study: BC coal pollution still spreading into Montana and Idaho waters as treatment falls short",
+   "link": "https://montanafreepress.org/2026/12/08/study-bc-coal-pollution-still-spreading-into-montana-and-idaho-waters-as-treatment-falls-short/",
+   "time": 1796761063,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Space.com",
+   "title": "Mars was habitable multiple times in its history. Could life still be there?",
+   "link": "https://www.space.com/astronomy/mars/mars-was-habitable-multiple-times-in-its-history-could-life-still-be-there",
+   "time": 1796756400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1126/science.adp0865",
+   "author": "B. L. Ehlmann",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Engineering Student Wins Three Awards for Synthetic Biology Research",
+   "link": "https://www.usu.edu/today/story/usu-engineering-student-wins-three-awards-for-synthetic-biology-research",
+   "time": 1796756400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State Public Radio Environment",
+   "title": "Super El Niño could supercharge the desert Southwest’s next wildfire season",
+   "link": "https://www.boisestatepublicradio.org/environment/2026-12-08/super-el-nino-wildfire-rain",
+   "time": 1796753197,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Mālama & kōkua",
+   "link": "https://attheu.utah.edu/facultystaff/malama-kokua/",
+   "time": 1796748223,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Nuclear fusion: Germany’s best hopes",
+   "link": "https://engr.source.colostate.edu/nuclear-fusion-germanys-best-hopes/",
+   "time": 1796741409,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Satellites detect a bigger rise in CO2",
+   "link": "https://engr.source.colostate.edu/satellites-detect-a-bigger-rise-in-co2/",
+   "time": 1796741214,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Saturn’s icy moon may be making alien life easier to find",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
+   "time": 1796737343,
+   "summary": "Saturn’s moon Enceladus may have a natural mechanism that makes searching for alien life significantly easier. Researchers discovered that droplets from its hidden ocean undergo a freezing and fragmentation process that separates and concentrates chemical compounds into individual ice grains. If life exists beneath the moon’s icy crust, its molecular signatures could be concentrated in a small fraction of these particles.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1126/sciadv.aee7256",
+   "author": "Frank Postberg",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Live Science",
+   "title": "China's secretive Tianwen-2 probe snags first samples from Earth's mysterious 'quasi-moon'",
+   "link": "https://www.livescience.com/space/space-exploration/chinas-secretive-tianwen-2-probe-snags-first-samples-from-earths-mysterious-quasi-moon",
+   "time": 1796727600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.3847/2041-8213/aea6b6",
+   "author": "Benjamin N. L. Sharkey",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Scientists discover how to destroy nearly indestructible “forever chemicals”",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
+   "time": 1796700021,
+   "summary": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1073/pnas.2613985123",
+   "author": "Min Long",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261207182454.htm",
+   "time": 1796690534,
+   "summary": "MIT physicists have brought a surprisingly large object to the brink of the quantum world simply by measuring its movements. Using laser light and sophisticated data filtering, the researchers stripped away much of the ordinary vibrational noise in a mechanical beam about as long as the width of a human hair. The achievement pushes the boundaries of quantum physics and could help scientists finally determine whether gravity obeys quantum rules.",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41567-026-03537-4",
+   "author": "Benjamin B. Lane",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Physics",
+   "title": "Dual flat-band surface states in thick rhombohedral graphene",
+   "link": "https://www.nature.com/articles/s41567-026-03457-3",
+   "time": 1796688000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Physics",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41567-026-03457-3",
+   "author": "Yi Guo",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Genetics",
+   "title": "Plasma cell identity escape is associated with resistance to anti-BCMA T cell-redirecting therapy in multiple myeloma",
+   "link": "https://www.nature.com/articles/s41588-026-02869-4",
+   "time": 1796688000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41588-026-02869-4",
+   "author": "Francesco Maura",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Mayo Clinic in Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Iguana antiviral protein could protect humans from dengue, Zika, yellow fever",
+   "link": "https://attheu.utah.edu/health-medicine/iguana-antiviral-protein-could-protect-humans-from-dengue-zika-yellow-fever/",
+   "time": 1796675021,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/science.adz8341",
+   "author": "Ian N. Boys",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "Why your AI’s ‘bedside manner’ might not matter as much as you think",
+   "link": "https://in.nau.edu/news/ai_sleep_study/",
+   "time": 1796664233,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Mann publishes on French cultural persistence in Indiana",
+   "link": "https://www.boisestate.edu/news/2026/12/07/mann-publishes-on-french-cultural-persistence-in-indiana/",
+   "time": 1796662695,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Los Alamos selected to lead and support additional Genesis Mission projects",
+   "link": "https://www.lanl.gov/media/news/1207-genesis-mission-projects",
+   "time": 1796655960,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi_tries": 1,
+   "region": true
+  },
+  {
+   "source": "Sciworthy",
+   "title": "Life-essential elements affect the properties of exoplanets",
+   "link": "https://sciworthy.com/life-essential-elements-affect-the-properties-of-exoplanets/",
+   "time": 1796644834,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Chemistry",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.3847/1538-3881/ae82fd",
+   "author": "Ellen Costa-Almeida",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "The Debrief",
+   "title": "New Research on Mars Reveals Surprising Possibilities for Life—and Major Obstacles to Terraforming",
+   "link": "https://thedebrief.org/THEDEBRIEF/space/new-research-on-mars-reveals-surprising-possibilities-for-life-and-major-obstacles-to-terraforming",
+   "time": 1796481433,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1126/science.adp0865",
+   "author": "B. L. Ehlmann",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "Featured Spotlight: NAU’s Venture Studio at the AGx Arizona Hackathon",
+   "link": "https://in.nau.edu/news/featured-spotlight-agx-arizona-hackathon/",
+   "time": 1796427293,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Courtheyn publishes article in NACLA Report on the Americas",
+   "link": "https://www.boisestate.edu/news/2026/12/04/courtheyn-publishes-article-in-nacla-report-on-the-americas/",
+   "time": 1796420543,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1080/10714839.2026.2721060",
+   "author": "Christopher Courtheyn",
+   "local_checked": 1797826102,
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Student team trains robot dog to detect methane leaks",
+   "link": "https://engr.source.colostate.edu/student-team-trains-robot-dog-to-detect-methane-leaks/",
+   "time": 1796419594,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Bridging the gap between behavioral health and violence prevention",
+   "link": "https://www.boisestate.edu/news/2026/12/04/bridging-the-gap-between-behavioral-health-and-violence-prevention/",
+   "time": 1796415813,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "Ask an Expert â Holiday Harmony With the In-Laws",
+   "link": "https://www.usu.edu/today/story/ask-an-expert--holiday-harmony-with-the-in-laws",
+   "time": 1796410800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "The Debrief",
+   "title": "NASA's Asteroid Bennu Samples Reveal a Missing Piece in the Mystery of How Life Began",
+   "link": "https://thedebrief.org/THEDEBRIEF/space/nasas-asteroid-bennu-samples-reveal-a-missing-piece-in-the-mystery-of-how-life-began",
+   "time": 1796390895,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41586-026-11329-2",
+   "author": "Yuta Hirakawa",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Neuroscience",
+   "title": "Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD",
+   "link": "https://www.nature.com/articles/s41593-026-02516-5",
+   "time": 1796342400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Health & Medicine",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1038/s41593-026-02516-5",
+   "author": "Ju Gao",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Magnetic dopants help hot electrons go the distance in quantum dot solids",
+   "link": "https://www.lanl.gov/media/news/1203-magnetic-dopants",
+   "time": 1796339700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi_tries": 1,
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "60,000 years of environmental history preserved in Fish Lake mud",
+   "link": "https://attheu.utah.edu/research/60000-years-of-environmental-history-preserved-in-fish-lake-mud/",
+   "time": 1796339402,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Water shaped her life — now she’s modeling Idaho’s water-energy future",
+   "link": "https://www.boisestate.edu/news/2026/12/03/water-shaped-her-life-now-shes-modeling-idahos-water-energy-future/",
+   "time": 1796337818,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "TeCoBot: These jointless robots bend like elephant trunks and dock into teams",
+   "link": "https://engr.source.colostate.edu/tecobot-these-jointless-robots-bend-like-elephant-trunks-and-dock-into-teams/",
+   "time": 1796337650,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "From setbacks to the Space Station: Engineering student’s long way to NASA",
+   "link": "https://www.boisestate.edu/news/2026/12/03/from-setbacks-to-the-space-station-engineering-students-long-way-to-nasa/",
+   "time": 1796334087,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "CSU professor receives grant to advance photonic chips for AI and sensing applications",
+   "link": "https://engr.source.colostate.edu/csu-professor-receives-grant-to-advance-photonic-chips-for-ai-and-sensing-applications/",
+   "time": 1796329256,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU's UWLP Releases New Research on American Indian and Hispanic Women in Utah",
+   "link": "https://www.usu.edu/today/story/usus-uwlp-releases-new-research-on-american-indian-and-hispanic-women-in-utah",
+   "time": 1796324400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Students Get Firsthand Look at the Forefront of Structural Engineering",
+   "link": "https://www.usu.edu/today/story/usu-students-get-firsthand-look-at-the-forefront-of-structural-engineering",
+   "time": 1796324400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Researcher Seeks to Help Western Gateway Communities Get Ahead of Change",
+   "link": "https://www.usu.edu/today/story/usu-researcher-seeks-to-help-western-gateway-communities-get-ahead-of-change",
+   "time": 1796324400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1177/0739456X261477370",
+   "author": "Philip Stoker",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona",
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "NAU engineers find a cheaper way to pull carbon from the air",
+   "link": "https://in.nau.edu/news/direct-air-capture-2/",
+   "time": 1796314106,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Thousands of years of history: Anthropology grad pursues research in Afghanistan",
+   "link": "https://www.boisestate.edu/news/2026/12/02/thousands-of-years-of-history-anthropology-grad-pursues-research-in-afghanistan/",
+   "time": 1796251351,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Pakala elected to national engineering education Board of Directors",
+   "link": "https://www.boisestate.edu/news/2026/12/02/pakala-elected-to-national-engineering-education-board-of-directors/",
+   "time": 1796250421,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "One body, two systems: Integrating dental and medical care improves dental follow-up",
+   "link": "https://attheu.utah.edu/health-medicine/one-body-two-systems-integrating-dental-and-medical-care-improves-dental-follow-up/",
+   "time": 1796248491,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1177/00220345261502392",
+   "author": "J.L. Bullock",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "Humans of NAU: Jacob Orduño",
+   "link": "https://in.nau.edu/news/humans-of-nau-jacob-orduno/",
+   "time": 1796238799,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "Lessons in the wild",
+   "link": "https://in.nau.edu/news/lessons-in-the-wild/",
+   "time": 1796238499,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "USU Researchers Aim to Make Biological Engineering More Predictable",
+   "link": "https://www.usu.edu/today/story/usu-researchers-aim-to-make-biological-engineering-more-predictable",
+   "time": 1796238000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "New Grant Awarded to Psychology Professor to Expand Telehealth Services in Rural School Districts",
+   "link": "https://www.usu.edu/today/story/new-grant-awarded-to-psychology-professor-to-expand-telehealth-services-in-rural-school-districts",
+   "time": 1796238000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "WyoFile",
+   "title": "In tony Teton County, 1 in 8 households experience food insecurity",
+   "link": "https://wyofile.com/in-tony-teton-county-1-in-8-households-experience-food-insecurity/",
+   "time": 1796234400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Boise State News",
+   "title": "Online nursing student thunders toward bachelor’s degree",
+   "link": "https://www.boisestate.edu/news/2026/12/01/online-nursing-student-blue-thunder/",
+   "time": 1796165767,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Colorado State Engineering",
+   "title": "Colorado State atmospheric scientist makes history, elected president of the American Meteorological Society",
+   "link": "https://engr.source.colostate.edu/colorado-state-atmospheric-scientist-makes-history-elected-president-of-the-american-meteorological-society/",
+   "time": 1796149733,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Planetary Science Institute",
+   "title": "A New Look at Neptune’s Hidden Asteroids",
+   "link": "https://www.psi.edu/blog/a-new-look-at-neptunes-hidden-asteroids/",
+   "time": 1796148653,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.3847/2041-8213/aead9a",
+   "author": "Megan E. Schwamb",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Planetary Science Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Utah study compares NFL international travel strategies",
+   "link": "https://attheu.utah.edu/athletics/utah-study-compares-nfl-international-travel-strategies/",
+   "time": 1796144571,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Northern Arizona University News",
+   "title": "How NAU is addressing the state’s SLP shortage",
+   "link": "https://in.nau.edu/news/slp-shortage/",
+   "time": 1796071594,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Expanding medical education in rural Utah",
+   "link": "https://attheu.utah.edu/facultystaff/expanding-medical-education-in-rural-utah/",
+   "time": 1796066251,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Yale Environment 360",
+   "title": "Disease-Carrying Mosquitos Push Hawaii's Honeycreepers to the Brink",
+   "link": "https://e360.yale.edu/digest/mosquitoes-climb-chase-hawaiian-honeycreepers-toward-extinction",
+   "time": 1796065920,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.1002/ece3.73550",
+   "author": "John H. Neddermeyer",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Northern Arizona University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "The Debrief",
+   "title": "NASA’s James Webb Space Telescope Reveals the Violent Processes Behind Stellar Deaths",
+   "link": "https://thedebrief.org/THEDEBRIEF/astronomy/nasa-s-james-webb-space-telescope-reveals-the-violent-processes-behind-stellar-deaths",
+   "time": 1796045464,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "field": "Space & Astronomy",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.3847/2041-8213/aea901",
+   "author": "Tea Temim",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Los Alamos National Laboratory",
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "eLife",
+   "title": "Male chickadees with better spatial cognition sire more extra-pair young",
+   "link": "https://elifesciences.org/articles/110905",
+   "time": 1795564800,
+   "summary": "Across animal taxa, females commonly mate with more than one male, even in monogamous mating systems. These extra-pair copulations and resulting young may increase the fitness of the female via a variety of mechanisms. The ‘good genes’ hypothesis suggests that socially monogamous females mate outside their pair bond to increase the fitness of their offspring via indirect genetic benefits, because extra-pair males do not provide parental care. We tested this hypothesis by quantifying extra-pair paternity in nonmigratory, food-caching mountain chickadees ( Poecile gambeli ). Chickadees rely on spatial cognition to recover scattered food caches, and variation in spatial cognition is associated with increased survival, longer lifespan, and is heritable. However, less is known about the role of sexual selection on spatial cognitive abilities. In the current study, we found that (1) males with better spatial cognitive abilities sired more extra-pair young and produced heavier offspring in their own nests compared to their poorer-performing counterparts, and (2) extra-pair males had significantly better spatial cognition than the social males they cuckolded. These results suggest that sexual selection shapes the evolution of spatial cognition in food-caching chickadees and are consistent with the good genes hypothesis, which posits that females gain indirect genetic benefits via extra-pair young.",
+   "track": true,
+   "image": "",
+   "field": "Biology",
+   "screened": true,
+   "rescreened": true,
+   "doi": "10.7554/eLife.110905",
+   "author": "Carrie L Branch",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "UNR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Los Alamos National Laboratory",
+   "title": "Los Alamos National Laboratory stands up Office of Biology and Biotechnology to strengthen national impact",
+   "link": "https://www.lanl.gov/media/news/1123-biology-and-biotechnology-office",
+   "time": 1795446540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1,
+   "region": true
+  }
+ ]
+}

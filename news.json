@@ -26,7 +26,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1159/000452660",
-   "author": "Mahesh J. Fuldeore"
+   "author": "Mahesh J. Fuldeore",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific American",
@@ -79,7 +80,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1073/pnas.2003745117",
-   "author": "Rufus A. Johnstone"
+   "author": "Rufus A. Johnstone",
+   "local_checked": 1797826102
   },
   {
    "source": "Live Science",
@@ -145,7 +147,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.37828/em.2026.103.10",
-   "author": "Barna Páll-Gergely"
+   "author": "Barna Páll-Gergely",
+   "local_checked": 1797826102
   },
   {
    "source": "ScienceAlert",
@@ -159,7 +162,8 @@
    "rescreened": true,
    "field": "Physics",
    "doi": "10.1016/j.mattod.2026.103477",
-   "author": "Abhijit Biswas"
+   "author": "Abhijit Biswas",
+   "local_checked": 1797826102
   },
   {
    "source": "ScienceAlert",
@@ -186,7 +190,8 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "10.1146/annurev-anchem-071924-103847",
-   "author": "Matthew A. McDonald"
+   "author": "Matthew A. McDonald",
+   "local_checked": 1797826102
   },
   {
    "source": "The Guardian Science",
@@ -215,97 +220,6 @@
    "doi": ""
   },
   {
-   "source": "WIRED Science",
-   "title": "This Screen-Free Digital Camera Makes It Painless to Print Photos",
-   "link": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/",
-   "time": 1797768000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "WIRED Science",
-   "title": "The Best Aer Deals (2026): 15% Off Travel Backpacks, Slings, and More",
-   "link": "https://www.wired.com/story/best-aer-deals-december-2026/",
-   "time": 1797765300,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "WIRED Science",
-   "title": "10 Best Coffee Subscriptions (2026), Tested by Caffeine Hounds",
-   "link": "https://www.wired.com/story/best-coffee-subscription/",
-   "time": 1797764760,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "WIRED Science",
-   "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
-   "link": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
-   "time": 1797762600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "The Verge Science",
-   "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-   "time": 1797767955,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Physics",
-   "doi": ""
-  },
-  {
-   "source": "Gizmodo",
-   "title": "Hot Mics Are Literally Everywhere Right Now",
-   "link": "https://gizmodo.com/hot-mics-are-everywhere-ai-gadgets-2000852856",
-   "time": 1797768057,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "Futurism",
-   "title": "AI Is Causing an Absolutely Staggering Increase in Global Carbon Emissions, New Paper Finds",
-   "link": "https://futurism.com/science-energy/ai-causing-staggering-increase-global-carbon-emissions",
-   "time": 1797771000,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
    "source": "New Atlas",
    "title": "OpenAI's Skydive could render your mouse and keyboard obsolete",
    "link": "https://newatlas.com/ai-humanoids/openai-skydive-computer-control/",
@@ -323,71 +237,6 @@
    "title": "Clever gadget works like a digital nanny to keep your child on task",
    "link": "https://newatlas.com/children/skylight-buddy-child-routine-chores-motivation/",
    "time": 1797753780,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Trust Me: All Photographers Need These 3 Types of Cameras",
-   "link": "https://www.cnet.com/tech/computing/i-learned-every-photographer-needs-these-three-types-of-cameras/",
-   "time": 1797771634,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "From 90-Minute Movies to Martial Arts: How to Find Netflix’s Hidden Genres",
-   "link": "https://www.cnet.com/culture/entertainment/netflix-has-hundreds-of-secret-genre-categories-heres-how-to-get-into-all-of-them/",
-   "time": 1797771612,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "I Made a Mess at Work and Hired Robots to Clean It",
-   "link": "https://www.cnet.com/videos/robot-vacuums-tested-on-office-mess/",
-   "time": 1797771600,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Need Last-Minute Gifts? 57+ Amazon Super Sunday Deals on Apple, Kindle, Ninja and More",
-   "link": "https://www.cnet.com/news-live/live-amazon-super-sunday-deals/",
-   "time": 1797769388,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Oura Ring 5 vs. Oura Ring 4: This Is the One You Should Buy",
-   "link": "https://www.cnet.com/health/fitness/oura-ring-5-vs-oura-ring-4/",
-   "time": 1797759553,
    "summary": "",
    "track": true,
    "image": "",
@@ -434,7 +283,8 @@
    "rescreened": true,
    "field": "Other",
    "doi": "10.1016/j.envpol.2020.114299",
-   "author": "Andrew Turner"
+   "author": "Andrew Turner",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -448,7 +298,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s43587-026-01287-9",
-   "author": "Caspar Glock"
+   "author": "Caspar Glock",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -462,7 +313,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/j.cell.2026.11.021",
-   "author": "Qihao Sun"
+   "author": "Qihao Sun",
+   "local_checked": 1797826102
   },
   {
    "source": "Phys.org",
@@ -593,33 +445,15 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1126/science.adz8341",
-   "author": "Ian N. Boys"
-  },
-  {
-   "source": "Futurism",
-   "title": "Grisly Ad Campaign Shows What It Would Be Like If Parents Talked to Their Kids Like AI Is Doing Without Their Knowledge",
-   "link": "https://futurism.com/artificial-intelligence/grisly-ad-campaign-ai-kids",
-   "time": 1797789060,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "Futurism",
-   "title": "Increasing Numbers of Restaurants Are Serving Lab-Grown Meat",
-   "link": "https://futurism.com/future-society/restaurants-serving-lab-grown-cultured-meat",
-   "time": 1797785340,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
+   "author": "Ian N. Boys",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
   },
   {
    "source": "Futurism",
@@ -635,32 +469,6 @@
    "doi": ""
   },
   {
-   "source": "Inverse",
-   "title": "65 Cheap Things Selling Out on Amazon That Are Straight Fire",
-   "link": "https://www.inverse.com/shopping/cheap-things-selling-out-on-amazon-that-are-straight-fire",
-   "time": 1797782425,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "Inverse",
-   "title": "What Happens In 'Avengers: Secret Wars'? Everything You Need To Know About The Comic Crossover Event",
-   "link": "https://www.inverse.com/entertainment/avengers-doomsday-secret-wars-comic-books-explained",
-   "time": 1797778825,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
    "source": "New Atlas",
    "title": "Biodegradable paper water bottles edge closer to toppling plastic",
    "link": "https://newatlas.com/materials/biodegradable-paper-bottles-hybrid-coating/",
@@ -672,46 +480,8 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "10.1002/advs.78972",
-   "author": "Vikramjeet Singh"
-  },
-  {
-   "source": "New Atlas",
-   "title": "XL tiny house is built for full-time small living",
-   "link": "https://newatlas.com/tiny-houses/solina-mini-domy/",
-   "time": 1797775380,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Is It Too Late to Ship Christmas Gifts? What About Amazon? Essential Last-Minute Shipping Dates",
-   "link": "https://www.cnet.com/tech/when-do-you-need-to-buy-or-send-that-gift-to-get-it-there-by-christmas/",
-   "time": 1797778923,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "These Board Game Deals Are Perfect for Keeping the Whole Family Entertained Over Christmas Break",
-   "link": "https://www.cnet.com/deals/best-board-game-deals/",
-   "time": 1797778815,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
+   "author": "Vikramjeet Singh",
+   "local_checked": 1797826102
   },
   {
    "source": "Astronomy Magazine",
@@ -764,7 +534,8 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "10.1001/jamahealthforum.2026.4105",
-   "author": "Roy H. Perlis"
+   "author": "Roy H. Perlis",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -778,7 +549,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s44360-026-00216-9",
-   "author": "Liping Huang"
+   "author": "Liping Huang",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -792,7 +564,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1098/rsos.261623",
-   "author": "Fletcher John Noble"
+   "author": "Fletcher John Noble",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -806,7 +579,8 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "10.1007/s44366-026-0107-x",
-   "author": "Ying Ji"
+   "author": "Ying Ji",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -820,7 +594,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1111/risa.70381",
-   "author": "Nick Simonsen"
+   "author": "Nick Simonsen",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -834,7 +609,15 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1029/2026JD047280",
-   "author": "Zhiyi Song"
+   "author": "Zhiyi Song",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "NCAR"
+    ],
+    "utah": false
+   }
   },
   {
    "source": "Environmental Health News",
@@ -861,7 +644,8 @@
    "rescreened": true,
    "field": "Space & Astronomy",
    "doi": "10.1038/s41550-026-02928-0",
-   "author": "Jesse T. Coburn"
+   "author": "Jesse T. Coburn",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -875,7 +659,8 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "10.1038/s41928-026-01644-x",
-   "author": "Ernest Y. Wu"
+   "author": "Ernest Y. Wu",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -927,7 +712,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -992,7 +777,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -1005,7 +790,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Space.com",
@@ -1032,7 +817,8 @@
    "rescreened": true,
    "field": "Physics",
    "doi": "10.48550/arXiv.2612.10509",
-   "author": "Jaime Mendoza Hernández"
+   "author": "Jaime Mendoza Hernández",
+   "local_checked": 1797826102
   },
   {
    "source": "Gizmodo",
@@ -1045,85 +831,6 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi": ""
-  },
-  {
-   "source": "Gizmodo",
-   "title": "Watch the ‘Avengers: Doomsday’ Post-Credits Done in Cardboard",
-   "link": "https://gizmodo.com/watch-the-avengers-doomsday-post-credits-done-in-cardboard-2000854590",
-   "time": 1797801354,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "Gizmodo",
-   "title": "The Big New Trailers and Info From Jump Festa 2027",
-   "link": "https://gizmodo.com/the-big-new-trailers-and-info-from-jump-festa-2027-2000854573",
-   "time": 1797796204,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "Inverse",
-   "title": "Dune’s Most Important Technology Reveals The Real-Life Challenges Of Saving Water",
-   "link": "https://www.inverse.com/entertainment/dune-stillsuits-real-life-science",
-   "time": 1797793224,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": "10.3389/frspt.2024.1391200",
-   "author": "Sofia Etlin"
-  },
-  {
-   "source": "CNET Science",
-   "title": "Today’s NYT Strands Hints, Spangram and Answers for Monday, Dec. 21, #1023",
-   "link": "https://www.cnet.com/tech/gaming/todays-nyt-strands-hints-answers-spangram-december-21-puzzle-1023/",
-   "time": 1797804012,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Today’s NYT Connections Hints and Answers for Monday, Dec. 21, #1289",
-   "link": "https://www.cnet.com/tech/gaming/todays-nyt-connections-hints-answers-december-21-puzzle-1289/",
-   "time": 1797804012,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Are ‘Elf’ and ‘The Grinch’ Giving You Fatigue? Watch These Alternative Christmas Movies Instead",
-   "link": "https://www.cnet.com/culture/entertainment/elf-home-alone-alternative-christmas-movies/",
-   "time": 1797800413,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
    "doi": ""
   },
   {
@@ -1151,7 +858,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1128/aem.01749-26",
-   "author": "Adam Robinson"
+   "author": "Adam Robinson",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -1230,7 +938,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.4038/cjs.v55i5.9956",
-   "author": "R. M. Pabasara Abeywickrama"
+   "author": "R. M. Pabasara Abeywickrama",
+   "local_checked": 1797826102
   },
   {
    "source": "Environmental Health News",
@@ -1243,7 +952,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Environmental Health News",
@@ -1270,7 +979,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.3390/nu18213694",
-   "author": "Courtney L. Millar"
+   "author": "Courtney L. Millar",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -1284,7 +994,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1038/s41413-026-00586-6",
-   "author": "Hema Kalyanaraman"
+   "author": "Hema Kalyanaraman",
+   "local_checked": 1797826102
   },
   {
    "source": "Phys.org",
@@ -1297,7 +1008,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -1310,7 +1021,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1323,7 +1034,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "ScienceAlert",
@@ -1337,7 +1048,15 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1038/s41586-026-11386-7",
-   "author": "David R. Braun"
+   "author": "David R. Braun",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
   },
   {
    "source": "Scientific Reports",
@@ -1351,7 +1070,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-71985-2",
-   "author": "Liang Huang"
+   "author": "Liang Huang",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific Reports",
@@ -1365,7 +1085,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-67072-1",
-   "author": "Liangyuan Chen"
+   "author": "Liangyuan Chen",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific Reports",
@@ -1379,7 +1100,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-54199-4",
-   "author": "Kaiyue Wang"
+   "author": "Kaiyue Wang",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific Reports",
@@ -1393,7 +1115,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-84741-3",
-   "author": "Soo Hyun Lee"
+   "author": "Soo Hyun Lee",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific Reports",
@@ -1407,7 +1130,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-70956-x",
-   "author": "Charlène Duchanois"
+   "author": "Charlène Duchanois",
+   "local_checked": 1797826102
   },
   {
    "source": "Scientific Reports",
@@ -1421,46 +1145,8 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-84391-5",
-   "author": "Yaseen Alduwayl"
-  },
-  {
-   "source": "The Verge Science",
-   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-   "time": 1797818929,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Technology & Engineering",
-   "doi": ""
-  },
-  {
-   "source": "Inverse",
-   "title": "30 Years Later, Hollywood Is Still Chasing The Shocking Twist Of The '90s Most Iconic Horror Movie",
-   "link": "https://www.inverse.com/entertainment/scream-30-year-anniversary",
-   "time": 1797807624,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Other",
-   "doi": ""
-  },
-  {
-   "source": "CNET Science",
-   "title": "Standing Too Close to the Microwave? Cancer Doctors Explain the Real Risks",
-   "link": "https://www.cnet.com/health/standing-front-microwave-cancer-doctors-real-risks/",
-   "time": 1797814892,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": ""
+   "author": "Yaseen Alduwayl",
+   "local_checked": 1797826102
   },
   {
    "source": "Spaceflight Now",
@@ -1539,7 +1225,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1016/j.neuroscience.2026.06.003",
-   "author": "Susan D. Lee"
+   "author": "Susan D. Lee",
+   "local_checked": 1797826102
   },
   {
    "source": "Earth.com",
@@ -1551,7 +1238,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Physics"
+   "field": "Physics",
+   "doi": ""
   },
   {
    "source": "Earth.com",
@@ -1563,7 +1251,10 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": "10.1056/NEJMoa2610676",
+   "author": "Thomas J. Schnitzer",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -1577,7 +1268,8 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1126/science.aee9865",
-   "author": "Laura Pereira Furquim"
+   "author": "Laura Pereira Furquim",
+   "local_checked": 1797826102
   },
   {
    "source": "SciTechDaily",
@@ -1591,7 +1283,15 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "10.1093/jmammal/gyag112",
-   "author": "Christy M McCain"
+   "author": "Christy M McCain",
+   "local_checked": 1797826102,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
   },
   {
    "source": "SciTechDaily",
@@ -1605,7 +1305,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/j.immuni.2026.11.008",
-   "author": "Barbora Schonfeldova"
+   "author": "Barbora Schonfeldova",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1619,7 +1320,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s43016-026-01466-2",
-   "author": "Steven Lord"
+   "author": "Steven Lord",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1633,7 +1335,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/j.envres.2026.126432",
-   "author": "Kazuki Matsumoto"
+   "author": "Kazuki Matsumoto",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1647,7 +1350,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1111/mcn.70316",
-   "author": "Rizky Werdaningtyas"
+   "author": "Rizky Werdaningtyas",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1661,7 +1365,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/j.lanepe.2026.101951",
-   "author": "Amy Finlay"
+   "author": "Amy Finlay",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1675,7 +1380,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/S0140-6736(26)01478-9",
-   "author": "Spiros Denaxas"
+   "author": "Spiros Denaxas",
+   "local_checked": 1797826102
   },
   {
    "source": "News-Medical",
@@ -1689,7 +1395,78 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1016/j.jacadv.2026.103247",
-   "author": "Amier Haidar"
+   "author": "Amier Haidar",
+   "local_checked": 1797826102
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Human adaptation to climate change drives increased pathogen spillover risk",
+   "link": "https://www.nature.com/articles/s41467-026-80482-z",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41467-026-80482-z",
+   "author": "Scott L. Nuismer",
+   "local_checked": 1797826102
+  },
+  {
+   "source": "KSL",
+   "title": "Blood drive honors Pleasant Grove father battling leukemia while giving back to others",
+   "link": "https://www.ksl.com/article/51653403/blood-drive-honors-pleasant-grove-father-battling-leukemia-while-giving-back-to-others",
+   "time": 1797794820,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "A water crisis in the Amazon tests Brazil's reliance on hydropower as data centers expand",
+   "link": "https://www.ksl.com/article/news/world/a-water-crisis-in-the-amazon-tests-brazils-reliance-on-hydropower-as-data-centers-expand/51653357",
+   "time": 1797793380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "3 rules for navigating health advice on social media",
+   "link": "https://www.ksl.com/article/51651101/3-rules-for-navigating-health-advice-on-social-media",
+   "time": 1797759120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "New Atlas",
+   "title": "First next-gen weight-loss drug of its kind hits US shelves within weeks",
+   "link": "https://newatlas.com/diet-nutrition/first-next-gen-weight-loss-drug/",
+   "time": 1797820846,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
   }
  ],
  "rejected": []

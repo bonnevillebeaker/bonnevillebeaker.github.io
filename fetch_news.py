@@ -13,6 +13,7 @@ import urllib.error
 from urllib.parse import quote, unquote, urlparse
 from zoneinfo import ZoneInfo
 
+import local_authors
 import science_sources
 
 # Feed URLs that were already set by hand. These win over everything else.
@@ -21,6 +22,19 @@ FEED_OVERRIDES = {
     "Medical Xpress": "https://medicalxpress.com/rss-feed/",
     "Tech Xplore": "https://techxplore.com/rss-feed/",
     "NASA": "https://www.nasa.gov/news-release/feed/",
+    "Utah State University Today": "https://www.usu.edu/today/rss/UtahStateToday.xml",
+    "KUER Science & Environment": "https://www.kuer.org/science-environment.rss",
+    "NPR Science": "https://feeds.npr.org/1007/rss.xml",
+    "Gizmodo": "https://gizmodo.com/science/feed",
+    "KSL": "https://www.ksl.com/rss/news",
+    "High Country News": "https://www.hcn.org/feed/",
+    "Boise State Public Radio Environment": "https://www.boisestatepublicradio.org/environment.rss",
+    "WyoFile": "https://wyofile.com/feed/",
+    "Montana Free Press": "https://montanafreepress.org/feed/",
+    "Boise State News": "https://www.boisestate.edu/news/feed/",
+    "University of Wyoming News": "https://www.uwyo.edu/news/rss/index.xml",
+    "Colorado State Engineering": "https://engr.source.colostate.edu/feed/",
+    "Northern Arizona University News": "https://in.nau.edu/news/feed/",
 }
 FEED_CACHE = "feeds.json"      # {name: {"feed": url or "", "checked": unix time}}
 RECHECK_MISSING_DAYS = 7       # look again for a feed on sites where none was found
@@ -29,6 +43,16 @@ MAX_NEW_PER_FEED = 10          # new stories taken from one feed per run (the re
 FETCH_WORKERS = 12             # feeds downloaded at the same time
 FEED_TIMEOUT = 20              # seconds to wait for one feed
 TZ = ZoneInfo("America/Denver")
+
+# ---- One-time backfill: tick "backfill" when running the workflow by hand (sets BACKFILL_DAYS) ----
+# Reads older pages of the local outlets' feeds and raises the per-run limits so last month's papers
+# get their DOI, author and local checks in one go. Anything unfinished continues in the hourly runs.
+BACKFILL_DAYS = int(os.environ.get("BACKFILL_DAYS") or 0)
+BACKFILL_PAGES = 15            # most pages read per feed
+# Local outlets whose feeds have older pages (?paged=2, 3 ...). The others offer only their latest stories.
+PAGED_FEEDS = {"University of Utah (@theU)", "Utah Geological Survey", "High Country News", "WyoFile",
+               "Montana Free Press", "Boise State News", "Colorado State Engineering",
+               "Northern Arizona University News"}
 # Whole words only. Add or remove words as you like.
 BAD = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|damn\w*|crap|piss\w*|cunt\w*)\b", re.I)
 
@@ -42,7 +66,7 @@ OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 # Stories screened at the same time. Must not exceed OLLAMA_NUM_PARALLEL, which news.yml sets from the
 # same SCREEN_WORKERS value. On a small CPU-only runner more than 2 or 3 gives little extra speed.
 SCREEN_WORKERS = max(1, int(os.environ.get("SCREEN_WORKERS", "2")))
-MAX_TAGS_PER_RUN = 300       # the time budget below is the real limit; the rest wait for the next run
+MAX_TAGS_PER_RUN = 1500 if BACKFILL_DAYS else 300       # the time budget below is the real limit; the rest wait for the next run
 TIME_BUDGET = 20 * 60        # seconds spent tagging per run, so a slow runner never hangs the job
 
 # If the model isn't available, tag by keywords so the tags still appear. Those stories are marked
@@ -174,6 +198,9 @@ def tag_untagged(data, archive):
             list(pool.map(work, todo))
         print(f"Screened {state['done']} of {len(todo)} stories in {time.monotonic() - start:.0f}s "
               f"({SCREEN_WORKERS} at a time)")
+    for i in items:   # rules in science_sources.py; the field counts only if the model chose it
+        if science_sources.off_topic(i["source"], i["title"], i["link"], i.get("field") if i.get("screened") else None):
+            i["_drop"] = True
     dropped = [i for i in items if i.get("_drop")]
     if dropped:
         print(f"===== Removed as not science ({len(dropped)}) =====")
@@ -198,9 +225,10 @@ def tag_untagged(data, archive):
 
 # ---- DOIs: the first DOI mentioned on each story's page ----
 DOI_RE = re.compile(r"10\.\d{4,9}(?:/|%2[Ff])[^\s\"'<>]+")
-MAX_DOI_LOOKUPS = 40       # story pages checked per run; the rest wait for the next run
-DOI_PAUSE = 1.0            # seconds between page requests, to be polite to the sites
-DOI_TIME_BUDGET = 5 * 60   # seconds spent on DOI lookups per run
+MAX_DOI_LOOKUPS = 4000 if BACKFILL_DAYS else 40       # story pages checked per run; the rest wait for the next run
+DOI_PAUSE = 1.0            # seconds between page requests to the same site, to be polite
+DOI_HOSTS = 8              # different sites checked at the same time (never two requests to one site)
+DOI_TIME_BUDGET = (15 if BACKFILL_DAYS else 5) * 60   # seconds spent on DOI lookups per run
 
 # Page-address endings that sometimes get glued onto the end of a DOI
 DOI_URL_TAIL = re.compile(r"/(full|abstract|pdf|epdf|html|meta|figures|references|related|suppl\w*)$", re.I)
@@ -227,40 +255,65 @@ def find_doi(text):
             return doi
     return ""
 
+def doi_from_link(link):
+    """The DOI when the story's address already gives it (journal pages), so no page request is needed."""
+    m = re.match(r"https://www\.nature\.com/articles/([sd]\d{5}-\d{3}-\d{5}-\w)(?:[?#/]|$)", link)
+    if m:
+        return "10.1038/" + m.group(1)
+    m = re.match(r"https://elifesciences\.org/articles/(\d+)", link)
+    if m:
+        return "10.7554/eLife." + m.group(1)
+    m = re.match(r"https?://arxiv\.org/abs/(\d{4}\.\d{4,5})", link)
+    if m:
+        return "10.48550/arXiv." + m.group(1)
+    m = DOI_RE.search(link)
+    return re.sub(r"v\d+$", "", clean_doi(m.group(0))) if m else ""
+
 def add_dois(items):
-    """Give each story a 'doi' ('' means none was found). Newest stories first."""
+    """Give each story a 'doi' ('' means none was found). Newest stories first, one request per site at a time."""
     todo = sorted((i for i in items if "doi" not in i), key=lambda i: -i["time"])
     print(len(todo), "stories need a DOI check")
-    start, found = time.monotonic(), 0
-    for i in todo[:MAX_DOI_LOOKUPS]:
-        if time.monotonic() - start > DOI_TIME_BUDGET:
-            print("Out of time for DOI lookups; the rest wait for the next run")
-            break
-        doi = find_doi(f"{i['title']} {i['summary']}")  # a DOI in the feed text needs no page request
-        if not doi:
+    start, found, by_host, pages = time.monotonic(), 0, {}, 0
+    for i in todo:
+        doi = find_doi(f"{i['title']} {i['summary']}") or doi_from_link(i["link"])  # needs no page request
+        if doi:
+            i["doi"] = doi
+            i.pop("doi_tries", None)
+            found += 1
+        elif pages < MAX_DOI_LOOKUPS:
+            pages += 1
+            by_host.setdefault(urlparse(i["link"]).netloc, []).append(i)
+
+    def check_site(stories):
+        failures = n = 0
+        for i in stories:
+            if time.monotonic() - start > DOI_TIME_BUDGET or failures >= 3:
+                break   # out of time, or the site is refusing: the rest wait for the next run
             try:
                 req = urllib.request.Request(i["link"], headers={"User-Agent": "BonnevilleBeaker/1.0"})
                 with urllib.request.urlopen(req, timeout=20) as r:
-                    doi = find_doi(r.read(2_000_000).decode("utf-8", errors="replace"))
+                    i["doi"] = find_doi(r.read(2_000_000).decode("utf-8", errors="replace"))
+                i.pop("doi_tries", None)
+                failures, n = 0, n + bool(i["doi"])
             except Exception as e:
+                failures += 1
                 i["doi_tries"] = i.get("doi_tries", 0) + 1
                 if i["doi_tries"] >= 3:  # give up on pages that keep failing
                     i["doi"] = ""
                     del i["doi_tries"]
                 print("DOI lookup failed:", i["link"], e)
-                time.sleep(DOI_PAUSE)
-                continue
             time.sleep(DOI_PAUSE)
-        i["doi"] = doi
-        i.pop("doi_tries", None)
-        found += bool(doi)
+        return n
+
+    with cf.ThreadPoolExecutor(DOI_HOSTS) as pool:   # busiest sites first, so none is left to run alone at the end
+        found += sum(pool.map(check_site, sorted(by_host.values(), key=len, reverse=True)))
     print(found, "DOIs found,", sum("doi" not in i for i in items), "stories still unchecked")
 
 
 # ---- First authors: looked up from each story's DOI (Crossref first, then DataCite) ----
-MAX_AUTHOR_LOOKUPS = 100   # DOIs looked up per run; the rest wait for the next run
+MAX_AUTHOR_LOOKUPS = 2000 if BACKFILL_DAYS else 100   # DOIs looked up per run; the rest wait for the next run
 AUTHOR_PAUSE = 0.3         # seconds between lookups
-AUTHOR_TIME_BUDGET = 3 * 60
+AUTHOR_TIME_BUDGET = (10 if BACKFILL_DAYS else 3) * 60
 # Crossref asks for a contact address in the User-Agent. Put yours in place of the example.
 AUTHOR_AGENT = "BonnevilleBeaker/1.0 (mailto:you@example.com)"
 
@@ -435,6 +488,41 @@ def read_feed(raw):
                     "image": thumb(e)})
     return out
 
+# ---- Local stories: an Intermountain West outlet, or a paper with an author from the region ----
+LOCAL_DAYS = 31            # how long a story stays in local.json (the Local button on the News page)
+
+def mark_region(items):
+    """"region": True on stories from Intermountain West outlets (the Local button uses it)."""
+    for i in items:
+        if i["source"] in science_sources.LOCAL_SOURCES and i.get("field") != "Other":
+            i["region"] = True
+        else:
+            i.pop("region", None)
+
+def local_stories(items):
+    since, out = time.time() - LOCAL_DAYS * 86400, {}
+    for i in items:
+        if i["time"] >= since and i.get("screened") and (i.get("local") or i.get("region")):
+            out[i["link"]] = i
+    return sorted(out.values(), key=lambda i: -i["time"])
+
+def older_pages(name, url, first):
+    """Older pages of a feed, back to BACKFILL_DAYS ago."""
+    cutoff, out, seen = time.time() - BACKFILL_DAYS * 86400, [], {e["link"] for e in first}
+    for page in range(2, BACKFILL_PAGES + 1):
+        time.sleep(1)
+        try:
+            entries = [e for e in read_feed(download(f"{url}?paged={page}")) if e["link"] not in seen]
+        except Exception as e:
+            print(f"Backfill: {name} stopped at page {page}: {e!r}"[:200])
+            break
+        out += [e for e in entries if e["time"] and e["time"] >= cutoff]
+        seen |= {e["link"] for e in entries}
+        if not any(e["time"] and e["time"] >= cutoff for e in entries):
+            break
+    print(f"Backfill: {len(out)} older stories from {name}")
+    return out
+
 def main():
     today = dt.datetime.now(TZ).date().isoformat()
     data = load_json("news.json", {"date": today, "items": [], "rejected": []})
@@ -452,7 +540,10 @@ def main():
 
     def fetch(name):
         try:
-            return name, read_feed(download(feeds[name])), None
+            entries = read_feed(download(feeds[name]))
+            if BACKFILL_DAYS and name in PAGED_FEEDS:
+                entries += older_pages(name, feeds[name], entries)
+            return name, entries, None
         except Exception as e:
             return name, [], e
 
@@ -473,7 +564,9 @@ def main():
             title, link, blurb = e["title"], e["link"], e["blurb"]
             if not (title and link.startswith("https://")) or link in seen:
                 continue
-            if added >= MAX_NEW_PER_FEED:
+            if science_sources.off_topic(source, title, link):
+                continue   # known non-science: never saved, and the model needn't read it
+            if added >= MAX_NEW_PER_FEED and not (BACKFILL_DAYS and source in science_sources.LOCAL_SOURCES):
                 break
             ts = e["time"] or int(time.time())
             seen.add(link)
@@ -491,11 +584,15 @@ def main():
             i["doi"] = clean_doi(i["doi"])
     add_dois(data["items"] + archive["items"])
     add_authors(data["items"] + archive["items"])
+    local_authors.add_local(data["items"] + archive["items"])
+    mark_region(data["items"] + archive["items"])
     print(len(data["items"]), "stories,", len(data["rejected"]), "skipped")
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     with open("archive.json", "w", encoding="utf-8") as f:
         json.dump(archive, f, ensure_ascii=False, indent=1)
+    with open("local.json", "w", encoding="utf-8") as f:
+        json.dump({"items": local_stories(data["items"] + archive["items"])}, f, ensure_ascii=False, indent=1)
 
 if __name__ == "__main__":
     main()

@@ -23,6 +23,7 @@ credit visually separate from government content so nothing implies endorsement.
 Run this file to audit what is allowed. Run with --feeds to look for each
 site's advertised feed URL (needs network).
 """
+import re
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -321,6 +322,16 @@ UNREVIEWED = {
     "local": [
         ("University of Utah (@theU)", "https://attheu.utah.edu"),
         ("Utah State University Today", "https://www.usu.edu/today"),
+        ("KUER Science & Environment", "https://www.kuer.org/science-environment"),
+        ("KSL", "https://www.ksl.com"),
+        ("High Country News", "https://www.hcn.org"),
+        ("Boise State Public Radio Environment", "https://www.boisestatepublicradio.org/environment"),
+        ("WyoFile", "https://wyofile.com"),
+        ("Montana Free Press", "https://montanafreepress.org"),
+        ("Boise State News", "https://www.boisestate.edu/news"),
+        ("University of Wyoming News", "https://www.uwyo.edu/news"),
+        ("Colorado State Engineering", "https://engr.source.colostate.edu"),
+        ("Northern Arizona University News", "https://in.nau.edu/news"),
         ("BYU News", "https://news.byu.edu"),
         ("Utah Geological Survey", "https://geology.utah.gov"),
     ],
@@ -602,6 +613,53 @@ for _table in (UNREVIEWED, UNREVIEWED_MORE, UNREVIEWED_NEW):
         for name, url in sites:
             if name not in SOURCES:  # never overwrite a reviewed row
                 add(name, url, group)
+
+
+# Outlets in the Intermountain West: their stories count as local even without a local author on a paper
+LOCAL_SOURCES = {
+    "University of Utah (@theU)", "Utah State University Today", "BYU News", "Utah Geological Survey",
+    "KUER Science & Environment", "KSL", "High Country News", "Boise State Public Radio Environment",
+    "WyoFile", "Montana Free Press", "Boise State News", "University of Wyoming News",
+    "Colorado State Engineering", "Northern Arizona University News", "CU Boulder Today", "ASU News",
+    "Los Alamos National Laboratory", "Sandia National Laboratories", "Idaho National Laboratory",
+    "Pacific Northwest National Laboratory", "NREL", "NCAR/UCAR"}
+# ---- Keeping non-science out ------------------------------------------------
+# Some outlets have no science-only feed, so their whole feed arrives here. off_topic() applies the
+# rules below to new stories and, on every run, to stories already saved.
+
+# Only links whose path starts with one of these are kept
+ONLY_PATHS = {
+    "CNET Science": ("/science/",),
+    "The Verge Science": ("/science/", "/space/"),
+    "Atlas Obscura": ("/articles/",),     # leaves out the travel listings under /places/
+}
+# Links under these are dropped, for every outlet
+SKIP_PATHS = ("/deals/", "/paid-content/", "/sponsored/", "/coupons/", "/outdoor-gear/", "/motorcycles/")
+# Shopping and puzzle headlines, for every outlet
+SKIP_TITLES = re.compile(
+    r"\bcoupons?\b|\b(?:promo|discount) codes?\b|\bgift (?:guide|ideas for)\b|\b\d+% off\b|\bon sale\b"
+    r"|\blowest price\b|\bbest\b.{0,60}(?<!trade )(?<!climate )\bdeals\b|\b(?:amazon|walmart|holiday|black friday|cyber monday)\b.{0,40}\bdeals\b"
+    r"|\bNYT (?:strands|connections|mini|crossword)\b|\bwordle\b", re.I)
+# Fields that are mostly not science at these outlets (as sorted by the model)
+_NEWSROOM = {"Other", "Social Sciences"}
+_GADGETS = {"Other", "Social Sciences", "Technology & Engineering"}
+DROP_FIELDS = {
+    "KSL": _NEWSROOM, "WyoFile": _NEWSROOM, "Montana Free Press": _NEWSROOM, "NPR Science": _NEWSROOM,
+    "Heatmap": _NEWSROOM,
+    "WIRED Science": _GADGETS, "Gizmodo": _GADGETS, "Futurism": _GADGETS, "Inverse": _GADGETS,
+    "Atlas Obscura": _GADGETS,
+    "Popular Science": {"Other"}, "New Atlas": {"Other"},
+}
+
+
+def off_topic(source, title, link, field=None):
+    """True if a story should be left out. `field` is only given once the model has sorted it."""
+    path = urlparse(link).path.lower()
+    only = ONLY_PATHS.get(source)
+    return bool((only and not path.startswith(only))
+                or any(p in path for p in SKIP_PATHS)
+                or SKIP_TITLES.search(title)
+                or (field and field in DROP_FIELDS.get(source, ())))
 
 
 def allowed(name):

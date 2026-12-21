@@ -299,13 +299,13 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Outlet categories, copied from science_sources.py. An outlet not listed here goes under
    * "Science news", so add new journals, universities, agencies etc. to their list. */
   var GROUP_ORDER = ["Science news", "Journals and preprints", "Universities and institutes",
-                     "Government and research agencies", "Societies and museums", "Utah"];
+                     "Government and research agencies", "Societies and museums", "Intermountain West"];
   var GROUPS = {
     "Journals and preprints": ["eLife", "PLOS", "PLOS ONE", "PLOS Biology", "arXiv", "Nature", "Science", "PNAS", "Cell", "The Lancet", "NEJM", "JAMA", "BMJ", "bioRxiv", "medRxiv", "Science Advances", "Nature Communications", "Scientific Reports", "Frontiers", "ChemRxiv", "Science Translational Medicine", "Nature Medicine", "Nature Physics", "Nature Climate Change", "Nature Astronomy", "Nature Genetics", "Nature Neuroscience", "Nature Ecology & Evolution", "Current Biology", "Annals of Internal Medicine", "JAMA Network Open", "BMC", "Genome Biology", "MDPI", "Physical Review Letters", "ACS Publications", "RSC Publishing", "Journal of Neuroscience", "Annual Reviews", "PubMed", "PubMed Central", "Europe PMC", "OSF Preprints", "Research Square", "Preprints.org", "EarthArXiv", "PsyArXiv"],
     "Universities and institutes": ["MIT News", "UQ News", "Stanford News", "Harvard Gazette", "Berkeley News", "Caltech News", "Cambridge Research", "Oxford News", "Johns Hopkins Hub", "Duke Today", "Princeton News", "Yale News", "UCLA Newsroom", "University of Michigan News", "Cornell Chronicle", "Columbia News", "Penn Today", "UChicago News", "Northwestern Now", "UC San Diego Today", "UC Davis News", "UCSF News", "UC Santa Barbara News", "University of Washington News", "UT Austin News", "Georgia Tech News", "Carnegie Mellon News", "Rice News", "WashU Source", "Vanderbilt News", "Emory News", "BU The Brink", "Brown News", "Dartmouth News", "MSU Today", "Penn State News", "Ohio State News", "Purdue Newsroom", "UW-Madison News", "CU Boulder Today", "ASU News", "Scripps Research", "Salk Institute", "Broad Institute", "Cold Spring Harbor Laboratory", "Rockefeller University News", "HHMI News", "Allen Institute", "Max Planck Society", "ETH Zurich News", "EPFL News", "Imperial College News", "UCL News", "University of Edinburgh News", "Karolinska Institutet News", "University of Toronto News", "University of Melbourne Pursuit", "University of Sydney News", "NUS News"],
     "Government and research agencies": ["NCI", "NIAID", "CDC", "FDA", "NASA", "NIH", "NSF", "NOAA", "USGS", "ESO", "ALMA Observatory", "ESA/Hubble", "ESA/Webb", "NIST", "NIDDK", "NIMH", "NHLBI", "ESA", "CERN", "WHO", "Department of Energy", "EPA", "NHGRI", "NASA JPL", "NREL", "NINDS", "NIA", "NEI", "NIEHS", "NIGMS", "NIBIB", "NIDA", "NIAMS", "NICHD", "NLM", "NCBI", "HHS", "DOE Office of Science", "ARPA-E", "Argonne National Laboratory", "Oak Ridge National Laboratory", "Los Alamos National Laboratory", "Lawrence Berkeley National Laboratory", "Lawrence Livermore National Laboratory", "Sandia National Laboratories", "Fermilab", "SLAC", "Brookhaven National Laboratory", "Pacific Northwest National Laboratory", "Idaho National Laboratory", "NOAA Climate.gov", "National Weather Service", "National Hurricane Center", "National Park Service", "USDA ARS", "US Fish & Wildlife Service", "Smithsonian Institution", "NSIDC", "NCAR/UCAR", "NEON", "JAXA", "CSIRO", "Canadian Space Agency", "ECDC", "EMBL", "CNRS", "DLR", "UK Met Office", "UKRI", "Wellcome", "Africa CDC", "IPCC", "UNEP", "World Meteorological Organization", "IAEA", "ITER", "SETI Institute", "Planetary Science Institute", "Webb Telescope (STScI)", "NOIRLab"],
     "Societies and museums": ["AAAS", "American Chemical Society", "American Physical Society", "American Geophysical Union", "American Astronomical Society", "American Meteorological Society", "Geological Society of America", "Ecological Society of America", "Society for Neuroscience", "Society for Science", "Royal Society", "Royal Society of Chemistry", "Institute of Physics", "American Institute of Physics", "American Museum of Natural History", "Natural History Museum (London)", "Exploratorium"],
-    "Utah": ["University of Utah (@theU)", "Utah State University Today", "BYU News", "Utah Geological Survey"]
+    "Intermountain West": ["University of Utah (@theU)", "Utah State University Today", "BYU News", "Utah Geological Survey", "KUER Science & Environment", "KSL", "High Country News", "Boise State Public Radio Environment", "WyoFile", "Montana Free Press", "Boise State News", "University of Wyoming News", "Colorado State Engineering", "Northern Arizona University News"]
   };
   var openGroups = {};
   function groupOf(name) {
@@ -393,6 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (tab) {
     tab.parentNode.style.position = "relative";
+    tab.parentNode.classList.add("news-tabs");
     tab.parentNode.append(fmenu);
     // Picking a filter redraws the menu; without this the click reads as "outside" and closes it
     fmenu.addEventListener("click", function (e) { e.stopPropagation(); });
@@ -405,6 +406,65 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !fmenu.hidden) { setMenu(false); tab.focus(); }
     });
+  }
+
+  /* ---- Local: stories from Intermountain West outlets, or with an author from the region (local.json, last 31 days) ----
+   * On the Archive page the button covers every past local story.
+   * The Local button swaps the list for those stories. Up to 3 "Local research" stories from the last
+   * 14 days are also pinned on top, Utah first. */
+  var PINS = 3, PIN_DAYS = 14, locals = [], todays = null, localOn = false;
+  style.textContent +=
+    ".news-local-tag{display:inline-block;margin:0 6px 0 0;padding:4px 12px;border:1px solid #1f6f7a;border-radius:999px;" +
+    "background:#1f6f7a;color:#fff;font:700 .85rem/1.4 Arial,sans-serif}" +
+    ".news-local-tag.contributor{background:#fff;color:#1f6f7a}" +
+    ".news-tabs{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".news-pins{margin:0 0 20px;padding:4px 16px;border:1px solid #bcd9dd;border-radius:12px;background:#f7fbfb}" +
+    ".news-pins[hidden]{display:none}.news-pins h2{margin:12px 0 0;font-size:1.2rem;text-align:left}";
+  var pins = document.createElement("div"), pinList = document.createElement("ul"), pinHead = document.createElement("h2");
+  pins.className = "news-pins"; pins.hidden = true;
+  pinHead.textContent = "Local research"; pinList.className = "news-list";
+  pins.append(pinHead, pinList);
+  function localTag(i) {
+    if (!i.local || !i.local.places) return null;
+    var lead = i.local.tier === "lead", t = document.createElement("span");
+    t.className = "news-local-tag" + (lead ? "" : " contributor");
+    t.textContent = (lead ? "Local research: " : "Local contributor: ") + i.local.places.join(", ");
+    return t;
+  }
+  function setupLocal() {
+    if (!tab) return;
+    var papers = document.createElement("a"); // every local paper, in the news or not
+    papers.className = "news-tab news-local-btn"; papers.href = "Papers.html"; papers.textContent = "Local papers";
+    fmenu.before(papers);
+    if (isArchive) return addLocal(items.filter(function (i) { return i.local || i.region; }));
+    list.before(pins);
+    fetch("local.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; })
+      .then(function (f) { addLocal(f.items || []); }).catch(function () {});
+  }
+  function addLocal(stories) {
+    locals = stories;
+    if (!locals.length) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "news-tab news-local-btn"; b.textContent = "Local";
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      localOn = !localOn;
+      if (localOn) { todays = items; items = locals.slice(); } else { items = todays; }
+      field = source = ""; tabLabel();
+      b.setAttribute("aria-pressed", String(localOn));
+      show();
+    });
+    tab.after(b);
+    show();
+  }
+  function showPins() {
+    pinList.textContent = "";
+    if (!isArchive && !localOn && !field && !source && !terms.length) {
+      locals.filter(function (i) { return i.local && i.local.tier === "lead" && i.time * 1000 > Date.now() - PIN_DAYS * 864e5; })
+        .sort(function (a, b) { return !!b.local.utah - !!a.local.utah || b.time - a.time; }).slice(0, PINS)
+        .forEach(function (i) { pinList.append(renderStory(i, "pin")); });
+    }
+    pins.hidden = !pinList.children.length;
   }
 
   /* ---- Search: matches words in the story summaries (all words must appear) ---- */
@@ -462,6 +522,8 @@ document.addEventListener("DOMContentLoaded", function () {
     a.addEventListener("click", count); a.addEventListener("auxclick", count);
     label(); p.textContent = i.summary;
     var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    var lt = localTag(i);
+    if (lt) meta.append(lt);
     meta.append(i.source);
     if (i.field) {
       var tag = document.createElement("span"), col = FIELD_COLORS[i.field] || FIELD_COLORS.Other;
@@ -509,13 +571,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     list.textContent = "";
     panelShown = false; toFocus = null;
+    showPins();
     var shown = items.filter(function (i) { return matches(i, field, source) && found(i); });
     shown.slice(0, limit || shown.length).forEach(function (i) { list.append(renderStory(i, "main")); });
     window.BBNews.hooks.forEach(function (f) { try { f(); } catch (err) {} }); // other lists on the page (topic tracker) redraw too
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : localOn ? "No local stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 
@@ -537,6 +600,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       });
       show();
+      setupLocal();
       fetch("comments.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (c) { comments = c; show(); }).catch(function () {});
       if (COUNTER) fetch(COUNTER).then(function (r) { return r.json(); })

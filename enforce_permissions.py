@@ -11,7 +11,7 @@ import sys
 
 from science_sources import allowed
 
-FILES = ["news.json", "archive.json"]
+FILES = ["news.json", "archive.json", "local.json"]
 
 
 def image_ok(item):

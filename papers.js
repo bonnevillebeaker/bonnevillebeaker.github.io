@@ -1,0 +1,106 @@
+/* Papers.html: every recent paper with an Intermountain West author.
+ * The lists are built once a day by local_papers.py. Short keys: t title, u DOI link, d date, f field,
+ * j journal, p places, a local authors, n how many local authors, l led locally, pre preprint. */
+(function () {
+  var PAGE = 25, FILES = { utah: "papers_utah.json", region: "papers_region.json", dissertations: "papers_dissertations.json" };
+  var list = document.getElementById("papers-list"), status = document.getElementById("papers-status");
+  var more = document.getElementById("papers-more"), box = document.getElementById("papers");
+  var cache = {}, papers = [], limit = PAGE, area = "utah", timer;
+
+  var style = document.createElement("style");
+  style.textContent =
+    ".papers-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}" +
+    ".papers-row select,.papers-row input[type=search]{font:inherit;font-size:1rem;padding:9px 12px;border:1px solid #bcd9dd;border-radius:7px;background:#fff;color:inherit;max-width:100%;box-sizing:border-box}" +
+    ".papers-row input[type=search]{flex:1 1 220px}" +
+    ".papers-tag{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border:1px solid #1f6f7a;border-radius:999px;color:#1f6f7a;font:700 .8rem/1.4 Arial,sans-serif}" +
+    ".papers-tag.lead{background:#1f6f7a;color:#fff}";
+  document.head.append(style);
+
+  function el(tag, props) { return Object.assign(document.createElement(tag), props || {}); }
+  function row() { var r = el("div", { className: "papers-row" }); box.append(r); return r; }
+
+  var r1 = row(), areaButtons = [["utah", "Utah"], ["region", "Rest of the region"], ["dissertations", "Dissertations"]].map(function (o) {
+    var b = el("button", { type: "button", className: "news-tab", textContent: o[1] });
+    b.addEventListener("click", function () { area = o[0]; load(); });
+    b.dataset.area = o[0]; r1.append(b); return b;
+  });
+  var r2 = row();
+  var search = el("input", { type: "search", placeholder: "Search titles, authors, journals", autocomplete: "off" });
+  search.setAttribute("aria-label", "Search papers"); r2.append(search);
+  var place = el("select"), field = el("select");
+  place.setAttribute("aria-label", "Institution"); field.setAttribute("aria-label", "Field");
+  var r3 = row(); r3.append(place, field);
+  var leadLabel = el("label"), lead = el("input", { type: "checkbox" });
+  leadLabel.append(lead, " Led locally only");
+  leadLabel.title = "A local author is first, last or corresponding author";
+  r3.append(leadLabel);
+
+  function count(key) {
+    var c = {};
+    papers.forEach(function (p) { [].concat(p[key]).forEach(function (v) { c[v] = (c[v] || 0) + 1; }); });
+    return c;
+  }
+  function fill(select, label, counts) {
+    select.textContent = "";
+    select.append(new Option(label, ""));
+    Object.keys(counts).sort().forEach(function (v) { select.append(new Option(v + " (" + counts[v] + ")", v)); });
+  }
+  function safe(u) { return /^https?:\/\//.test(u) ? u : ""; }
+
+  function draw(p) {
+    var li = el("li"), d = el("div"), meta = el("small");
+    var a = el("a", { textContent: p.t, target: "_blank", rel: "noopener" });
+    if (safe(p.u)) a.href = p.u;
+    d.append(a);
+    var tags = el("div");
+    p.p.forEach(function (x) { tags.append(el("span", { className: "papers-tag" + (p.l ? " lead" : ""), textContent: x })); });
+    d.append(tags);
+    var extra = p.n - p.a.length;
+    d.append(el("p", { textContent: (area === "dissertations" ? "Author" : "Local author") + (p.n === 1 ? "" : "s") + ": " + p.a.join(", ") + (extra > 0 ? " and " + extra + " more" : "") }));
+    var date = new Date(p.d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    meta.textContent = [p.j, p.f, p.pre ? "Preprint, not yet peer reviewed" : "", date].filter(Boolean).join(" \u00B7 ");
+    d.append(meta); li.append(d);
+    return li;
+  }
+
+  function show() {
+    var words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = papers.filter(function (p) {
+      if (place.value && p.p.indexOf(place.value) === -1) return false;
+      if (field.value && p.f !== field.value) return false;
+      if (lead.checked && !p.l) return false;
+      var text = (p.t + " " + p.a.join(" ") + " " + p.j).toLowerCase();
+      return words.every(function (w) { return text.indexOf(w) !== -1; });
+    });
+    list.textContent = "";
+    hits.slice(0, limit).forEach(function (p) { list.append(draw(p)); });
+    more.hidden = hits.length <= limit;
+    status.textContent = hits.length ? hits.length.toLocaleString("en-US") + (hits.length === 1 ? (area === "dissertations" ? " dissertation or thesis" : " paper") : (area === "dissertations" ? " dissertations and theses" : " papers")) : "No papers match.";
+  }
+  function reset() { limit = PAGE; show(); }
+
+  function load() {
+    var want = area;
+    areaButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.area === want)); });
+    status.textContent = "Loading papers\u2026";
+    if (!cache[want]) cache[want] = fetch(FILES[want], { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+    cache[want].then(function (f) {
+      if (want !== area) return; // another button was pressed meanwhile
+      papers = f.papers;
+      leadLabel.hidden = want === "dissertations"; // one author each, so the filter means nothing
+      if (leadLabel.hidden) lead.checked = false;
+      fill(place, "All institutions", count("p")); fill(field, "All fields", count("f"));
+      reset();
+    }).catch(function () {
+      delete cache[want];
+      if (want === area) { papers = []; list.textContent = ""; more.hidden = true; status.textContent = "Papers couldn't load. Try again later."; }
+    });
+  }
+  more.addEventListener("click", function () { limit += PAGE; show(); });
+  [place, field, lead].forEach(function (x) { x.addEventListener("change", reset); });
+  search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(reset, 150); });
+  load();
+})();

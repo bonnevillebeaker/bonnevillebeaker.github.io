@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function tabLabel() {
     if (!tab) return;
     var parts = [field, source].filter(Boolean);
-    tab.textContent = "News from other outlets" + (parts.length ? ": " + parts.join(" \u00B7 ") : "") + " \u25BE";
+    tab.textContent = "News from other outlets" + (parts.length ? ": " + parts.join(" \u00B7 ") : "") + (localOn ? "" : " \u25BE");
   }
   // One choice in the menu; "" means "All ..."
   function choice(parent, name, v, label, current, pick) {
@@ -401,70 +401,124 @@ document.addEventListener("DOMContentLoaded", function () {
     tab.setAttribute("aria-haspopup", "true");
     tab.setAttribute("aria-expanded", "false");
     tabLabel();
-    tab.addEventListener("click", function (e) { e.preventDefault(); setMenu(fmenu.hidden); });
+    tab.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (localOn) closeLocal(); else setMenu(fmenu.hidden);
+    });
     document.addEventListener("click", function (e) { if (!tab.parentNode.contains(e.target)) setMenu(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !fmenu.hidden) { setMenu(false); tab.focus(); }
     });
   }
 
-  /* ---- Local: stories from Intermountain West outlets, or with an author from the region (local.json, last 31 days) ----
-   * On the Archive page the button covers every past local story.
-   * The Local button swaps the list for those stories. Up to 3 "Local research" stories from the last
-   * 14 days are also pinned on top, newest first. */
-  var PINS = 3, PIN_DAYS = 14, locals = [], todays = null, localOn = false;
+  /* ---- Intermountain West tab: one place for regional news, papers and dissertations ----
+   * News: stories from the region's outlets, or with an author from the region (local.json, last 31 days;
+   *       on the Archive page, every past one).
+   * Papers, Dissertations: drawn by papers.js, on the News page only (they aren't archived news).
+   * Links: News.html#intermountain-west, News.html#papers, News.html#dissertations */
+  var locals = [], everyone = null, localOn = false, view = "news", localTab, localBar, fieldPick, papersBox;
+  var VIEWS = [["news", "News"], ["papers", "Papers"], ["dissertations", "Dissertations"]];
   style.textContent +=
     ".news-local-tag{display:inline-block;margin:0 6px 0 0;padding:4px 12px;border:1px solid #1f6f7a;border-radius:999px;" +
     "background:#1f6f7a;color:#fff;font:700 .85rem/1.4 Arial,sans-serif}" +
-    ".news-local-tag.contributor{background:#fff;color:#1f6f7a}" +
     ".news-tabs{display:flex;flex-wrap:wrap;gap:8px}" +
-    ".news-pins{margin:0 0 20px;padding:4px 16px;border:1px solid #bcd9dd;border-radius:12px;background:#f7fbfb}" +
-    ".news-pins[hidden]{display:none}.news-pins h2{margin:12px 0 0;font-size:1.2rem;text-align:left}";
-  var pins = document.createElement("div"), pinList = document.createElement("ul"), pinHead = document.createElement("h2");
-  pins.className = "news-pins"; pins.hidden = true;
-  pinHead.textContent = "Local research"; pinList.className = "news-list";
-  pins.append(pinHead, pinList);
+    ".news-local-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}" +
+    ".news-local-bar[hidden]{display:none}" +
+    ".news-local-bar button{padding:7px 14px;border:0;border-bottom:3px solid transparent;background:none;color:#28484d;font:700 .95rem Arial,sans-serif;cursor:pointer}" +
+    ".news-local-bar button[aria-pressed=true]{border-bottom-color:#1f8794;color:#1f6f7a}";
   function localTag(i) {
     if (!i.local || !i.local.places) return null;
-    var lead = i.local.tier === "lead", t = document.createElement("span");
-    t.className = "news-local-tag" + (lead ? "" : " contributor");
-    t.textContent = (lead ? "Local research: " : "Local contributor: ") + i.local.places.join(", ");
+    var t = document.createElement("span"); // same badge wherever the regional author is in the list
+    t.className = "news-local-tag";
+    t.textContent = "Intermountain West: " + i.local.places.join(", ");
     return t;
   }
   function setupLocal() {
     if (!tab) return;
-    var papers = document.createElement("a"); // every local paper, in the news or not
-    papers.className = "news-tab news-local-btn"; papers.href = "Papers.html"; papers.textContent = "Local papers";
-    fmenu.before(papers);
-    if (isArchive) return addLocal(items.filter(function (i) { return i.local || i.region; }));
-    list.before(pins);
-    fetch("local.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; })
-      .then(function (f) { addLocal(f.items || []); }).catch(function () {});
-  }
-  function addLocal(stories) {
-    locals = stories;
-    if (!locals.length) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "news-tab news-local-btn"; b.textContent = "Local";
-    b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function () {
-      localOn = !localOn;
-      if (localOn) { todays = items; items = locals.slice(); } else { items = todays; }
-      field = source = ""; tabLabel();
-      b.setAttribute("aria-pressed", String(localOn));
-      show();
-    });
-    tab.after(b);
-    show();
-  }
-  function showPins() {
-    pinList.textContent = "";
-    if (!isArchive && !localOn && !field && !source && !terms.length) {
-      locals.filter(function (i) { return i.local && i.local.tier === "lead" && i.time * 1000 > Date.now() - PIN_DAYS * 864e5; })
-        .sort(function (a, b) { return b.time - a.time; }).slice(0, PINS)
-        .forEach(function (i) { pinList.append(renderStory(i, "pin")); });
+    if (isArchive) {
+      locals = items.filter(function (i) { return i.local || i.region; });
+      if (locals.length) buildLocal();
+      return;
     }
-    pins.hidden = !pinList.children.length;
+    buildLocal();
+    fetch("local.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; })
+      .then(function (f) {
+        locals = f.items || [];
+        if (localOn) { items = locals.slice(); fillFields(); show(); }
+      }).catch(function () {});
+    function follow() {
+      var want = { "#intermountain-west": "news", "#papers": "papers", "#dissertations": "dissertations" }[location.hash];
+      if (want) openLocal(want);
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+  }
+  function buildLocal() {
+    localTab = document.createElement("button");
+    localTab.type = "button"; localTab.className = "news-tab"; localTab.textContent = "Intermountain West";
+    localTab.setAttribute("aria-pressed", "false");
+    localTab.addEventListener("click", function () { if (!localOn) openLocal("news"); });
+    tab.after(localTab);
+    localBar = document.createElement("div");
+    localBar.className = "news-local-bar"; localBar.hidden = true;
+    if (!isArchive) VIEWS.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = v[1]; b.dataset.view = v[0];
+      b.addEventListener("click", function () { openLocal(v[0]); });
+      localBar.append(b);
+    });
+    tab.parentNode.after(localBar);
+    fieldPick = document.createElement("select"); // the field filter for regional news
+    fieldPick.setAttribute("aria-label", "Field");
+    fieldPick.addEventListener("change", function () { field = fieldPick.value; show(); });
+    papersBox = document.createElement("div"); papersBox.hidden = true;
+    pager.after(papersBox);
+    sort.closest("p").append(" ", fieldPick);
+    fieldPick.style.display = "none";
+  }
+  function fillFields() {
+    fieldPick.textContent = "";
+    fieldPick.append(new Option("All fields (" + items.length + ")", ""));
+    FIELDS.forEach(function (f) {
+      var n = items.filter(function (i) { return i.field === f; }).length;
+      if (n) fieldPick.append(new Option(f + " (" + n + ")", f));
+    });
+  }
+  function openLocal(v) {
+    if (!localOn) { everyone = items; localOn = true; }
+    items = locals.slice(); view = v; field = source = "";
+    fillFields(); drawTabs(); show();
+    if (v !== "news") loadPapers(v);
+  }
+  function closeLocal() { // back to every outlet's news
+    items = everyone; localOn = false; view = "news"; field = source = "";
+    if (/^#(intermountain-west|papers|dissertations)$/.test(location.hash)) history.replaceState(null, "", location.pathname);
+    drawTabs(); show();
+  }
+  var tabWasCurrent;
+  function drawTabs() {
+    if (tabWasCurrent === undefined) tabWasCurrent = tab.getAttribute("aria-current");
+    if (tabWasCurrent) { if (localOn) tab.removeAttribute("aria-current"); else tab.setAttribute("aria-current", tabWasCurrent); }
+    tabLabel(); setMenu(false);
+    localTab.setAttribute("aria-pressed", String(localOn));
+    localBar.hidden = !localOn || isArchive;
+    localBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
+    var news = view === "news";
+    [sort.closest("p"), box, status, list, pager, document.getElementById("analytics")].forEach(function (e) {
+      if (e) e.style.display = news ? "" : "none";
+    });
+    fieldPick.style.display = localOn ? "" : "none";
+    papersBox.hidden = news;
+  }
+  var papersScript;
+  function loadPapers(v) {
+    if (!papersScript) papersScript = new Promise(function (ok, no) {
+      var s = document.createElement("script");
+      s.src = "papers.js"; s.onload = ok; s.onerror = no;
+      document.head.append(s);
+    });
+    papersScript.then(function () { if (view === v) window.BBPapers.show(papersBox, v); })
+      .catch(function () { papersScript = null; papersBox.textContent = "Papers couldn't load. Try refreshing the page."; });
   }
 
   /* ---- Search: matches words in the story summaries (all words must appear) ---- */
@@ -571,14 +625,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     list.textContent = "";
     panelShown = false; toFocus = null;
-    showPins();
     var shown = items.filter(function (i) { return matches(i, field, source) && found(i); });
     shown.slice(0, limit || shown.length).forEach(function (i) { list.append(renderStory(i, "main")); });
     window.BBNews.hooks.forEach(function (f) { try { f(); } catch (err) {} }); // other lists on the page (topic tracker) redraw too
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : localOn ? "No local stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : localOn ? "No Intermountain West stories yet." : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 

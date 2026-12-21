@@ -57,7 +57,7 @@
     var extra = p.n - p.a.length;
     d.append(el("p", { textContent: (p.n === 1 ? "Author" : "Authors") + (area === "dissertations" ? ": " : " from the region: ") + p.a.join(", ") + (extra > 0 ? " and " + extra + " more" : "") }));
     var date = new Date(p.d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-    meta.textContent = [p.j, p.f, p.pre ? "Preprint, not yet peer reviewed" : "", date].filter(Boolean).join(" \u00B7 ");
+    meta.append(p.j || "", window.BBNews.fieldTag(p.f), [p.pre ? "Preprint, not yet peer reviewed" : "", date].filter(Boolean).join(" \u00B7 "));
     d.append(meta); li.append(d);
     return li;
   }

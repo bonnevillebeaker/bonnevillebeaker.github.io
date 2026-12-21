@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var sort = document.getElementById("news-sort");
   if (!list) return; // only runs on News.html
   var items = [], clicks = {}, comments = {};
-  window.BBNews = { render: function (i, ctx) { return renderStory(i, ctx || "other"); }, hooks: [] };
+  window.BBNews = { render: function (i, ctx) { return renderStory(i, ctx || "other"); }, hooks: [], fieldTag: fieldTag };
   // "Most comments" sort option, added here so the HTML pages need no changes
   sort.append(new Option("Most comments", "comments"));
   // "Contains DOI" sort option: stories with a DOI first, newest first within each group
@@ -557,6 +557,14 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   list.after(pager);
 
+  // The colored category tag, on stories, papers and dissertations alike
+  function fieldTag(name) {
+    var tag = document.createElement("span"), col = FIELD_COLORS[name] || FIELD_COLORS.Other;
+    tag.className = "news-field-tag"; tag.textContent = name;
+    tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
+    return tag;
+  }
+
   // Draws one story. Used by the main list and by the topic tracker, so both look exactly the same.
   // ctx says which list the story is in, so the comments panel opens under the one that was clicked.
   function renderStory(i, ctx) {
@@ -580,10 +588,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (lt) meta.append(lt);
     meta.append(i.source);
     if (i.field) {
-      var tag = document.createElement("span"), col = FIELD_COLORS[i.field] || FIELD_COLORS.Other;
-      tag.className = "news-field-tag"; tag.textContent = i.field;
-      tag.style.background = col[0]; tag.style.borderColor = col[1]; tag.style.color = col[2];
-      meta.append(tag);
+      meta.append(fieldTag(i.field));
     }
     if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) { // the DOI sits right after the subject tag
       var d = document.createElement("a");

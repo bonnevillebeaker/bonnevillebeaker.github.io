@@ -102,9 +102,11 @@ jobs:
 
       - name: Embed finished days
         continue-on-error: true   # a problem here must never stop the news update itself
+        # Ubuntu won't let pip install into its own Python, so the libraries go in a separate environment
         run: |
-          pip install --quiet onnxruntime tokenizers numpy
-          python3 embed_stories.py
+          python3 -m venv "$RUNNER_TEMP/embed-env"
+          "$RUNNER_TEMP/embed-env/bin/pip" install --quiet onnxruntime tokenizers numpy
+          "$RUNNER_TEMP/embed-env/bin/python" embed_stories.py
 
       - name: Save MiniLM model cache
         if: steps.minilm-cache.outputs.cache-hit != 'true'

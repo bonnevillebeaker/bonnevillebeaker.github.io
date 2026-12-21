@@ -2,6 +2,67 @@
  "items": [
   {
    "source": "ScienceAlert",
+   "title": "Your Dog May Have More in Common With You Than You Realize, DNA Study Reveals",
+   "link": "https://www.sciencealert.com/your-dog-may-have-more-in-common-with-you-than-you-realize-dna-study-reveals",
+   "time": 1797879600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1371/journal.pgen.1012368",
+   "author": "Gitanjali E. Gnanadesikan",
+   "local_checked": 1797880341,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "5 places in Utah to go stargazing on the longest night of the year",
+   "link": "https://www.ksl.com/article/51653567/5-places-in-utah-to-go-stargazing-on-the-longest-night-of-the-year",
+   "time": 1797852600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "region": true
+  },
+  {
+   "source": "High Country News",
+   "title": "Super El Niño’s impacts on communities across the West",
+   "link": "https://www.hcn.org/articles/super-el-ninos-impacts-on-communities-across-the-west/",
+   "time": 1797843600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "University of Utah gets $5M federal grant to bolster mining engineering, supply chain workforce",
+   "link": "https://www.ksl.com/article/51652872/university-of-utah-gets-5m-federal-grant-to-bolster-mining-engineering-supply-chain-workforce",
+   "time": 1797834274,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "region": true
+  },
+  {
+   "source": "ScienceAlert",
    "title": "World's Oldest Evidence of Elephant Butchery Found – And It Dates Back 2.6 Million Years",
    "link": "https://www.sciencealert.com/worlds-oldest-evidence-of-elephant-butchery-found-and-it-dates-back-2-6-million-years",
    "time": 1797814800,
@@ -3524,71 +3585,6 @@
     ],
     "utah": false
    },
-   "screened": true,
-   "rescreened": true
-  },
-  {
-   "source": "Utah State University Today",
-   "title": "USU Sociologist Awarded John Templeton Foundation Grant to Study History of Religious Pluralism",
-   "link": "https://www.usu.edu/today/story/usu-sociologist-awarded-john-templeton-foundation-grant-to-study-history-of-religious-pluralism",
-   "time": 1795201200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Social Sciences",
-   "doi": "",
-   "region": true,
-   "screened": true,
-   "rescreened": true
-  },
-  {
-   "source": "Utah State University Today",
-   "title": "New Research Shows Upcoming Shift for Utah Winters and a Better Way to Predict Them",
-   "link": "https://www.usu.edu/today/story/new-research-shows-upcoming-shift-for-utah-winters-and-a-better-way-to-predict-them",
-   "time": 1795201200,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Earth & Environment",
-   "doi": "10.1029/2026EF009943",
-   "author": "Zachary F. Johnson",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "Utah State University"
-    ],
-    "utah": true
-   },
-   "region": true,
-   "screened": true,
-   "rescreened": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Data center impact hotly contested in federal permitting fight",
-   "link": "https://wyofile.com/data-center-impact-hotly-contested-in-federal-permitting-fight/",
-   "time": 1795183620,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "doi": "",
-   "region": true,
-   "screened": true,
-   "rescreened": true
-  },
-  {
-   "source": "WyoFile",
-   "title": "Disease puts white-tailed deer on chopping block",
-   "link": "https://wyofile.com/disease-puts-white-tailed-deer-on-chopping-block/",
-   "time": 1795173780,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true,
    "screened": true,
    "rescreened": true
   }

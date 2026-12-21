@@ -1,0 +1,31 @@
+{
+  "id": "herculean.html",
+  "name": "Herculean Workout Tracker",
+  "short_name": "Herculean",
+  "description": "Log workouts and track your progress.",
+  "start_url": "herculean.html",
+  "scope": "herculean.html",
+  "display": "standalone",
+  "background_color": "#f9f6ef",
+  "theme_color": "#94650b",
+  "icons": [
+    {
+      "src": "herculean/herculean-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "herculean/herculean-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "herculean/herculean-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

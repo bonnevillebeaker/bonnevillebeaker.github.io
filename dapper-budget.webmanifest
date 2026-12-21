@@ -1,0 +1,31 @@
+{
+  "id": "Dapper_Budget_Planner.html",
+  "name": "Dapper Budget Planner",
+  "short_name": "Dapper",
+  "description": "Make a financial plan, make predictions, keep track of your progress.",
+  "start_url": "Dapper_Budget_Planner.html",
+  "scope": "Dapper_Budget_Planner.html",
+  "display": "standalone",
+  "background_color": "#fbf6f1",
+  "theme_color": "#e8731a",
+  "icons": [
+    {
+      "src": "dapper-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "dapper-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "dapper-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

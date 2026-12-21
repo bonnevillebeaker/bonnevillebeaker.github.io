@@ -100,13 +100,28 @@ jobs:
           path: models/minilm
           key: minilm-l6-v2-quantized-v1
 
+      # GitHub's own Python, which can install libraries (the system Python refuses to)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Embed finished days
         continue-on-error: true   # a problem here must never stop the news update itself
-        # Ubuntu won't let pip install into its own Python, so the libraries go in a separate environment
         run: |
-          python3 -m venv "$RUNNER_TEMP/embed-env"
-          "$RUNNER_TEMP/embed-env/bin/pip" install --quiet onnxruntime tokenizers numpy
-          "$RUNNER_TEMP/embed-env/bin/python" embed_stories.py
+          python -m pip install --quiet onnxruntime tokenizers numpy 2>&1 | tee "$RUNNER_TEMP/embed.log"
+          python embed_stories.py 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
+
+      # The tracker's monthly files, rebuilt from whatever day files exist (runs even if the step above failed)
+      - name: Monthly tracker files
+        if: always()
+        continue-on-error: true
+        run: python embed_stories.py --months 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
+
+      # The end of the log goes on the run's summary page, which anyone can read without signing in
+      - name: Report the tracker steps
+        if: always()
+        run: |
+          { echo "### Tracker steps (last 40 lines)"; echo '```'; tail -n 40 "$RUNNER_TEMP/embed.log" 2>/dev/null || echo "no log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save MiniLM model cache
         if: steps.minilm-cache.outputs.cache-hit != 'true'

@@ -237,14 +237,29 @@
   var BLEND_MIN = 15;                              // the line needs this many stories across its 3 days
   function tally(text, q) {                        // score every story once; dragging then only re-adds daily totals
     var S = sigs, est = closeness(S, q), from = domain.a - WEEK, L = corpus.last - from + 1;
-    var R = { name: text, q: q, est: est, from: from, num: new Float64Array(L), den: new Float64Array(L), exact: {} };
+    var R = { name: text, q: q, est: est, from: from, num: new Float64Array(L), den: new Float64Array(L), cut: COUNT_MIN };
+    recount(R, COUNT_MIN);
+    return R;
+  }
+  // The signatures only estimate closeness. Once the list has checked the stories in the dates shown exactly,
+  // the cutoff is moved so the chart counts as many stories there as the list does, for every date.
+  function recount(R, cut) {
+    var S = sigs, L = R.num.length;
+    R.cut = cut; R.num.fill(0); R.den.fill(0);
     for (var i = 0; i < S.N; i++) {
-      var d = S.day[i] - from;
+      var d = S.day[i] - R.from;
       if (d < 0 || d >= L) continue;
       R.den[d]++;
-      if (est[i] >= COUNT_MIN) R.num[d]++;
+      if (R.est[i] >= cut) R.num[d]++;
     }
-    return R;
+  }
+  function tune(R, a, b, hits) {
+    var e = [], S = sigs;
+    for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b) e.push(R.est[i]);
+    if (!e.length) return;
+    e.sort(function (x, y) { return y - x; });
+    var cut = hits > 0 ? e[Math.min(hits, e.length) - 1] : e[0] + 1e-6;
+    recount(R, Math.max(COUNT_MIN - 0.15, Math.min(COUNT_MIN + 0.15, cut)));
   }
   function between(R, a, b) {                      // plain sums from day a to day b
     var o = { a: a, b: b, hits: 0, total: 0 };
@@ -540,6 +555,7 @@
       hits.sort(function (x, y) { return y.row.d - x.row.d; });
       near.sort(function (x, y) { return y.score - x.score; });
       shown = hits; similar = near.slice(0, 5); showMore = SHOW;
+      if (!R.tuned && !capped && selected === null) { R.tuned = true; tune(R, a, b, hits.length); draw(R); readout(R); }
       var label = num(hits.length) + (capped ? "+" : "") + (hits.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b);
       listHead.textContent = label + " ";
       jump.hidden = selected === null || !hits.length;
@@ -715,7 +731,7 @@
     var bottom = Math.max.apply(null, placed.map(function (p) { return p.y + p.h / 2; })) + 4, H = Math.ceil(bottom - top);
     var svg = sv("svg", { width: width, height: H, viewBox: -width / 2 + " " + top + " " + width + " " + H });
     placed.forEach(function (p) {
-      var label = p.e.text + ", " + p.e.count + " stories", share = p.e.count / most;
+      var label = p.e.text + ", " + (cloudNow.meaning ? "about " : "") + p.e.count + " stories", share = p.e.count / most;
       var g = sv("g", { class: "tt-word", role: "button", tabindex: "0", "aria-label": label, "aria-pressed": "false", "data-phrase": p.e.text });
       var title = sv("title"); title.textContent = label;
       var text = sv("text", { x: p.x, y: p.y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": p.size, "font-family": family, fill: share > 0.5 ? "#0f4f58" : share > 0.2 ? "#176b76" : "#2a7f8b" });
@@ -742,6 +758,50 @@
     chips.textContent = "";
     cloudCap.textContent = "";
     drawCloud();
+    resizeCloud();
+  }
+  /* The phrases are found by counting words, but each is then sized by how many stories are ABOUT it,
+   * the same count the tracker gives when the phrase is tapped. Phrases no story is about are dropped. */
+  var phraseVec = {}, cloudToken = 0, EXACT_DAYS = 62;
+  function resizeCloud() {
+    var now = cloudNow, a = bounds.a, b = bounds.b, token = ++cloudToken, embedFn;
+    if (!now) return;
+    loadSigs().then(getEmbedder).then(function (embed) {
+      if (embed.mismatch) throw new Error("model mismatch");
+      embedFn = embed;
+      return now.list.reduce(function (p, e) {
+        return p.then(function () { if (!phraseVec[e.text] && token === cloudToken) return embedFn(e.text).then(function (v) { phraseVec[e.text] = unit(v); }); });
+      }, Promise.resolve());
+    }).then(function () {
+      if (token !== cloudToken) return;
+      var S = sigs, keys = {}, idx = [];
+      for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b) { idx.push(i); keys[S.key[i]] = true; }
+      if (b - a + 1 > EXACT_DAYS) {                  // long spans: the signature estimate
+        return now.list.map(function (e) {
+          var c = closeness(S, phraseVec[e.text]), n = 0;
+          idx.forEach(function (i) { if (c[i] >= COUNT_MIN) n++; });
+          return n;
+        });
+      }
+      return mapLimit(Object.keys(keys), 8, loadDay).then(function () {   // short spans: exact
+        var rows = [];
+        idx.forEach(function (i) { var d = dayCache[S.key[i]]; if (d && S.pos[i] < d.rows.length) rows.push([d, S.pos[i]]); });
+        return now.list.map(function (e) {
+          var q = phraseVec[e.text], n = 0;
+          rows.forEach(function (x) { if (exact(x[0], x[1], q) >= COUNT_MIN) n++; });
+          return n;
+        });
+      });
+    }).then(function (counts) {
+      if (!counts || token !== cloudToken || cloudNow !== now) return;
+      now.list.forEach(function (e, k) { e.count = counts[k]; });
+      now.list = now.list.filter(function (e) { return e.count > 0; })
+        .sort(function (x, y) { return y.count - x.count || (x.key < y.key ? -1 : 1); });
+      now.meaning = true;
+      if (now.list.length < 5) return;
+      cloudCap.textContent = "Size shows how many stories are about each phrase.";
+      drawCloud();
+    }).catch(function (e) { console.warn("cloud sizes by meaning unavailable:", e); });
   }
   function loadRules() {                           // trending_blocklist.txt: "phrase" hides, "old => new" renames
     return fetch("trending_blocklist.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {

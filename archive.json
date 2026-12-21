@@ -55358,6 +55358,45 @@
    "doi": "10.1038/s41467-026-80672-9",
    "author": "Wei Zhou",
    "local_checked": 1797894561
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215010432.htm",
+   "time": 1797691180,
+   "summary": "Using ancient light from the Big Bang, scientists have created their most sensitive map yet of how matter is distributed across the universe. The remarkable achievement could unlock secrets about dark matter, mysterious particles, and the earliest moments of cosmic history.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy"
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Rising seas are quietly swallowing thousands of acres of American farmland",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261213035457.htm",
+   "time": 1797692689,
+   "summary": "Ghost forests have become striking symbols of rising seas, but coastal farmland may be disappearing even faster. Researchers discovered that saltwater intrusion is transforming farmland into marshland at nearly twice the rate observed in forests, with approximately 25,000 acres of agricultural land lost across the Chesapeake and Delaware Bay watersheds between 1984 and 2022.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment"
+  },
+  {
+   "source": "Nature",
+   "title": "Anthropic’s call for biological ‘conjecture’ collaborations comes under scrutiny",
+   "link": "https://www.nature.com/articles/d41586-026-04177-7",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": "10.1038/d41586-026-04177-7",
+   "author": "Elie Dolgin",
+   "local_checked": 1797895922
   }
  ],
  "rejected": [
@@ -57966,6 +58005,15 @@
   "https://news.mongabay.com/2026/12/the-philippines-is-planning-more-than-80-offshore-wind-farms-fishers-are-alarmed/",
   "https://apnews.com/article/maine-shrimp-climate-change-fishing-2fc7292358f6c57b2f15d07faf33fc15",
   "https://www.canarymedia.com/articles/fossil-fuels/trump-keeps-minnesota-coal-plant-open",
-  "https://www.atlasobscura.com/articles/st-francis-relic-tour-across-america"
+  "https://www.atlasobscura.com/articles/st-francis-relic-tour-across-america",
+  "https://phys.org/news/2026-12-ways-kids-big-holiday-meltdowns.html",
+  "https://www.medpagetoday.com/psychiatry/depression/124383",
+  "https://www.medpagetoday.com/washington-watch/washington-watch/124382",
+  "https://www.ksl.com/article/51652017/going-viral-for-a-grade-inside-byus-social-media-class",
+  "https://www.ksl.com/article/51653707/parole-denied-for-franke-and-hildebrandt",
+  "https://wyofile.com/trump-administration-shakes-up-national-parks-and-wildlife-service-after-deep-staff-cuts/",
+  "https://montanafreepress.org/2026/12/21/new-federal-grazing-rule-targets-bison-on-american-prairie-and-beyond/",
+  "https://dialogue.earth/en/water/kolkatas-sewage-fed-fish-farming-under-pressure-from-canal-neglect/",
+  "https://www.nature.com/articles/s41598-026-84346-w"
  ]
 }

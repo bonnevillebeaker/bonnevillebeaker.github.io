@@ -1729,7 +1729,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -1840,7 +1840,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1853,7 +1853,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -1866,7 +1866,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -2025,7 +2025,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "NASA",
@@ -2037,7 +2038,10 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": "10.1126/sciadv.aea4259",
+   "author": "Rahil Makadia",
+   "local_checked": 1797895922
   },
   {
    "source": "NASA",
@@ -2049,7 +2053,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -2061,7 +2066,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi_tries": 1
   },
   {
    "source": "Tech Xplore",
@@ -2180,7 +2186,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": ""
   },
   {
    "source": "MedPage Today",
@@ -2229,7 +2236,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": ""
   },
   {
    "source": "Inside Climate News",
@@ -2241,7 +2249,8 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": ""
   },
   {
    "source": "Popular Science",
@@ -2253,7 +2262,17 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Biology"
+   "field": "Biology",
+   "doi": "10.1073/pnas.2620142123",
+   "author": "Lauren N. Wilson",
+   "local_checked": 1797895922,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Montana State University"
+    ],
+    "utah": false
+   }
   },
   {
    "source": "Universe Today",
@@ -2330,7 +2349,8 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "doi": ""
   },
   {
    "source": "KSL",
@@ -2480,7 +2500,10 @@
    "image": "",
    "screened": true,
    "rescreened": true,
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi": "10.1126/sciadv.aef1933",
+   "author": "Jeremy A. Fonvielle",
+   "local_checked": 1797895922
   },
   {
    "source": "Earth.com",
@@ -2648,6 +2671,266 @@
    "doi": "10.1038/s42255-026-01525-9",
    "author": "Lisa M. Olsson",
    "local_checked": 1797894561
+  },
+  {
+   "source": "Phys.org",
+   "title": "NASA Odyssey's final images of Mars show cratered landscape",
+   "link": "https://phys.org/news/2026-12-nasa-odyssey-images-mars-cratered.html",
+   "time": 1797895203,
+   "summary": "For 25 years, NASA's 2001 Mars Odyssey orbiter mapped the ice, chemical makeup and elements of the Red Planet's surface, providing data that scientists still use today when looking for potential landing sites. Odyssey's mission at Mars came to an end on Dec. 7, when the spacecraft's propellant tanks indicated it was almost out of fuel.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "The anatomy of color: Researchers decode the responses of individual retinal cells",
+   "link": "https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html",
+   "time": 1797895201,
+   "summary": "A half-second pulse of red light is all it takes to observe how individual cells in the human retina respond. Researchers at ICTER have become the first to distinguish the three types of cone photoreceptors based on their optoretinographic responses, without using adaptive-optics hardware.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Rising sea levels changed how the Mediterranean's last hunter-gatherers sourced their food",
+   "link": "https://phys.org/news/2026-12-sea-mediterranean-hunter-sourced-food.html",
+   "time": 1797889209,
+   "summary": "Research led by the University of Alicante (UA) has shown how the Mediterranean's last hunter-gatherers adapted their hunting strategies as sea levels rose at El Collado, in Oliva, in the province of Valencia. The study analyzed more than 14,700 animal remains from the Mesolithic site and traced changes in how prey was selected, transported and used.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Phys.org",
+   "title": "5 science‑backed ways for parents to use positive psychology to help raise happy, resilient kids",
+   "link": "https://phys.org/news/2026-12-sciencebacked-ways-parents-positive-psychology.html",
+   "time": 1797889207,
+   "summary": "For many parents, the top goal is to see their child happy.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Phys.org",
+   "title": "The early universe may have created its own time machines, according to a new theoretical model",
+   "link": "https://phys.org/news/2026-12-early-universe-machines-theoretical.html",
+   "time": 1797889204,
+   "summary": "Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible. And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico. He has developed a theoretical model that suggests the early universe may have briefly created its own time machines.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics"
+  },
+  {
+   "source": "Phys.org",
+   "title": "First 100 hours of operation help AI predict long-term wear in electrolyzers",
+   "link": "https://phys.org/news/2026-12-hours-ai-term-electrolyzers.html",
+   "time": 1797888602,
+   "summary": "Producing fuels and chemicals with renewable electricity could help reduce our dependence on fossil fuels. One way to do this is through electrolysis, a process that uses electricity to drive chemical reactions.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Protein-driven heat response in plants could bolster crop production",
+   "link": "https://phys.org/news/2026-12-protein-driven-response-bolster-crop.html",
+   "time": 1797888003,
+   "summary": "Science has long debated the purpose of condensates, tiny liquid drops of cellular material, inside plant cells undergoing heat stress. Researchers initially believed their presence was a result of cell damage, but more recent studies have coupled this condensation with the heat stress response.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Biochar is a surprise standout in lab tests to cut wetland methane emissions",
+   "link": "https://phys.org/news/2026-12-biochar-standout-lab-wetland-methane.html",
+   "time": 1797887402,
+   "summary": "In summer 2025, Cornell researchers set out to test whether adding amendments to wetland soils could reduce methane emissions. They tested individual compounds that made sense for the microbial makeup of the soil—nitrate, iron, sulfate—and then threw in one wild card: biochar.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Phys.org",
+   "title": "Making space for child‑led play is a gift both parents and children can enjoy",
+   "link": "https://phys.org/news/2026-12-space-childled-play-gift-parents.html",
+   "time": 1797886803,
+   "summary": "For many families, the holiday season brings excitement, favorite foods, traditions and special time together. Yet alongside the joy and celebration, the festive period can add significant stress and pressure for parents.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Routine blood test could help predict risk of serious pregnancy complication",
+   "link": "https://medicalxpress.com/news/2026-12-routine-blood-pregnancy-complication.html",
+   "time": 1797883206,
+   "summary": "A routine blood test taken in the first months of pregnancy could help assess the risk of preeclampsia, a pregnancy-related condition characterized by high blood pressure that can cause serious complications, according to an analysis by researchers at Semmelweis University. The study, which examined data from more than 15,000 pregnant women, found that those who later developed the condition had significantly larger blood platelets than women whose blood pressure remained normal. Published in Acta Obstetricia et Gynecologica Scandinavica, the findings could eventually help identify women at risk more accurately and prevent unnecessary medication.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Is free health care really fair? New study highlights the hidden injustice in state-funded systems",
+   "link": "https://medicalxpress.com/news/2026-12-free-health-fair-highlights-hidden.html",
+   "time": 1797882004,
+   "summary": "A new Northeastern University study published in Medicine, Health Care and Philosophy casts doubt on whether free access to health care, defended as a bedrock of equity in several countries, is truly a model of social equality if it operates shrouded in hidden injustices.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Could greater adherence to national dietary guidelines extend life expectancy? Lessons from Canada",
+   "link": "https://medicalxpress.com/news/2026-12-greater-adherence-national-dietary-guidelines.html",
+   "time": 1797880804,
+   "summary": "How can we extend life expectancy and reduce premature mortality? This question has long been central to public health and biomedical research. From nutritional supplements and intermittent fasting to emerging approaches in personalized nutrition, researchers have explored a wide range of dietary strategies that may improve health and longevity.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "PET tracer unmasks tumor cells that stop dividing but stay alive after treatment",
+   "link": "https://medicalxpress.com/news/2026-12-pet-tracer-unmasks-tumor-cells.html",
+   "time": 1797872404,
+   "summary": "Chemotherapy, radiation therapy and other cancer treatments can trigger a stress response in tumor cells known as senescence. The cells stop dividing but remain alive. They release signaling molecules that can promote the growth of neighboring non-senescent cancer cells and weaken the immune response against the tumor.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "How the brain uses the body to think",
+   "link": "https://medicalxpress.com/news/2026-12-brain-body.html",
+   "time": 1797871205,
+   "summary": "A part of the brain traditionally associated with touch and other bodily sensations may play a role in how we think, perceive and remember, according to a new theoretical paper from City St George's, University of London. It proposes that the brain actively constructs bodily representations according to what is useful for what we are trying to achieve.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "An alternative treatment for drug-resistant E. coli could help keep a key antibiotic in reserve",
+   "link": "https://medicalxpress.com/news/2026-12-alternative-treatment-drug-resistant-coli.html",
+   "time": 1797871203,
+   "summary": "Doctors often rely on a class of heavy-duty antibiotics called carbapenems (like meropenem) to treat bloodstream infections caused by E. coli bacteria that are resistant to standard antibiotics. However, overusing carbapenems can encourage bacteria to become resistant to these drugs, making the infections difficult to treat. An alternative called cefmetazole exists, but over 20 years ago the U.S. Food and Drug Administration (FDA) discontinued its use in North America under the brand name Zefazone.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Confit or frying: Which is healthier when cooking with olive oil?",
+   "link": "https://medicalxpress.com/news/2026-12-confit-frying-healthier-cooking-olive.html",
+   "time": 1797870009,
+   "summary": "Which type of olive oil is best for cooking? Do the results differ between oven roasting and air frying? A new study by the University of Barcelona shows that extra-virgin olive oil retains its nutritional properties better after cooking than conventional olive oil does. Among the techniques commonly used in home cooking, confit and sous-vide (low-temperature) cooking are the ones that best preserve the healthy compounds in extra-virgin olive oil.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Immune signature discovery offers new clues to preventing multiple sclerosis",
+   "link": "https://medicalxpress.com/news/2026-12-immune-signature-discovery-clues-multiple.html",
+   "time": 1797870001,
+   "summary": "Researchers have identified a distinct immune signature in people with multiple sclerosis (MS) that could help explain the mysterious role that infection with the common Epstein-Barr virus (EBV) plays in the development of the incurable disease. The discovery offers new insight into the abnormal immune response to EBV seen in people with MS and a potential target that could help guide the development of future treatments as well as vaccines and earlier interventions that could prevent MS.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Newly identified brain signature could signal profound autism risk in toddlers",
+   "link": "https://medicalxpress.com/news/2026-12-newly-brain-signature-profound-autism.html",
+   "time": 1797868812,
+   "summary": "Researchers at the University of California San Diego School of Medicine and their colleagues have identified a distinctive brain signature associated with profound autism risk in children ages 1 to 3. The team found that differences in how the brain responds to social speech, combined with clinical assessments of language and adaptive abilities, can distinguish toddlers at risk for profound autism from those with milder forms.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Opioid prescribing falls after doctors are asked to justify treatment",
+   "link": "https://medicalxpress.com/news/2026-12-opioid-falls-doctors-treatment.html",
+   "time": 1797868810,
+   "summary": "A simple prompt in a patient's electronic health record (EHR) helped clinicians write fewer and smaller opioid prescriptions, according to a new study published in JAMA Internal Medicine and led by the USC Schaeffer Center for Health Policy & Economics.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Earth.com",
+   "title": "Artificial light may be pushing bats to evolve, and scientists see it in nearly 200 bats from 19 sites",
+   "link": "https://www.earth.com/animals/artificial-light-may-be-pushing-bats-to-evolve-and-scientists-see-it-in-nearly-200-bats-from-19-sites/",
+   "time": 1797894000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.64898/2025.12.28.696742.full.pdf",
+   "author": "",
+   "local_checked": 1797895922
+  },
+  {
+   "source": "News-Medical",
+   "title": "Men who lost weight more slowly lost 40% less body protein",
+   "link": "https://www.news-medical.net/news/20261221/Men-who-lost-weight-more-slowly-lost-4025-less-body-protein.aspx",
+   "time": 1797894540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.clnu.2026.106856",
+   "author": "Mario Siervo",
+   "local_checked": 1797895922
   }
  ],
  "rejected": []

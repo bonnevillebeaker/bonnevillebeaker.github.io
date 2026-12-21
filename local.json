@@ -24,6 +24,28 @@
    }
   },
   {
+   "source": "Popular Science",
+   "title": "Cretaceous ‘mystery birds’ survived the asteroid that killed the dinosaurs",
+   "link": "https://www.popsci.com/science/cretaceous-mystery-birds-asteroid-dinosaurs/",
+   "time": 1797883200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2620142123",
+   "author": "Lauren N. Wilson",
+   "local_checked": 1797895922,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Montana State University"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "KUER Science & Environment",
    "title": "Aspen trees are dying faster than they can regenerate across the West, study finds",
    "link": "https://www.kuer.org/science-environment/2026-12-21/aspen-trees-are-dying-faster-than-they-can-regenerate-across-the-west-study-finds",
@@ -34,7 +56,8 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "doi": ""
   },
   {
    "source": "ScienceAlert",

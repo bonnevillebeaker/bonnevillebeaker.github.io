@@ -107,7 +107,9 @@ jobs:
 
       - name: Embed finished days
         continue-on-error: true   # a problem here must never stop the news update itself
+        shell: bash   # with "set -o pipefail" a failure still counts as a failure even though the output goes through tee
         run: |
+          set -o pipefail
           python -m pip install --quiet onnxruntime tokenizers numpy 2>&1 | tee "$RUNNER_TEMP/embed.log"
           python embed_stories.py 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
 
@@ -115,13 +117,18 @@ jobs:
       - name: Monthly tracker files
         if: always()
         continue-on-error: true
-        run: python embed_stories.py --months 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
+        shell: bash
+        run: |
+          set -o pipefail
+          python embed_stories.py --months 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
 
-      # The end of the log goes on the run's summary page, which anyone can read without signing in
+      # The end of the log is saved as vectors/last-run.txt, so it can be read without signing in to GitHub
       - name: Report the tracker steps
         if: always()
         run: |
-          { echo "### Tracker steps (last 40 lines)"; echo '```'; tail -n 40 "$RUNNER_TEMP/embed.log" 2>/dev/null || echo "no log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p vectors
+          { date -u; tail -n 60 "$RUNNER_TEMP/embed.log" 2>/dev/null || echo "no log"; } > vectors/last-run.txt
+          { echo "### Tracker steps (last 60 lines)"; echo '```'; cat vectors/last-run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save MiniLM model cache
         if: steps.minilm-cache.outputs.cache-hit != 'true'

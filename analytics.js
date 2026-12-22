@@ -150,6 +150,7 @@
         T.env.allowLocalModels = false;
         return T.pipeline("feature-extraction", MODEL, { progress_callback: progress });
       }).then(function (pipe) {
+        if (/^Loading the search model/.test(status.textContent)) status.textContent = "";   // done loading
         var fn = function (text) {
           return pipe(text, { pooling: "mean", normalize: true }).then(function (o) { return Float32Array.from(o.data); });
         };
@@ -548,7 +549,10 @@
     // Up to EXACT_DAYS, every story in the dates shown is scored exactly, the same way the phrase cloud
     // counts, so the two always agree. Longer spans fall back to the quick estimate to pick candidates.
     var every = b - a + 1 <= EXACT_DAYS;
-    for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b && (every || R.est[i] >= RELATED_MIN - 0.1)) cand.push(i);
+    // The line at each edge blends in the day just outside, so those two days are scored exactly too
+    // (for the chart only; the list keeps to the dates shown).
+    var lo = every && selected === null ? a - 1 : a, hi = every && selected === null ? b + 1 : b;
+    for (var i = 0; i < S.N; i++) if (S.day[i] >= lo && S.day[i] <= hi && (every || R.est[i] >= RELATED_MIN - 0.1)) cand.push(i);
     if (!every) cand.sort(function (x, y) { return R.est[y] - R.est[x]; });
     var capped = !every && cand.length > CHECK; cand = cand.slice(0, every ? cand.length : CHECK);
     var token = ++listToken, keys = {};
@@ -561,13 +565,15 @@
         var d = dayCache[S.key[i]], p = S.pos[i];
         if (!d || p >= d.rows.length) return;
         var e = { row: d.rows[p], score: exact(d, p, R.q) };
-        if (e.score >= COUNT_MIN) { hits.push(e); perDay[S.day[i]] = (perDay[S.day[i]] || 0) + 1; }
+        if (e.score < COUNT_MIN) return;
+        perDay[S.day[i]] = (perDay[S.day[i]] || 0) + 1;
+        if (S.day[i] >= a && S.day[i] <= b) hits.push(e);
       });
       hits.sort(function (x, y) { return y.row.d - x.row.d; });
       shown = hits; showMore = SHOW;
       if (!R.tuned && !capped && selected === null) {
         R.tuned = true; tune(R, a, b, hits.length);
-        if (every) { R.exactDays = { a: a, b: b, n: perDay }; applyExact(R); }
+        if (every) { R.exactDays = { a: lo, b: hi, n: perDay }; applyExact(R); }
         draw(R); readout(R);
       }
       var label = num(hits.length) + (capped ? "+" : "") + (hits.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b);

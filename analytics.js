@@ -7,8 +7,8 @@
  *  2. The chart: each story has a 48-byte "signature" (vectors/m/), so years of stories load quickly.
  *     A story counts when its signature says it is close enough in meaning (COUNT_MIN). Each point is one day's
  *     share of stories; the line pools each day with the day before and after.
- *  3. The list: the closest stories in the dates shown are checked against their full numbers (vectors/*.bin),
- *     so the list itself is exact. Stories just under the cut are shown as related, not counted.
+ *  3. The list: the stories in the dates shown are checked against their full numbers (vectors/*.bin),
+ *     so the list itself is exact.
  *  4. The trending cluster counts phrases for the dates shown; it only suggests topics.
  *     trending_blocklist.txt hides or renames phrases.
  * Add ?tt-debug to the page address to see each listed story's closeness score.
@@ -125,12 +125,10 @@
   var jump = el("button", { type: "button", class: "tt-btn", hidden: "hidden", style: "margin:8px 0 2px" });
   var list = el("ul", { class: "news-list" });
   var more = el("button", { type: "button", class: "tt-btn", hidden: "hidden" });
-  var simHead = el("h3", { text: "Related stories (not counted)", hidden: "hidden" });
-  var simList = el("ul", { class: "news-list" });
   host.className = "tt";
   host.append(el("h2", { id: "analytics-h", text: "Track a topic" }),
     el("p", { class: "tt-intro", text: "Type a topic or tap one below." }),
-    form, status, read, box, jump, about, cloudCap, cloud, chips, listHead, list, more, simHead, simList);
+    form, status, read, box, jump, about, cloudCap, cloud, chips, listHead, list, more);
 
   /* ---------- data ---------- */
   var meta = null, dayCache = {};
@@ -497,7 +495,7 @@
   // The full story records (summary, image, DOI...) live in news.json and archive.json. Each story is drawn
   // by the News page's own code, so it looks the same. A story missing from those files is drawn from its row
   // in the day file (title, outlet, field, date).
-  var full = null, fullP = null, shown = [], similar = [], SHOW = 8, showMore = SHOW;
+  var full = null, fullP = null, shown = [], SHOW = 8, showMore = SHOW;
   var CHECK = 400;                                 // the closest stories checked exactly for the list
   function loadFull() {
     if (!fullP) fullP = Promise.all(["news.json", "archive.json"].map(function (f) {
@@ -541,7 +539,6 @@
     fill(list, shown.slice(0, showMore));
     more.hidden = shown.length <= showMore;
     more.textContent = "Show more (" + Math.max(0, shown.length - showMore) + " left)";
-    fill(simList, similar); simHead.hidden = !similar.length;
   }
   more.addEventListener("click", function () { showMore += 20; drawList(); });
   if (window.BBNews) window.BBNews.hooks.push(drawList);   // redraw when the News page redraws (comments, view counts)
@@ -559,17 +556,15 @@
     listHead.textContent = "Finding the closest stories\u2026";
     return Promise.all([mapLimit(Object.keys(keys), 8, loadDay), loadFull()]).then(function () {
       if (token !== listToken) return;              // other dates or another topic were picked meanwhile
-      var hits = [], near = [], perDay = {};
+      var hits = [], perDay = {};
       cand.forEach(function (i) {
         var d = dayCache[S.key[i]], p = S.pos[i];
         if (!d || p >= d.rows.length) return;
         var e = { row: d.rows[p], score: exact(d, p, R.q) };
         if (e.score >= COUNT_MIN) { hits.push(e); perDay[S.day[i]] = (perDay[S.day[i]] || 0) + 1; }
-        else if (e.score >= RELATED_MIN) near.push(e);
       });
       hits.sort(function (x, y) { return y.row.d - x.row.d; });
-      near.sort(function (x, y) { return y.score - x.score; });
-      shown = hits; similar = near.slice(0, 5); showMore = SHOW;
+      shown = hits; showMore = SHOW;
       if (!R.tuned && !capped && selected === null) {
         R.tuned = true; tune(R, a, b, hits.length);
         if (every) { R.exactDays = { a: a, b: b, n: perDay }; applyExact(R); }

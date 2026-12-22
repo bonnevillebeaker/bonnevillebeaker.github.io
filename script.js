@@ -430,7 +430,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!i.local || !i.local.places) return null;
     var t = document.createElement("span"); // same badge wherever the regional author is in the list
     t.className = "news-local-tag";
-    t.textContent = "Intermountain West: " + i.local.places.join(", ");
+    t.textContent = i.local.places.join(", ");
+    t.title = "Intermountain West research";        // the tag's meaning, for hover and screen readers
+    t.setAttribute("aria-label", "Intermountain West: " + t.textContent);
     return t;
   }
   function setupLocal() {

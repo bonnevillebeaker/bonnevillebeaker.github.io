@@ -3052,7 +3052,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -3120,7 +3120,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3133,7 +3133,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Phys.org",
@@ -3171,7 +3171,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Boise State Public Radio Environment",
@@ -3208,6 +3208,47 @@
     ],
     "utah": false
    }
+  },
+  {
+   "source": "Phys.org",
+   "title": "New tissue culture method sheds light on how trees make wood",
+   "link": "https://phys.org/news/2026-12-tissue-culture-method-trees-wood.html",
+   "time": 1797900004,
+   "summary": "Ginkgo trees have long been considered unique for being the last surviving members of a lineage older than flowering plants. But now, researchers from Japan have shown that these living fossils build their water-transporting system using genetic programming similar to that of flowering plants.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Neurodevelopmental outcomes worse with early-onset and preterm late-onset hypertensive disorders of pregnancy",
+   "link": "https://medicalxpress.com/news/2026-12-neurodevelopmental-outcomes-worse-early-onset.html",
+   "time": 1797900001,
+   "summary": "Early-onset (EO) and preterm late-onset (LO) hypertensive disorders of pregnancy (HDP) are associated with worse neurodevelopmental outcomes in offspring at 5 years of age, according to a study published online Dec. 9 in JAMA Network Open.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Serum vitamin D levels and dental caries experience among Iranian adults: results from the PERSIAN Guilan Cohort Study",
+   "link": "https://www.nature.com/articles/s41598-026-60390-4",
+   "time": 1797897600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-60390-4",
+   "author": "Mahsa Koochaki",
+   "local_checked": 1797900075
   }
  ],
  "rejected": []

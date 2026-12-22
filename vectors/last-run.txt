@@ -1,14 +1,22 @@
-Tue Dec 22 00:22:29 UTC 2026
-[0;93m2026-12-22 00:22:29.121496538 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Tue Dec 22 00:42:03 UTC 2026
 Model file sha256: afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
-Traceback (most recent call last):
-  File "/home/runner/work/bonnevillebeaker.github.io/bonnevillebeaker.github.io/embed_stories.py", line 542, in <module>
-    main()
-  File "/home/runner/work/bonnevillebeaker.github.io/bonnevillebeaker.github.io/embed_stories.py", line 526, in main
-    model = MiniLM()
-            ^^^^^^^^
-  File "/home/runner/work/bonnevillebeaker.github.io/bonnevillebeaker.github.io/embed_stories.py", line 104, in __init__
-    self.sep = self.tok.token_to_id("[SEP]")
-               ^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'tokenizers.Tokenizer' object has no attribute 'token_to_id'
-Monthly signatures: 0 month(s) rewritten, 2670 stories in 20 month(s)
+'This is an example sentence': first numbers [0.0459, 0.0733, 0.054]  expected about [0.0459, 0.0733, 0.054]  ->  OK
+'Each sentence is converted': first numbers [0.0819, 0.1076, -0.0132]  expected about [0.0819, 0.1076, -0.0132]  ->  OK
+length of each vector: 384 (expected 384 )
+SELFTEST PASSED
+Prune: removed 644 vectors of stories that are no longer in the news files
+4005 finished-day stories, 2026 already embedded, 1979 new
+  embedded 32/1979
+  embedded 352/1979
+  embedded 672/1979
+  embedded 992/1979
+  embedded 1312/1979
+  embedded 1632/1979
+  embedded 1952/1979
+embedded 1979 stories in 7s
+wrote 77 day file(s); 4005 stories in total
+Monthly signatures: 15 month(s) rewritten, 4005 stories in 19 month(s)
+Trending: 35 candidate topics
+  skipped: SpaceX missions
+Trending topics: ['Astronomical explanations', 'AI biology', 'Near-Earth asteroids', 'Bioluminescent wood', 'iron-deficiency in pregnancy', 'star formation']
+Monthly signatures: 0 month(s) rewritten, 4005 stories in 19 month(s)

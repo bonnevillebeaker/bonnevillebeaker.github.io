@@ -3052,7 +3052,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -3065,7 +3065,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Retraction Watch",
@@ -3108,6 +3108,106 @@
    "doi": "10.1016/j.lanepe.2026.101964",
    "author": "Alessandro Gatti",
    "local_checked": 1797897520
+  },
+  {
+   "source": "Phys.org",
+   "title": "Titanium catalyst breaks down polyester in bottles and clothing into reusable chemicals",
+   "link": "https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
+   "time": 1797898805,
+   "summary": "Researchers have developed an efficient method for the exclusive catalytic chemical conversion of polyesters, including PET (polyethylene terephthalate), using alcohols. This method can be applied to the exclusive chemical recycling and upcycling of both textile and plastic waste mixtures. The findings were published in JACS Au.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Mixing two elements activates the idle surface of an atomically thin catalyst",
+   "link": "https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
+   "time": 1797898801,
+   "summary": "Hydrogen is often described as a clean fuel of the future, but making it efficiently depends on catalysts that speed up the step where hydrogen ions combine into hydrogen gas. The best catalyst, platinum, is rare and expensive. A cheaper family of materials, transition metal dichalcogenides, can be grown into sheets only a few atoms thick, but almost all of their activity happens at their edges. The broad, flat surface in between, called the basal plane, sits largely idle.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "Oman's wild olives reveal valuable genetic resources beyond the Mediterranean",
+   "link": "https://phys.org/news/2026-12-oman-wild-olives-reveal-valuable.html",
+   "time": 1797897604,
+   "summary": "Wild olive trees (Olea europaea subsp. cuspidata) growing in Oman's mountainous regions represent valuable genetic resources that remain underrepresented in global olive research, which has traditionally focused on the Mediterranean region.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1
+  },
+  {
+   "source": "Phys.org",
+   "title": "A glass capillary as a mini lab: Detecting biomarkers without complex specialized equipment",
+   "link": "https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
+   "time": 1797897602,
+   "summary": "Researchers at the Technical University of Munich (TUM) have developed a new platform for detecting biomarkers without specialized equipment. The lab is a thin glass capillary in which tiny reaction chambers form. In these chambers, the researchers reliably detected biomarkers of inflammation and heart failure at low concentrations. The findings are reported in Lab on a Chip.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology"
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "A hangover isn't the only concern after holiday drinking",
+   "link": "https://medicalxpress.com/news/2026-12-hangover-isnt-holiday.html",
+   "time": 1797898803,
+   "summary": "Between Thanksgiving and New Year's, the calendar fills up with parties, toasts and family dinners. For many people, it also means drinking a lot more than usual, which can be hard on the heart. Doctors have a name for it: \"holiday heart syndrome.\"",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1
+  },
+  {
+   "source": "Boise State Public Radio Environment",
+   "title": "Coaching the next generation of Indigenous skiers",
+   "link": "https://www.boisestatepublicradio.org/environment/2026-04-20/coaching-the-next-generation-of-indigenous-skiers",
+   "time": 1797898260,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": ""
+  },
+  {
+   "source": "News-Medical",
+   "title": "Cow’s milk allergy can hide behind everyday childhood symptoms",
+   "link": "https://www.news-medical.net/news/20261221/Cowe28099s-milk-allergy-can-hide-behind-everyday-childhood-symptoms.aspx",
+   "time": 1797897840,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.waojou.2026.101505",
+   "author": "Alessandro Fiocchi",
+   "local_checked": 1797898942,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Children's Hospital Colorado",
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
   }
  ],
  "rejected": []

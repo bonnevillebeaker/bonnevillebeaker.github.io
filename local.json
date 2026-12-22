@@ -1,6 +1,29 @@
 {
  "items": [
   {
+   "source": "News-Medical",
+   "title": "Cow’s milk allergy can hide behind everyday childhood symptoms",
+   "link": "https://www.news-medical.net/news/20261221/Cowe28099s-milk-allergy-can-hide-behind-everyday-childhood-symptoms.aspx",
+   "time": 1797897840,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.waojou.2026.101505",
+   "author": "Alessandro Fiocchi",
+   "local_checked": 1797898942,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Children's Hospital Colorado",
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "MedPage Today",
    "title": "RSV Vaccine Effective in Seniors Beyond a Year but Wanes Over Time",
    "link": "https://www.medpagetoday.com/infectiousdisease/rsv/124380",

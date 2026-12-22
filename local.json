@@ -1,6 +1,19 @@
 {
  "items": [
   {
+   "source": "High Country News",
+   "title": "A Colorado ranch and its cattle learn to coexist with wolves",
+   "link": "https://www.hcn.org/issues/58-12/a-colorado-ranch-and-its-cattle-learn-to-coexist-with-wolves/",
+   "time": 1797930000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
    "source": "News-Medical",
    "title": "RSV vaccine effectiveness persists across two seasons in older adults",
    "link": "https://www.news-medical.net/news/20261222/RSV-vaccine-effectiveness-persists-across-two-seasons-in-older-adults.aspx",
@@ -424,7 +437,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1797826102,
+   "local_checked": 1797958573,
    "region": true
   },
   {

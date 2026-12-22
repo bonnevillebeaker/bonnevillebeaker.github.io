@@ -1,22 +1,9 @@
-Tue Dec 22 00:42:03 UTC 2026
+Tue Dec 22 01:19:40 UTC 2026
 Model file sha256: afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
 'This is an example sentence': first numbers [0.0459, 0.0733, 0.054]  expected about [0.0459, 0.0733, 0.054]  ->  OK
 'Each sentence is converted': first numbers [0.0819, 0.1076, -0.0132]  expected about [0.0819, 0.1076, -0.0132]  ->  OK
 length of each vector: 384 (expected 384 )
 SELFTEST PASSED
-Prune: removed 644 vectors of stories that are no longer in the news files
-4005 finished-day stories, 2026 already embedded, 1979 new
-  embedded 32/1979
-  embedded 352/1979
-  embedded 672/1979
-  embedded 992/1979
-  embedded 1312/1979
-  embedded 1632/1979
-  embedded 1952/1979
-embedded 1979 stories in 7s
-wrote 77 day file(s); 4005 stories in total
-Monthly signatures: 15 month(s) rewritten, 4005 stories in 19 month(s)
-Trending: 35 candidate topics
-  skipped: SpaceX missions
-Trending topics: ['Astronomical explanations', 'AI biology', 'Near-Earth asteroids', 'Bioluminescent wood', 'iron-deficiency in pregnancy', 'star formation']
+4005 finished-day stories, 4005 already embedded, 0 new
+Monthly signatures: 0 month(s) rewritten, 4005 stories in 19 month(s)
 Monthly signatures: 0 month(s) rewritten, 4005 stories in 19 month(s)

@@ -3065,7 +3065,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Retraction Watch",
@@ -3120,7 +3120,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -3133,7 +3133,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Chemistry",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -3171,7 +3171,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2
+   "doi": ""
   },
   {
    "source": "Boise State Public Radio Environment",
@@ -3220,7 +3220,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Medical Xpress",
@@ -3233,7 +3233,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1
+   "doi_tries": 2
   },
   {
    "source": "Scientific Reports",
@@ -3249,6 +3249,91 @@
    "doi": "10.1038/s41598-026-60390-4",
    "author": "Mahsa Koochaki",
    "local_checked": 1797900075
+  },
+  {
+   "source": "NASA",
+   "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+   "time": 1797896628,
+   "summary": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of power available in our planning. Nevertheless, our team […]",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Most Of US Will Develop Diverticulosis in Our Guts by 80… So What Is It?",
+   "link": "https://www.sciencealert.com/most-of-us-develop-diverticulosis-in-the-gut-by-80-so-what-is-it",
+   "time": 1797836406,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine"
+  },
+  {
+   "source": "Universe Today",
+   "title": "New Study Suggests Looking for Dark Matter in the Very Early Universe",
+   "link": "https://www.universetoday.com/articles/new-study-suggests-looking-for-dark-matter-in-the-very-early-universe",
+   "time": 1797899628,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.3847/2041-8213/ae990b",
+   "author": "Zihan Wang",
+   "local_checked": 1797902367
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Nuclear basket GBPL3 is essential for meiotic nuclear envelope reformation and chromosome condensation/decondensation in  Arabidopsis",
+   "link": "https://www.nature.com/articles/s41467-026-81371-1",
+   "time": 1797897600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-81371-1",
+   "author": "Yang Xu",
+   "local_checked": 1797902367
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Water Defies Expectations Under Extreme Pressure, Then Freezes Almost Instantly",
+   "link": "https://scitechdaily.com/water-defies-expectations-under-extreme-pressure-then-freezes-almost-instantly/",
+   "time": 1797901566,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1093/nsr/nwag612",
+   "author": "Changhao Deng",
+   "local_checked": 1797902367
+  },
+  {
+   "source": "News-Medical",
+   "title": "Two H1N1 variants now dominate England’s flu season. Is the vaccine keeping up?",
+   "link": "https://www.news-medical.net/news/20261221/Two-H1N1-variants-now-dominate-Englande28099s-flu-season-Is-the-vaccine-keeping-up.aspx",
+   "time": 1797900780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.2807/1560-7917.ES.2026.31.50.2601076",
+   "author": "Ruth McCabe",
+   "local_checked": 1797902367
   }
  ],
  "rejected": []

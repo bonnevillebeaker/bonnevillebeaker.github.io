@@ -1,6 +1,58 @@
 {
  "items": [
   {
+   "source": "Montana Free Press",
+   "title": "Yellowstone wants fewer bison. Winter could get in the way.",
+   "link": "https://montanafreepress.org/2026/12/22/yellowstone-bison-hunt-super-el-nino/",
+   "time": 1797962971,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW Extension Publishes Cybersecurity Resource for Agricultural Producers",
+   "link": "https://www.uwyo.edu/news/2026/12/uw-extension-publishes-cybersecurity-resource-for-agricultural-producers.html",
+   "time": 1797956694,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "region": true
+  },
+  {
+   "source": "University of Wyoming News",
+   "title": "UW Planetarium to Host Program on Nancy Grace Roman Space Telescope During the New Year",
+   "link": "https://www.uwyo.edu/news/2026/12/uw-planetarium-to-host-program-on-nancy-grace-roman-space-telescope-during-the-new-year.html",
+   "time": 1797956251,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "SpaceX scores its first double catch of Starship in Elon Musk's drive for full rocket reusability",
+   "link": "https://www.ksl.com/article/51653942/spacex-scores-its-first-double-catch-of-starship-in-elon-musks-drive-for-full-rocket-reusability",
+   "time": 1797949702,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "region": true
+  },
+  {
    "source": "High Country News",
    "title": "A Colorado ranch and its cattle learn to coexist with wolves",
    "link": "https://www.hcn.org/issues/58-12/a-colorado-ranch-and-its-cattle-learn-to-coexist-with-wolves/",
@@ -246,6 +298,73 @@
     "tier": "lead",
     "places": [
      "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature",
+   "title": "Artifical general intelligence is coming: taming it will require democratic reforms",
+   "link": "https://www.nature.com/articles/d41586-026-04045-4",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1038/d41586-026-04045-4",
+   "author": "Henry Farrell",
+   "local_checked": 1797977376,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Santa Fe Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Scientific Reports",
+   "title": "Correction: Quinacrine upregulates p21/p27 independent of p53 through autophagy-mediated downregulation of p62-Skp2 axis in ovarian cancer",
+   "link": "https://www.nature.com/articles/s41598-026-84359-5",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41598-026-84359-5",
+   "author": "DeokBeom Jung",
+   "local_checked": 1797977376,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Medicine",
+   "title": "Author Correction: Resistance to autosomal dominant Alzheimer’s disease in an  APOE3  Christchurch homozygote: a case report",
+   "link": "https://www.nature.com/articles/s41591-026-04865-x",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41591-026-04865-x",
+   "author": "Joseph F. Arboleda-Velasquez",
+   "local_checked": 1797977376,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona",
+     "Arizona State University"
     ],
     "utah": false
    }

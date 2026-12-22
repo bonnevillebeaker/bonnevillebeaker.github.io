@@ -2,6 +2,29 @@
  "items": [
   {
    "source": "News-Medical",
+   "title": "RSV vaccine effectiveness persists across two seasons in older adults",
+   "link": "https://www.news-medical.net/news/20261222/RSV-vaccine-effectiveness-persists-across-two-seasons-in-older-adults.aspx",
+   "time": 1797916313,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.7326/annals-26-02683",
+   "author": "Morgan Najdowski",
+   "local_checked": 1797930003,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Denver/Anschutz",
+     "Intermountain Health"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "News-Medical",
    "title": "Cow’s milk allergy can hide behind everyday childhood symptoms",
    "link": "https://www.news-medical.net/news/20261221/Cowe28099s-milk-allergy-can-hide-behind-everyday-childhood-symptoms.aspx",
    "time": 1797897840,
@@ -22,6 +45,20 @@
     ],
     "utah": false
    }
+  },
+  {
+   "source": "KSL",
+   "title": "Utah declares measles outbreak over after 18 months",
+   "link": "https://www.ksl.com/article/51653654/utah-declares-measles-outbreak-over-after-18-months",
+   "time": 1797890520,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
   },
   {
    "source": "MedPage Today",
@@ -304,6 +341,28 @@
     "tier": "contributor",
     "places": [
      "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Communications",
+   "title": "RBD loop 2 plasticity is a key determinant for HKU5 coronavirus emergence in mink",
+   "link": "https://www.nature.com/articles/s41467-026-80697-0",
+   "time": 1797724800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41467-026-80697-0",
+   "author": "Jarel Elgin Tolentino",
+   "local_checked": 1797930003,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Washington State University"
     ],
     "utah": false
    }

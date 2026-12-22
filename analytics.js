@@ -194,6 +194,7 @@
       var bytes = new Uint8Array(N * SIGB), day = new Int32Array(N), key = new Array(N), pos = new Int32Array(N), at = 0;
       months.forEach(function (m, k) {
         var b = new Uint8Array(bufs[k]), info = idx.months[m];
+        Object.keys(info.prints || {}).forEach(function (d) { PRINT[d] = info.prints[d]; });
         if (b.length !== info.n * SIGB) { console.warn("signatures for", m, "do not line up; skipped"); return; }
         bytes.set(b, at * SIGB);
         Object.keys(info.days).sort().forEach(function (d) {
@@ -253,6 +254,11 @@
       if (R.est[i] >= cut) R.num[d]++;
     }
   }
+  function applyExact(R) {                         // exact counts replace the estimate for the days scored exactly
+    var x = R.exactDays;
+    if (!x) return;
+    for (var day = x.a; day <= x.b; day++) { var d = day - R.from; if (d >= 0 && d < R.num.length) R.num[d] = x.n[day] || 0; }
+  }
   function tune(R, a, b, hits) {
     var e = [], S = sigs;
     for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b) e.push(R.est[i]);
@@ -260,6 +266,7 @@
     e.sort(function (x, y) { return y - x; });
     var cut = hits > 0 ? e[Math.min(hits, e.length) - 1] : e[0] + 1e-6;
     recount(R, Math.max(COUNT_MIN - 0.15, Math.min(COUNT_MIN + 0.15, cut)));
+    applyExact(R);
   }
   function between(R, a, b) {                      // plain sums from day a to day b
     var o = { a: a, b: b, hits: 0, total: 0 };
@@ -502,9 +509,13 @@
     });
     return fullP;
   }
+  // Each day's "print" changes whenever that day's stories change, so it is added to the file address:
+  // a browser that kept an older copy of the day then fetches the new one instead of reusing it.
+  var PRINT = {};
   function loadDay(k) {                            // one day's rows and full numbers
     if (dayCache[k]) return Promise.resolve(dayCache[k]);
-    return Promise.all([getJSON(VEC + k + ".json"), getBuf(VEC + k + ".bin")]).then(function (r) {
+    var tag = PRINT[k] ? "?p=" + PRINT[k] : "";
+    return Promise.all([getJSON(VEC + k + ".json" + tag), getBuf(VEC + k + ".bin" + tag)]).then(function (r) {
       var u = new Uint16Array(r[1]);
       if (u.length !== r[0].length * DIM) { console.warn("vectors for", k, "do not line up; skipped"); r[0] = []; u = new Uint16Array(0); }
       return (dayCache[k] = { key: k, rows: r[0], u: u });
@@ -537,25 +548,33 @@
   var listToken = 0;
   function stories(R) {                            // the counted stories in the dates shown, newest first
     var a = selected === null ? bounds.a : selected, b = selected === null ? bounds.b : selected, S = sigs, cand = [];
-    for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b && R.est[i] >= RELATED_MIN - 0.1) cand.push(i);
-    cand.sort(function (x, y) { return R.est[y] - R.est[x]; });
-    var capped = cand.length > CHECK; cand = cand.slice(0, CHECK);
+    // Up to EXACT_DAYS, every story in the dates shown is scored exactly, the same way the phrase cloud
+    // counts, so the two always agree. Longer spans fall back to the quick estimate to pick candidates.
+    var every = b - a + 1 <= EXACT_DAYS;
+    for (var i = 0; i < S.N; i++) if (S.day[i] >= a && S.day[i] <= b && (every || R.est[i] >= RELATED_MIN - 0.1)) cand.push(i);
+    if (!every) cand.sort(function (x, y) { return R.est[y] - R.est[x]; });
+    var capped = !every && cand.length > CHECK; cand = cand.slice(0, every ? cand.length : CHECK);
     var token = ++listToken, keys = {};
     cand.forEach(function (i) { keys[S.key[i]] = true; });
     listHead.textContent = "Finding the closest stories\u2026";
     return Promise.all([mapLimit(Object.keys(keys), 8, loadDay), loadFull()]).then(function () {
       if (token !== listToken) return;              // other dates or another topic were picked meanwhile
-      var hits = [], near = [];
+      var hits = [], near = [], perDay = {};
       cand.forEach(function (i) {
         var d = dayCache[S.key[i]], p = S.pos[i];
         if (!d || p >= d.rows.length) return;
         var e = { row: d.rows[p], score: exact(d, p, R.q) };
-        if (e.score >= COUNT_MIN) hits.push(e); else if (e.score >= RELATED_MIN) near.push(e);
+        if (e.score >= COUNT_MIN) { hits.push(e); perDay[S.day[i]] = (perDay[S.day[i]] || 0) + 1; }
+        else if (e.score >= RELATED_MIN) near.push(e);
       });
       hits.sort(function (x, y) { return y.row.d - x.row.d; });
       near.sort(function (x, y) { return y.score - x.score; });
       shown = hits; similar = near.slice(0, 5); showMore = SHOW;
-      if (!R.tuned && !capped && selected === null) { R.tuned = true; tune(R, a, b, hits.length); draw(R); readout(R); }
+      if (!R.tuned && !capped && selected === null) {
+        R.tuned = true; tune(R, a, b, hits.length);
+        if (every) { R.exactDays = { a: a, b: b, n: perDay }; applyExact(R); }
+        draw(R); readout(R);
+      }
       var label = num(hits.length) + (capped ? "+" : "") + (hits.length === 1 ? " story" : " stories") + " \u00b7 " + spanLabel(a, b);
       listHead.textContent = label + " ";
       jump.hidden = selected === null || !hits.length;

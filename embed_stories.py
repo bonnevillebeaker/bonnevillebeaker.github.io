@@ -94,18 +94,33 @@ class MiniLM:
         from tokenizers import Tokenizer
         ensure_model()
         self.tok = Tokenizer.from_file(os.path.join(MODEL_DIR, TOKENIZER_FILE))
-        self.tok.enable_truncation(max_length=MAX_TOKENS)
-        self.tok.enable_padding()
+        # Truncation and padding are done by hand below: newer releases of the tokenizers library
+        # removed enable_truncation, which stopped this step from Dec 15 on.
+        for off in ("no_truncation", "no_padding"):
+            try:
+                getattr(self.tok, off)()
+            except Exception:
+                pass
+        self.sep = self.tok.token_to_id("[SEP]")
         self.sess = ort.InferenceSession(os.path.join(MODEL_DIR, MODEL_FILE), providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.sess.get_inputs()}
         self.truncated = 0
 
     def __call__(self, texts):
-        enc = self.tok.encode_batch(texts)
-        self.truncated += sum(bool(e.overflowing) for e in enc)
-        feed = {"input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-                "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
-                "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64)}
+        rows = []
+        for e in self.tok.encode_batch(list(texts)):
+            ids = list(e.ids)
+            if len(ids) > MAX_TOKENS:                 # keep the start, end with [SEP] as the model expects
+                self.truncated += 1
+                ids = ids[:MAX_TOKENS - 1] + [self.sep]
+            rows.append(ids)
+        width = max(len(r) for r in rows)
+        ids = np.zeros((len(rows), width), dtype=np.int64)
+        mask = np.zeros((len(rows), width), dtype=np.int64)
+        for i, r in enumerate(rows):
+            ids[i, :len(r)] = r
+            mask[i, :len(r)] = 1
+        feed = {"input_ids": ids, "attention_mask": mask, "token_type_ids": np.zeros_like(ids)}
         hidden = self.sess.run(None, {k: v for k, v in feed.items() if k in self.inputs})[0]
         mask = feed["attention_mask"][:, :, None].astype(np.float32)
         pooled = (hidden * mask).sum(axis=1) / np.maximum(mask.sum(axis=1), 1e-9)

@@ -110,7 +110,7 @@ jobs:
         shell: bash   # with "set -o pipefail" a failure still counts as a failure even though the output goes through tee
         run: |
           set -o pipefail
-          python -m pip install --quiet onnxruntime tokenizers numpy 2>&1 | tee "$RUNNER_TEMP/embed.log"
+          python -m pip install --quiet onnxruntime "tokenizers<1" numpy 2>&1 | tee "$RUNNER_TEMP/embed.log"
           python embed_stories.py 2>&1 | tee -a "$RUNNER_TEMP/embed.log"
 
       # The tracker's monthly files, rebuilt from whatever day files exist (runs even if the step above failed)

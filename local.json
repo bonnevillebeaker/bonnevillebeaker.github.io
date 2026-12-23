@@ -1,6 +1,102 @@
 {
  "items": [
   {
+   "source": "MedPage Today",
+   "title": "Secondary Malignancy After AML Modestly Increased Overall, With Several Exceptions",
+   "link": "https://www.medpagetoday.com/hematologyoncology/leukemia/124410",
+   "time": 1798043006,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1080/10428194.2026.2759562",
+   "author": "Abat Khan",
+   "local_checked": 1798047242,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "WyoFile",
+   "title": "Wyoming study muddies notion that cougars can curb chronic wasting disease",
+   "link": "https://wyofile.com/wyoming-study-muddies-notion-that-cougars-can-curb-chronic-wasting-disease/",
+   "time": 1798033054,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
+   "source": "WyoFile",
+   "title": "Do scavengers sense chronic wasting disease? Wyoming study finds they do, preferring CWD-free meat",
+   "link": "https://wyofile.com/do-scavengers-sense-chronic-wasting-disease-wyoming-study-finds-they-do-preferring-cwd-free-meat/",
+   "time": 1798025100,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "Unborn child killed, mother fights for life after Provo crash en route home from Christmas party",
+   "link": "https://www.ksl.com/article/51654168/unborn-child-killed-mother-fights-for-life-after-provo-crash-en-route-home-from-christmas-party",
+   "time": 1798020221,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "Flu and COVID-19 cases rise as families gather for the holidays",
+   "link": "https://www.ksl.com/article/51653986/flu-and-covid-19-cases-rise-as-families-gather-for-the-holidays",
+   "time": 1798008840,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "region": true
+  },
+  {
+   "source": "eLife",
+   "title": "How Occam’s razor guides human decision-making",
+   "link": "https://elifesciences.org/articles/109113",
+   "time": 1797984000,
+   "summary": "Occam’s razor is the principle that, all else being equal, simpler explanations should be preferred over more complex ones. This principle is thought to guide human decision-making, but the nature of this guidance is not known. Here, we used preregistered behavioral experiments to show that people tend to prefer the simpler of two alternative explanations for uncertain data. These preferences align quantitatively with predictions of formal theories of model selection that penalize excessive flexibility. These penalties emerge when considering not just the best explanation, but the integral over all possible, relevant explanations. We further show that these simplicity preferences persist in humans, but not in certain artificial neural networks, even when they are maladaptive. Our results imply that principled notions of statistical model selection, including integrating over possible, latent causes to avoid overfitting to noisy data, may play a central role in human decision-making.",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.7554/eLife.109113",
+   "author": "Eugenio Piasini",
+   "local_checked": 1798047242,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Santa Fe Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "KSL",
    "title": "Ogden Regional NICU gets special holiday visitor",
    "link": "https://www.ksl.com/article/51653713/ogden-regional-nicu-gets-special-holiday-visitor",
@@ -592,7 +688,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1797958573,
+   "local_checked": 1798047242,
    "region": true
   },
   {

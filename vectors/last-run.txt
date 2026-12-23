@@ -1,13 +1,13 @@
-Wed Dec 23 17:35:12 UTC 2026
-[0;93m2026-12-23 17:35:11.316603701 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Wed Dec 23 23:09:52 UTC 2026
+[0;93m2026-12-23 23:09:51.874779654 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 Model file sha256: afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
 'This is an example sentence': first numbers [0.0459, 0.0733, 0.054]  expected about [0.0459, 0.0733, 0.054]  ->  OK
 'Each sentence is converted': first numbers [0.0819, 0.1076, -0.0132]  expected about [0.0819, 0.1076, -0.0132]  ->  OK
 length of each vector: 384 (expected 384 )
 SELFTEST PASSED
-4639 finished-day stories, 4615 already embedded, 24 new
-  embedded 24/24
-embedded 24 stories in 0s
-wrote 1 day file(s); 4639 stories in total
-Monthly signatures: 1 month(s) rewritten, 4639 stories in 19 month(s)
-Monthly signatures: 0 month(s) rewritten, 4639 stories in 19 month(s)
+4654 finished-day stories, 4639 already embedded, 15 new
+  embedded 15/15
+embedded 15 stories in 0s
+wrote 1 day file(s); 4654 stories in total
+Monthly signatures: 1 month(s) rewritten, 4654 stories in 19 month(s)
+Monthly signatures: 0 month(s) rewritten, 4654 stories in 19 month(s)

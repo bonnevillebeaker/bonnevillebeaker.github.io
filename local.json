@@ -1,6 +1,19 @@
 {
  "items": [
   {
+   "source": "KSL",
+   "title": "Ogden Regional NICU gets special holiday visitor",
+   "link": "https://www.ksl.com/article/51653713/ogden-regional-nicu-gets-special-holiday-visitor",
+   "time": 1797978540,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "region": true
+  },
+  {
    "source": "Montana Free Press",
    "title": "Yellowstone wants fewer bison. Winter could get in the way.",
    "link": "https://montanafreepress.org/2026/12/22/yellowstone-bison-hunt-super-el-nino/",
@@ -298,6 +311,29 @@
     "tier": "lead",
     "places": [
      "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Nature Communications",
+   "title": "Human adaptation to climate change drives increased pathogen spillover risk",
+   "link": "https://www.nature.com/articles/s41467-026-80482-z",
+   "time": 1797811200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41467-026-80482-z",
+   "author": "Scott L. Nuismer",
+   "local_checked": 1798020826,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Idaho",
+     "Washington State University"
     ],
     "utah": false
    }

@@ -18,6 +18,33 @@
   border-radius: 6px;
 }
 
+/* Profile icons at the end of a verified member's comment (added by moderate_comment.py).
+   Right-aligned on their own line; each icon has a larger invisible tap area on touch screens. */
+.markdown p[align="right"]:has(> a > :is(img[alt="LinkedIn profile"], img[alt="ORCID profile"], img[alt="Google Scholar profile"], img[alt="YouTube profile"], img[alt="Facebook profile"], img[alt="Instagram profile"])) {
+  text-align: right;
+  margin: 8px 0 0 !important;
+  line-height: 1;
+}
+.markdown p[align="right"] > a:has(> :is(img[alt="LinkedIn profile"], img[alt="ORCID profile"], img[alt="Google Scholar profile"], img[alt="YouTube profile"], img[alt="Facebook profile"], img[alt="Instagram profile"])) {
+  display: inline-block;
+  padding: 3px;
+  margin-left: 4px;
+  border-radius: 4px;
+  text-decoration: none !important;
+}
+.markdown p[align="right"] > a > :is(img[alt="LinkedIn profile"], img[alt="ORCID profile"], img[alt="Google Scholar profile"], img[alt="YouTube profile"], img[alt="Facebook profile"], img[alt="Instagram profile"]) {
+  width: auto !important;
+  height: 18px !important;
+  max-height: 18px !important;
+  border-radius: 3px;
+  vertical-align: middle;
+  display: block;
+}
+@media (pointer: coarse) {
+  .markdown p[align="right"] > a:has(> :is(img[alt="LinkedIn profile"], img[alt="ORCID profile"], img[alt="Google Scholar profile"], img[alt="YouTube profile"], img[alt="Facebook profile"], img[alt="Instagram profile"])) { padding: 8px; margin-left: 0; }
+  .markdown p[align="right"]:has(> a > :is(img[alt="LinkedIn profile"], img[alt="ORCID profile"], img[alt="Google Scholar profile"], img[alt="YouTube profile"], img[alt="Facebook profile"], img[alt="Instagram profile"])) { margin: 2px -8px -8px 0 !important; }
+}
+
 /* Hide the "edited" label (still shown on GitHub) */
 .gsc-comment-edited,
 .gsc-reply-edited {
@@ -157,7 +184,7 @@
 .gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
 .gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific; LinkedIn:”https://www.linkedin.com/in/coleman-nielsen-798251137?utm_source=share_via&utm_content=profile&utm_medium=member_ios”"; }
+.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering\A Stanford"; }
 .gsc-comment-author-avatar[href="https://github.com/estebangcv" i]::after,
@@ -225,4 +252,4 @@
 
 :is(.gsc-comment-header, .gsc-reply-header):hover:not(:has(:hover))::before { visibility: visible !important; }
 
-:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before { content: "Speaking in an official capacity for:\A Thermo Fisher Scientific; LinkedIn:”https://www.linkedin.com/in/coleman-nielsen-798251137?utm_source=share_via&utm_content=profile&utm_medium=member_ios”"; }
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before { content: "Speaking in an official capacity for:\A Thermo Fisher Scientific"; }

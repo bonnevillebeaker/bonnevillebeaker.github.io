@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "source": "WyoFile",
+   "title": "It was carnage: Climate extremes wreaked havoc on Wyoming in 2026",
+   "link": "https://wyofile.com/it-was-carnage-climate-extremes-wreaked-havoc-on-wyoming-in-2026/",
+   "time": 1798111500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Dustin Bleizeffer",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "Boise State Public Radio Environment",
    "title": "The Marshall Fire helped reveal a growing threat: fast moving wildfires",
    "link": "https://www.boisestatepublicradio.org/environment/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
@@ -21,7 +37,9 @@
     ],
     "utah": false
    },
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "MedPage Today",
@@ -43,7 +61,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -56,7 +76,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -69,7 +91,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "WyoFile",
@@ -82,7 +106,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "by": "Mike Koshmrl",
+   "attr": 1
   },
   {
    "source": "WyoFile",
@@ -95,7 +121,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "by": "Mike Koshmrl",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -108,7 +136,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -143,6 +173,16 @@
      "Santa Fe Institute"
     ],
     "utah": false
+   },
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "credit": {
+    "t": "eLife",
+    "lic": [
+     "CC BY 4.0",
+     "https://creativecommons.org/licenses/by/4.0/"
+    ]
    }
   },
   {
@@ -169,7 +209,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "by": "Nick Mott",
+   "attr": 1
   },
   {
    "source": "University of Wyoming News",
@@ -182,7 +224,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "region": true
+   "region": true,
+   "by": "Jane Wyndham Wolfinbarger",
+   "attr": 1
   },
   {
    "source": "University of Wyoming News",
@@ -195,7 +239,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "region": true
+   "region": true,
+   "by": "Jane Wyndham Wolfinbarger",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -221,7 +267,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "by": "Keri Brandt Off",
+   "attr": 1
   },
   {
    "source": "News-Medical",
@@ -326,7 +374,9 @@
      "Montana State University"
     ],
     "utah": false
-   }
+   },
+   "by": "Laura Baisas",
+   "attr": 1
   },
   {
    "source": "KUER Science & Environment",
@@ -340,7 +390,9 @@
    "rescreened": true,
    "field": "Biology",
    "region": true,
-   "doi": ""
+   "doi": "",
+   "by": "Kaleb Roedel",
+   "attr": 1
   },
   {
    "source": "ScienceAlert",
@@ -401,7 +453,9 @@
    "screened": true,
    "rescreened": true,
    "field": "Earth & Environment",
-   "region": true
+   "region": true,
+   "by": "Billy Arnold and Stephanie Casanova and Teal Davis and Nick Mott and Chart Riggall",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -503,7 +557,9 @@
      "Santa Fe Institute"
     ],
     "utah": false
-   }
+   },
+   "by": "Henry Farrell",
+   "attr": 1
   },
   {
    "source": "Scientific Reports",
@@ -548,7 +604,9 @@
      "Arizona State University"
     ],
     "utah": false
-   }
+   },
+   "by": "Joseph F. Arboleda-Velasquez and Francisco Lopera and Michael O’Hare and Santiago Delgado-Tirado and Claudia Marino and Natalia Chmielewska and Kahira L. Saez-Torres and Dhanesh Amarnani and Aaron P. Schultz and Reisa A. Sperling and David Leyton-Cifuentes and Kewei Chen and Ana Baena and David Aguillon and Silvia Rios-Romenets and Margarita Giraldo and Edmarie Guzmán-Vélez and Daniel J. Norton and Enmanuelle Pardilla-Delgado and Arabiye Artola and Justin S. Sanchez and Juliana Acosta-Uribe and Matthew Lalli and Kenneth S. Kosik and Matthew J. Huentelman and Henrik Zetterberg and Kaj Blennow and Rebecca A. Reiman and Ji Luo and Yinghua Chen and Pradeep Thiyyagura and Yi Su and Gyungah R. Jun and Marcus Naymik and Xiaowu Gai and Moiz Bootwalla and Jianling Ji and Lishuang Shen and John B. Miller and Leo A. Kim and Pierre N. Tariot and Keith A. Johnson and Eric M. Reiman and Yakeel T. Quiroz",
+   "attr": 1
   },
   {
    "source": "KSL",
@@ -738,7 +796,9 @@
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
    "local_checked": 1798047242,
-   "region": true
+   "region": true,
+   "by": "Cquinney",
+   "attr": 1
   },
   {
    "source": "Space.com",
@@ -760,7 +820,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Robert Lea",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -774,7 +836,9 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Montana Free Press",
@@ -802,7 +866,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Cynthiamiller",
+   "attr": 1
   },
   {
    "source": "Boise State News",
@@ -816,7 +882,9 @@
    "rescreened": true,
    "field": "Physics",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Cynthiamiller",
+   "attr": 1
   },
   {
    "source": "Neuroscience News",
@@ -838,7 +906,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Neuroscience News",
+   "attr": 1
   },
   {
    "source": "University of Wyoming News",
@@ -852,7 +922,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Jane Wyndham Wolfinbarger",
+   "attr": 1
   },
   {
    "source": "University of Wyoming News",
@@ -866,7 +938,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Jane Wyndham Wolfinbarger",
+   "attr": 1
   },
   {
    "source": "Earth.com",
@@ -946,7 +1020,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Kaleb Roedel",
+   "attr": 1
   },
   {
    "source": "News-Medical",
@@ -1114,7 +1190,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "WIRED Science",
@@ -1161,28 +1239,6 @@
    }
   },
   {
-   "source": "ScienceDaily",
-   "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261217005624.htm",
-   "time": 1797495408,
-   "summary": "Astronomers have stumbled upon an extraordinarily primitive galaxy containing almost nothing but hydrogen and helium from the Big Bang. The unexpected discovery could unlock the secrets of how the earliest stars formed and reshape our understanding of the young Universe.",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Space & Astronomy",
-   "doi": "10.1038/s41586-026-11349-y",
-   "author": "Sarah E. I. Bosman",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "University of Arizona"
-    ],
-    "utah": false
-   }
-  },
-  {
    "source": "News-Medical",
    "title": "Four-drug combination improves disease control in multiple myeloma trial",
    "link": "https://www.news-medical.net/news/20261216/Four-drug-combination-improves-disease-control-in-multiple-myeloma-trial.aspx",
@@ -1217,7 +1273,9 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "David Condos",
+   "attr": 1
   },
   {
    "source": "Nature Communications",
@@ -1253,7 +1311,9 @@
    "rescreened": true,
    "field": "Space & Astronomy",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "NASA",
@@ -1276,6 +1336,9 @@
      "CU Boulder"
     ],
     "utah": false
+   },
+   "credit": {
+    "t": "NASA"
    }
   },
   {
@@ -1290,7 +1353,9 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "NAU Communications",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -1313,7 +1378,9 @@
     ],
     "utah": true
    },
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Popular Science",
@@ -1335,7 +1402,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Laura Baisas",
+   "attr": 1
   },
   {
    "source": "Colorado State Engineering",
@@ -1349,7 +1418,9 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "University of Wyoming News",
@@ -1394,7 +1465,9 @@
      "Los Alamos National Laboratory"
     ],
     "utah": false
-   }
+   },
+   "by": "Pandora Dewan",
+   "attr": 1
   },
   {
    "source": "SciTechDaily",
@@ -1438,7 +1511,9 @@
      "Arizona State University"
     ],
     "utah": false
-   }
+   },
+   "by": "Matthew R. Francis",
+   "attr": 1
   },
   {
    "source": "Boise State News",
@@ -1452,7 +1527,9 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Danya Lusk",
+   "attr": 1
   },
   {
    "source": "WyoFile",
@@ -1656,7 +1733,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Theresa Barosh",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -1670,7 +1749,9 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Brian Maffly",
+   "attr": 1
   },
   {
    "source": "Astrobiology",
@@ -1706,7 +1787,9 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Astrobiology",
@@ -1731,28 +1814,6 @@
    }
   },
   {
-   "source": "ScienceDaily",
-   "title": "AI could help prevent rheumatoid arthritis before the pain begins",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261213004652.htm",
-   "time": 1797341042,
-   "summary": "Rheumatoid arthritis begins developing years before painful joint symptoms emerge, leaving behind hidden biological clues that scientists are learning to recognize. Researchers hope artificial intelligence can connect these signals to predict who is most likely to develop the disease. Their ultimate goal is to intervene early enough to delay or even prevent rheumatoid arthritis, potentially transforming the way autoimmune diseases are treated.",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "10.1038/s41584-026-01449-4",
-   "author": "V. Michael Holers",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "CU Denver/Anschutz"
-    ],
-    "utah": false
-   }
-  },
-  {
    "source": "ScienceAlert",
    "title": "Physicists Have 'Squeezed' The Largest Object Yet to The Edge of The Quantum Realm",
    "link": "https://www.sciencealert.com/physicists-have-squeezed-the-largest-object-yet-to-the-edge-of-the-quantum-realm",
@@ -1770,28 +1831,6 @@
     "tier": "contributor",
     "places": [
      "University of Arizona"
-    ],
-    "utah": false
-   }
-  },
-  {
-   "source": "ScienceDaily",
-   "title": "Bizarre “fire amoeba” thrives at temperatures once thought impossible for complex life",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261211205703.htm",
-   "time": 1797306578,
-   "summary": "A newly discovered “fire amoeba” living in California’s volcanic hot springs can thrive at temperatures previously thought impossible for organisms with complex cells. The microscopic creature reproduces at 145°F and can survive exposure to 158°F by forming a protective outer layer. Scientists uncovered special genetic and molecular adaptations that may explain its extraordinary heat tolerance.",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.1016/j.cell.2026.08.043",
-   "author": "H. Beryl Rappaport",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "Gonzaga University"
     ],
     "utah": false
    }
@@ -1922,7 +1961,9 @@
    "rescreened": true,
    "field": "Space & Astronomy",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -1936,7 +1977,9 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Eos",
@@ -2017,7 +2060,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "Universe Today",
@@ -2090,7 +2135,9 @@
     ],
     "utah": false
    },
-   "region": true
+   "region": true,
+   "by": "Emily Senkosky",
+   "attr": 1
   },
   {
    "source": "SciTechDaily",
@@ -2226,28 +2273,6 @@
    }
   },
   {
-   "source": "ScienceDaily",
-   "title": "A forgotten part of the female body may hold clues to infertility and cancer",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261212075347.htm",
-   "time": 1797123340,
-   "summary": "Scientists have uncovered an unexpected role for a long-forgotten ovarian structure in the formation of cells that protect and nurture developing eggs. The discovery reveals a previously unknown aspect of female reproductive biology that could have important implications for fertility and cancer research.",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Biology",
-   "doi": "10.1073/pnas.2615939123",
-   "author": "Cyril Djari",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "CU Denver/Anschutz"
-    ],
-    "utah": false
-   }
-  },
-  {
    "source": "Astrobiology",
    "title": "The Oxygen Fugacity Gradient Of Rocky Worlds",
    "link": "https://astrobiology.com/2026/12/12/the-oxygen-fugacity-gradient-of-rocky-worlds/",
@@ -2306,28 +2331,6 @@
     "tier": "contributor",
     "places": [
      "Santa Fe Institute",
-     "Arizona State University"
-    ],
-    "utah": false
-   }
-  },
-  {
-   "source": "ScienceDaily",
-   "title": "Venus’ scorching surface may be hiding evidence of a lost watery world",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261209060238.htm",
-   "time": 1797036098,
-   "summary": "Venus may be a scorching, inhospitable world today, but its rocks could hold hidden clues to a much wetter past. Using a sophisticated NASA simulation chamber, researchers recreated the planet’s extreme surface conditions and discovered that its atmosphere can transform water-bearing minerals into new minerals capable of surviving intense heat and pressure. These minerals could preserve evidence of a time when Venus had more abundant water, potentially even on its surface.",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "field": "Earth & Environment",
-   "doi": "10.3847/PSJ/aea909",
-   "author": "Sara Taeko Port",
-   "rescreened": true,
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
      "Arizona State University"
     ],
     "utah": false
@@ -2465,7 +2468,9 @@
      "UTEP"
     ],
     "utah": false
-   }
+   },
+   "by": "Stephen Coulthart",
+   "attr": 1
   },
   {
    "source": "Nautilus",
@@ -2572,7 +2577,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Hiroshi Naraoka and Toshihiro Yoshimura and Yuta Hirakawa and Stefan Ruchti and Tanya S. Peretyazhko and Toshiki Koga and Yasuhiro Oba and Yoshinori Takano and Yoshihiro Furukawa and Phillippe Schmitt-Kopplin and Daniel P. Glavin and Jason P. Dworkin and Harold C. Connolly Jr and Dante S. Lauretta",
+   "attr": 1
   },
   {
    "source": "Universe Today",
@@ -2677,14 +2684,16 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Futurity",
    "title": "How asteroids may have cooked up unusually heavy carbon",
    "link": "https://www.futurity.org/asteroids-carbon-3356282/?utm_source=rss&utm_medium=rss&utm_campaign=asteroids-carbon-3356282",
    "time": 1796927187,
-   "summary": "A new study suggests that water reacting with organic material inside asteroids produced the heavy carbon found in their minerals.",
+   "summary": "",
    "track": true,
    "image": "",
    "field": "Chemistry",
@@ -2705,7 +2714,7 @@
    "title": "Iguana protein could protect against dengue, Zika, and yellow fever",
    "link": "https://www.futurity.org/iguana-antiviral-protein-dengue-zika-yellow-fever-3356272/?utm_source=rss&utm_medium=rss&utm_campaign=iguana-antiviral-protein-dengue-zika-yellow-fever-3356272",
    "time": 1796924771,
-   "summary": "Researchers have discovered a new class of virus-fighting proteins in iguanas and other reptiles.",
+   "summary": "",
    "track": true,
    "image": "",
    "field": "Biology",
@@ -2733,7 +2742,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -2798,7 +2809,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Ryan Whalen",
+   "attr": 1
   },
   {
    "source": "High Country News",
@@ -2834,6 +2847,16 @@
      "University of Arizona"
     ],
     "utah": false
+   },
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "credit": {
+    "t": "ESO",
+    "lic": [
+     "CC BY 4.0",
+     "https://creativecommons.org/licenses/by/4.0/"
+    ]
    }
   },
   {
@@ -2890,7 +2913,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "NAU Communications",
+   "attr": 1
   },
   {
    "source": "Northern Arizona University News",
@@ -2904,7 +2929,9 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "NAU Communications",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -2963,6 +2990,9 @@
      "University of Arizona"
     ],
     "utah": false
+   },
+   "credit": {
+    "t": "NASA"
    }
   },
   {
@@ -3093,7 +3123,9 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Boise State Public Radio Environment",
@@ -3107,7 +3139,9 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Murphy Woodhouse",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -3135,7 +3169,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "Emily Wilmsen",
+   "attr": 1
   },
   {
    "source": "Colorado State Engineering",
@@ -3152,28 +3188,6 @@
    "region": true
   },
   {
-   "source": "ScienceDaily",
-   "title": "Saturn’s icy moon may be making alien life easier to find",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
-   "time": 1796737343,
-   "summary": "Saturn’s moon Enceladus may have a natural mechanism that makes searching for alien life significantly easier. Researchers discovered that droplets from its hidden ocean undergo a freezing and fragmentation process that separates and concentrates chemical compounds into individual ice grains. If life exists beneath the moon’s icy crust, its molecular signatures could be concentrated in a small fraction of these particles.",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.1126/sciadv.aee7256",
-   "author": "Frank Postberg",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "CU Boulder"
-    ],
-    "utah": false
-   }
-  },
-  {
    "source": "Live Science",
    "title": "China's secretive Tianwen-2 probe snags first samples from Earth's mysterious 'quasi-moon'",
    "link": "https://www.livescience.com/space/space-exploration/chinas-secretive-tianwen-2-probe-snags-first-samples-from-earths-mysterious-quasi-moon",
@@ -3186,50 +3200,6 @@
    "rescreened": true,
    "doi": "10.3847/2041-8213/aea6b6",
    "author": "Benjamin N. L. Sharkey",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "University of Arizona"
-    ],
-    "utah": false
-   }
-  },
-  {
-   "source": "ScienceDaily",
-   "title": "Scientists discover how to destroy nearly indestructible “forever chemicals”",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
-   "time": 1796700021,
-   "summary": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
-   "track": true,
-   "image": "",
-   "field": "Chemistry",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.1073/pnas.2613985123",
-   "author": "Min Long",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "Arizona State University"
-    ],
-    "utah": false
-   }
-  },
-  {
-   "source": "ScienceDaily",
-   "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261207182454.htm",
-   "time": 1796690534,
-   "summary": "MIT physicists have brought a surprisingly large object to the brink of the quantum world simply by measuring its movements. Using laser light and sophisticated data filtering, the researchers stripped away much of the ordinary vibrational noise in a mechanical beam about as long as the width of a human hair. The achievement pushes the boundaries of quantum physics and could help scientists finally determine whether gravity obeys quantum rules.",
-   "track": true,
-   "image": "",
-   "field": "Physics",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.1038/s41567-026-03537-4",
-   "author": "Benjamin B. Lane",
    "local_checked": 1797826102,
    "local": {
     "tier": "contributor",
@@ -3318,7 +3288,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "NAU Communications",
+   "attr": 1
   },
   {
    "source": "Boise State News",
@@ -3368,7 +3340,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Ben Pauley",
+   "attr": 1
   },
   {
    "source": "The Debrief",
@@ -3390,7 +3364,9 @@
      "CU Boulder"
     ],
     "utah": false
-   }
+   },
+   "by": "Ryan Whalen",
+   "attr": 1
   },
   {
    "source": "Northern Arizona University News",
@@ -3404,7 +3380,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "NAU Communications",
+   "attr": 1
   },
   {
    "source": "Boise State News",
@@ -3462,7 +3440,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "The Debrief",
@@ -3484,7 +3464,9 @@
      "University of Arizona"
     ],
     "utah": false
-   }
+   },
+   "by": "Tim McMillan",
+   "attr": 1
   },
   {
    "source": "Nature Neuroscience",
@@ -3604,7 +3586,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -3618,7 +3602,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -3642,7 +3628,9 @@
     ],
     "utah": true
    },
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Northern Arizona University News",
@@ -3749,7 +3737,9 @@
    "rescreened": true,
    "field": "Biology",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Utah State University Today",
@@ -3763,7 +3753,9 @@
    "rescreened": true,
    "field": "Social Sciences",
    "doi": "",
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "WyoFile",
@@ -3827,7 +3819,9 @@
      "Planetary Science Institute"
     ],
     "utah": false
-   }
+   },
+   "by": "Sam Riestenberg",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -3891,7 +3885,9 @@
      "Northern Arizona University"
     ],
     "utah": false
-   }
+   },
+   "by": "",
+   "attr": 1
   },
   {
    "source": "The Debrief",
@@ -3964,6 +3960,16 @@
      "UNR"
     ],
     "utah": false
+   },
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "credit": {
+    "t": "eLife",
+    "lic": [
+     "CC BY 4.0",
+     "https://creativecommons.org/licenses/by/4.0/"
+    ]
    }
   },
   {
@@ -3978,7 +3984,9 @@
    "doi": "",
    "region": true,
    "screened": true,
-   "rescreened": true
+   "rescreened": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",

@@ -157,7 +157,7 @@
 .gsc-comment-author-avatar[href="https://github.com/ashk90" i]::after,
 .gsc-reply-author a[href="https://github.com/ashk90" i]::after { content: "Ashlyn Kent - DNP Student\A University of Utah"; }
 .gsc-comment-author-avatar[href="https://github.com/bonnevillebeaker" i]::after,
-.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific"; }
+.gsc-reply-author a[href="https://github.com/bonnevillebeaker" i]::after { content: "Coleman Nielsen - PhD, Proteomics Scientist\A Thermo Fisher Scientific; LinkedIn:”https://www.linkedin.com/in/coleman-nielsen-798251137?utm_source=share_via&utm_content=profile&utm_medium=member_ios”"; }
 .gsc-comment-author-avatar[href="https://github.com/chad-hyer" i]::after,
 .gsc-reply-author a[href="https://github.com/chad-hyer" i]::after { content: "Chad Hyer - PhD Student, Bioengineering\A Stanford"; }
 .gsc-comment-author-avatar[href="https://github.com/estebangcv" i]::after,
@@ -225,4 +225,4 @@
 
 :is(.gsc-comment-header, .gsc-reply-header):hover:not(:has(:hover))::before { visibility: visible !important; }
 
-:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before { content: "Speaking in an official capacity for:\A Thermo Fisher Scientific"; }
+:is(.gsc-comment-header, .gsc-reply-header):has(a[href="https://github.com/bonnevillebeaker" i]):has(a[href$="#discussioncomment-20413352"])::before { content: "Speaking in an official capacity for:\A Thermo Fisher Scientific; LinkedIn:”https://www.linkedin.com/in/coleman-nielsen-798251137?utm_source=share_via&utm_content=profile&utm_medium=member_ios”"; }

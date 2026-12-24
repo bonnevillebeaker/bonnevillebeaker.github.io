@@ -648,7 +648,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (track) { a.target = "_blank"; a.rel = "noopener"; }
     function label() {
       var v = clicks[i.link] || 0;
-      n.textContent = COUNTER && track ? "(" + v + (v === 1 ? " view)" : " views)") : "";
+      n.textContent = COUNTER && track ? v + (v === 1 ? " view" : " views") : "";
     }
     function count(e) {
       if (!COUNTER || !track || e.button > 1 || counted(i.link)) return;
@@ -657,22 +657,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     a.addEventListener("click", count); a.addEventListener("auxclick", count);
     label(); summaryText(p, i);
-    var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    // Layout: outlet and date / title / summary / one bottom row: tags and paper link left, views and comments right
+    var top = document.createElement("div"), tags = document.createElement("div"), foot = document.createElement("div");
+    top.className = "news-top"; tags.className = "news-tags"; foot.className = "news-foot";
+    if (i.summary && i.credit) credit(top, i); else top.append(i.source);
+    var when = new Date(i.time * 1000), opts = { timeZone: "America/Denver", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+    if (when.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
+    top.append(" \u00B7 " + when.toLocaleString("en-US", opts));
+    a.className = "news-title";
     var lt = localTag(i);
-    if (lt) meta.append(lt);
-    if (i.summary && i.credit) credit(meta, i); else meta.append(i.source);
-    if (i.field) {
-      meta.append(fieldTag(i.field));
-    }
-    if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) { // the DOI sits right after the subject tag
+    if (lt) tags.append(lt);
+    if (i.field) tags.append(fieldTag(i.field));
+    var left = document.createElement("span"), right = document.createElement("span");
+    left.className = "news-foot-l"; right.className = "news-foot-r";
+    if (/^10\.\d{4,9}\/\S+$/.test(i.doi || "")) {   // the research paper behind the story
       var d = document.createElement("a");
       d.href = "https://doi.org/" + encodeURIComponent(i.doi).replace(/%2F/gi, "/");
-      d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = i.doi;
-      meta.append(i.field ? "DOI: " : " \u00B7 DOI: ", d);
-      if (i.author) meta.append(" \u00B7 First author: " + i.author);
+      d.target = "_blank"; d.rel = "noopener"; d.className = "news-doi"; d.textContent = "Paper";
+      d.title = "DOI " + i.doi;
+      left.append(d);
+      if (i.author) left.append(" \u00B7 First author: " + i.author);
     }
-    meta.append(released);
-    var text = document.createElement("div");
     var c = document.createElement("button");
     var isOpen = openLink === i.link && openCtx === ctx;
     c.type = "button"; c.className = "news-comments-btn";
@@ -681,7 +686,12 @@ document.addEventListener("DOMContentLoaded", function () {
     c.setAttribute("aria-expanded", String(isOpen));
     c.addEventListener("click", function () { toggleComments(i.link, ctx); });
     if (focusLink === i.link && ctx === openCtx) toFocus = c;
-    text.append(a, n, p, meta, document.createElement("br"), c);
+    n.className = "news-views";
+    right.append(n, c);
+    if (left.childNodes.length) { var paper = document.createElement("span"); paper.className = "news-paper"; paper.append.apply(paper, Array.prototype.slice.call(left.childNodes)); tags.append(paper); }
+    foot.append(tags, right);
+    var text = document.createElement("div");
+    text.append(top, a, p, foot);
     if (isOpen) { text.append(panel); panelShown = true; }
     if (i.image) {
       var img = document.createElement("img");

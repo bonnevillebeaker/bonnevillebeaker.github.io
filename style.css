@@ -176,6 +176,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   }
   #primary-menu a { padding: 8px 10px; white-space: nowrap; }
   #primary-menu { align-items: center; }
+  #primary-menu a, .nav-more-btn { font-size: 17px; }   /* larger menu text: 17px here, 18px on wider screens */
   .brand { flex: none; white-space: nowrap; }      /* the site name stays on one line */
   /* "More": a small dropdown for Events, Merchandise, About and Support Us */
   .nav-more { position: relative; }
@@ -670,3 +671,20 @@ footer a:hover { color: var(--teal); }
 button.news-tab{cursor:pointer}
 .news-tab[aria-pressed="true"]{background:var(--teal);border-color:#1f8794;color:#fff}
 @media (max-width:480px){.news-list img{width:64px;height:64px}}
+
+/* -------------------- News story card --------------------
+   outlet and date / title / summary / bottom row: tags and paper link, then views and comments */
+.news-list li>div{flex:1}
+.news-list li a.news-title{display:block;margin:0;font-size:1.08rem;line-height:1.35}
+.news-top{font-size:.85rem;color:var(--ink-soft);margin:0 0 4px}
+.news-top a{font-weight:400;margin:0}
+.news-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.news-paper{margin-left:4px}
+.news-tags .news-field-tag,.news-tags .news-local-tag{margin:0}
+.news-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
+  margin-top:10px;font-size:.85rem;color:var(--ink-soft)}
+.news-foot-r{display:flex;align-items:center;gap:12px;margin-left:auto}
+.news-foot a.news-doi{font-weight:700;color:var(--teal-dark);margin:0}
+.news-foot .news-comments-btn{margin-top:0}
+
+@media (min-width: 1280px) { #primary-menu a, .nav-more-btn { font-size: 18px; } }

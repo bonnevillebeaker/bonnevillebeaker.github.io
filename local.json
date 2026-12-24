@@ -17,6 +17,21 @@
    "region": true
   },
   {
+   "source": "KSL",
+   "title": "Astronauts step out for a Christmas Eve spacewalk days after critical ISS system failure",
+   "link": "https://www.ksl.com/article/51654346/astronauts-step-out-for-a-christmas-eve-spacewalk-days-after-critical-iss-system-failure",
+   "time": 1798103580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "region": true
+  },
+  {
    "source": "Boise State Public Radio Environment",
    "title": "The Marshall Fire helped reveal a growing threat: fast moving wildfires",
    "link": "https://www.boisestatepublicradio.org/environment/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
@@ -3318,7 +3333,9 @@
    "rescreened": true,
    "field": "Technology & Engineering",
    "doi_tries": 1,
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "Sciworthy",
@@ -3502,7 +3519,9 @@
    "rescreened": true,
    "field": "Physics",
    "doi_tries": 1,
-   "region": true
+   "region": true,
+   "by": "",
+   "attr": 1
   },
   {
    "source": "University of Utah (@theU)",
@@ -4002,43 +4021,6 @@
    "local_checked": 1797826102,
    "screened": true,
    "rescreened": true,
-   "region": true
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "Why older adults take longer to bounce back—and what to do about it",
-   "link": "https://attheu.utah.edu/health-medicine/why-older-adults-take-longer-to-bounce-back-and-what-to-do-about-it/",
-   "time": 1795454525,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "doi": "10.1111/acel.70843",
-   "author": "Paul‐Emile Bourrant",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "University of Utah"
-    ],
-    "utah": true
-   },
-   "region": true,
-   "screened": true,
-   "rescreened": true
-  },
-  {
-   "source": "Los Alamos National Laboratory",
-   "title": "Los Alamos National Laboratory stands up Office of Biology and Biotechnology to strengthen national impact",
-   "link": "https://www.lanl.gov/media/news/1123-biology-and-biotechnology-office",
-   "time": 1795446540,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Biology",
-   "doi_tries": 1,
    "region": true
   }
  ]

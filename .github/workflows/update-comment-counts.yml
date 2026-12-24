@@ -10,6 +10,12 @@ on:
     types: [deleted]
   discussion:
     types: [deleted]
+  # A member's profile links or the icon files changed: update the icons on older comments
+  push:
+    branches: [main]
+    paths:
+      - "verified-users.txt"
+      - "icons/**"
   # Safety net, and a button to run it yourself
   schedule:
     - cron: "43 */6 * * *"
@@ -27,6 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Profile icons: add, update or remove the icon row on verified members' comments
+      # (refresh_profile_links.py). Only edits comments whose row is out of date, so
+      # running it often is cheap. A problem here never stops the counts below.
+      - name: Update profile icons on comments
+        continue-on-error: true
+        env:
+          EDIT_TOKEN: ${{ secrets.EDIT_TOKEN }}
+        run: python3 refresh_profile_links.py
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 count_comments.py

@@ -810,7 +810,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1798047242,
+   "local_checked": 1798155352,
    "region": true,
    "by": "Cquinney",
    "attr": 1
@@ -4006,22 +4006,6 @@
    "rescreened": true,
    "by": "",
    "attr": 1
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "Seasonal migration is a great survival strategy for hoofed mammals…until it’s not",
-   "link": "https://attheu.utah.edu/research/seasonal-migration-is-a-great-survival-strategy-for-hoofed-mammalsuntil-its-not/",
-   "time": 1795470869,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "doi": "10.1371/journal.pbio.3004115",
-   "author": "Gustavo Burin",
-   "local_checked": 1797826102,
-   "screened": true,
-   "rescreened": true,
-   "region": true
   }
  ]
 }

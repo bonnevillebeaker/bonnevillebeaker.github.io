@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", function () {
     repoId: "R_kgDOTr5YPg",
     category: "Community",
     categoryId: "DIC_kwDOTr5YPs4DMQex",
-    theme: "https://bonnevillebeaker.github.io/giscus-theme.css"
+    theme: "https://bonnevillebeaker.com/giscus-theme.css"
   };
   var style = document.createElement("style");
   style.textContent =

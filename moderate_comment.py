@@ -31,6 +31,10 @@ Rules:
      formal-comments.txt and the theme is rebuilt, so that comment gets a teal
      "Official" badge. The visible "(formal)" is then swapped for a hidden
      <!-- formal --> note. Editing that note out removes the badge.
+  7. A verified member who shared profile links in verified-users.txt (LinkedIn, ORCID,
+     Google Scholar, YouTube, Facebook, Instagram) gets a row of small clickable icons
+     at the end of each comment. The row sits between hidden <!-- bb-links --> notes;
+     every other check reads the comment without it, and it is rebuilt on each edit.
 """
 import re
 import ipaddress
@@ -45,7 +49,8 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 from better_profanity import profanity
-from build_verified_theme import FORMAL_FILE, main as build_theme, read_formal, read_users
+from build_verified_theme import (FORMAL_FILE, current_links, links_block, main as build_theme,
+                                  read_formal, read_users, strip_links, with_links)
 
 # Lowercase thread titles where only verified users may start a post. Anyone may reply.
 VERIFIED_POSTS_TITLES = {"introductions", "research sharing"}
@@ -283,7 +288,9 @@ if comment["user"].get("type") == "Bot":
 
 is_reply = comment.get("parent_id") is not None
 
-body = comment.get("body", "")
+# Every check reads the comment without the bot's icon row, so the row never counts as
+# someone's own links or formatting.
+body = strip_links(comment.get("body", ""))
 profanity.load_censor_words()
 
 owner = event["repository"]["owner"]["login"].lower()
@@ -311,22 +318,6 @@ typed_formal = bool(FORMAL_RX.search(body))
 is_formal = is_verified and not reason and (typed_formal or bool(FORMAL_NOTE_RX.search(body)))
 set_formal(comment["id"], author, is_formal)
 
-if is_formal and typed_formal and not os.environ.get("RETRY"):
-    try:
-        # Use the text as it is right now, in case it was edited since this run started
-        now = gql("query($id:ID!){node(id:$id){... on DiscussionComment{body}}}",
-                  {"id": comment["node_id"]})["node"]["body"]
-        if FORMAL_RX.search(now):
-            gql("mutation($id:ID!,$b:String!){updateDiscussionComment(input:{commentId:$id,body:$b}){comment{id}}}",
-                {"id": comment["node_id"], "b": hide_marker(now)},
-                # GitHub doesn't let the built-in token edit people's comments, so this uses
-                # the EDIT_TOKEN secret (a personal token with only Discussions access)
-                token=os.environ.get("EDIT_TOKEN"))
-            print("Hid the (formal) text.")
-    except (Exception, SystemExit) as e:   # the badge matters more, so carry on
-        print(f"::warning::Could not hide the (formal) text: {e}"
-              + ("" if os.environ.get("EDIT_TOKEN") else " (the EDIT_TOKEN secret is not set)"))
-
 if reason:
     if not os.environ.get("RETRY"):  # on a retry the strike is saved and the comment already gone
         if gives_strike and key != owner:
@@ -335,6 +326,27 @@ if reason:
         gql("mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}",
             {"id": comment["node_id"]})
     sys.exit(0)
+
+# ---- Tidy the comment in one edit: hide a typed "(formal)", and add or update the icon row ----
+if not os.environ.get("RETRY"):
+    try:
+        block = links_block(author) if is_verified else ""
+        # Use the text as it is right now, in case it was edited since this run started
+        now = gql("query($id:ID!){node(id:$id){... on DiscussionComment{body}}}",
+                  {"id": comment["node_id"]})["node"]["body"]
+        core = strip_links(now)
+        new_core = hide_marker(core) if is_formal and FORMAL_RX.search(core) else core
+        if (new_core != core or current_links(now) != block
+                or (block and not now.rstrip().endswith(block))):   # the row belongs at the very end
+            gql("mutation($id:ID!,$b:String!){updateDiscussionComment(input:{commentId:$id,body:$b}){comment{id}}}",
+                {"id": comment["node_id"], "b": with_links(new_core, block)},
+                # GitHub doesn't let the built-in token edit people's comments, so this uses
+                # the EDIT_TOKEN secret (a personal token with only Discussions access)
+                token=os.environ.get("EDIT_TOKEN"))
+            print("Updated the comment's (formal) note or profile icons.")
+    except (Exception, SystemExit) as e:   # the badge and moderation matter more, so carry on
+        print(f"::warning::Could not update the comment text: {e}"
+              + ("" if os.environ.get("EDIT_TOKEN") else " (the EDIT_TOKEN secret is not set)"))
 
 # A member's first clean comment: the sheet adds them to verified-users.txt and emails them
 if standing and standing["publish"] and not os.environ.get("RETRY"):

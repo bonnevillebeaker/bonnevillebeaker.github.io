@@ -8,9 +8,11 @@ turns verified-users.txt into CSS. GitHub runs it automatically whenever
 verified-users.txt changes (see .github/workflows/verified-theme.yml), or you
 can run it yourself:   python3 build_verified_theme.py
 """
+import hashlib
 import pathlib
 import re
 import sys
+from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "verified-users.txt"
@@ -38,7 +40,8 @@ def read_users():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        user, _, name = line.partition(",")
+        head = line.split(";")[0]          # anything after a ";" is a profile link (see read_links)
+        user, _, name = head.partition(",")
         user, name = user.strip(), name.strip()
         if not USERNAME_RE.match(user):
             sys.exit(f"verified-users.txt line {n}: '{user}' is not a valid GitHub username "
@@ -47,6 +50,125 @@ def read_users():
             print(f"Note: '{user}' is listed twice; using the last entry.")
         users[user.lower()] = (user, name)
     return list(users.values())
+
+
+# ---- Profile links: small clickable icons at the end of a verified member's comments ----
+# In verified-users.txt, links follow the label, each after a ";", written  name: address
+#   bonnevillebeaker, Coleman Nielsen - PhD | Thermo Fisher Scientific; linkedin: "https://www.linkedin.com/in/..."
+# Quotes are optional. Only the names below are used, only https addresses on that site are
+# accepted (an ORCID iD on its own, like 0000-0002-1825-0097, works too), and a member
+# with no links gets no icons. moderate_comment.py adds the icons to each new or edited
+# comment; refresh_profile_links.py updates older comments when this list changes.
+SITE = "https://bonnevillebeaker.com"
+ICON_DIR = ROOT / "icons"          # icons/<name>.png, or icons/<name>.svg if there is no .png
+ICON_HEIGHT_PX = 18
+PROFILE_SITES = {                  # name: (label, allowed hosts), in the order the icons appear
+    "linkedin":  ("LinkedIn",       ("linkedin.com",)),
+    "orcid":     ("ORCID",          ("orcid.org",)),
+    "scholar":   ("Google Scholar", ("scholar.google.com",)),
+    "youtube":   ("YouTube",        ("youtube.com", "youtu.be")),
+    "facebook":  ("Facebook",       ("facebook.com", "fb.com")),
+    "instagram": ("Instagram",      ("instagram.com",)),
+}
+NAME_ALIASES = {"google scholar": "scholar", "googlescholar": "scholar", "google-scholar": "scholar"}
+ORCID_ID = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
+LINKS_START, LINKS_END = "<!-- bb-links -->", "<!-- /bb-links -->"
+LINKS_BLOCK_RX = re.compile(r"\s*<!--\s*bb-links\s*-->.*?<!--\s*/bb-links\s*-->\s*", re.S | re.I)
+
+
+def clean_link(name, value):
+    """A safe https address for this site, or None."""
+    value = value.strip().strip('"\'\u201c\u201d\u2018\u2019\u00ab\u00bb').strip()   # straight or curly quotes
+    if name == "orcid" and ORCID_ID.match(value):
+        value = "https://orcid.org/" + value
+    if value and "://" not in value:
+        value = "https://" + value
+    if not value or re.search(r'[\s<>"\'`\\]', value):
+        return None
+    try:
+        u = urlparse(value)
+        host = (u.hostname or "").lower()
+        if u.scheme != "https" or u.username or u.password or u.port:
+            return None
+    except ValueError:         # a malformed address, such as a bad port
+        return None
+    if not any(host == h or host.endswith("." + h) for h in PROFILE_SITES[name][1]):
+        if not (name == "scholar" and re.fullmatch(r"scholar\.google\.[a-z]{2,3}(\.[a-z]{2})?", host)):
+            return None
+    # Drop tracking codes that apps add to shared links (utm_source=share_via and the like)
+    q = [p for p in u.query.split("&") if p and not p.lower().startswith(("utm_", "trk=", "fbclid=", "igsh=", "si="))]
+    return u._replace(query="&".join(q), fragment="").geturl()
+
+
+def read_links():
+    """{lowercase username: [(name, address), ...]} in PROFILE_SITES order."""
+    out = {}
+    if not SRC.exists():
+        return out
+    for n, raw in enumerate(SRC.read_text(encoding="utf-8-sig").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#") or ";" not in line:
+            continue
+        head, *fields = line.split(";")
+        user = head.partition(",")[0].strip().lower()
+        found = {}
+        for f in fields:
+            name, sep, value = f.partition(":")
+            name = name.strip().strip('"\u201c\u201d').lower()
+            name = NAME_ALIASES.get(name, name)
+            if not sep or name not in PROFILE_SITES:
+                if f.strip():
+                    print(f"Note: verified-users.txt line {n}: skipped '{name or f.strip()[:20]}' (unknown link name).")
+                continue
+            url = clean_link(name, value)
+            if url:
+                found[name] = url
+            else:
+                print(f"Note: verified-users.txt line {n}: skipped the {name} link (not an https address on that site).")
+        if found:
+            out[user] = [(k, found[k]) for k in PROFILE_SITES if k in found]
+    return out
+
+
+def icon_url(name):
+    """The icon's address, with a version number that changes when the file does."""
+    for ext in ("png", "svg"):
+        f = ICON_DIR / f"{name}.{ext}"
+        if f.exists():
+            v = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+            return f"{SITE}/icons/{name}.{ext}?v={v}"
+    return None
+
+
+def links_block(user, links=None):
+    """The icon row for this member's comments, or "" if they shared no links."""
+    links = (read_links() if links is None else links).get(user.lower(), [])
+    items = []
+    for name, url in links:
+        img = icon_url(name)
+        if not img:
+            continue
+        label = PROFILE_SITES[name][0]
+        items.append(f'<a href="{url.replace("&", "&amp;")}" title="{label}"><img src="{img}" height="{ICON_HEIGHT_PX}" '
+                     f'alt="{label} profile"></a>')
+    if not items:
+        return ""
+    return f'{LINKS_START}\n<p align="right">{" ".join(items)}</p>\n{LINKS_END}'
+
+
+def strip_links(text):
+    """The comment without its icon row."""
+    return LINKS_BLOCK_RX.sub("\n\n", text).strip()
+
+
+def current_links(text):
+    m = LINKS_BLOCK_RX.search(text)
+    return m.group(0).strip() if m else ""
+
+
+def with_links(text, block):
+    """text (without an icon row) with this icon row at the end."""
+    return text.rstrip() + ("\n\n" + block if block else "")
 
 
 # In verified-users.txt, " | " in a label starts a new line under the name, e.g.
@@ -176,6 +298,35 @@ def main():
   max-height: {IMAGE_MAX_HEIGHT_PX}px !important;
   object-fit: contain;
   border-radius: 6px;
+}}
+""")
+
+    alts = ", ".join(f'img[alt="{lab} profile"]' for lab, _ in PROFILE_SITES.values())
+    parts.append(f"""/* Profile icons at the end of a verified member's comment (added by moderate_comment.py).
+   Right-aligned on their own line; each icon has a larger invisible tap area on touch screens. */
+.markdown p[align="right"]:has(> a > :is({alts})) {{
+  text-align: right;
+  margin: 8px 0 0 !important;
+  line-height: 1;
+}}
+.markdown p[align="right"] > a:has(> :is({alts})) {{
+  display: inline-block;
+  padding: 3px;
+  margin-left: 4px;
+  border-radius: 4px;
+  text-decoration: none !important;
+}}
+.markdown p[align="right"] > a > :is({alts}) {{
+  width: auto !important;
+  height: {ICON_HEIGHT_PX}px !important;
+  max-height: {ICON_HEIGHT_PX}px !important;
+  border-radius: 3px;
+  vertical-align: middle;
+  display: block;
+}}
+@media (pointer: coarse) {{
+  .markdown p[align="right"] > a:has(> :is({alts})) {{ padding: 8px; margin-left: 0; }}
+  .markdown p[align="right"]:has(> a > :is({alts})) {{ margin: 2px -8px -8px 0 !important; }}
 }}
 """)
 

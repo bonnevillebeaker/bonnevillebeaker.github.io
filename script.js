@@ -163,15 +163,18 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("hashchange", openSection);
 })();
 
-/* ================= News menu link =================
- * Adds "News" to the menu on pages that don't already have it. */
+/* ================= News menu links =================
+ * Adds "Science News" and "New from the Intermountain West" to the menu on pages that don't already have them. */
 (function () {
   var menu = document.getElementById("primary-menu");
-  if (!menu || menu.querySelector('a[href="News.html"]')) return;
-  var li = document.createElement("li"), a = document.createElement("a");
-  a.href = "News.html"; a.textContent = "News"; li.append(a);
+  if (!menu) return;
   var archive = menu.querySelector('a[href="Archive.html"]');
-  menu.insertBefore(li, archive ? archive.parentNode : null);
+  [["News.html", "Science News"], ["News.html#intermountain-west", "New from the Intermountain West"]].forEach(function (m) {
+    if (menu.querySelector('a[href="' + m[0] + '"]')) return;
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = m[0]; a.textContent = m[1]; li.append(a);
+    menu.insertBefore(li, archive ? archive.parentNode : null);
+  });
 })();
 
 /* ================= News page ================= */
@@ -259,7 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
     show();
   }
 
-  /* ---- Field filter: a menu on the "News from other outlets" button ----
+  /* ---- Field filter: a menu on the "Filter by field or outlet" button ----
    * Keep FIELDS the same as FIELDS in fetch_news.py. */
   var FIELDS = ["Space & Astronomy", "Physics", "Chemistry", "Biology", "Health & Medicine",
                 "Earth & Environment", "Technology & Engineering", "Social Sciences", "Other"];
@@ -322,7 +325,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function tabLabel() {
     if (!tab) return;
     var parts = [field, source].filter(Boolean);
-    tab.textContent = "News from other outlets" + (parts.length ? ": " + parts.join(" \u00B7 ") : "") + (localOn ? "" : " \u25BE");
+    tab.textContent = (parts.length ? "Filter: " + parts.join(" \u00B7 ") : "Filter by field or outlet") + " \u25BE";
   }
   // One choice in the menu; "" means "All ..."
   function choice(parent, name, v, label, current, pick) {
@@ -369,6 +372,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function renderMenu(refocus) {
     fmenu.textContent = "";
+    if (isArchive && locals.length) {
+      heading("Region");
+      [[false, "Everywhere"], [true, "Intermountain West only"]].forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = c[1]; b.setAttribute("aria-pressed", String(localOn === c[0]));
+        b.addEventListener("click", function () {
+          if (c[0] !== localOn) { if (c[0]) openLocal("news"); else closeLocal(); }
+          setMenu(false); tab.focus();
+        });
+        fmenu.append(b);
+      });
+    }
     var seenSource = {}, outlets = [];
     items.forEach(function (i) { if (!seenSource[i.source]) { seenSource[i.source] = true; outlets.push(i.source); } });
     outlets.sort();
@@ -403,7 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {
     tabLabel();
     tab.addEventListener("click", function (e) {
       e.preventDefault();
-      if (localOn) closeLocal(); else setMenu(fmenu.hidden);
+      setMenu(fmenu.hidden);
     });
     document.addEventListener("click", function (e) { if (!tab.parentNode.contains(e.target)) setMenu(false); });
     document.addEventListener("keydown", function (e) {
@@ -457,9 +472,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function buildLocal() {
     localTab = document.createElement("button");
-    localTab.type = "button"; localTab.className = "news-tab"; localTab.textContent = "Intermountain West";
+    localTab.type = "button"; localTab.className = "news-tab"; localTab.textContent = "New from the Intermountain West";
     localTab.setAttribute("aria-pressed", "false");
-    localTab.addEventListener("click", function () { if (!localOn) openLocal("news"); });
+    localTab.hidden = true; localTab.style.display = "none";   // kept only for its state; the main menu opens this view
     tab.after(localTab);
     localBar = document.createElement("div");
     localBar.className = "news-local-bar"; localBar.hidden = true;
@@ -503,13 +518,25 @@ document.addEventListener("DOMContentLoaded", function () {
     if (tabWasCurrent) { if (localOn) tab.removeAttribute("aria-current"); else tab.setAttribute("aria-current", tabWasCurrent); }
     tabLabel(); setMenu(false);
     localTab.setAttribute("aria-pressed", String(localOn));
+    if (!isArchive) {                               // the main menu marks whichever of the two is open
+      var mNews = document.querySelector('#primary-menu a[href="News.html"]'),
+          mLocal = document.querySelector('#primary-menu a[href="News.html#intermountain-west"]');
+      if (mNews && mLocal) {
+        if (localOn) { mNews.removeAttribute("aria-current"); mLocal.setAttribute("aria-current", "page"); }
+        else { mLocal.removeAttribute("aria-current"); mNews.setAttribute("aria-current", "page"); }
+      }
+    }
     localBar.hidden = !localOn || isArchive;
+    var h1 = document.querySelector("main h1");     // the heading says which section is open
+    if (h1) h1.textContent = isArchive ? (localOn ? "Archive: Intermountain West" : "Archive")
+                                       : (localOn ? "New from the Intermountain West" : "Science News");
+    tab.style.display = localOn && !isArchive ? "none" : "";   // regional news has its own field filter
     localBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
     var news = view === "news";
     [sort.closest("p"), box, status, list, pager, document.getElementById("analytics")].forEach(function (e) {
       if (e) e.style.display = news ? "" : "none";
     });
-    fieldPick.style.display = localOn ? "" : "none";
+    fieldPick.style.display = localOn && !isArchive ? "" : "none";
     papersBox.hidden = news;
   }
   var papersScript;

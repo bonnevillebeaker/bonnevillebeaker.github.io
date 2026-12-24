@@ -175,7 +175,33 @@ html.menu-open, html.menu-open body { overflow: hidden; }
     justify-content: flex-end;
   }
   #primary-menu a { padding: 8px 10px; white-space: nowrap; }
+  #primary-menu { align-items: center; }
+  /* The longest item sits on two lines: "New from the / Intermountain West" */
+  #primary-menu a[href="News.html#intermountain-west"] {
+    display: block; white-space: normal; max-width: 10em; line-height: 1.15; text-align: center;
+  }
+  .brand { flex: none; white-space: nowrap; }      /* the site name stays on one line */
+  /* "More": a small dropdown for Events, Merchandise, About and Support Us */
+  .nav-more { position: relative; }
+  .nav-more-btn {
+    display: block; padding: 8px 10px; border: 0; border-radius: 6px; background: none;
+    color: #fff; font: inherit; font-weight: bold; cursor: pointer; white-space: nowrap;
+  }
+  .nav-more-btn::after { content: " \25BE"; }
+  .nav-more-btn:hover, .nav-more-btn.is-current, .nav-more.open .nav-more-btn { color: var(--gold); }
+  .nav-more-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #more-menu {
+    display: none; position: absolute; right: 0; top: 100%; margin-top: 8px; min-width: 190px;
+    flex-direction: column; padding: 6px; background: var(--teal-dark); border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.22); z-index: 1100;
+  }
+  .nav-more.open #more-menu { display: flex; }
+  #more-menu a { display: block; padding: 10px 12px; }
+  #more-menu a:hover { background: rgba(255,255,255,0.10); }
 }
+/* On phones the ☰ menu already lists everything, so "More" items show as ordinary items */
+#more-menu { list-style: none; margin: 0; padding: 0; }
+@media (max-width: 1179px) { .nav-more-btn { display: none; } }
 
 #primary-menu a {
   color: #fff;

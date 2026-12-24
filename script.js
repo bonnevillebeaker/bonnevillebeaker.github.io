@@ -61,6 +61,18 @@ document.addEventListener("DOMContentLoaded", function () {
   var menu = document.getElementById("primary-menu");
   var root = document.documentElement;
 
+  /* ================= "More" menu (desktop) =================
+   * Events, Merchandise, About and Support Us sit under "More". On phones they show in the ☰ list instead. */
+  var more = document.querySelector(".nav-more"), moreBtn = more && more.querySelector(".nav-more-btn");
+  if (more && moreBtn) {
+    if (more.querySelector('a[aria-current="page"]')) moreBtn.classList.add("is-current");
+    var setMore = function (open) { more.classList.toggle("open", open); moreBtn.setAttribute("aria-expanded", String(open)); };
+    moreBtn.addEventListener("click", function (e) { e.stopPropagation(); setMore(!more.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!more.contains(e.target)) setMore(false); });
+    more.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMore(false); moreBtn.focus(); } });
+    more.addEventListener("focusout", function (e) { if (!more.contains(e.relatedTarget)) setMore(false); });
+  }
+
   /* ================= Mobile menu ================= */
   if (header && toggle && menu) {
     // Dimmed backdrop, inserted right after the header so CSS can target it.

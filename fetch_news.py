@@ -472,6 +472,41 @@ def entry_link(entry):
             href = el.get("href").strip()
     return href
 
+def plain(fragment):
+    """Feed HTML as plain text (tags removed, entities decoded)."""
+    return html.unescape(re.sub(r"<[^>]+>", " ", fragment or "")).strip()
+
+
+def creators(e):
+    """The writer names a feed item supplies (dc:creator, or Atom author/name), joined with 'and'."""
+    names = []
+    for c in e:
+        tag = _local(c.tag)
+        if tag == "creator" and (c.text or "").strip():
+            names.append(plain(c.text))
+        elif tag == "author":
+            n = next((plain(g.text) for g in c if _local(g.tag) == "name" and (g.text or "").strip()), "")
+            n = n or plain(c.text)
+            if n and "@" not in n:          # RSS <author> is often just an email address: not a name
+                names.append(n)
+    seen = []
+    for n in names:
+        n = " ".join(n.split())
+        if n and n not in seen and not any(n in other for other in seen):
+            seen.append(n)
+    return " and ".join(seen)
+
+
+def summary_links(fragment):
+    """Hyperlinks inside a feed summary, as [anchor text, https URL], so the page can keep them."""
+    out = []
+    for m in re.finditer(r'<a\s[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a\s*>', fragment or "", re.S | re.I):
+        href, label = html.unescape(m.group(1)).strip(), " ".join(plain(m.group(2)).split())
+        if href.startswith("https://") and label:
+            out.append([label, href])
+    return out
+
+
 def read_feed(raw):
     """Parse RSS 2.0, RSS 1.0 (RDF) or Atom into plain dicts."""
     out = []
@@ -480,10 +515,14 @@ def read_feed(raw):
             continue
         text = lambda names: next(((c.text or "").strip() for c in e
                                   if _local(c.tag) in names and (c.text or "").strip()), "")
-        body = text(("description", "summary")) or text(("encoded", "content"))
+        # Only the feed's summary is used, never the full-article field (content:encoded): several sources
+        # forbid showing full text, and a full article brings its own extra republishing rules.
+        body = text(("description", "summary"))
         out.append({"title": html.unescape(re.sub(r"<[^>]+>", " ", text(("title",)))).strip(),
                     "link": entry_link(e),
-                    "blurb": html.unescape(re.sub(r"<[^>]+>", " ", body)).strip(),
+                    "blurb": plain(body),
+                    "by": creators(e),
+                    "links": summary_links(body),
                     "time": parse_date(text(("pubDate", "published", "updated", "date", "issued"))),
                     "image": thumb(e)})
     return out
@@ -556,9 +595,13 @@ def main():
             print(f"{source} failed: {error!r}"[:200])
             continue
         images = {e["link"]: e["image"] for e in entries}
+        fresh = {e["link"]: e for e in entries}
         for i in data["items"] + archive["items"]:  # fill in stories saved earlier
             if i["source"] == source and images.get(i["link"]):
                 i["image"] = images[i["link"]]
+            e = fresh.get(i["link"]) if i["source"] == source else None
+            if e and not i.get("attr"):          # the feed still has it: record its byline and links
+                i.update(summary=e["blurb"], by=e["by"], links=e["links"], attr=1)
         added = 0
         for e in entries:
             title, link, blurb = e["title"], e["link"], e["blurb"]
@@ -574,7 +617,8 @@ def main():
             if not BAD.search(f"{title} {blurb}"):
                 (data if day(ts) == today else archive)["items"].append(
                     {"source": source, "title": title, "link": link, "time": ts,
-                     "summary": blurb, "track": True, "image": e["image"]})
+                     "summary": blurb, "track": True, "image": e["image"],
+                     "by": e["by"], "links": e["links"], "attr": 1})
             elif day(ts) == today:
                 data["rejected"].append(link)
     print(len(results) - failed, "feeds read,", failed, "failed")

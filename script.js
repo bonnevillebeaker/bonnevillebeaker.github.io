@@ -567,6 +567,39 @@ document.addEventListener("DOMContentLoaded", function () {
     return tag;
   }
 
+  // A summary as the feed supplied it, with any hyperlinks the feed put inside it kept (some sources
+  // require that). Links are found by their text, in order; one that can't be placed is added at the end.
+  function link(text, href) {
+    var a = document.createElement("a");
+    a.href = href; a.textContent = text; a.target = "_blank"; a.rel = "noopener";
+    return a;
+  }
+  function summaryText(p, i) {
+    var t = i.summary || "", at = 0, left = [];
+    if (!i.links || !i.links.length) { p.textContent = t; return; }
+    i.links.forEach(function (l) {
+      var k = t.indexOf(l[0], at);
+      if (k < 0 || !/^https:\/\//.test(l[1])) { left.push(l); return; }
+      p.append(t.slice(at, k), link(l[0], l[1])); at = k + l[0].length;
+    });
+    p.append(t.slice(at));
+    left.forEach(function (l) { if (/^https:\/\//.test(l[1])) p.append(" ", link(l[0], l[1])); });
+  }
+  // The credit a source requires beside its summary (built by enforce_permissions.py from science_sources.py):
+  // byline, source name, licence with a link to it, and any line linking back to the original.
+  function credit(meta, i) {
+    var c = i.credit, parts = [];
+    if (c.by) parts.push(c.by);
+    if (!c.by || c.by.indexOf(c.t) < 0) parts.push(c.cl ? link(c.t, i.link) : c.t);
+    if (c.origin) parts.push(link(c.origin, i.link));
+    if (c.cta) parts.push(link(c.cta, i.link));
+    if (c.lic) { var l = link(c.lic[0], c.lic[1]); l.rel = "license noopener"; parts.push(l); }
+    var span = document.createElement("span");
+    span.className = "news-credit";
+    parts.forEach(function (x, k) { if (k) span.append(" \u00B7 "); span.append(x); });
+    meta.append(span);
+  }
+
   // Draws one story. Used by the main list and by the topic tracker, so both look exactly the same.
   // ctx says which list the story is in, so the comments panel opens under the one that was clicked.
   function renderStory(i, ctx) {
@@ -584,11 +617,11 @@ document.addEventListener("DOMContentLoaded", function () {
       clicks[i.link] = (clicks[i.link] || 0) + 1; label();
     }
     a.addEventListener("click", count); a.addEventListener("auxclick", count);
-    label(); p.textContent = i.summary;
+    label(); summaryText(p, i);
     var released = " · Released " + new Date(i.time * 1000).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     var lt = localTag(i);
     if (lt) meta.append(lt);
-    meta.append(i.source);
+    if (i.summary && i.credit) credit(meta, i); else meta.append(i.source);
     if (i.field) {
       meta.append(fieldTag(i.field));
     }

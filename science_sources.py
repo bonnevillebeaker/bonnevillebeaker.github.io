@@ -662,6 +662,78 @@ def off_topic(source, title, link, field=None):
                 or (field and field in DROP_FIELDS.get(source, ())))
 
 
+# ---- How each source must be credited next to its summary (checked 2026-12-22) ----------------
+# Only used where a summary is shown; headline-only items just name the outlet.
+#   credit   the text shown as the source.      prefix   text placed before it ("Source: ").
+#   license  (name, link to the licence deed).  byline   "required", "if_supplied" or None.
+#   by_fmt   how a byline is written.           links    keep hyperlinks found inside the summary.
+#   origin   a line linking to the original ("Originally published on ...").
+#   cta      a call to action linking to the original.
+#   gate     True: a summary saved before bylines/links were recorded is hidden, because its credit
+#            can no longer be checked. Sources whose feeds carry neither (checked) are not gated.
+_BY4 = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
+_BYND4 = ("CC BY-ND 4.0", "https://creativecommons.org/licenses/by-nd/4.0/")
+_BYNCND4 = ("CC BY-NC-ND 4.0", "https://creativecommons.org/licenses/by-nc-nd/4.0/")
+_CC0 = ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/")
+ATTRIB = {
+    # Science X: "do not alter text, headlines or links; credit must stay". Their feed summaries carry
+    # no links or bylines (Phys.org feed checked 2026-12-22), so older summaries are unaffected.
+    "Phys.org": dict(credit="Phys.org", links=True),
+    "Medical Xpress": dict(credit="Medical Xpress", links=True),
+    "Tech Xplore": dict(credit="Tech Xplore", links=True),
+    # RSS terms: credit must list "Science Daily" in text as the source of each article; no edited links.
+    "ScienceDaily": dict(credit="Science Daily", prefix="Source: ", links=True),
+    "NASA": dict(credit="NASA"),
+    # Creative Commons 4.0: keep the creator's name when supplied, name the licence and link to it.
+    "Futurity": dict(credit="Futurity.org", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "eLife": dict(credit="eLife", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "ESO": dict(credit="ESO", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "ALMA Observatory": dict(credit="ALMA Observatory", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "ESA/Hubble": dict(credit="ESA/Hubble", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "ESA/Webb": dict(credit="ESA/Webb", license=_BY4, byline="if_supplied", links=True, gate=True),
+    "PLOS": dict(credit="PLOS", license=_BY4, byline="required", links=True, gate=True),
+    "PLOS ONE": dict(credit="PLOS ONE", license=_BY4, byline="required", links=True, gate=True),
+    "PLOS Biology": dict(credit="PLOS Biology", license=_BY4, byline="required", links=True, gate=True),
+    # Republishing page: byline "By Name, The Journalist's Resource", a prominent line saying it was
+    # originally published there, linked to the original, and all hyperlinks kept.
+    "The Journalist's Resource": dict(credit="The Journalist's Resource", license=_BYND4, byline="required",
+                                      by_fmt="By {by}, The Journalist's Resource", links=True, gate=True,
+                                      origin="Originally published on The Journalist's Resource"),
+    # Syndication page: byline with the reporter's name and KFF Health News; keep all story hyperlinks;
+    # partial use must be attributed to KFF Health News and link to the original.
+    "KFF Health News": dict(credit="KFF Health News", license=_BYNCND4, byline="required",
+                            by_fmt="By {by}, KFF Health News", links=True, gate=True),
+    "Mongabay": dict(credit="Mongabay", license=_BYND4, byline="required", by_fmt="By {by}, Mongabay",
+                     links=True, gate=True),
+    "Knowable Magazine": dict(credit="Knowable Magazine", license=_BYND4, byline="if_supplied", links=True, gate=True),
+    "SAPIENS": dict(credit="SAPIENS", license=_BYND4, byline="if_supplied", links=True, gate=True),
+    "Carbon Brief": dict(credit="Carbon Brief", license=_BYNCND4, byline="if_supplied", links=True, gate=True),
+    "UQ News": dict(credit="UQ News", license=_BYNCND4, byline="if_supplied", links=True, gate=True,
+                    cta="Read the full article on the UQ News website"),
+    "MIT News": dict(credit="MIT News", credit_links=True),          # credit links to the original story
+    "CDC": dict(credit="Centers for Disease Control and Prevention (CDC)", links=True, gate=True),
+    "arXiv": dict(credit="arXiv. Thank you to arXiv for use of its open access interoperability.", license=_CC0),
+}
+
+
+# ---- How many of a source's stories may be kept at all (checked 2026-12-23) -------------------------
+# ScienceDaily RSS terms: no storing data "retrieved from or derived from" the feed "beyond the normal amount
+# provided by Science Daily (approximately 40 headlines and summaries)", and no entering it into a database
+# without written consent. "Failure to display content" is also a violation, so older stories are removed
+# entirely (headline, summary, and the topic tracker's vectors), never shown cut down.
+STORE_MAX = {"ScienceDaily": 40}
+
+
+def attribution(name):
+    """The credit rules for a source, filled in with safe defaults."""
+    a = dict(ATTRIB.get(name) or {})
+    a.setdefault("credit", (SOURCES.get(name) or {}).get("credit") or name)
+    for k, v in (("prefix", ""), ("license", None), ("byline", None), ("by_fmt", "By {by}"),
+                 ("links", False), ("origin", None), ("cta", None), ("gate", False), ("credit_links", False)):
+        a.setdefault(k, v)
+    return a
+
+
 def allowed(name):
     """The ONLY function the loader should use to decide what may be shown.
 
@@ -680,6 +752,8 @@ def allowed(name):
             s["thumbnail"] == "check" and s["checked"]
             and not (SITE_IS_COMMERCIAL and s["nc_images"])),
         "credit": s["credit"] or name,
+        "attrib": attribution(name),
+        "keep_max": STORE_MAX.get(name),
     }
 
 

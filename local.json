@@ -1,6 +1,29 @@
 {
  "items": [
   {
+   "source": "Boise State Public Radio Environment",
+   "title": "The Marshall Fire helped reveal a growing threat: fast moving wildfires",
+   "link": "https://www.boisestatepublicradio.org/environment/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
+   "time": 1798072755,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/science.adk5737",
+   "author": "Jennifer K. Balch",
+   "local_checked": 1798082629,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   },
+   "region": true
+  },
+  {
    "source": "MedPage Today",
    "title": "Secondary Malignancy After AML Modestly Increased Overall, With Several Exceptions",
    "link": "https://www.medpagetoday.com/hematologyoncology/leukemia/124410",

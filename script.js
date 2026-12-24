@@ -545,9 +545,11 @@ document.addEventListener("DOMContentLoaded", function () {
     tab.style.display = localOn && !isArchive ? "none" : "";   // regional news has its own field filter
     localBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
     var news = view === "news";
-    [sort.closest("p"), box, status, list, pager, document.getElementById("analytics")].forEach(function (e) {
+    [sort.closest("p"), box, status, list, pager].forEach(function (e) {
       if (e) e.style.display = news ? "" : "none";
     });
+    var tracker = document.getElementById("analytics");   // the topic tracker belongs to Science News only
+    if (tracker) tracker.style.display = localOn ? "none" : "";
     fieldPick.style.display = localOn && !isArchive ? "" : "none";
     papersBox.hidden = news;
   }

@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "source": "SciTechDaily",
+   "title": "Scientists Develop “Electric Gauze” That Heals Wounds Nearly Twice As Fast",
+   "link": "https://scitechdaily.com/scientists-develop-electric-gauze-that-heals-wounds-nearly-twice-as-fast/",
+   "time": 1798193872,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Wisconsin-Madison",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.aej3957",
+   "author": "Youyi Tai",
+   "local_checked": 1798206943,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Denver/Anschutz"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "KSL",
    "title": "E-bike, e-scooter safety tips for the holiday season",
    "link": "https://www.ksl.com/article/51653682/e-bike-e-scooter-safety-tips-for-the-holiday-season",

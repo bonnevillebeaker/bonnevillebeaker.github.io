@@ -1,20 +1,14 @@
-Fri Dec 25 14:00:40 UTC 2026
+Fri Dec 25 19:55:59 UTC 2026
+[0;93m2026-12-25 19:55:58.543024913 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 Model file sha256: afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
 'This is an example sentence': first numbers [0.0459, 0.0733, 0.054]  expected about [0.0459, 0.0733, 0.054]  ->  OK
 'Each sentence is converted': first numbers [0.0819, 0.1076, -0.0132]  expected about [0.0819, 0.1076, -0.0132]  ->  OK
 length of each vector: 384 (expected 384 )
 SELFTEST PASSED
-4968 finished-day stories, 4822 already embedded, 146 new
-  embedded 32/146
-embedded 146 stories in 1s
-wrote 1 day file(s); 4968 stories in total
-Monthly signatures: 1 month(s) rewritten, 4968 stories in 19 month(s)
-Trending: 36 candidate topics
-  skipped: SpaceX
-  skipped: International Space Station cooling system
-  skipped: AI
-  skipped: Space policy
-  skipped: Prenatal exposure to natural disasters
-  skipped: winter solstice
-Trending topics: ['Mars rovers', 'immunotherapy', 'brain connectivity', 'dinosaur evolution', "Alzheimer's disease", 'Pancreatic cancer']
-Monthly signatures: 0 month(s) rewritten, 4968 stories in 19 month(s)
+Prune: removed 2 vectors of stories that are no longer in the news files
+4971 finished-day stories, 4966 already embedded, 5 new
+  embedded 5/5
+embedded 5 stories in 0s
+wrote 1 day file(s); 4971 stories in total
+Monthly signatures: 1 month(s) rewritten, 4971 stories in 19 month(s)
+Monthly signatures: 0 month(s) rewritten, 4971 stories in 19 month(s)

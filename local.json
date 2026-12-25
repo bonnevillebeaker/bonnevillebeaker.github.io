@@ -25,6 +25,34 @@
    }
   },
   {
+   "source": "ScienceDaily",
+   "title": "Ozempic may become less effective every time you stop and restart it",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261218015849.htm",
+   "time": 1798188985,
+   "summary": "A new study in mice suggests that repeatedly stopping and restarting Ozempic or Wegovy could undermine their weight-loss benefits, potentially by triggering a hidden biological mechanism that protects muscle mass. Even after two months of resumed consistent treatment, mice previously given the drug intermittently remained 20% heavier than those treated continuously.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1172/jci.insight.205174",
+   "author": "Anna J. Son",
+   "local_checked": 1798228473,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   },
+   "credit": {
+    "t": "Source: Science Daily"
+   }
+  },
+  {
    "source": "KSL",
    "title": "E-bike, e-scooter safety tips for the holiday season",
    "link": "https://www.ksl.com/article/51653682/e-bike-e-scooter-safety-tips-for-the-holiday-season",
@@ -4056,22 +4084,6 @@
      "https://creativecommons.org/licenses/by/4.0/"
     ]
    }
-  },
-  {
-   "source": "Utah State University Today",
-   "title": "USU Names New Director of Engineering Math Resource Center and Engineering Tutor Center",
-   "link": "https://www.usu.edu/today/story/usu-names-new-director-of-engineering-math-resource-center-and-engineering-tutor-center",
-   "time": 1795546800,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "doi": "",
-   "region": true,
-   "screened": true,
-   "rescreened": true,
-   "by": "",
-   "attr": 1
   }
  ]
 }

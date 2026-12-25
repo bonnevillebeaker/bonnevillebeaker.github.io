@@ -1,6 +1,48 @@
 {
  "items": [
   {
+   "source": "KSL",
+   "title": "E-bike, e-scooter safety tips for the holiday season",
+   "link": "https://www.ksl.com/article/51653682/e-bike-e-scooter-safety-tips-for-the-holiday-season",
+   "time": 1798144200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Carbon Dioxide And Evidence For Water In The Hottest Known Exo-Neptune",
+   "link": "https://astrobiology.com/2026/12/24/carbon-dioxide-and-evidence-for-water-in-the-hottest-known-exo-neptune/",
+   "time": 1798126448,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.31088",
+   "author": "Jonathan Brande",
+   "local_checked": 1798178956,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico",
+     "Arizona State University",
+     "Lowell Observatory"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "WyoFile",
    "title": "It was carnage: Climate extremes wreaked havoc on Wyoming in 2026",
    "link": "https://wyofile.com/it-was-carnage-climate-extremes-wreaked-havoc-on-wyoming-in-2026/",

@@ -217,10 +217,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -620,10 +620,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2,
    "credit": {
     "t": "Tech Xplore"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -639,10 +639,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2,
    "credit": {
     "t": "Tech Xplore"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -885,7 +885,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": ""
   },
   {
    "source": "Space.com",
@@ -1013,7 +1014,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": ""
   },
   {
    "source": "New Atlas",
@@ -1472,7 +1474,19 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.31088",
+   "author": "Jonathan Brande",
+   "local_checked": 1798178956,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico",
+     "Arizona State University",
+     "Lowell Observatory"
+    ],
+    "utah": false
+   }
   },
   {
    "source": "Astrobiology",
@@ -1486,7 +1500,10 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Physics"
+   "field": "Physics",
+   "doi": "10.5281/zenodo.23190277",
+   "author": "Kohji Tsumura",
+   "local_checked": 1798178956
   },
   {
    "source": "Astrobiology",
@@ -1530,7 +1547,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -1549,7 +1566,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -1694,7 +1711,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1713,7 +1730,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1732,7 +1749,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1859,7 +1876,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Other",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Tech Xplore"
    }
@@ -2141,6 +2158,244 @@
    "doi": "10.1126/scitranslmed.ady0137",
    "author": "Daniel Simoes de Jesus",
    "local_checked": 1798155352
+  },
+  {
+   "source": "Phys.org",
+   "title": "X-rays capture first atomic snapshot of key methane-making enzyme in its active state",
+   "link": "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
+   "time": 1798122005,
+   "summary": "After a search covering nearly four decades, researchers have captured the first snapshot of the active form of the microbial enzyme that makes most of the world's methane, which is a major component of natural gas, the second-most-used energy source in the U.S.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Looking to the stars, researchers use AI to decipher ancient Babylonian Astronomical Diaries",
+   "link": "https://phys.org/news/2026-12-stars-ai-decipher-ancient-babylonian.html",
+   "time": 1798120803,
+   "summary": "Thousands of years ago, Babylonian astronomers carefully recorded what they saw in the night sky. They tracked the relative positions of the moon, planets and stars, noting them alongside observations of the weather, commodity prices, river levels and other major events.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Age beats rank as a predictor of mating success in Guinea baboons",
+   "link": "https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
+   "time": 1798119001,
+   "summary": "Males of many animal species are known to compete for the attention of potential mates and opportunities to reproduce. Dominant males thus often gain greater access to potential mates and end up fathering more offspring.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Gallium oxide detector achieves improved energy resolution",
+   "link": "https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
+   "time": 1798116001,
+   "summary": "A new study has improved the energy resolution of a gallium oxide (Ga2O3)-based alpha-particle detector from 4.3% to 3.05%, further enhancing its spectroscopic performance.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "New annealing method enables low-loss scaling of perovskite solar modules",
+   "link": "https://phys.org/news/2026-12-annealing-method-enables-loss-scaling.html",
+   "time": 1798114802,
+   "summary": "Perovskite solar modules are an emerging photovoltaic technology that uses light-absorbing materials. The modules consist of multiple interconnected perovskite solar cells assembled into a larger device. Perovskite solar modules are considered a promising alternative to conventional solar modules because of their high power conversion efficiency (PCE) and potential for lower manufacturing costs.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Gut bacteria linked to cognitive function in Okinawa's older adults",
+   "link": "https://medicalxpress.com/news/2026-12-gut-bacteria-linked-cognitive-function.html",
+   "time": 1798116003,
+   "summary": "Ever had butterflies in your stomach when nervous or had a strong gut feeling about a person or situation? While our idioms have long hinted at a connection between the gut and the brain, it's only in the past decade that scientists have begun to seriously investigate how the microbes in our gut impact our brain's health.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Medical Xpress"
+   }
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Higher triglyceride-glucose index linked to depression, anxiety in patients with lupus",
+   "link": "https://medicalxpress.com/news/2026-12-higher-triglyceride-glucose-index-linked.html",
+   "time": 1798114804,
+   "summary": "Among U.K. Biobank participants with systemic lupus erythematosus (SLE), a higher triglyceride-glucose (TyG) index is associated with increased odds of depression-anxiety spectrum morbidity, according to a study published online in Medicine Discovery.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "credit": {
+    "t": "Medical Xpress"
+   }
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Q&A: What happens when you stop drinking for Dry January?",
+   "link": "https://medicalxpress.com/news/2026-12-qa-dry-january.html",
+   "time": 1798113601,
+   "summary": "New research published in Alcohol and Alcoholism has found that one month without alcohol is connected to better sleep, mood and health. Researchers at Brown University analyzed 16 studies involving more than 150,000 people and found that most participants in Dry January continued to drink less after the month ended.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "credit": {
+    "t": "Medical Xpress"
+   }
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+   "time": 1798175100,
+   "summary": "APOD Science APOD APOD: 2026 December 25 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Star Forming Region […]",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "credit": {
+    "t": "NASA"
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "'Tis The Season: Physicists Have Created The World's Smallest Christmas Tree Decorated With Quantum Mechanics",
+   "link": "https://www.sciencealert.com/tis-the-season-physicists-have-created-the-worlds-smallest-christmas-tree-decorated-with-quantum-mechanics",
+   "time": 1798171200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Fiona MacDonald",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": ""
+  },
+  {
+   "source": "KSL",
+   "title": "E-bike, e-scooter safety tips for the holiday season",
+   "link": "https://www.ksl.com/article/51653682/e-bike-e-scooter-safety-tips-for-the-holiday-season",
+   "time": 1798144200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "New Atlas",
+   "title": "No magnets, no brushes: Wireless motor fixes electric cars' biggest flaw",
+   "link": "https://newatlas.com/automotive/oak-ridge-borgwarner-magnet-free-motor/",
+   "time": 1798171380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Simon Heptinstall",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "Astronomy Magazine",
+   "title": "The Sky This Week from December 25 to January 1: Christmastime brings long, dark nights",
+   "link": "https://www.astronomy.com/the-sky-this-week/the-sky-this-week-from-december-25-2026-to-january-1-2027/",
+   "time": 1798178400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Alison Klesman",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "Astrobiology",
+   "title": "No Caption Needed",
+   "link": "https://astrobiology.com/2026/12/25/no-caption-needed/",
+   "time": 1798175400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": ""
   }
  ],
  "rejected": []

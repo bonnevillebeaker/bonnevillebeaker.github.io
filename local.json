@@ -2,6 +2,54 @@
  "items": [
   {
    "source": "Earth.com",
+   "title": "Blood from one 21-year-old king penguin may help show whether her species can adapt to warming",
+   "link": "https://www.earth.com/animals/blood-from-one-21-year-old-king-penguin-may-help-show-whether-her-species-can-adapt-to-warming/",
+   "time": 1798297702,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/jhered/esag089",
+   "author": "Josephine R Paris",
+   "local_checked": 1798308607,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Colorado State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Soft rock deep below West Antarctica may help explain why the ground there is rising so fast",
+   "link": "https://www.earth.com/earth-science/soft-rock-deep-below-west-antarctica-may-help-explain-why-the-ground-there-is-rising-so-fast/",
+   "time": 1798297407,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/science.aeh5525",
+   "author": "Donna L. dePolo",
+   "local_checked": 1798308607,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
    "title": "Cacti are built for drought, yet many could lose most of the land where they can thrive",
    "link": "https://www.earth.com/plants/cacti-are-built-for-drought-yet-many-could-lose-most-of-the-land-where-they-can-thrive/",
    "time": 1798238382,
@@ -4079,20 +4127,6 @@
    "region": true,
    "screened": true,
    "rescreened": true
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "University of Utah announces new research Institute for Digital Experience",
-   "link": "https://attheu.utah.edu/facultystaff/university-of-utah-announces-new-research-institute-for-digital-experience/",
-   "time": 1795622850,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Technology & Engineering",
-   "doi": "",
-   "screened": true,
-   "rescreened": true,
-   "region": true
   }
  ]
 }

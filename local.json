@@ -14,7 +14,6 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "10.1038/s41586-026-11265-1",
-   "author_tries": 1,
    "local_checked": 1798243555,
    "local": {
     "tier": "lead",
@@ -23,7 +22,24 @@
      "Santa Fe Institute"
     ],
     "utah": false
-   }
+   },
+   "author": "Michiel D. Pillet"
+  },
+  {
+   "source": "KSL",
+   "title": "Naming of the shrew: Meet the nation's newest mammal",
+   "link": "https://www.ksl.com/article/news/utah/science-and-tech/naming-of-the-shrew-meet-the-nations-newest-mammal/51652831",
+   "time": 1798220220,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
   },
   {
    "source": "SciTechDaily",

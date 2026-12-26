@@ -72,7 +72,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -461,10 +461,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -480,10 +480,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -499,10 +499,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -518,10 +518,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "ScienceDaily",
@@ -953,7 +953,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -1010,8 +1010,8 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-79288-w",
-   "author_tries": 1,
-   "local_checked": 1798243555
+   "local_checked": 1798243555,
+   "author": "M. Isabel Smith"
   },
   {
    "source": "Earth.com",
@@ -1044,7 +1044,6 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "10.1038/s41586-026-11265-1",
-   "author_tries": 1,
    "local_checked": 1798243555,
    "local": {
     "tier": "lead",
@@ -1053,7 +1052,8 @@
      "Santa Fe Institute"
     ],
     "utah": false
-   }
+   },
+   "author": "Michiel D. Pillet"
   },
   {
    "source": "Earth.com",
@@ -1069,8 +1069,8 @@
    "rescreened": true,
    "field": "Earth & Environment",
    "doi": "10.1038/s41550-026-03020-3",
-   "author_tries": 1,
-   "local_checked": 1798243555
+   "local_checked": 1798243555,
+   "author": "Andrea M. Salazar"
   },
   {
    "source": "Earth.com",
@@ -1105,6 +1105,200 @@
    "doi": "10.1001/jamapediatrics.2026.5190",
    "author": "Lisa M. Powell",
    "local_checked": 1798243555
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+   "time": 1798261500,
+   "summary": "APOD Science APOD APOD: 2026 December 26 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Starry Night by […]",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "credit": {
+    "t": "NASA"
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Astronomers Have Detected Radio Signals Coming Directly From an Exoplanet For The First Time",
+   "link": "https://www.sciencealert.com/astronomers-have-detected-radio-signals-coming-directly-from-an-exoplanet-for-the-first-time",
+   "time": 1798254002,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "David Nield",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2609.16720",
+   "author": "Kevin N. Ortiz Ceballos",
+   "local_checked": 1798264786
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "4,000-Year-Old Human Bone Holds Oldest Known Evidence of a Smallpox-Related Virus",
+   "link": "https://www.sciencealert.com/4000-year-old-human-bone-holds-oldest-known-evidence-of-a-smallpox-related-virus",
+   "time": 1798250400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Carly Cassella",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.64898/2026.12.17.774904v1",
+   "author": "",
+   "local_checked": 1798264786
+  },
+  {
+   "source": "KSL",
+   "title": "Naming of the shrew: Meet the nation's newest mammal",
+   "link": "https://www.ksl.com/article/news/utah/science-and-tech/naming-of-the-shrew-meet-the-nations-newest-mammal/51652831",
+   "time": 1798220220,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "New Atlas",
+   "title": "Pill to treat radioactive poisoning passes first human trial",
+   "link": "https://newatlas.com/cancer/pill-flush-radioactive-metals-first-trial/",
+   "time": 1798243380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Mike McRae",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1002/ijc.23581",
+   "author": "Mikhail E. Sokolnikov",
+   "local_checked": 1798264786
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "This Ancient Seaweed Survived 500 Million Years. Climate Change May Be Its Greatest Test",
+   "link": "https://scitechdaily.com/this-ancient-seaweed-survived-500-million-years-climate-change-may-be-its-greatest-test/",
+   "time": 1798249365,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of East Anglia",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.aej1796",
+   "author": "Hocheol Kim",
+   "local_checked": 1798264786
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "White-Tailed Deer Glow in Ways Humans Normally Don’t Notice",
+   "link": "https://scitechdaily.com/white-tailed-deer-glow-in-ways-humans-normally-dont-notice/",
+   "time": 1798245085,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Georgia",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41598-026-81780-8",
+   "author": "Daniel R. DeRose-Broeckert",
+   "local_checked": 1798264786
+  },
+  {
+   "source": "News-Medical",
+   "title": "Host immune signatures offer new avenues for early breast cancer detection",
+   "link": "https://www.news-medical.net/news/20261225/Host-immune-signatures-offer-new-avenues-for-early-breast-cancer-detection.aspx",
+   "time": 1798257819,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "News-Medical",
+   "title": "Review traces genetic evolution of pancreatic cancer from inherited risk",
+   "link": "https://www.news-medical.net/news/20261225/Review-traces-genetic-evolution-of-pancreatic-cancer-from-inherited-risk.aspx",
+   "time": 1798254652,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "News-Medical",
+   "title": "Study uncovers diverse roles of NAT10 across cancer types",
+   "link": "https://www.news-medical.net/news/20261225/Study-uncovers-diverse-roles-of-NAT10-across-cancer-types.aspx",
+   "time": 1798253856,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": ""
+  },
+  {
+   "source": "News-Medical",
+   "title": "Expert consensus outlines clinical applications of confocal endomicroscopy in colorectal diseases",
+   "link": "https://www.news-medical.net/news/20261225/Expert-consensus-outlines-clinical-applications-of-confocal-endomicroscopy-in-colorectal-diseases.aspx",
+   "time": 1798253470,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "News-Medical",
+   "title": "MELD–NLR-based clinical-inflammatory framework improves hepatocellular carcinoma risk stratification",
+   "link": "https://www.news-medical.net/news/20261225/MELDe28093NLR-based-clinical-inflammatory-framework-improves-hepatocellular-carcinoma-risk-stratification.aspx",
+   "time": 1798252337,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
   }
  ],
  "rejected": []

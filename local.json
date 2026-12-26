@@ -1,6 +1,31 @@
 {
  "items": [
   {
+   "source": "Earth.com",
+   "title": "Cacti are built for drought, yet many could lose most of the land where they can thrive",
+   "link": "https://www.earth.com/plants/cacti-are-built-for-drought-yet-many-could-lose-most-of-the-land-where-they-can-thrive/",
+   "time": 1798238382,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41586-026-11265-1",
+   "author_tries": 1,
+   "local_checked": 1798243555,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona",
+     "Santa Fe Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "SciTechDaily",
    "title": "Scientists Develop “Electric Gauze” That Heals Wounds Nearly Twice As Fast",
    "link": "https://scitechdaily.com/scientists-develop-electric-gauze-that-heals-wounds-nearly-twice-as-fast/",
@@ -904,7 +929,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "region": true,
    "by": "Cquinney",
    "attr": 1
@@ -4052,38 +4077,6 @@
    "screened": true,
    "rescreened": true,
    "region": true
-  },
-  {
-   "source": "eLife",
-   "title": "Male chickadees with better spatial cognition sire more extra-pair young",
-   "link": "https://elifesciences.org/articles/110905",
-   "time": 1795564800,
-   "summary": "Across animal taxa, females commonly mate with more than one male, even in monogamous mating systems. These extra-pair copulations and resulting young may increase the fitness of the female via a variety of mechanisms. The ‘good genes’ hypothesis suggests that socially monogamous females mate outside their pair bond to increase the fitness of their offspring via indirect genetic benefits, because extra-pair males do not provide parental care. We tested this hypothesis by quantifying extra-pair paternity in nonmigratory, food-caching mountain chickadees ( Poecile gambeli ). Chickadees rely on spatial cognition to recover scattered food caches, and variation in spatial cognition is associated with increased survival, longer lifespan, and is heritable. However, less is known about the role of sexual selection on spatial cognitive abilities. In the current study, we found that (1) males with better spatial cognitive abilities sired more extra-pair young and produced heavier offspring in their own nests compared to their poorer-performing counterparts, and (2) extra-pair males had significantly better spatial cognition than the social males they cuckolded. These results suggest that sexual selection shapes the evolution of spatial cognition in food-caching chickadees and are consistent with the good genes hypothesis, which posits that females gain indirect genetic benefits via extra-pair young.",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.7554/eLife.110905",
-   "author": "Carrie L Branch",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "UNR"
-    ],
-    "utah": false
-   },
-   "by": "",
-   "links": [],
-   "attr": 1,
-   "credit": {
-    "t": "eLife",
-    "lic": [
-     "CC BY 4.0",
-     "https://creativecommons.org/licenses/by/4.0/"
-    ]
-   }
   }
  ]
 }

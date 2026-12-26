@@ -53,10 +53,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Medical Xpress",
@@ -461,7 +461,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -480,7 +480,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -499,7 +499,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -518,7 +518,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -938,6 +938,173 @@
    "doi": "10.1103/s2zc-6lxs",
    "author": "Johan F. Triana",
    "local_checked": 1798228473
+  },
+  {
+   "source": "Phys.org",
+   "title": "Fossils reveal a tiny hoofed mammal that roamed India millions of years ago",
+   "link": "https://phys.org/news/2026-12-fossils-reveal-tiny-hoofed-mammal.html",
+   "time": 1798230001,
+   "summary": "Deer, pigs, cattle and various other hoofed animals belong to a group of mammals called artiodactyls. While most living artiodactyls are medium-sized or large animals, some of their extinct relatives were exceptionally small.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1,
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "16,000 whales have found an unexpected feeding paradise in the Arctic",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+   "time": 1798212798,
+   "summary": "Rising ocean temperatures and disappearing sea ice have turned East Greenland into an unexpected feeding paradise for thousands of baleen whales. While these enormous newcomers are benefiting from a shifting abundance of fish, their arrival could dramatically reshape the Arctic food web.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.3389/fmars.2026.1839547",
+   "author": "Mads Peter Heide-Jørgensen",
+   "local_checked": 1798243555,
+   "credit": {
+    "t": "Source: Science Daily"
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Earth's Seasons Are Strangely Out of Sync, Scientists Detect From Space",
+   "link": "https://www.sciencealert.com/earths-seasons-are-strangely-out-of-sync-scientists-detect-from-space",
+   "time": 1798232401,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Carly Cassella",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1016/j.tree.2022.05.001",
+   "author": "Charles C. Davis",
+   "local_checked": 1798243555
+  },
+  {
+   "source": "Earth.com",
+   "title": "On Alaska’s Yukon River, losing salmon could have an unexpected consequence",
+   "link": "https://www.earth.com/animals/on-alaskas-yukon-river-losing-salmon-could-have-an-unexpected-consequence/",
+   "time": 1798243121,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41467-026-79288-w",
+   "author_tries": 1,
+   "local_checked": 1798243555
+  },
+  {
+   "source": "Earth.com",
+   "title": "Loud booms on the coldest nights of winter may be frost quakes, caused by the ground freezing suddenly",
+   "link": "https://www.earth.com/earth-science/loud-booms-on-the-coldest-nights-of-winter-may-be-frost-quakes-caused-by-the-ground-freezing-suddenly/",
+   "time": 1798239600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Rodielon Putol",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.5194/tc-18-2223-2024",
+   "author": "Nikita Afonin",
+   "local_checked": 1798243555
+  },
+  {
+   "source": "Earth.com",
+   "title": "Cacti are built for drought, yet many could lose most of the land where they can thrive",
+   "link": "https://www.earth.com/plants/cacti-are-built-for-drought-yet-many-could-lose-most-of-the-land-where-they-can-thrive/",
+   "time": 1798238382,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41586-026-11265-1",
+   "author_tries": 1,
+   "local_checked": 1798243555,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona",
+     "Santa Fe Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "If Venus ever had oceans, its own atmosphere may have helped boil them away",
+   "link": "https://www.earth.com/space/if-venus-ever-had-oceans-its-own-atmosphere-may-have-helped-boil-them-away/",
+   "time": 1798237717,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41550-026-03020-3",
+   "author_tries": 1,
+   "local_checked": 1798243555
+  },
+  {
+   "source": "Earth.com",
+   "title": "Ancient graves hold clues to how Peru’s coastal communities weathered El Niño",
+   "link": "https://www.earth.com/science/ancient-graves-hold-clues-to-how-perus-coastal-communities-weathered-el-nino/",
+   "time": 1798214460,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.3389/fearc.2026.1889466",
+   "author": "Thomas J. Snyder",
+   "local_checked": 1798243555
+  },
+  {
+   "source": "Earth.com",
+   "title": "Food marketing follows kids from social feeds to mobile games",
+   "link": "https://www.earth.com/lifestyle/food-marketing-follows-kids-from-social-feeds-to-mobile-games/",
+   "time": 1798211280,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "doi": "10.1001/jamapediatrics.2026.5190",
+   "author": "Lisa M. Powell",
+   "local_checked": 1798243555
   }
  ],
  "rejected": []

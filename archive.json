@@ -48023,27 +48023,6 @@
    }
   },
   {
-   "source": "ScienceDaily",
-   "title": "Scientists reveal the hidden cost of losing weight too quickly",
-   "link": "https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
-   "time": 1797599377,
-   "summary": "Losing weight too quickly could mean sacrificing more than just unwanted fat. Researchers discovered that protein accounted for more than twice the proportion of early weight loss in men following a severely calorie-restricted diet compared with a more moderate diet. This loss could affect skeletal muscle and vital organs, potentially compromising strength and physical function.",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "10.1016/j.clnu.2026.106856",
-   "author": "Mario Siervo",
-   "local_checked": 1798155352,
-   "by": "",
-   "links": [],
-   "attr": 1,
-   "credit": {
-    "t": "Source: Science Daily"
-   }
-  },
-  {
    "source": "KFF Health News",
    "title": "Inside Deloitte’s ‘Wizard of Oz’ Playbook To Deploy AI in Tennessee Medicaid",
    "link": "https://kffhealthnews.org/medicaid/ai-artificial-intelligence-medicaid-deloitte-run-eligibility-systems-wizard-of-oz-tennessee/",
@@ -48260,7 +48239,7 @@
    "field": "Biology",
    "doi": "10.1073/pnas.1820653116",
    "author": "Juliane Kaminski",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "WIRED Science",
@@ -48372,7 +48351,7 @@
    "field": "Earth & Environment",
    "doi": "10.1130/G55057.1/799345/River-deltas-get-muddier-as-they-grow",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Earth.com",
@@ -48387,7 +48366,7 @@
    "field": "Other",
    "doi": "10.15366/cupauam2025.51.1.002",
    "author": "César M. Pérez García",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Anthropocene Magazine",
@@ -48402,7 +48381,7 @@
    "field": "Biology",
    "doi": "10.1016/j.agee.2026.110760",
    "author": "Sandra Duarte-Guardia",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Douglas Fox",
    "attr": 1
   },
@@ -49069,7 +49048,7 @@
    "field": "Space & Astronomy",
    "doi": "10.3847/2515-5172/ad03f9",
    "author": "Patricio A. Gallardo",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Pandora Dewan",
    "attr": 1
   },
@@ -49125,7 +49104,7 @@
    "field": "Health & Medicine",
    "doi": "10.1089/thy.2022.0251",
    "author": "Henry B. Burch",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Space.com",
@@ -49140,7 +49119,7 @@
    "field": "Space & Astronomy",
    "doi": "10.3847/2041-8213/aec21c",
    "author": "Alexander E. Thelen",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Keith Cooper",
    "attr": 1
   },
@@ -49230,7 +49209,7 @@
    "field": "Earth & Environment",
    "doi": "10.3133/fs20253050",
    "author": "Erin A. Wirth",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Paige Francis",
    "attr": 1
   },
@@ -49262,7 +49241,7 @@
    "field": "Health & Medicine",
    "doi": "10.1146/annurev-biochem-062917-011942",
    "author": "Jinzhong Lin",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "ScienceAlert",
@@ -49277,7 +49256,7 @@
    "field": "Biology",
    "doi": "10.1016/j.matlit.2026.100169",
    "author": "Francis W.M.R. Schwarze",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Universe Today",
@@ -49292,7 +49271,7 @@
    "field": "Space & Astronomy",
    "doi": "10.3847/1538-4357/aeaadf",
    "author": "Takumi Kakimoto",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Evan Gough and Evan Gough (https://www.universetoday.com/authors/ion23drive)",
    "attr": 1
   },
@@ -49324,7 +49303,7 @@
    "field": "Biology",
    "doi": "10.3897/BDJ.14.e170433",
    "author": "AJ Fleming",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nautilus",
@@ -49339,7 +49318,7 @@
    "field": "Biology",
    "doi": "10.1016/j.celrep.2026.118352",
    "author": "He Huang",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Harvard Gazette",
@@ -49354,7 +49333,7 @@
    "field": "Health & Medicine",
    "doi": "10.1161/CIR.0000000000001423",
    "author": "Writing Committee Members",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Jacob Sweet",
    "attr": 1
   },
@@ -49384,7 +49363,7 @@
    "field": "Health & Medicine",
    "doi": "10.1155/2016/2798269",
    "author": "Rehana Akter",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Matthew Phelan",
    "attr": 1
   },
@@ -49401,7 +49380,7 @@
    "field": "Biology",
    "doi": "10.1111/csp2.70483",
    "author": "Alec B. M. Moore",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Gizmodo",
@@ -49416,7 +49395,7 @@
    "field": "Biology",
    "doi": "10.1002/advs.202403215",
    "author": "Francis W. M. R. Schwarze",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Ed Cara",
    "attr": 1
   },
@@ -49433,7 +49412,7 @@
    "field": "Physics",
    "doi": "10.1016/j.fmre.2025.05.006",
    "author": "Yaohui Wang",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Matthew Phelan",
    "attr": 1
   },
@@ -49450,7 +49429,7 @@
    "field": "Biology",
    "doi": "10.1016/j.cell.2026.11.033",
    "author": "Nikki Tjahjono",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -49547,7 +49526,7 @@
    "field": "Biology",
    "doi": "10.1126/sciadv.aeg4662",
    "author": "Peter J. Bishop",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Earth.com",
@@ -49562,7 +49541,7 @@
    "field": "Biology",
    "doi": "10.1371/journal.pone.0360621",
    "author": "Juliana Vieira Flores Sales",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Earth.com",
@@ -49731,7 +49710,7 @@
    "field": "Health & Medicine",
    "doi": "10.1016/S1875-5364(26)61222-8",
    "author": "Yingchao Wu",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "SciTechDaily",
@@ -49746,7 +49725,7 @@
    "field": "Health & Medicine",
    "doi": "10.1111/jsr.70490",
    "author": "Michael F. Presti",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -49761,7 +49740,7 @@
    "field": "Health & Medicine",
    "doi": "10.1002/14651858.cd004905.pub7",
    "author": "Georgia Dominguez",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -49776,7 +49755,7 @@
    "field": "Health & Medicine",
    "doi": "10.1007/s12519-026-01116-4",
    "author": "Jieun Hwang",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -49791,7 +49770,7 @@
    "field": "Health & Medicine",
    "doi": "10.1177/20552076261517240",
    "author": "Jeannette Kates",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -49806,7 +49785,7 @@
    "field": "Health & Medicine",
    "doi": "10.1371/journal.pgen.1012349",
    "author": "Jeffrey D. Mandell",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -49821,7 +49800,7 @@
    "field": "Biology",
    "doi": "10.1371/journal.pgen.1012354",
    "author": "Krishna Dasari",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -49862,7 +49841,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.25669",
    "author": "Laura Flagg",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -49890,7 +49869,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.25319",
    "author": "M. G. Albanese",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -49905,7 +49884,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.27197",
    "author": "Kaiming Cui",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -49946,7 +49925,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.26493",
    "author": "Marc Faschian",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -49961,7 +49940,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.22729",
    "author": "Niraj K. Inamdar",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Phys.org",
@@ -50413,7 +50392,7 @@
    "field": "Biology",
    "doi": "10.1111/j.1466-8238.2010.00608.x",
    "author": "Josep Peñuelas",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Sascha Pare",
    "attr": 1
   },
@@ -50458,7 +50437,7 @@
    "field": "Health & Medicine",
    "doi": "10.1097/xcs.0000000000002336~national-cancer-statistics-american-college-of-surgeons",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "MedPage Today",
@@ -50473,7 +50452,7 @@
    "field": "Health & Medicine",
    "doi": "10.1056/NEJMoa2514752",
    "author": "Shaji Kumar",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Space.com",
@@ -50587,7 +50566,7 @@
    "field": "Biology",
    "doi": "10.1073/pnas.2526305123",
    "author": "Juan J. Lagos-Oviedo",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Andrew Paul",
    "attr": 1
   },
@@ -50619,7 +50598,7 @@
    "field": "Chemistry",
    "doi": "10.3847/2041-8213/aec21c",
    "author": "Alexander E. Thelen",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Universe Today",
@@ -50649,7 +50628,7 @@
    "field": "Biology",
    "doi": "10.1093/biosci/biag174/9242047",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nautilus",
@@ -50677,7 +50656,7 @@
    "field": "Physics",
    "doi": "10.1029/2026GL125258",
    "author": "Ziqin Ding",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -50752,7 +50731,7 @@
    "field": "Biology",
    "doi": "10.1093/jmammal/gyag112/9230146",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "The Guardian Science",
@@ -50795,7 +50774,7 @@
    "field": "Biology",
    "doi": "10.1016/j.cell.2026.10.009",
    "author": "Songxian Ou",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -50812,7 +50791,7 @@
    "field": "Physics",
    "doi": "10.1038/s41592-026-03395-1",
    "author": "Muhammad Noman Almani",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -50829,7 +50808,7 @@
    "field": "Biology",
    "doi": "10.3724/NPS-20260033",
    "author": "Yue Ding",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -50846,7 +50825,7 @@
    "field": "Biology",
    "doi": "10.1126/sciadv.aej3442",
    "author": "Rares A. Dorcioman",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -50906,7 +50885,7 @@
    "field": "Biology",
    "doi": "10.1007/s13593-026-01149-z",
    "author": "Sarah Choe",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Earth.com",
@@ -50921,7 +50900,7 @@
    "field": "Biology",
    "doi": "10.1126/science.aeb4028",
    "author": "Jilong Ma",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Earth.com",
@@ -50936,7 +50915,7 @@
    "field": "Other",
    "doi": "10.1016/j.leaqua.2026.102004",
    "author": "Samuel Meyers",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "University of Washington News",
@@ -50951,7 +50930,7 @@
    "field": "Biology",
    "doi": "10.1126/sciadv.aem9401",
    "author": "Marja Haagsma",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Gillian Dohrn",
    "attr": 1
   },
@@ -51048,7 +51027,7 @@
    "field": "Physics",
    "doi": "10.1103/xftt-2n6t",
    "author": "Richard Dyer",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "SingularityHub",
@@ -51078,7 +51057,7 @@
    "field": "Space & Astronomy",
    "doi": "10.1038/s41598-026-77661-9",
    "author": "Mark A. Osabutey",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Phys.org",
@@ -51488,7 +51467,7 @@
    "field": "Physics",
    "doi": "10.1038/s41467-026-79891-x",
    "author": "Yoonjae Park",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51503,7 +51482,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-81245-6",
    "author": "Zhe Zhang",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51518,7 +51497,7 @@
    "field": "Physics",
    "doi": "10.1038/s41467-026-81291-0",
    "author": "Yuhang Guo",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51533,7 +51512,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-81105-3",
    "author": "Eleanor I. Sams",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51548,7 +51527,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-81157-5",
    "author": "Xiaomin Lao",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51563,7 +51542,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-77182-5",
    "author": "Dongbo Liu",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51578,7 +51557,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-82242-x",
    "author": "Biswarup Yogi",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51593,7 +51572,7 @@
    "field": "Earth & Environment",
    "doi": "10.1038/s41598-026-68581-9",
    "author": "Nimra Arshad",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51608,7 +51587,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-82936-2",
    "author": "Ting Ma",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51623,7 +51602,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-83547-7",
    "author": "R. Kubra Kumrular",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51638,7 +51617,7 @@
    "field": "Biology",
    "doi": "10.1038/s41598-026-81784-4",
    "author": "Juhi Chauhan",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51653,7 +51632,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-85069-8",
    "author": "Bairu Chen",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "NASASpaceflight",
@@ -51863,7 +51842,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41467-026-80566-w",
    "author": "Haechan Park",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51878,7 +51857,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-81005-6",
    "author": "Carlos Sanchez-Higueras",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51893,7 +51872,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-80459-y",
    "author": "Yelena Guttman",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51908,7 +51887,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-80466-z",
    "author": "Joachim Vilstrup",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51923,7 +51902,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-80068-9",
    "author": "Yifei Wan",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -51938,7 +51917,7 @@
    "field": "Earth & Environment",
    "doi": "10.1038/s41467-026-80858-1",
    "author": "Melina Knoke",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51953,7 +51932,7 @@
    "field": "Social Sciences",
    "doi": "10.1038/s41598-026-68618-z",
    "author": "Cristina Crespo Montañés",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51968,7 +51947,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-83990-6",
    "author": "Kunzhan Wang",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51983,7 +51962,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-83684-z",
    "author": "Mohaman Gonza",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -51998,7 +51977,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-025-34805-7",
    "author": "Divya Pragna Mulla",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -52013,7 +51992,7 @@
    "field": "Physics",
    "doi": "10.1038/s41598-026-84130-w",
    "author": "Mohsen Khavanin",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -52028,7 +52007,7 @@
    "field": "Physics",
    "doi": "10.1038/s41598-026-84274-9",
    "author": "Fatemeh Saki",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -52043,7 +52022,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-80582-2",
    "author": "Jin Qian",
-   "local_checked": 1798138402
+   "local_checked": 1798243555
   },
   {
    "source": "Tech Xplore",
@@ -52118,7 +52097,7 @@
    "field": "Other",
    "doi": "10.1038/d41586-026-04164-y",
    "author": "Nick Petrić Howe",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Nick Petrić Howe and Maren Hunsberger and Catriona Clarke",
    "attr": 1
   },
@@ -52135,7 +52114,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-80752-w",
    "author": "Alexander Kiepas",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -52150,7 +52129,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-80536-2",
    "author": "Sapna Rawat",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -52165,7 +52144,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-79419-3",
    "author": "Beidi Zhu",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -52180,7 +52159,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-80989-5",
    "author": "Xuechao Tan",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -52195,7 +52174,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-80814-z",
    "author": "Xin Cheng",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Los Alamos National Laboratory",
@@ -55516,7 +55495,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "region": true,
    "by": "Cquinney",
    "attr": 1
@@ -58947,7 +58926,7 @@
    "field": "Biology",
    "doi": "10.7554/eLife.110137",
    "author": "Cédric Foucault",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "links": [],
    "attr": 1,
@@ -58972,7 +58951,7 @@
    "field": "Biology",
    "doi": "10.7554/eLife.107162",
    "author": "Lennart Luettgau",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "links": [],
    "attr": 1,
@@ -58997,7 +58976,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41586-026-11555-8",
    "author": "Kwang-Soo Kim",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Kwang-Soo Kim and Cory Gardner and Alissa Cullen and Jalin A. Stelzer and Kevin Cho and Ashish Sharma and Mati T. Nemera and Travis Law and Huma Naz and Guoyan Zhao and Harrison W. Gabel and Gary J. Patti and Erik S. Musiek and Tae-Hyuk Ahn and Jason J. Yi",
    "attr": 1
   },
@@ -59014,7 +58993,7 @@
    "field": "Other",
    "doi": "10.1038/d41586-026-04166-w",
    "author": "Maren Hunsberger",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Maren Hunsberger and Nick Petrić Howe and Catriona Clarke and Shamini Bundell",
    "attr": 1
   },
@@ -59031,7 +59010,7 @@
    "field": "Other",
    "doi": "10.1038/d41586-026-03968-2",
    "author": "Claire Hart",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Claire Hart",
    "attr": 1
   },
@@ -59048,7 +59027,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41586-026-11551-y",
    "author": "Dyke Ferber",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Dyke Ferber and Lars Hilgers and Christiane Höper and Benedict Kinny-Köster and Jan-Niklas Eckardt and Katharina Egger-Heidrich and Marius Bill and Martin M. K. Schneider and Jan Clusmann and Lejla Kadric and Marcel Oehme and Maximilian Mayrhofer-Schmid and Alexander Oeser and Georg Wölflein and Isabella C. Wiest and Jan Moritz Middeke and A. John Iafrate and Daniel Truhn and Dirk Jäger and Jakob Nikolas Kather",
    "attr": 1
   },
@@ -59089,7 +59068,7 @@
    "field": "Other",
    "doi": "10.1038/d41586-026-03477-2",
    "author": "Marta Tufet Bayona",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Marta Tufet Bayona",
    "attr": 1
   },
@@ -59106,7 +59085,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/d41586-026-04135-3",
    "author": "Jiayou Shi",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Jiayou Shi",
    "attr": 1
   },
@@ -59135,7 +59114,7 @@
    "field": "Chemistry",
    "doi": "10.1038/s41467-026-80780-6",
    "author": "Qingshuo Li",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -59150,7 +59129,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-78750-z",
    "author": "Brajendra K. Tripathi",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -59165,7 +59144,7 @@
    "field": "Physics",
    "doi": "10.1038/s41467-026-80584-8",
    "author": "Min Li",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -59180,7 +59159,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-80578-6",
    "author": "Ming-Yue Shang",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -59195,7 +59174,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-80458-z",
    "author": "Zhen Yang",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -59210,7 +59189,7 @@
    "field": "Earth & Environment",
    "doi": "10.1038/s41598-026-83967-5",
    "author": "Feiteng Zhang",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -59225,7 +59204,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-83788-6",
    "author": "Jeehyun Song",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -59240,7 +59219,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-84208-5",
    "author": "Abdinasir Ahmed Abdirahman",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -59277,7 +59256,7 @@
    "field": "Physics",
    "doi": "10.1038/s41598-026-84076-z",
    "author": "Muhammad Jawad",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -59292,7 +59271,7 @@
    "field": "Earth & Environment",
    "doi": "10.1038/s41598-026-71952-x",
    "author": "Zhenjie Liao",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "KSL",
@@ -59345,7 +59324,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41588-026-02852-z",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -59362,7 +59341,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41588-026-02878-3",
    "author": "Florian J. Raabe",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Florian J. Raabe and Alessia Atella and Anna Hausruckinger and Miriam Gagliardi and Valeria Almeida and Ruhel Ahmad and Sabrina Galinski and Tengjia Jiang and Anke Hoffmann and Liesa Weigert and Christin Struffert and Christine K. Rummel and Georgii Dolgalev and Ruofan Li and Vanessa Murek and Lucia Trastulla and Laura T. Jiménez-Barrón and Susanne Maidl and Danusa Menegaz and Barbara Hauger and Eva-Maria Wagner and Nadia Gabellini and Sara Riccardo and Beate Kauschat and Marcella Cesana and Sergi Papiol and Vincenza Sportelli and Monika Rex-Haffner and Sebastian J. Stolte and Michael C. Wehr and Tatiana Oviedo Salcedo and Irina Papazova and Sevilla Detera-Wadleigh and Francis J. McMahon and Andrea Schmitt and Peter Falkai and Alkomiet Hasan and Davide Cacchiarelli and Udo Dannlowski and Igor Nenadić and Tilo Kircher and Volker Scheuss and Matthias Eder and Elisabeth B. Binder and Dietmar Spengler and Moritz J. Rossner and Michael J. Ziller",
    "attr": 1
   },
@@ -59379,7 +59358,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41593-026-02532-5",
    "author": "Matilde Marini",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Matilde Marini and Elisa Bellantoni and Martina Chieca and Alessandra Mastricci and Lorenzo Landini and Elena Battirossi and Gianluca Villa and Tommaso Foggi Viligiardi and Elia Ricci and Lorenzo Bonacchi and Pasquale Bianco and Beatrice Pulli and Giuseppe Spinelli and Irene Scuffi and Sergio Antonio Tripodi and Lucia Mundo and Giandomenico Roviello and Ivanela Kondova and Merel Langelaar and Libero Antonio De Nicola and Claudiu T. Supuran and Martina Tesi and Daniel Souza Monteiro de Araujo and Gaetano De Siena and Lucrezia Timotei and Elisabetta Coppi and Valdo Ricca and Livio Tarchi and Giovanni Castellini and Francesco De Logu and Romina Nassini",
    "attr": 1
   },
@@ -60026,7 +60005,7 @@
    "field": "Biology",
    "doi": "10.1038/s41598-026-81780-8",
    "author": "Daniel R. DeRose-Broeckert",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Savannah Peat - U. Georgia",
    "links": [],
    "attr": 1,
@@ -60890,7 +60869,7 @@
    "field": "Social Sciences",
    "doi": "10.1523/JNEUROSCI.1324-26.2026",
    "author": "Gabriel Braun",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Neuroscience News",
    "attr": 1
   },
@@ -61223,7 +61202,7 @@
    "field": "Health & Medicine",
    "doi": "10.1136/jitc-2026-015624",
    "author": "Haruki Fujisawa",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -61238,7 +61217,7 @@
    "field": "Health & Medicine",
    "doi": "10.1097/CM9.0000000000004188",
    "author": "Jie Chen",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -61253,7 +61232,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s43247-026-04240-1",
    "author": "Anoop T. Ambikan",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -61268,7 +61247,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-80124-4",
    "author": "Ruth A. Singer",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -61283,7 +61262,7 @@
    "field": "Health & Medicine",
    "doi": "10.1080/29973368.2026.2777184",
    "author": "Margie R. Skeer",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -61469,7 +61448,7 @@
    "field": "Space & Astronomy",
    "doi": "10.1177/15311074251413230",
    "author": "Victor Amir Cardoso Dorneles",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Astrobiology",
@@ -64422,7 +64401,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41598-026-83722-w",
    "author": "Xiaoying Zhu",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -64436,7 +64415,7 @@
    "rescreened": true,
    "field": "Health & Medicine",
    "doi": "10.1038/s41598-026-82760-8",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "author": "T. Jaya Chandra Prasad"
   },
   {
@@ -66552,7 +66531,7 @@
    "field": "Health & Medicine",
    "doi": "10.1001/jamaneurol.2026.4835",
    "author": "Dong Seok Ohn",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -67138,7 +67117,7 @@
    "field": "Earth & Environment",
    "doi": "10.1038/s41477-026-02464-9",
    "author": "Jian Wang",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Chinese Academy of Sciences Headquarters",
    "attr": 1
   },
@@ -67196,7 +67175,7 @@
    "field": "Social Sciences",
    "doi": "10.1523/JNEUROSCI.1324-26.2026",
    "author": "Gabriel Braun",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -67309,7 +67288,7 @@
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2612.29777",
    "author": "José Rodrigues",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Keith Cowing",
    "attr": 1
   },
@@ -69240,7 +69219,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/d41586-026-03858-7",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Ana Rita Agra Almeida Quadros and Clotilde Lagier-Tourenne",
    "attr": 1
   },
@@ -69257,7 +69236,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41586-026-11573-6",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Zhoucheng Xu and Xiang Liu and Zhewei Zhang and Kaitao Liang and Yao Li and Yinheng Ren and Zheyu Li and Jie Xu and Shanyue Hou and Hao Tian and Xinru Xu and Han Yang and Haiyang Zhao and Jianfeng Hua and Tie Guo and Dongsheng Ren and Yu Chen and Guangcai Chang and Enbing Bi and Xiaohua Xu and Languang Lu and Aleksandra B. Djurišić and Minggao Ouyang",
    "attr": 1
   },
@@ -69274,7 +69253,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/d41586-026-04021-y",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Jianzhong Xu",
    "attr": 1
   },
@@ -69291,7 +69270,7 @@
    "field": "Biology",
    "doi": "10.1038/d41586-026-03943-x",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -69308,7 +69287,7 @@
    "field": "Biology",
    "doi": "10.1038/d41586-026-03863-w",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -69325,7 +69304,7 @@
    "field": "Biology",
    "doi": "10.1038/s41586-026-11435-1",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Kuo Xiao and Yiding Li and Brennan J. Sullivan and Guanchun Li and Jeffrey C. Magee",
    "attr": 1
   },
@@ -69342,7 +69321,7 @@
    "field": "Physics",
    "doi": "10.1038/s41586-026-11487-3",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "David A. S. Heim and Kaikai Liu and Kwangwoong Kim and Tzu-Yung Huang and Mohamad Hossein Idjadi and Rahul Chawlani and Karl D. Nelson and Nicolas K. Fontaine and Daniel J. Blumenthal",
    "attr": 1
   },
@@ -69359,7 +69338,7 @@
    "field": "Biology",
    "doi": "10.1038/s41586-026-11442-2",
    "author": "",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Christopher J. Ohmer and Macon J. Abernathy and Darya Marchany-Rivera and David G. Villarreal and Philipp S. Simon and Artem Lyubimov and Asmit Bhowmick and Anjali Patwardhan and Kuntal Chatterjee and Hiroki Makita and Vandana Tiwari and Medhanjali Dasgupta and Stephen M. Keable and David Mittan-Moreau and Daniel W. Paley and Nigel W. Moriarty and Humberto Sanchez and Daniel J. Rosenberg and Leland B. Gee and Roberto Alonso-Mori and Nicholas K. Sauter and Aaron S. Brewster and Uwe Bergmann and Vittal K. Yachandra and Aina E. Cohen and Junko Yano and Jan F. Kern and Ritimukta Sarangi and Stephen W. Ragsdale",
    "attr": 1
   },
@@ -69376,7 +69355,7 @@
    "field": "Biology",
    "doi": "10.1038/s41467-026-80632-3",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -69391,7 +69370,7 @@
    "field": "Technology & Engineering",
    "doi": "10.1038/s41467-026-80844-7",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature Communications",
@@ -69406,7 +69385,7 @@
    "field": "Health & Medicine",
    "doi": "10.1038/s41467-026-80717-z",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Scientific Reports",
@@ -69421,7 +69400,7 @@
    "field": "Biology",
    "doi": "10.1038/s41598-026-83902-8",
    "author": "",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nature",
@@ -72020,7 +71999,7 @@
    "field": "Biology",
    "doi": "10.3897/sjp.145.209325",
    "author": "Simone Maganuco",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "Jake Currie",
    "attr": 1
   },
@@ -72314,7 +72293,7 @@
    "field": "Health & Medicine",
    "doi": "10.1016/j.ejim.2026.107319",
    "author": "Tara Devaraj",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -72331,7 +72310,7 @@
    "field": "Biology",
    "doi": "10.1093/burnst/tkag086",
    "author": "Binyu Song",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -72348,7 +72327,7 @@
    "field": "Health & Medicine",
    "doi": "10.1111/dmcn.70648",
    "author": "Patricia Basualto",
-   "local_checked": 1798155352,
+   "local_checked": 1798243555,
    "by": "",
    "attr": 1
   },
@@ -72378,7 +72357,7 @@
    "field": "Health & Medicine",
    "doi": "10.1002/icd.70156",
    "author": "Claire J. Brabander",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -74421,7 +74400,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Physics",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Tech Xplore"
    }
@@ -75659,7 +75638,7 @@
    "field": "Health & Medicine",
    "doi": "10.1126/science.ael6556",
    "author": "Aakash Reddy",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Space.com",
@@ -75706,7 +75685,7 @@
    "field": "Health & Medicine",
    "doi": "10.1016/j.molmet.2026.102461",
    "author": "Maroof Alam",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Nautilus",
@@ -75738,7 +75717,7 @@
    "field": "Biology",
    "doi": "10.1073/pnas.2630188123",
    "author": "Itai Bloch",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "NPR Science",
@@ -75770,7 +75749,7 @@
    "field": "Health & Medicine",
    "doi": "10.1126/science.ael6556",
    "author": "Aakash Reddy",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "New Atlas",
@@ -75903,7 +75882,7 @@
    "field": "Biology",
    "doi": "10.1126/scitranslmed.aed4502",
    "author": "Tony Shu",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "News-Medical",
@@ -75920,7 +75899,7 @@
    "field": "Health & Medicine",
    "doi": "10.1126/scitranslmed.ady0137",
    "author": "Daniel Simoes de Jesus",
-   "local_checked": 1798155352
+   "local_checked": 1798243555
   },
   {
    "source": "Phys.org",
@@ -79275,6 +79254,12 @@
   "https://www.inverse.com/entertainment/werwulf-ending-explained-does-the-man-break-the-curse",
   "https://www.inverse.com/entertainment/yellowjackets-season-4-episode-6-spoilers",
   "https://newatlas.com/tiny-houses/ingenious-interiors-2026-roundup/",
-  "https://www.astronomy.com/today-in-the-history-of-astronomy/dec-25-1642-the-birth-of-isaac-newton/"
+  "https://www.astronomy.com/today-in-the-history-of-astronomy/dec-25-1642-the-birth-of-isaac-newton/",
+  "https://www.ksl.com/article/51654496/2-utah-bills-aim-to-help-renters-get-clarity-on-costs-and-terms-of-their-leases",
+  "https://www.ksl.com/article/51654598/visa-executive-working-at-fifa-world-cup-says-hotel-wont-pay-for-losing-100000-in-jewelry",
+  "https://www.ksl.com/article/51653664/senate-approves-sen-curtis-bill-to-protect-wildland-firefighters",
+  "https://www.ksl.com/article/51654481/powerful-winter-weather-is-derailing-christmas-plans-across-the-country",
+  "https://singularityhub.com/2026/12/25/the-search-for-alien-civilizations-has-come-up-empty-did-ai-destroy-them-all/",
+  "https://spectrum.ieee.org/ieee-150-years-telephone"
  ]
 }

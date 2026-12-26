@@ -2,6 +2,54 @@
  "items": [
   {
    "source": "Earth.com",
+   "title": "Female mule deer put on less fat in herds with more bucks",
+   "link": "https://www.earth.com/animals/female-mule-deer-put-on-less-fat-in-herds-with-more-bucks/",
+   "time": 1798317180,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Rodielon Putol",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1002/2688-8319.70353",
+   "author": "Ranjana Pal",
+   "local_checked": 1798322252,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "BYU"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Over 100 years ago, a single Montana copper mine sent toxic arsenic and lead all the way to Greenland, exposing 50 million Americans",
+   "link": "https://www.earth.com/environment/over-100-years-ago-a-single-montana-copper-mine-sent-toxic-arsenic-and-lead-all-the-way-to-greenland-exposing-50-million-americans/",
+   "time": 1798315157,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s41893-026-01975-9",
+   "author": "Joseph R. McConnell",
+   "local_checked": 1798322252,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Desert Research Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
    "title": "Blood from one 21-year-old king penguin may help show whether her species can adapt to warming",
    "link": "https://www.earth.com/animals/blood-from-one-21-year-old-king-penguin-may-help-show-whether-her-species-can-adapt-to-warming/",
    "time": 1798297702,
@@ -4113,20 +4161,6 @@
     ],
     "utah": false
    }
-  },
-  {
-   "source": "Northern Arizona University News",
-   "title": "This NAU model for predicting flu and other viruses is so effective, it’s won competitions",
-   "link": "https://in.nau.edu/news/kjzz-spencer-fox/",
-   "time": 1795643095,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true,
-   "screened": true,
-   "rescreened": true
   }
  ]
 }

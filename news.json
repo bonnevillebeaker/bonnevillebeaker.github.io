@@ -371,10 +371,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
-   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -866,7 +866,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Space & Astronomy",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -885,7 +885,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -904,7 +904,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -923,7 +923,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1282,6 +1282,137 @@
    "rescreened": true,
    "field": "Biology",
    "doi": ""
+  },
+  {
+   "source": "Universe Today",
+   "title": "A Crucial Building Block for Life Just Turned Up in Titan’s Clouds",
+   "link": "https://www.universetoday.com/articles/a-crucial-building-block-for-life-just-turned-up-in-titans-clouds",
+   "time": 1798325916,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Andy Tomaswick and Andy Tomaswick (https://www.universetoday.com/authors/andy-tomaswick)",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry",
+   "doi": "10.3847/2041-8213/aec21c",
+   "author": "Alexander E. Thelen",
+   "local_checked": 1798335284
+  },
+  {
+   "source": "New Atlas",
+   "title": "Coin-sized helicopter can lift more than four times its weight",
+   "link": "https://newatlas.com/technology/aviation-trick-helps-coin-copter-lift/",
+   "time": 1798329780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Mike McRae",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1126/sciadv.aed1031",
+   "author": "Kyle Johnson",
+   "local_checked": 1798335284,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Central Washington University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Bread is like candy for ducks, and it can contribute to a wing deformity called ‘angel wing’",
+   "link": "https://www.earth.com/animals/bread-is-like-candy-for-ducks-and-in-young-birds-it-can-contribute-to-a-wing-deformity-called-angel-wing/",
+   "time": 1798326000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Rodielon Putol",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1111/jpn.13441",
+   "author": "Sara A. Burt",
+   "local_checked": 1798335284
+  },
+  {
+   "source": "Earth.com",
+   "title": "Physicists have directly timed hard X-ray flashes that last billionths of a billionth of a second",
+   "link": "https://www.earth.com/science/physicists-have-directly-timed-hard-x-ray-flashes-that-last-billionths-of-a-billionth-of-a-second/",
+   "time": 1798311357,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1038/s41586-026-11245-5",
+   "author": "Yanwen Sun",
+   "local_checked": 1798335284
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Asteroid Bennu Sample Reveals a Missing Chemical Ingredient for Life",
+   "link": "https://scitechdaily.com/asteroid-bennu-sample-reveals-a-missing-chemical-ingredient-for-life/",
+   "time": 1798333408,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Arizona",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41550-026-03037-8",
+   "author": "Hiroshi Naraoka",
+   "local_checked": 1798335284,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Terra Sirenum: Ancient Layers Exposed By A Crater Within A Crater",
+   "link": "https://astrobiology.com/2026/12/26/terra-sirenum-ancient-layers-exposed-by-a-crater-within-a-crater/",
+   "time": 1798318560,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "Astrobiology",
+   "title": "Three-type Classification and Characterization of Galactic Molecular Clouds",
+   "link": "https://astrobiology.com/2026/12/26/three-type-classification-and-characterization-of-galactic-molecular-clouds/",
+   "time": 1798314600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.07214",
+   "author": "Qing-Zeng Yan",
+   "local_checked": 1798335284
   }
  ],
  "rejected": [

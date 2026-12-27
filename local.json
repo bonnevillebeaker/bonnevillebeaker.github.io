@@ -1,6 +1,54 @@
 {
  "items": [
   {
+   "source": "SciTechDaily",
+   "title": "Asteroid Bennu Sample Reveals a Missing Chemical Ingredient for Life",
+   "link": "https://scitechdaily.com/asteroid-bennu-sample-reveals-a-missing-chemical-ingredient-for-life/",
+   "time": 1798333408,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Arizona",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1038/s41550-026-03037-8",
+   "author": "Hiroshi Naraoka",
+   "local_checked": 1798335284,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "New Atlas",
+   "title": "Coin-sized helicopter can lift more than four times its weight",
+   "link": "https://newatlas.com/technology/aviation-trick-helps-coin-copter-lift/",
+   "time": 1798329780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Mike McRae",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.1126/sciadv.aed1031",
+   "author": "Kyle Johnson",
+   "local_checked": 1798335284,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Central Washington University"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "Earth.com",
    "title": "Female mule deer put on less fat in herds with more bucks",
    "link": "https://www.earth.com/animals/female-mule-deer-put-on-less-fat-in-herds-with-more-bucks/",
@@ -1041,7 +1089,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1798243555,
+   "local_checked": 1798335284,
    "region": true,
    "by": "Cquinney",
    "attr": 1

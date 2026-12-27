@@ -48,27 +48,22 @@
             </button>
             <ul id="primary-menu">
                 <li><a href="Podcast_Episodes.html">Podcast</a></li>
-                <li><a href="Shorts.html">Shorts</a></li>
-                <li><a href="News.html">Science News</a></li>
-                <li><a href="News.html#intermountain-west">New from the Intermountain West</a></li>
-                <li><a href="Archive.html" aria-current="page">Archive</a></li>
+                <li><a href="News.html">Intermountain West</a></li>
+                <li><a href="Events.html">Calendar</a></li>
                 <li><a href="Community.html">Community</a></li>
                 <li><a href="Science_Made_Easy.html">SME</a></li>
-                <li class="nav-more">
-                    <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="more-menu">More</button>
-                    <ul id="more-menu">
-                        <li><a href="Events.html">Events</a></li>
-                        <li><a href="Merchandise.html">Merchandise</a></li>
-                        <li><a href="About.html">About</a></li>
-                        <li><a href="Support_Us.html">Support Us!</a></li>
-                    </ul>
-                </li>
+                <li><a href="About.html">About</a></li>
             </ul>
         </nav>
     </header>
     <main>
         <section>
             <h1>Archive</h1>
+            <nav class="news-tabs news-sections" aria-label="News sections">
+                <a class="news-tab" data-section="iw" href="News.html#intermountain-west">Intermountain West</a>
+                <a class="news-tab" data-section="sn" href="News.html#science-news">Science News</a>
+                <a class="news-tab" data-section="ar" href="Archive.html" aria-current="page">Archive</a>
+            </nav>
             <nav aria-label="News filters"><a class="news-tab" href="News.html">Filter by field or outlet</a></nav>
             <p><label>Sort by <select id="news-sort">
                 <option value="time">Release</option>
@@ -81,10 +76,10 @@
         <section id="analytics" aria-labelledby="analytics-h"></section>
     </main>
     <footer>
-        <p>The Bonneville Beaker</p>
+        <p>The Bonneville Beaker · Science from the Intermountain West</p>
         <p><a href="#" onclick="BB.openYouTube();return false;">YouTube</a> · <a href="#" onclick="BB.openInstagram();return false;">Instagram</a></p>
     </footer>
-    <script src="script.js?v=20261223g"></script>
+    <script src="script.js?v=20261227a"></script>
     <script src="analytics.js?v=20261223g" defer></script>
 </body>
 </html>

@@ -148,17 +148,18 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 /* ================= Footer: "Report an individual" =================
- * Added next to YouTube · Instagram on every page, so the HTML pages need no changes. */
+ * "Your data" goes next to YouTube · Instagram on every page. "Report an individual" is on the Community page only. */
 (function () {
   var links = document.querySelector('footer a[onclick*="openInstagram"]');
   var p = links && links.parentNode;
-  if (!p || p.querySelector(".report-form-link")) return;
+  if (!p || p.querySelector(".data-form-link")) return;
   var a = document.createElement("a");
   a.href = BB_FORMS.report; a.target = "_blank"; a.rel = "noopener";
   a.className = "report-form-link"; a.textContent = "Report an individual";
   var d = document.createElement("a");
   d.className = "data-form-link"; d.target = "_blank"; d.rel = "noopener"; d.textContent = "Your data";
-  p.append(" \u00B7 ", a, " \u00B7 ", d);
+  if (/\/community(\.html)?\/?$/i.test(location.pathname)) p.append(" \u00B7 ", a);
+  p.append(" \u00B7 ", d);
 })();
 
 /* ================= "Your data" links =================
@@ -175,30 +176,17 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("hashchange", openSection);
 })();
 
-/* ================= News menu links =================
- * Adds "Science News" and "New from the Intermountain West" to the menu on pages that don't already have them. */
-(function () {
-  var menu = document.getElementById("primary-menu");
-  if (!menu) return;
-  var archive = menu.querySelector('a[href="Archive.html"]');
-  [["News.html", "Science News"], ["News.html#intermountain-west", "New from the Intermountain West"]].forEach(function (m) {
-    if (menu.querySelector('a[href="' + m[0] + '"]')) return;
-    var li = document.createElement("li"), a = document.createElement("a");
-    a.href = m[0]; a.textContent = m[1]; li.append(a);
-    menu.insertBefore(li, archive ? archive.parentNode : null);
-  });
-})();
-
 /* ================= News page ================= */
 (function () {
   var COUNTER = "https://script.google.com/macros/s/AKfycby1FcYyimVdXKT59fjHO2b-3XTVVe5m9C2h0Qg5BQgP6o9mxoKdgskKyb3KJr7aTZ_JpQ/exec"; // Google Apps Script web app
   var list = document.getElementById("news-list"), status = document.getElementById("news-status");
   var sort = document.getElementById("news-sort");
   if (!list) return; // only runs on News.html
+  var NEWS_COMMENTS = false; // change to true to bring back comments on news stories
   var items = [], clicks = {}, comments = {};
   window.BBNews = { render: function (i, ctx) { return renderStory(i, ctx || "other"); }, hooks: [], fieldTag: fieldTag };
   // "Most comments" sort option, added here so the HTML pages need no changes
-  sort.append(new Option("Most comments", "comments"));
+  if (NEWS_COMMENTS) sort.append(new Option("Most comments", "comments"));
   // "Contains DOI" sort option: stories with a DOI first, newest first within each group
   sort.append(new Option("Contains DOI", "doi"));
   function hasDoi(i) { return /^10\.\d{4,9}\/\S+$/.test(i.doi || ""); }
@@ -309,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "Other":                    ["#f1f1f1", "#d0d0d0", "#555555"]
   };
 
-  var tab = document.querySelector(".news-tab"), fmenu = document.createElement("div");
+  var tab = document.querySelector('nav[aria-label="News filters"] .news-tab'), fmenu = document.createElement("div");
   fmenu.className = "news-fields"; fmenu.hidden = true;
   /* Outlet categories, copied from science_sources.py. An outlet not listed here goes under
    * "Science news", so add new journals, universities, agencies etc. to their list. */
@@ -443,12 +431,12 @@ document.addEventListener("DOMContentLoaded", function () {
    *       on the Archive page, every past one).
    * Papers, Dissertations: drawn by papers.js, on the News page only (they aren't archived news).
    * Links: News.html#intermountain-west, News.html#papers, News.html#dissertations */
-  var locals = [], everyone = null, localOn = false, view = "news", localTab, localBar, fieldPick, papersBox;
+  var locals = [], localReady = false, everyone = null, localOn = false, view = "news", localTab, localBar, fieldPick, papersBox;
   var VIEWS = [["news", "News"], ["papers", "Papers"], ["dissertations", "Dissertations"]];
   style.textContent +=
     ".news-local-tag{display:inline-block;margin:0 6px 0 0;padding:4px 12px;border:1px solid #1f6f7a;border-radius:999px;" +
     "background:#1f6f7a;color:#fff;font:700 .85rem/1.4 Arial,sans-serif}" +
-    ".news-tabs{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".news-tabs{display:flex;flex-wrap:wrap;gap:8px}.news-sections{margin-bottom:16px}" +
     ".news-local-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}" +
     ".news-local-bar[hidden]{display:none}" +
     ".news-local-bar button{padding:7px 14px;border:0;border-bottom:3px solid transparent;background:none;color:#28484d;font:700 .95rem Arial,sans-serif;cursor:pointer}" +
@@ -472,12 +460,13 @@ document.addEventListener("DOMContentLoaded", function () {
     buildLocal();
     fetch("local.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { items: [] }; })
       .then(function (f) {
-        locals = f.items || [];
+        locals = f.items || []; localReady = true;
         if (localOn) { items = locals.slice(); fillFields(); show(); }
-      }).catch(function () {});
-    function follow() {
+      }).catch(function () { localReady = true; if (localOn) show(); });
+    function follow() {   // Intermountain West opens first; #science-news opens every outlet's news
+      if (location.hash === "#science-news") { if (localOn) closeLocal(); else drawTabs(); return; }
       var want = { "#intermountain-west": "news", "#papers": "papers", "#dissertations": "dissertations" }[location.hash];
-      if (want) openLocal(want);
+      openLocal(want || "news");
     }
     follow();
     window.addEventListener("hashchange", follow);
@@ -530,14 +519,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (tabWasCurrent) { if (localOn) tab.removeAttribute("aria-current"); else tab.setAttribute("aria-current", tabWasCurrent); }
     tabLabel(); setMenu(false);
     localTab.setAttribute("aria-pressed", String(localOn));
-    if (!isArchive) {                               // the main menu marks whichever of the two is open
-      var mNews = document.querySelector('#primary-menu a[href="News.html"]'),
-          mLocal = document.querySelector('#primary-menu a[href="News.html#intermountain-west"]');
-      if (mNews && mLocal) {
-        if (localOn) { mNews.removeAttribute("aria-current"); mLocal.setAttribute("aria-current", "page"); }
-        else { mLocal.removeAttribute("aria-current"); mNews.setAttribute("aria-current", "page"); }
-      }
-    }
+    if (!isArchive) document.querySelectorAll(".news-sections a").forEach(function (a) { // mark the open section
+      if (a.dataset.section === (localOn ? "iw" : "sn")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     localBar.hidden = !localOn || isArchive;
     var h1 = document.querySelector("main h1");     // the heading says which section is open
     if (h1) h1.textContent = isArchive ? (localOn ? "Archive: Intermountain West" : "Archive")
@@ -689,7 +673,7 @@ document.addEventListener("DOMContentLoaded", function () {
     c.addEventListener("click", function () { toggleComments(i.link, ctx); });
     if (focusLink === i.link && ctx === openCtx) toFocus = c;
     n.className = "news-views";
-    right.append(n, c);
+    right.append(n); if (NEWS_COMMENTS) right.append(c);
     if (left.childNodes.length) { var paper = document.createElement("span"); paper.className = "news-paper"; paper.append.apply(paper, Array.prototype.slice.call(left.childNodes)); tags.append(paper); }
     foot.append(tags, right);
     var text = document.createElement("div");
@@ -722,7 +706,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (openLink && !panelShown) { openLink = null; panel.textContent = ""; }
     if (toFocus) toFocus.focus({ preventScroll: true });
     focusLink = null;
-    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : localOn ? "No Intermountain West stories yet." : "No stories yet today. Check back soon.";
+    status.textContent = shown.length ? (terms.length ? shown.length + (shown.length === 1 ? " story matches" : " stories match") + " your search." : "") : terms.length || field || source ? "No stories match your search or filters." : isArchive ? "No past stories yet." : localOn ? (localReady ? "No Intermountain West stories yet." : "Loading headlines\u2026") : "No stories yet today. Check back soon.";
   }
   sort.addEventListener("change", show);
 
@@ -745,7 +729,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       show();
       setupLocal();
-      fetch("comments.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
+      if (NEWS_COMMENTS) fetch("comments.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (c) { comments = c; show(); }).catch(function () {});
       if (COUNTER) fetch(COUNTER).then(function (r) { return r.json(); })
         .then(function (c) { clicks = c; show(); }).catch(function () {});

@@ -102,34 +102,25 @@
             </button>
             <ul id="primary-menu">
                 <li><a href="Podcast_Episodes.html">Podcast</a></li>
-                <li><a href="Shorts.html">Shorts</a></li>
-                <li><a href="News.html">Science News</a></li>
-                <li><a href="News.html#intermountain-west">New from the Intermountain West</a></li>
-                <li><a href="Archive.html">Archive</a></li>
+                <li><a href="News.html">Intermountain West</a></li>
+                <li><a href="Events.html">Calendar</a></li>
                 <li><a href="Community.html" aria-current="page">Community</a></li>
                 <li><a href="Science_Made_Easy.html">SME</a></li>
-                <li class="nav-more">
-                    <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="more-menu">More</button>
-                    <ul id="more-menu">
-                        <li><a href="Events.html">Events</a></li>
-                        <li><a href="Merchandise.html">Merchandise</a></li>
-                        <li><a href="About.html">About</a></li>
-                        <li><a href="Support_Us.html">Support Us!</a></li>
-                    </ul>
-                </li>
+                <li><a href="About.html">About</a></li>
             </ul>
         </nav>
     </header>
     <main class="wide">
         <section>
             <h1>Community</h1>
-            <p class="lead">Welcome to our community hub! Here you can meet scientists, share insights and build your network. Please review our community rules below before posting.</p>
+            <p class="lead">This community is for everyone. Whether you're a scientist, a student, an employer or simply curious, you're welcome here.</p>
+            <p>Bring your questions to <a href="#ask">Ask a Scientist</a>, or reply to any post. Our podcast guests are invited to post in <a href="#introductions">Introductions</a> with links to their work, so it's a good place to meet them. Please read our community rules below before posting.</p>
 
             <details class="community-rules">
                 <summary>Community rules</summary>
                 <h3>Everyone can</h3>
                 <ul>
-                    <li>Start plain-text posts in Misc, Ask a Scientist and SME Comments and Suggestions.</li>
+                    <li>Start plain-text posts in Ask a Scientist.</li>
                     <li>Ask questions and take part in respectful discussion about science.</li>
                     <li>Reply to any post in any topic, including posts by verified members in Introductions and Research Sharing.</li>
                 </ul>
@@ -157,7 +148,7 @@
                 <ul>
                     <li>Profanity or slurs. Verified members are not exempt.</li>
                     <li>Harassment, personal attacks or hateful content.</li>
-                    <li>Spam, advertising or self-promotion.</li>
+                    <li>Spam, advertising or self-promotion. Verified members are welcome to share their own work in Introductions and Research Sharing.</li>
                     <li>Sharing other people’s private information.</li>
                 </ul>
                 <h3>Strikes and removal</h3>
@@ -219,21 +210,15 @@
       };
 
       var TOPICS = [
-        { id: "misc",          label: "Misc",            term: "Misc",
-          desc: "Chat about anything science.",
-          tags: ["posts-everyone", "replies-everyone"] },
-        { id: "introductions", label: "Introductions",   term: "Introductions",
-          desc: "Verified members introduce themselves and their research here. Everyone is welcome to reply.",
-          tags: ["posts-verified", "replies-everyone"] },
         { id: "research",      label: "Research Sharing", term: "Research Sharing",
           desc: "Verified members share their research here. Everyone can read and reply; only verified members can start new posts.",
           tags: ["posts-verified", "replies-everyone"] },
         { id: "ask",           label: "Ask a Scientist", term: "Ask a Scientist",
           desc: "Got a science question?",
           tags: ["posts-everyone", "replies-everyone"] },
-        { id: "sme",           label: "SME Comments and Suggestions", term: "SME comments and suggestions",
-          desc: "SME is our attempt to make learning science concepts hands on and intuitive. Here you can make comments on how you would like to see the workspace improve, including app / article quality and what topics you would like to see represented in the future.",
-          tags: ["posts-everyone", "replies-everyone"] }
+        { id: "introductions", label: "Introductions",   term: "Introductions",
+          desc: "Meet our podcast guests and other verified members, who introduce themselves and their research here. Everyone is welcome to reply.",
+          tags: ["posts-verified", "replies-everyone"] }
       ];
 
       /* ---- giscus settings (from giscus.app) ---- */
@@ -330,6 +315,6 @@
         document.querySelectorAll(".report-form-link").forEach(function (a) { a.href = r; });
       });
     </script>
-    <script src="script.js?v=20261223g"></script>
+    <script src="script.js?v=20261227a"></script>
 </body>
 </html>

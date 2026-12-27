@@ -525,7 +525,7 @@ document.addEventListener("DOMContentLoaded", function () {
     localBar.hidden = !localOn || isArchive;
     var h1 = document.querySelector("main h1");     // the heading says which section is open
     if (h1) h1.textContent = isArchive ? (localOn ? "Archive: Intermountain West" : "Archive")
-                                       : (localOn ? "New from the Intermountain West" : "Science News");
+                                       : (localOn ? "Intermountain West" : "International");
     tab.style.display = localOn && !isArchive ? "none" : "";   // regional news has its own field filter
     localBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
     var news = view === "news";

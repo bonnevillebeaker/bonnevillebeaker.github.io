@@ -1,6 +1,54 @@
 {
  "items": [
   {
+   "source": "Earth.com",
+   "title": "Three groups of cicadas may have landed on 13- and 17-year schedules through different DNA changes",
+   "link": "https://www.earth.com/animals/three-groups-of-cicadas-may-have-landed-on-13-and-17-year-schedules-through-different-dna-changes/",
+   "time": 1798383259,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Rodielon Putol",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/gbe/evae001",
+   "author": "Jonas Bush",
+   "local_checked": 1798388403,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "BYU"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "WIRED Science",
+   "title": "The Dream of Cold Fusion Is Trying to Rise From the Dead",
+   "link": "https://www.wired.com/story/can-the-dream-of-cold-fusion-return-from-the-dead/",
+   "time": 1798371000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "George Musser",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1126/sciadv.aed3321",
+   "author": "Y. Toyama",
+   "local_checked": 1798388403,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "SciTechDaily",
    "title": "Asteroid Bennu Sample Reveals a Missing Chemical Ingredient for Life",
    "link": "https://scitechdaily.com/asteroid-bennu-sample-reveals-a-missing-chemical-ingredient-for-life/",

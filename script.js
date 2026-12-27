@@ -10,16 +10,11 @@
 var SPLASH_MODE = "session";
 
 /* -------- Google Form links --------
- * Paste each form's "Send" link here. Used by the footer on every page
- * and by the Community page. */
+ * Paste each form's "Send" link here. Used by the Community page and its footer. */
 var BB_FORMS = {
   verify: "https://docs.google.com/forms/d/e/1FAIpQLSe3sSwx3IO8fWHCDA0mcYkCWAnWWaMQ2v8xUfIUCZXiGigOYA/viewform",
-  report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform",
-  data: "https://docs.google.com/forms/d/e/1FAIpQLSdhsqvE_KtuCfyd8kQi4jeFjUV6jlr4z0UQ_7R1QJG5OyJzow/viewform"
+  report: "https://docs.google.com/forms/d/e/1FAIpQLSd3T7zdjrSdkI1v7GFmoBvNmbaKCZbKE64YauZ8ZFAWexUVtg/viewform"
 };
-function bbDataLink() {
-  return BB_FORMS.data || "mailto:bonnevillebeaker@gmail.com?subject=My%20data";
-}
 
 (function () {
   var pre = document.getElementById("preloader");
@@ -148,24 +143,20 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 /* ================= Footer: "Report an individual" =================
- * "Your data" goes next to YouTube · Instagram on every page. "Report an individual" is on the Community page only. */
+ * Goes next to YouTube · Instagram on the Community page only. */
 (function () {
   var links = document.querySelector('footer a[onclick*="openInstagram"]');
   var p = links && links.parentNode;
-  if (!p || p.querySelector(".data-form-link")) return;
+  if (!p || !/\/community(\.html)?\/?$/i.test(location.pathname)) return;
   var a = document.createElement("a");
   a.href = BB_FORMS.report; a.target = "_blank"; a.rel = "noopener";
   a.className = "report-form-link"; a.textContent = "Report an individual";
-  var d = document.createElement("a");
-  d.className = "data-form-link"; d.target = "_blank"; d.rel = "noopener"; d.textContent = "Your data";
-  if (/\/community(\.html)?\/?$/i.test(location.pathname)) p.append(" \u00B7 ", a);
-  p.append(" \u00B7 ", d);
+  p.append(" \u00B7 ", a);
 })();
 
-/* ================= "Your data" links =================
- * Points every data request link at the form, and opens the rules when a link goes to that section. */
+/* ================= "Your data" section =================
+ * Opens the community rules when a link goes to that section. */
 (function () {
-  document.querySelectorAll(".data-form-link").forEach(function (a) { a.href = bbDataLink(); });
   function openSection() {
     var el = location.hash === "#your-data" && document.getElementById("your-data");
     if (!el) return;

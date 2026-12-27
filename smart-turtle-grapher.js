@@ -24,7 +24,7 @@ const SETTING_RANGE={gravity:[0,30],friction:[0,1]};
 const FLIP={'<':'>','>':'<','<=':'>=','>=':'<=','=':'='};
 /* ---------- State ---------- */
 let uid=0,colorN=0;
-const S={rows:[],focus:null,hover:null,pin:null,env:null,playing:new Set,time:0,timeRunning:false,timeSpeed:1,timeUsed:false,paramOrder:[]};
+const S={rows:[],focus:null,hover:null,pin:null,env:null,playing:new Set,time:0,timeRunning:false,timeSpeed:1,timeUsed:false,paramOrder:[],labels:['','']};
 const V={cx:0,cy:0,s:30},G={l:72,t:20,w:600,h:400};
 const newRow=(text='')=>({id:++uid,text,color:COLORS[colorN++%COLORS.length],hidden:false,min:null,max:null});
 
@@ -137,6 +137,9 @@ c.stroke()}
 function strokeSegs(c,segs){c.beginPath();segs.forEach(s=>s.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)));c.stroke()}
 function fillSegs(c,segs,edge,vertical){c.beginPath();segs.forEach(s=>{const a=s[0],b=s[s.length-1];if(vertical){c.moveTo(edge,a[1]);s.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(edge,b[1])}else{c.moveTo(a[0],edge);s.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(b[0],edge)}c.closePath()});c.fill()}
 function marker(c,p){const x=px(p.x),y=py(p.y);if(!inPlot(x,y))return;c.fillStyle=p.color;c.beginPath();c.arc(x,y,5,0,7);c.fill();const text=pt(p.x,p.y);c.font='700 12px Arial';const bw=c.measureText(text).width+14,bx=Math.min(G.l+G.w-bw-4,Math.max(G.l+4,x-bw/2)),by=Math.max(G.t+4,y-38);c.fillStyle='white';c.strokeStyle=p.color;c.lineWidth=1;c.fillRect(bx,by,bw,28);c.strokeRect(bx,by,bw,28);c.fillStyle=p.color;c.textAlign='center';c.fillText(text,bx+bw/2,by+18)}
+// Axis labels shrink a little to fit, then get cut short.
+function axisLabel(c,t,room,put){let z=t.length>1?14:12;do c.font=z+'px Arial';while(c.measureText(t).width>room&&--z>9);if(c.measureText(t).width>room){while(t.length>1&&c.measureText(t+'…').width>room)t=t.slice(0,-1);t=t.trimEnd()+'…'}put(t)}
+function setLabels(l){S.labels=[0,1].map(i=>typeof(l&&l[i])==='string'?l[i].slice(0,90):'');$('xLabel').value=S.labels[0];$('yLabel').value=S.labels[1]}
 function draw(rec){let cv=$('plot'),r=cv.getBoundingClientRect(),w=Math.max(320,r.width|0),h=Math.max(260,r.height|0),d=Math.min(devicePixelRatio||1,2),c=rec?rec.init(w,h):cv.getContext('2d');if(!rec){cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)}c.fillStyle='white';c.fillRect(0,0,w,h);
 let m={l:72,r:18,t:20,b:58},pw=w-m.l-m.r,ph=h-m.t-m.b;G.l=m.l;G.t=m.t;G.w=pw;G.h=ph;
 const vis=S.rows.filter(graphable);const live=vis.length||S.skating;$('empty').hidden=!!live;$('saveSvg').disabled=!live;if(!live)return;
@@ -144,7 +147,7 @@ const st=nice(80/V.s);c.font='12px Arial';c.strokeStyle='#dfe7e8';c.fillStyle='#
 for(let k=Math.ceil(wy(m.t+ph)/st);k<=Math.floor(wy(m.t)/st);k++){const p=py(k*st);c.beginPath();c.moveTo(m.l,p);c.lineTo(m.l+pw,p);c.stroke();c.textAlign='right';c.fillText(fmtAxis(k*st),m.l-8,p+4)}
 for(let k=Math.ceil(wx(m.l)/st);k<=Math.floor(wx(m.l+pw)/st);k++){const p=px(k*st);c.beginPath();c.moveTo(p,m.t);c.lineTo(p,m.t+ph);c.stroke();c.textAlign='center';c.fillText(fmtAxis(k*st),p,m.t+ph+20)}
 const ax=px(0),ay=py(0);c.strokeStyle='#9aa8aa';c.lineWidth=1.5;c.beginPath();if(ax>m.l&&ax<m.l+pw){c.moveTo(ax,m.t);c.lineTo(ax,m.t+ph)}if(ay>m.t&&ay<m.t+ph){c.moveTo(m.l,ay);c.lineTo(m.l+pw,ay)}c.stroke();c.lineWidth=1;
-c.strokeStyle='#68777a';c.strokeRect(m.l,m.t,pw,ph);c.fillStyle='#334144';c.textAlign='center';c.fillText('x',m.l+pw/2,h-8);c.save();c.translate(18,m.t+ph/2);c.rotate(-Math.PI/2);c.fillText('y',0,0);c.restore();
+c.strokeStyle='#68777a';c.strokeRect(m.l,m.t,pw,ph);c.fillStyle='#334144';c.textAlign='center';axisLabel(c,S.labels[0]||'x',w-16,t=>c.fillText(t,m.l+pw/2+(S.labels[0]?Math.min(0,(w-8-c.measureText(t).width/2)-(m.l+pw/2)):0),h-10));c.save();c.translate(18,m.t+ph/2);c.rotate(-Math.PI/2);axisLabel(c,S.labels[1]||'y',h-16,t=>c.fillText(t,S.labels[1]?Math.max(-(h-8-c.measureText(t).width/2-m.t-ph/2),Math.min(0,m.t+ph/2-8-c.measureText(t).width/2)):0,0));c.restore();c.font='12px Arial';
 c.save();c.beginPath();c.rect(m.l,m.t,pw,ph);c.clip();
 vis.forEach(r=>{if(r.op==='=')return;c.fillStyle=r.color;c.globalAlpha=.16;if(r.kind==='yfx')fillSegs(c,sampleY(r.fx),r.op[0]==='>'?m.t:m.t+ph,false);else if(r.kind==='xfy')fillSegs(c,sampleX(r.gy),r.op[0]==='>'?m.l+pw:m.l,true);else if(r.kind==='implicit'){c.globalAlpha=1;contour(r.F,r.op,c,r.color,true,r)}c.globalAlpha=1});
 vis.forEach(r=>{if(!r.move||(r.kind!=='yfx'&&r.kind!=='xfy'))return;c.strokeStyle=r.color;c.globalAlpha=.22;c.lineWidth=10;strokeSegs(c,r.kind==='yfx'?sampleY(r.fx):sampleX(r.gy));c.globalAlpha=1});
@@ -220,8 +223,8 @@ function recorder(){let o=[],defs=[],path=[],tf=[],stack=[],groups=0,cid=0,W,H;c
 function saveSvg(){if(!S.rows.some(graphable))return;const r=recorder();draw(r);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.svg()],{type:'image/svg+xml'}));a.download='smart-turtle-graph.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 /* ---------- Graph state in the URL, so a link reopens the same graph ---------- */
-let hashT=0;function saveHash(){clearTimeout(hashT);hashT=setTimeout(()=>{try{const st={e:config().expressions,v:[+V.cx.toPrecision(8),+V.cy.toPrecision(8),+V.s.toPrecision(8)]};history.replaceState(null,'','#g='+encodeURIComponent(JSON.stringify(st)))}catch(e){}},300)}
-function loadHash(){try{const m=location.hash.match(/^#g=(.+)$/);if(!m)return false;const st=JSON.parse(decodeURIComponent(m[1]));S.rows=rowsFrom(st.e.map(x=>Array.isArray(x)?{text:String(x[0]),hidden:!!x[1]}:x));if(Array.isArray(st.v)&&st.v.every(Number.isFinite)&&st.v[2]>0){V.cx=st.v[0];V.cy=st.v[1];V.s=st.v[2]}return S.rows.length>0}catch(e){return false}}
+let hashT=0;function saveHash(){clearTimeout(hashT);hashT=setTimeout(()=>{try{const st={e:config().expressions,v:[+V.cx.toPrecision(8),+V.cy.toPrecision(8),+V.s.toPrecision(8)]};if(S.labels.some(Boolean))st.l=S.labels;history.replaceState(null,'','#g='+encodeURIComponent(JSON.stringify(st)))}catch(e){}},300)}
+function loadHash(){try{const m=location.hash.match(/^#g=(.+)$/);if(!m)return false;const st=JSON.parse(decodeURIComponent(m[1]));S.rows=rowsFrom(st.e.map(x=>Array.isArray(x)?{text:String(x[0]),hidden:!!x[1]}:x));if(Array.isArray(st.v)&&st.v.every(Number.isFinite)&&st.v[2]>0){V.cx=st.v[0];V.cy=st.v[1];V.s=st.v[2]}setLabels(st.l);return S.rows.length>0}catch(e){return false}}
 
 /* ---------- Skate mode: a rigid-body turtle that rides the graph ---------- */
 const Skate=(()=>{
@@ -331,12 +334,13 @@ function note(t){$('status').textContent=t;S.noteUntil=performance.now()+3500}
 function rowData(r){const o={text:r.text,color:r.color};if(r.hidden)o.hidden=true;if(r.slider)o.slider=[r.min,r.max];if(hasRange(r)){const n=v=>v==null||v===''||!Number.isFinite(+v)?null:+v;o.range={xMin:n(r.dom[0]),xMax:n(r.dom[1]),yMin:n(r.dom[2]),yMax:n(r.dom[3])}};if(r.kind==='skate'){o.gravity=r.gravity;o.friction=r.friction}return o}
 function config(){return{app:'Smart Turtle Grapher',version:1,saved:new Date().toISOString(),
 expressions:S.rows.filter(r=>r.text.trim()).map(rowData),
-view:{centerX:V.cx,centerY:V.cy,pixelsPerUnit:V.s}}}
+view:{centerX:V.cx,centerY:V.cy,pixelsPerUnit:V.s},...(S.labels.some(Boolean)?{axisLabels:{x:S.labels[0],y:S.labels[1]}}:{})}}
 
 function saveConfig(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(config(),null,2)],{type:'application/json'}));a.download=(S.skating?'smart-turtle-track':'smart-turtle-graph')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);note('Configuration saved. Share the file and load it with Load configuration.')}
 function applyConfig(c){if(!c||!Array.isArray(c.expressions))throw Error('This file is not a Smart Turtle Grapher configuration.');
 const rows=rowsFrom(c.expressions);
 S.playing.clear();S.focus=null;S.pin=null;colorN=0;rows.forEach(r=>{if(!r.fileColor)r.color=COLORS[colorN++%COLORS.length]});S.rows=rows.length?rows:[newRow()];
+setLabels(c.axisLabels?[c.axisLabels.x,c.axisLabels.y]:null);
 const v=c.view||{};if([v.centerX,v.centerY,v.pixelsPerUnit].every(Number.isFinite)&&v.pixelsPerUnit>0){V.cx=v.centerX;V.cy=v.centerY;V.s=v.pixelsPerUnit}
 const was=S.skating;renderList();changed();if(S.skating&&was)Skate.spawn();readout()}
 function loadConfig(file){if(!file)return;if(file.size>1e6){note('That file is too large to be a graph configuration.');return}const fr=new FileReader();fr.onload=()=>{try{applyConfig(JSON.parse(fr.result));note('Loaded '+file.name+'.')}catch(x){note((x instanceof SyntaxError?'That file is not valid JSON.':x.message)+' Nothing was changed.')}};fr.readAsText(file)}
@@ -366,6 +370,7 @@ document.addEventListener('click',()=>{if(!$('loadMenu').hidden)loadMenu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('loadMenu').hidden){loadMenu(false);$('loadCfg').focus()}});$('cfgFile').onchange=e=>{loadConfig(e.target.files[0]);e.target.value=''};
 // Dropping a saved file anywhere on the page also loads it.
 document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});document.addEventListener('drop',e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();loadConfig(f)}});
+['xLabel','yLabel'].forEach((id,i)=>$(id).oninput=e=>{S.labels[i]=e.target.value.trim();requestDraw();saveHash()});
 $('add').onclick=()=>insertRow(null);$('saveSvg').onclick=saveSvg;$('reset').onclick=home;
 new ResizeObserver(()=>requestDraw()).observe(cv);
 const fromLink=loadHash();if(!fromLink)S.rows=[newRow()];

@@ -1,6 +1,97 @@
 {
  "items": [
   {
+   "source": "Popular Science",
+   "title": "5 health breakthroughs that provided hope in 2026",
+   "link": "https://www.popsci.com/health/5-health-breakthroughs-that-provided-hope-in-2026/",
+   "time": 1798481700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Julia Daye",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1056/NEJMoa2605555",
+   "author": "Eileen M. O’Reilly",
+   "local_checked": 1798485242,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Mayo Clinic in Arizona",
+     "University of Utah",
+     "Huntsman Cancer Institute"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "Live Science",
+   "title": "Evolution keeps returning to a simple leaf shape — but it's not why you think",
+   "link": "https://www.livescience.com/planet-earth/plants/evolution-keeps-returning-to-a-simple-leaf-shape-but-its-not-why-you-think",
+   "time": 1798480800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Sarah Wild",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1111/j.1469-8137.2011.03951.x",
+   "author": "R. Geeta",
+   "local_checked": 1798485242,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Carbon Clues: How we can improve our knowledge of extinct mammal diets",
+   "link": "https://attheu.utah.edu/research/carbon-clues-how-we-can-improve-our-knowledge-of-extinct-mammal-diets/",
+   "time": 1798479724,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Brian Maffly",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1016/j.palaeo.2026.114289",
+   "author": "Bennett D. Davenport",
+   "local_checked": 1798485242,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah",
+     "Natural History Museum of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "I followed researchers past Lake Powell's shores. This is what I saw",
+   "link": "https://www.deseret.com/environment/2026/12/27/a-trip-into-glen-canyon-from-lake-powell/",
+   "time": 1798455889,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "region": true
+  },
+  {
    "source": "NASA",
    "title": "Counting Down to 2027: Four",
    "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
@@ -1309,7 +1400,7 @@
    "field": "Social Sciences",
    "doi": "10.1111/psj.70184",
    "author": "Aaron Guerra",
-   "local_checked": 1798335284,
+   "local_checked": 1798485242,
    "region": true,
    "by": "Cquinney",
    "attr": 1

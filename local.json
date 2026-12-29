@@ -1,6 +1,101 @@
 {
  "items": [
   {
+   "source": "News-Medical",
+   "title": "Scientists engineer algae to mimic human milk fat for infant formula",
+   "link": "https://www.news-medical.net/news/20261228/Scientists-engineer-algae-to-mimic-human-milk-fat-for-infant-formula.aspx",
+   "time": 1798500000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2635030123",
+   "author": "Jon Y.-T. Lin",
+   "local_checked": 1798511510,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Pacific Northwest National Laboratory"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Could methane-eating microbes launch a new biotech industry?",
+   "link": "https://attheu.utah.edu/science-technology/could-methane-eating-microbes-launch-a-new-biotech-industry/",
+   "time": 1798499261,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Brian Maffly",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "New design helps experimental dementia treatment reach the brain",
+   "link": "https://attheu.utah.edu/health-medicine/new-design-helps-experimental-dementia-treatment-reach-the-brain/",
+   "time": 1798498921,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Brian Maffly",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Astrobiology",
+   "title": "GUIBRUSHR – A Comprehensive Tool To Characterize Exoplanet Atmospheres At Different Spectroscopic Resolutions And With A Multi-instrument Approach",
+   "link": "https://astrobiology.com/2026/12/28/guibrushr-a-comprehensive-tool-to-characterize-exoplanet-atmospheres-at-different-spectroscopic-resolutions-and-with-a-multi-instrument-approach/",
+   "time": 1798496410,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.40685",
+   "author": "Francesco Amadori",
+   "local_checked": 1798511510,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah State University Today",
+   "title": "New Research: DNA Swabs Show Gourmet Menu, Offer New Way to Study Shy Rainforest Vultures",
+   "link": "https://www.usu.edu/today/story/new-research-dna-swabs-show-gourmet-menu-offer-new-way-to-study-shy-rainforest-vultures",
+   "time": 1798484400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
    "source": "Popular Science",
    "title": "5 health breakthroughs that provided hope in 2026",
    "link": "https://www.popsci.com/health/5-health-breakthroughs-that-provided-hope-in-2026/",
@@ -74,6 +169,21 @@
     ],
     "utah": true
    },
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "Got sick over the holidays? Here's what you should do",
+   "link": "https://www.ksl.com/article/51654976/got-sick-over-the-holidays-heres-what-you-should-do",
+   "time": 1798470240,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
    "region": true
   },
   {

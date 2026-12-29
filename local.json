@@ -1,6 +1,45 @@
 {
  "items": [
   {
+   "source": "Popular Science",
+   "title": "Dolphins, chimps, and kea parrots all have playtime calls. Now we know their happy noises, too.",
+   "link": "https://www.popsci.com/environment/dolphins-chimps-kea-parrots-play-happy-sound/",
+   "time": 1798567380,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Sarah Durn",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2521805123",
+   "author": "Daan W. Laméris",
+   "local_checked": 1798570603,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Santa Fe Institute"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "A look at what 2026 meant for Utah's environment",
+   "link": "https://www.ksl.com/article/news/utah/a-look-at-what-2026-meant-for-utahs-environment/51653734",
+   "time": 1798531581,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "region": true
+  },
+  {
    "source": "Earth.com",
    "title": "Gases from farm soils could undo part of the progress against ozone pollution as fossil fuel emissions fall",
    "link": "https://www.earth.com/environment/gases-from-farm-soils-could-undo-part-of-the-progress-against-ozone-pollution-as-fossil-fuel-emissions-fall/",

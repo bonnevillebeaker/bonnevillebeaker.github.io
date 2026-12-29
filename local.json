@@ -1,6 +1,103 @@
 {
  "items": [
   {
+   "source": "Earth.com",
+   "title": "Gases from farm soils could undo part of the progress against ozone pollution as fossil fuel emissions fall",
+   "link": "https://www.earth.com/environment/gases-from-farm-soils-could-undo-part-of-the-progress-against-ozone-pollution-as-fossil-fuel-emissions-fall/",
+   "time": 1798531200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1073/pnas.2619422124",
+   "author": "Jinmu Luo",
+   "local_checked": 1798542591,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Colorado State University",
+     "NCAR"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Congo Basin rainforests that still have elephants store more carbon than those that lost most of theirs",
+   "link": "https://www.earth.com/animals/congo-basin-rainforests-that-still-have-elephants-store-more-carbon-than-those-that-lost-most-of-theirs/",
+   "time": 1798529400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1073/pnas.2625344123",
+   "author": "Jenna M. Keany",
+   "local_checked": 1798542591,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Northern Arizona University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Viruses placed in two home bathrooms reached beds, couches and kitchens within a day",
+   "link": "https://www.earth.com/lifestyle/viruses-placed-in-two-home-bathrooms-reached-beds-couches-and-kitchens-within-a-day/",
+   "time": 1798521120,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1128/aem.00823-26",
+   "author": "Stephanie A. Boone",
+   "local_checked": 1798542591,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A Glimmer of Light From Earth Could Help NASA Find Another Habitable World",
+   "link": "https://scitechdaily.com/a-glimmer-of-light-from-earth-could-help-nasa-find-another-habitable-world/",
+   "time": 1798516395,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Arizona",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11395-6",
+   "author": "A. A. Simon",
+   "local_checked": 1798542591,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "News-Medical",
    "title": "Scientists engineer algae to mimic human milk fat for infant formula",
    "link": "https://www.news-medical.net/news/20261228/Scientists-engineer-algae-to-mimic-human-milk-fat-for-infant-formula.aspx",
@@ -79,6 +176,21 @@
     ],
     "utah": false
    }
+  },
+  {
+   "source": "KSL",
+   "title": "ICU nurse accused of inappropriately touching patients",
+   "link": "https://www.ksl.com/article/51655121/icu-nurse-accused-of-inappropriately-touching-patients",
+   "time": 1798487880,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "region": true
   },
   {
    "source": "Utah State University Today",

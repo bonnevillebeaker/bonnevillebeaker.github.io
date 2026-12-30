@@ -1,6 +1,46 @@
 {
  "items": [
   {
+   "source": "Universe Today",
+   "title": "Forming Planet WISPIT 2b Shows Moderately Eccentric Orbit",
+   "link": "https://www.universetoday.com/articles/forming-planet-wispit-2b-shows-moderately-eccentric-orbit",
+   "time": 1798600438,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Laurence Tognetti, MSc and Laurence Tognetti, MSc (https://www.universetoday.com/authors/laurencetognetti)",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/2041-8213/ae4b3b",
+   "author": "Chloe Lawlor",
+   "local_checked": 1798617542,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "Here's how Utah helped lead domestic push for critical mineral production, processing in 2026",
+   "link": "https://www.ksl.com/article/51655309/heres-how-utah-helped-lead-domestic-push-for-critical-mineral-production-processing-in-2026",
+   "time": 1798571040,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "Popular Science",
    "title": "Dolphins, chimps, and kea parrots all have playtime calls. Now we know their happy noises, too.",
    "link": "https://www.popsci.com/environment/dolphins-chimps-kea-parrots-play-happy-sound/",

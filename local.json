@@ -1,6 +1,126 @@
 {
  "items": [
   {
+   "source": "Boise State Public Radio Environment",
+   "title": "Utah’s Great Salt Lake is shrinking, posing risk to millions of people",
+   "link": "https://www.boisestatepublicradio.org/show/idaho-matters/2026-12-30/utah-great-salt-lake-heavy-metals-environment",
+   "time": 1798661529,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Samantha Wright",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Universe Today",
+   "title": "Hubble Manages to take an Indirect Peek inside Haumea",
+   "link": "https://www.universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+   "time": 1798657200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Carolyn Collins Petersen and Carolyn Collins Petersen (https://www.universetoday.com/authors/cc-petersen)",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/2041-8213/aeace2",
+   "author": "Benjamin Proudfoot",
+   "local_checked": 1798668929,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "BYU",
+     "Northern Arizona University"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "‘Reclaiming the Mountain’",
+   "link": "https://attheu.utah.edu/facultystaff/reclaiming-the-mountain/",
+   "time": 1798654314,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Seth Bracken",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "Earth.com",
+   "title": "Dogs’ friendliness and courage may come from some of the same genes that make humans outgoing and confident",
+   "link": "https://www.earth.com/animals/some-genes-linked-to-boldness-in-retrievers-are-also-linked-to-temperament-in-people/",
+   "time": 1798654260,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1371/journal.pgen.1012368",
+   "author": "Gitanjali E. Gnanadesikan",
+   "local_checked": 1798668929,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "MedPage Today",
+   "title": "Most Don't Disclose Suicide Intent; GLP-1s for Alcohol Use; Accelerated TMS for MDD",
+   "link": "https://www.medpagetoday.com/psychiatry/generalpsychiatry/124466",
+   "time": 1798654123,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1001/jamanetworkopen.2026.50639",
+   "author": "Joshua D. Wallach",
+   "local_checked": 1798668929,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Utah Geological Survey",
+   "title": "Press Release: Utah Geological Survey Announces Crosspelta deblieuxi, a New Armored Dinosaur Named in Honor of Paleontologist Don DeBlieux and long term Utah paleontological supporter Jim Cross",
+   "link": "https://geology.utah.gov/ugs-announces-new-dinosaur-crosspelta-deblieuxi/",
+   "time": 1798649383,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Utah Geological Survey",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
    "source": "SciTechDaily",
    "title": "Ancient Meteorite Overturns Long-Held Theory About the Solar System",
    "link": "https://scitechdaily.com/ancient-meteorite-overturns-long-held-theory-about-the-solar-system/",
@@ -73,6 +193,21 @@
    }
   },
   {
+   "source": "KSL",
+   "title": "South Salt Lake milk bank must prioritize available mother's milk due to shortage",
+   "link": "https://www.ksl.com/article/51655560/south-salt-lake-milk-bank-must-prioritize-available-mothers-milk-due-to-shortage",
+   "time": 1798639385,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "region": true
+  },
+  {
    "source": "The Debrief",
    "title": "Scientists Say This Type of ‘Alien’ Life Could Survive on Mars Today",
    "link": "https://thedebrief.org/THEDEBRIEF/space/scientists-say-this-type-of-alien-life-could-survive-on-mars-today",
@@ -95,6 +230,21 @@
     ],
     "utah": false
    }
+  },
+  {
+   "source": "KSL",
+   "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+   "link": "https://www.ksl.com/article/51655439/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says",
+   "time": 1798634829,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "region": true
   },
   {
    "source": "WyoFile",

@@ -1,6 +1,132 @@
 {
  "items": [
   {
+   "source": "SciTechDaily",
+   "title": "Ancient Meteorite Overturns Long-Held Theory About the Solar System",
+   "link": "https://scitechdaily.com/ancient-meteorite-overturns-long-held-theory-about-the-solar-system/",
+   "time": 1798646967,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Yale University",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/sciadv.aeg2831",
+   "author": "Surjyendu Bhattacharjee",
+   "local_checked": 1798647338,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Astronomers Discover a Galaxy Made Almost Entirely of Leftovers From the Big Bang",
+   "link": "https://scitechdaily.com/astronomers-discover-a-galaxy-made-almost-entirely-of-leftovers-from-the-big-bang/",
+   "time": 1798642690,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Association of Universities for Research in Astronomy (AURA)",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11349-y",
+   "author": "Sarah E. I. Bosman",
+   "local_checked": 1798647338,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "100 million years ago, a crocodile the size of a house cat prowled ancient Idaho",
+   "link": "https://www.earth.com/animals/a-cat-sized-crocodile-relative-is-the-first-of-its-family-found-in-north-america/",
+   "time": 1798641000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1080/02724634.2026.2744124",
+   "author": "L. J. Krumenacker",
+   "local_checked": 1798647338,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Idaho State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "The Debrief",
+   "title": "Scientists Say This Type of ‘Alien’ Life Could Survive on Mars Today",
+   "link": "https://thedebrief.org/THEDEBRIEF/space/scientists-say-this-type-of-alien-life-could-survive-on-mars-today",
+   "time": 1798636037,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Christopher Plain",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/pnasnexus/pgag420",
+   "author": "Dirk Schulze-Makuch",
+   "local_checked": 1798647338,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Washington State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "WyoFile",
+   "title": "Yellowstone history in real time: Documenting the Mollie’s Pack saga",
+   "link": "https://wyofile.com/yellowstone-history-in-real-time-documenting-the-mollies-pack-saga/",
+   "time": 1798629600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Mike Koshmrl",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "State agencies reseed thousands of acres burned by wildfire in Morgan, Summit counties",
+   "link": "https://www.ksl.com/article/51655401/state-agencies-reseed-thousands-of-acres-burned-in-rocky-canyon-fire",
+   "time": 1798619672,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "region": true
+  },
+  {
    "source": "Universe Today",
    "title": "Forming Planet WISPIT 2b Shows Moderately Eccentric Orbit",
    "link": "https://www.universetoday.com/articles/forming-planet-wispit-2b-shows-moderately-eccentric-orbit",
@@ -22,6 +148,38 @@
      "University of Arizona"
     ],
     "utah": false
+   }
+  },
+  {
+   "source": "eLife",
+   "title": "Social identity matters in mentoring",
+   "link": "https://elifesciences.org/articles/113705",
+   "time": 1798588800,
+   "summary": "While mentorship is widely recognized as a critical mechanism for supporting racially minoritized trainees in STEM, mentoring relationships can inadvertently reinforce rather than disrupt existing racial inequities. Academic societies, which hold unique influence over disciplinary norms, are particularly well positioned to address this issue. The NSF-funded Rooting Out Oppression Together and Sharing Our Outcomes Transparently (ROOT&SHOOT) Research Coordination Network, comprised of six major plant science societies, organized a working group of plant scientists across career stages, subdisciplines, and identities to address these challenges. Here, we present the process and product of that work: the Social Identity Matters in Mentoring program (SIMI Mentoring), a free, online, cohort-based course designed to cultivate culturally responsive mentoring practices in the plant sciences. The seven-module curriculum includes self-reflection activities, realistic case studies, and facilitated group discussions that support mentors at all stages in critically examining their mentoring practices. In addition to the curriculum, we provide materials necessary for training facilitators. We offer this program not only as a practical resource but as a model for disciplinary societies seeking to mobilize their members to advance equity.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.7554/eLife.113705",
+   "author": "Summer Rose Blanco",
+   "local_checked": 1798647338,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "Arizona State University"
+    ],
+    "utah": false
+   },
+   "credit": {
+    "t": "eLife",
+    "lic": [
+     "CC BY 4.0",
+     "https://creativecommons.org/licenses/by/4.0/"
+    ]
    }
   },
   {

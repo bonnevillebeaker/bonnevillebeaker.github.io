@@ -65,15 +65,15 @@
       #giscus-host{min-height:200px}
       .official-badge{display:inline-block;padding:1px 8px;border:1px solid #2DABBA;border-radius:999px;background:#fff;
         color:#2DABBA;font:700 11px/16px Arial,sans-serif;white-space:nowrap;vertical-align:middle}
-      /* Community rules: one text size throughout, headings on the left in line with the topics sidebar */
-      .community-rules{margin:16px 0 0;padding:14px 18px;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px;
-        font-size:1.1rem;line-height:1.55}
+      /* Community rules: a small box with one text size throughout */
+      .community-rules{margin:16px 0 0;padding:12px 16px;max-width:560px;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px;
+        font-size:1rem;line-height:1.55}
       .community-rules summary{cursor:pointer;font-weight:700;color:var(--teal-dark)}
       .community-rules summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:4px}
-      .rule{display:grid;grid-template-columns:211px minmax(0,1fr);gap:28px;padding:16px 0;border-top:1px solid #dbe5e6}
-      summary + .rule{margin-top:14px}
+      .rule{padding:12px 0;border-top:1px solid #dbe5e6}
+      summary + .rule{margin-top:12px}
       .rule:last-child{padding-bottom:4px}
-      .rule h3{margin:0;font-size:inherit;line-height:inherit}
+      .rule h3{margin:0 0 4px;font-size:inherit;line-height:inherit}
       .rule p,.rule ul{margin:0;font-size:inherit;max-width:68ch}
       .rule ul{padding-left:1.2em}
       .rule li + li{margin-top:4px}
@@ -84,7 +84,6 @@
       @media (max-width:819px){
         .community-layout{grid-template-columns:1fr;gap:16px}
         .community-side{position:static}
-        .rule{grid-template-columns:1fr;gap:4px;padding:14px 0}
         .community-tabs{position:static;flex-direction:row;overflow-x:auto;padding:8px;
           -webkit-overflow-scrolling:touch;scrollbar-width:thin}
         .community-tabs-title{display:none}

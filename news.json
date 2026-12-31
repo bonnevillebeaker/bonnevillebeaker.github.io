@@ -1243,7 +1243,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -1262,7 +1262,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -1371,7 +1371,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1390,7 +1390,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1656,7 +1656,8 @@
    "field": "Earth & Environment",
    "credit": {
     "t": "NASA"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Tech Xplore",
@@ -1672,7 +1673,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Tech Xplore"
    }
@@ -1819,7 +1820,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi": ""
   },
   {
    "source": "Space.com",
@@ -1833,7 +1835,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Space & Astronomy"
+   "field": "Space & Astronomy",
+   "doi": ""
   },
   {
    "source": "Popular Science",
@@ -1879,7 +1882,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Earth & Environment"
+   "field": "Earth & Environment",
+   "doi": ""
   },
   {
    "source": "ScienceAlert",
@@ -2013,7 +2017,17 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "doi": "10.31711/giw.v13.pp209-263",
+   "author": "James Kirkland",
+   "local_checked": 1798685274,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Utah Geological Survey"
+    ],
+    "utah": true
+   }
   },
   {
    "source": "Gizmodo",
@@ -2042,7 +2056,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Health & Medicine"
+   "field": "Health & Medicine",
+   "doi": ""
   },
   {
    "source": "New Atlas",
@@ -2073,7 +2088,8 @@
    "attr": 1,
    "screened": true,
    "rescreened": true,
-   "field": "Technology & Engineering"
+   "field": "Technology & Engineering",
+   "doi": ""
   },
   {
    "source": "Neuroscience News",
@@ -2340,6 +2356,575 @@
    "doi": "10.1038/s44320-026-00262-1",
    "author": "Praveena Naidu",
    "local_checked": 1798668929
+  },
+  {
+   "source": "Phys.org",
+   "title": "Study identifies invasive plants that can intensify wildfires in Chile",
+   "link": "https://phys.org/news/2026-12-invasive-wildfires-chile.html",
+   "time": 1798680001,
+   "summary": "Climate change, prolonged droughts and increasingly hot summers are among the factors raising the risk of wildfires in Chile and contributing to their spread. Other, less widely recognized factors may also play a role, including the presence of invasive nonnative plants, which can alter fire behavior and increase the flammability of ecosystems.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi_tries": 1,
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Arctic plants may fail to keep up with rapid warming",
+   "link": "https://phys.org/news/2026-12-arctic-rapid.html",
+   "time": 1798633207,
+   "summary": "As the Arctic warms, suitable habitats for plants are shifting northward. But many Arctic plants may struggle to keep up, putting them at greater regional risk, according to a new study.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "ArtScape makes Seattle street art searchable",
+   "link": "https://phys.org/news/2026-12-artscape-seattle-street-art-searchable.html",
+   "time": 1798633201,
+   "summary": "Public street art can help give a place its identity. What would Fremont be without the Troll? Yet urban art, which ranges from murals to sidewalk doodles, doesn't get cataloged in the way that a museum collection does, with searchable names and images. That can make it harder to explore, particularly for blind or low-vision people.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Other",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "How life could survive Mars' harsh conditions",
+   "link": "https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html",
+   "time": 1798632008,
+   "summary": "Recent Mars missions have detected organic compounds that raise the possibility of past or even present life on the red planet, although their biological origin remains unconfirmed. A perspective published in PNAS Nexus explores five adaptation strategies by which life could persist under the harsh conditions on Mars.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "How do descendants of refugees fare?",
+   "link": "https://phys.org/news/2026-12-descendants-refugees-fare.html",
+   "time": 1798632002,
+   "summary": "Refugees move to a country under traumatic circumstances, typically with few resources. After arriving, refugees may experience inequality for many years. But how do their children and grandchildren fare?",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Astronauts successfully replace cooling pump on ISS: NASA",
+   "link": "https://phys.org/news/2026-12-astronauts-successfully-cooling-iss-nasa.html",
+   "time": 1798630804,
+   "summary": "Two spacewalking astronauts on Tuesday successfully completed the installation of a new cooling pump for the International Space Station, NASA said.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Another jaguar spotted in Arizona, raising hope for species in US",
+   "link": "https://phys.org/news/2026-12-jaguar-arizona-species.html",
+   "time": 1798628404,
+   "summary": "Another jaguar has roamed into southern Arizona from Mexico, an encouraging sign that the cats might eventually be able to reestablish an enduring presence in the U.S. Southwest.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Phys.org",
+   "title": "Beetles, spiders and flies, oh my. Scientists find 2,000 critter species sharing our homes",
+   "link": "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html",
+   "time": 1798627081,
+   "summary": "Guess who else is home for the holidays? Ladybugs, stink bugs, spiders of all kinds and, in one unfortunate case, an alligator.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Phys.org"
+   }
+  },
+  {
+   "source": "Medical Xpress",
+   "title": "Adjuvant chemo use above 4-cm threshold does not improve survival in early-stage node-negative NSCLC",
+   "link": "https://medicalxpress.com/news/2026-12-adjuvant-chemo-cm-threshold-survival.html",
+   "time": 1798674001,
+   "summary": "For node-negative, surgically resected non-small cell lung cancer (NSCLC), an observed increase in use of adjuvant chemotherapy above the 4.0-cm threshold does not yield a meaningful survival difference, according to a study published in the Annals of Internal Medicine.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi_tries": 1,
+   "credit": {
+    "t": "Medical Xpress"
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "The secret to exercise’s brain-protecting power may be hiding in your blood",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+   "time": 1798647010,
+   "summary": "Scientists have discovered that exercise enriches tiny circulating particles with a muscle-produced protein that helps protect memory. These particles improved memory in aging mice and prevented Alzheimer’s-related memory deficits in animal models, revealing a promising new pathway for protecting brain health.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "credit": {
+    "t": "Source: Science Daily"
+   }
+  },
+  {
+   "source": "MedPage Today",
+   "title": "No New Psychiatric Exam for Lindsay Clancy Before Murder Retrial, Judge Says",
+   "link": "https://www.medpagetoday.com/nursing/nursing/124474",
+   "time": 1798667329,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Universe Today",
+   "title": "UV Light Turns Titan's Icy Clouds into Organic Factories",
+   "link": "https://www.universetoday.com/articles/uv-light-turns-titans-icy-clouds-into-organic-factories",
+   "time": 1798684583,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Laurence Tognetti, MSc and Laurence Tognetti, MSc (https://www.universetoday.com/authors/laurencetognetti)",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/sciadv.aec6421",
+   "author": "Souvick Biswas",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Urban streams carry chemical fingerprints of how cities grew",
+   "link": "https://attheu.utah.edu/research/urban-streams-carry-chemical-fingerprints-of-how-cities-grew/",
+   "time": 1798670466,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Brian Maffly",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1007/s10021-026-01103-w",
+   "author": "Stephen Plont",
+   "local_checked": 1798685274,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "BYU",
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Higher educational attainment linked to greater regional economic prosperity",
+   "link": "https://attheu.utah.edu/facultystaff/higher-educational-attainment-linked-to-greater-regional-economic-prosperity/",
+   "time": 1798670018,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Lisa Potter",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "The Guardian Science",
+   "title": "UK study finds Black and Asian women much less likely to have successful IVF",
+   "link": "https://www.theguardian.com/society/2026/dec/30/black-and-asian-women-ivf-study",
+   "time": 1798674252,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Tobi Thomas Health and inequalities correspondent",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "New Atlas",
+   "title": "China made a floating Moon car designed to reach a blistering 124 mph",
+   "link": "https://newatlas.com/technology/floating-moon-car-reach-124-mph/",
+   "time": 1798681371,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Mike McRae",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": "10.3969/j.issn.0258-2724.20260076",
+   "author": "",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "A rare gene change in Pomeranians could help scientists study an inherited human eye disease",
+   "link": "https://www.earth.com/animals/a-rare-gene-change-in-pomeranians-could-help-scientists-study-an-inherited-human-eye-disease/",
+   "time": 1798682400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Sanjana Gajbhiye",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1093/g3journal/jkag296/9005067",
+   "author": "",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "Eating less on weight-loss drugs may do little for the climate unless diets change too",
+   "link": "https://www.earth.com/environment/eating-less-on-weight-loss-drugs-may-do-little-for-the-climate-unless-diets-change-too/",
+   "time": 1798680600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1038/s43016-026-01466-2",
+   "author": "Steven Lord",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "Protecting nature and smarter farming could cut Earth’s time spent above 1.5°C of warming in half",
+   "link": "https://www.earth.com/climate/faster-changes-on-farms-and-in-forests-could-help-bring-warming-back-below-1-5c-sooner/",
+   "time": 1798675200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41467-026-79964-x",
+   "author": "Michael S. Wolosin",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "Clean snow reflects most of the sunlight that hits it, which is why it looks white even though it is translucent",
+   "link": "https://www.earth.com/environment/clean-snow-reflects-most-of-the-sunlight-that-hits-it-which-is-why-it-looks-white-even-though-it-is-ice/",
+   "time": 1798671600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Rodielon Putol",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1098/rsta.2018.0161",
+   "author": "Stephen G. Warren",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "A wood frog can survive a winter freeze that turns its eyes white and stops its heart",
+   "link": "https://www.earth.com/animals/how-wood-frogs-survive-winter-freezes/",
+   "time": 1798669980,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Adrian Villellas",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "Heatwaves hit male fertility harder than females by unleashing DNA-damaging jumping genes",
+   "link": "https://www.earth.com/animals/zebrafish-embryos-died-more-often-within-a-day-if-their-fathers-had-spent-two-weeks-in-warm-water/",
+   "time": 1798669800,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1002/ece3.70399",
+   "author": "Sara D. Irish",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "Scientists discover an overlooked source of forever chemicals in our homes",
+   "link": "https://www.earth.com/environment/scientists-discover-an-overlooked-source-of-forever-chemicals-in-our-homes/",
+   "time": 1798649205,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Andrei Ionescu",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "The shape of the seafloor may leave one Antarctic glacier more exposed to warm water than its neighbors",
+   "link": "https://www.earth.com/earth-science/the-shape-of-the-seafloor-may-leave-one-antarctic-glacier-more-exposed-to-warm-water-than-its-neighbors/",
+   "time": 1798648200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41598-026-78303-w",
+   "author": "Masakazu Fujii",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "Earth.com",
+   "title": "Mysterious cloud surrounds a galaxy from the dawn of time",
+   "link": "https://www.earth.com/space/mysterious-cloud-surrounds-a-galaxy-from-the-dawn-of-time/",
+   "time": 1798647276,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Chrissy Sexton",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": ""
+  },
+  {
+   "source": "Planetary Science Institute",
+   "title": "PSI Scientists Share Their Research and Expertise With Audiences Around the World",
+   "link": "https://www.psi.edu/blog/psi-scientists-share-their-research-and-expertise-with-audiences-around-the-world/",
+   "time": 1798669777,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Pamela Gay",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": ""
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Promising Parkinson’s Supplement Fails in Major Clinical Trial",
+   "link": "https://scitechdaily.com/promising-parkinsons-supplement-fails-in-major-clinical-trial/",
+   "time": 1798676667,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Bergen",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1001/jama.2026.18828",
+   "author": "Brage Brakedal",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "Scientists Discover a Natural Compound That Destroys Cancer’s “Survival Switch”",
+   "link": "https://scitechdaily.com/scientists-discover-a-natural-compound-that-destroys-cancers-survival-switch/",
+   "time": 1798672403,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "CPU Journals",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1016/S1875-5364(26)61227-7",
+   "author": "Yuan Si",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "News-Medical",
+   "title": "Cockroach allergy shots may be targeting the wrong proteins for some children",
+   "link": "https://www.news-medical.net/news/20261230/Cockroach-allergy-shots-may-be-targeting-the-wrong-proteins-for-some-children.aspx",
+   "time": 1798680660,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.jacig.2026.100850",
+   "author": "Anna Pomés",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "News-Medical",
+   "title": "Early peanut introduction has caught on, but other allergens lag behind",
+   "link": "https://www.news-medical.net/news/20261230/Early-peanut-introduction-has-caught-on-but-other-allergens-lag-behind.aspx",
+   "time": 1798678500,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1016/j.jacig.2026.100836",
+   "author": "Lauren R. Davidson",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "News-Medical",
+   "title": "Migraine shares genetic risk with six mental health conditions, including depression and PTSD",
+   "link": "https://www.news-medical.net/news/20261230/Migraine-shares-genetic-risk-with-six-mental-health-conditions-including-depression-and-PTSD.aspx",
+   "time": 1798677000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1186/s10194-020-01208-0",
+   "author": "on behalf of Lifting The Burden: the Global Campaign against Headache",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "News-Medical",
+   "title": "Where you live could influence your chances of surviving cancer",
+   "link": "https://www.news-medical.net/news/20261230/Where-you-live-could-influence-your-chances-of-surviving-cancer.aspx",
+   "time": 1798675680,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1002/cncr.35677",
+   "author": "Kristine A. Karvonen",
+   "local_checked": 1798685274
+  },
+  {
+   "source": "News-Medical",
+   "title": "GLP-1 microdosing websites promise fewer side effects but rarely mention serious risks",
+   "link": "https://www.news-medical.net/news/20261230/GLP-1-microdosing-websites-promise-fewer-side-effects-but-rarely-mention-serious-risks.aspx",
+   "time": 1798674780,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "10.1001/jamanetworkopen.2026.50817",
+   "author": "Rohini Ghosh",
+   "local_checked": 1798685274
   }
  ],
  "rejected": []

@@ -1,6 +1,48 @@
 {
  "items": [
   {
+   "source": "University of Utah (@theU)",
+   "title": "Urban streams carry chemical fingerprints of how cities grew",
+   "link": "https://attheu.utah.edu/research/urban-streams-carry-chemical-fingerprints-of-how-cities-grew/",
+   "time": 1798670466,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Brian Maffly",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1007/s10021-026-01103-w",
+   "author": "Stephen Plont",
+   "local_checked": 1798685274,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "BYU",
+     "University of Utah"
+    ],
+    "utah": true
+   },
+   "region": true
+  },
+  {
+   "source": "University of Utah (@theU)",
+   "title": "Higher educational attainment linked to greater regional economic prosperity",
+   "link": "https://attheu.utah.edu/facultystaff/higher-educational-attainment-linked-to-greater-regional-economic-prosperity/",
+   "time": 1798670018,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Lisa Potter",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "Boise State Public Radio Environment",
    "title": "Utah’s Great Salt Lake is shrinking, posing risk to millions of people",
    "link": "https://www.boisestatepublicradio.org/show/idaho-matters/2026-12-30/utah-great-salt-lake-heavy-metals-environment",
@@ -118,7 +160,17 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "region": true
+   "region": true,
+   "doi": "10.31711/giw.v13.pp209-263",
+   "author": "James Kirkland",
+   "local_checked": 1798685274,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Utah Geological Survey"
+    ],
+    "utah": true
+   }
   },
   {
    "source": "SciTechDaily",

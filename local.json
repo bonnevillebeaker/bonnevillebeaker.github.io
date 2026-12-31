@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "source": "KUER Science & Environment",
+   "title": "Wildfire smoke and extreme heat are a growing double threat in the West, study finds",
+   "link": "https://www.kuer.org/science-environment/2026-12-31/wildfire-smoke-and-extreme-heat-are-a-growing-double-threat-in-the-west-study-finds",
+   "time": 1798707600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Kaleb Roedel",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "University of Utah (@theU)",
    "title": "Urban streams carry chemical fingerprints of how cities grew",
    "link": "https://attheu.utah.edu/research/urban-streams-carry-chemical-fingerprints-of-how-cities-grew/",
@@ -39,6 +55,22 @@
    "screened": true,
    "rescreened": true,
    "field": "Social Sciences",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "No new psychiatric exam for Lindsay Clancy before murder retrial, judge says",
+   "link": "https://www.ksl.com/article/51655551/no-new-psychiatric-exam-for-lindsay-clancy-before-murder-retrial-judge-says",
+   "time": 1798662360,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
    "doi": "",
    "region": true
   },

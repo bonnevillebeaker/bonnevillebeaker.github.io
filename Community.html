@@ -65,16 +65,26 @@
       #giscus-host{min-height:200px}
       .official-badge{display:inline-block;padding:1px 8px;border:1px solid #2DABBA;border-radius:999px;background:#fff;
         color:#2DABBA;font:700 11px/16px Arial,sans-serif;white-space:nowrap;vertical-align:middle}
-      .community-rules{margin:16px 0 0;padding:12px 16px;max-width:70ch;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px}
+      /* Community rules: one text size throughout, headings on the left in line with the topics sidebar */
+      .community-rules{margin:16px 0 0;padding:14px 18px;background:var(--paper-2);border:1px solid #dbe5e6;border-radius:12px;
+        font-size:1.1rem;line-height:1.55}
       .community-rules summary{cursor:pointer;font-weight:700;color:var(--teal-dark)}
-      .community-rules h3{margin:14px 0 4px;font-size:1rem}
-      .community-rules ul{margin:0;padding-left:1.2em}
-      .community-rules p{margin:10px 0 0}
+      .community-rules summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:4px}
+      .rule{display:grid;grid-template-columns:211px minmax(0,1fr);gap:28px;padding:16px 0;border-top:1px solid #dbe5e6}
+      summary + .rule{margin-top:14px}
+      .rule:last-child{padding-bottom:4px}
+      .rule h3{margin:0;font-size:inherit;line-height:inherit}
+      .rule p,.rule ul{margin:0;font-size:inherit;max-width:68ch}
+      .rule ul{padding-left:1.2em}
+      .rule li + li{margin-top:4px}
+      .rule p + p,.rule ul + p{margin-top:10px}
+      .rule a{color:var(--teal-dark);overflow-wrap:anywhere}
 
       /* Phones and small tablets: topics become a scrolling row above the thread */
       @media (max-width:819px){
         .community-layout{grid-template-columns:1fr;gap:16px}
         .community-side{position:static}
+        .rule{grid-template-columns:1fr;gap:4px;padding:14px 0}
         .community-tabs{position:static;flex-direction:row;overflow-x:auto;padding:8px;
           -webkit-overflow-scrolling:touch;scrollbar-width:thin}
         .community-tabs-title{display:none}
@@ -117,32 +127,60 @@
 
             <details class="community-rules">
                 <summary>Community rules</summary>
-                <h3>Who can post</h3>
-                <ul>
-                    <li><strong>Everyone</strong> can post in Ask a Scientist and reply to any post, in plain text.</li>
-                    <li><strong>Verified users</strong> can also start posts in Introductions and Research Sharing, and use links, images and formatting.</li>
-                </ul>
-                <p>Verified users have a teal check mark, with their real name and title underneath. The check mark means we confirmed their institutional email and GitHub account.</p>
-                <h3>Not allowed</h3>
-                <ul>
-                    <li>Profanity or slurs.</li>
-                    <li>Harassment, personal attacks or hateful content.</li>
-                    <li>Spam, advertising or self-promotion. Verified users are welcome to share their own work in Introductions and Research Sharing.</li>
-                    <li>Sharing other people’s private information.</li>
-                </ul>
-                <h3>If you break a rule</h3>
-                <p>Comments that break the rules are removed, often without notice. Profanity, or several links in one comment from someone who isn’t verified, also earns a strike. After three strikes you can no longer post. Harassment gets no warning. To appeal, email <a href="mailto:bonnevillebeaker@gmail.com">bonnevillebeaker@gmail.com</a>.</p>
-                <h3>Speaking for your organization</h3>
-                <p>Everyone here speaks for themselves unless their message shows the teal <span class="official-badge">Official</span> badge. Check your organization’s social media policy before you post.</p>
-                <p>If you’re verified and authorized to speak for your organization, type <strong>(formal)</strong> at the very end of your message to add the badge.</p>
-                <h3>Editing or deleting your posts</h3>
-                <p>Click the date on your comment to open it on GitHub, then use the “⋯” menu.</p>
-                <h3>Getting verified</h3>
-                <p>Anyone with an email at an approved institution can get verified. Fill out our <a class="verify-form-link" href="#" target="_blank" rel="noopener">verification form</a> to start, or to update your details later. Your check mark appears after your first comment.</p>
-                <p>Your GitHub username, name, institution and title become public. Your email never does. If you see someone using false credentials, please <a class="report-form-link" href="#" target="_blank" rel="noopener">report them</a>.</p>
-                <h3 id="your-data">Your data</h3>
-                <p>We privately keep verified users’ details, strikes, reports and the forms people send us, and use them only to run this community. If your public details are removed, older copies can remain in GitHub’s history. If you’re banned, we keep your GitHub account name and ID so the ban still applies.</p>
-                <p>To ask for a copy of your data, or to have it corrected or deleted, email us at <a href="mailto:bonnevillebeaker@gmail.com?subject=My%20data">bonnevillebeaker@gmail.com</a>. We reply within one month.</p>
+                <div class="rule">
+                    <h3>Who can post</h3>
+                    <div>
+                        <ul>
+                            <li><strong>Everyone</strong> can post in Ask a Scientist and reply to any post, in plain text only. Comments with links, email addresses, images or formatting are removed.</li>
+                            <li><strong>Verified users</strong> can also start posts in Introductions and Research Sharing, and use links, images and formatting.</li>
+                        </ul>
+                        <p>Verified users have a teal check mark, with their real name and title underneath. The check mark means we confirmed their institutional email and GitHub account.</p>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3>Not allowed</h3>
+                    <div>
+                        <ul>
+                            <li>Profanity or slurs.</li>
+                            <li>Harassment, personal attacks or hateful content.</li>
+                            <li>Spam, advertising or self-promotion. Verified users are welcome to share their own work in Introductions and Research Sharing.</li>
+                            <li>Sharing other people’s private information.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3>If you break a rule</h3>
+                    <div>
+                        <p>Comments that break the rules may be removed without notice. Profanity, or several links in one comment from someone who isn’t verified, also earns a strike. After three strikes you can no longer post. Harassment means an immediate ban. To appeal, email <a href="mailto:bonnevillebeaker@gmail.com">bonnevillebeaker@gmail.com</a>.</p>
+                        <p>See someone breaking a rule? <a class="report-form-link" href="#" target="_blank" rel="noopener">Report them</a>.</p>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3>Speaking for your organization</h3>
+                    <div>
+                        <p>If you are speaking on behalf of your organization, type <strong>(formal)</strong> at the very end of your message to add the teal <span class="official-badge">Official</span> badge (verified users only).</p>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3>Editing or deleting your posts</h3>
+                    <div>
+                        <p>Click the date on your comment to open it on GitHub, then use the “⋯” menu.</p>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3>Getting verified</h3>
+                    <div>
+                        <p>Anyone with an email at an approved institution can get verified. Fill out our <a class="verify-form-link" href="#" target="_blank" rel="noopener">verification form</a> to start, or to update your details later. Your check mark appears after your first comment.</p>
+                        <p>Your GitHub username, name, institution and title become public. Your email never does. If you see someone using false credentials, please <a class="report-form-link" href="#" target="_blank" rel="noopener">report them</a>.</p>
+                    </div>
+                </div>
+                <div class="rule">
+                    <h3 id="your-data">Your data</h3>
+                    <div>
+                        <p>We privately keep verified users’ details, strikes, reports and the forms people send us, and use them only to run this community. If your public details are removed, older copies can remain in GitHub’s history. If you’re banned, we keep your GitHub account name and ID so the ban still applies.</p>
+                        <p>To ask for a copy of your data, or to have it corrected or deleted, email us at <a href="mailto:bonnevillebeaker@gmail.com?subject=My%20data">bonnevillebeaker@gmail.com</a>. We reply within one month.</p>
+                    </div>
+                </div>
             </details>
 
             <div class="community-layout">
@@ -151,7 +189,7 @@
                         <p class="community-tabs-title">Topics</p>
                     </nav>
 
-                    <a class="verify-link" id="verify-link" href="#" target="_blank" rel="noopener">Become a verified user in a few simple steps!</a>
+                    <a class="verify-link" id="verify-link" href="#" target="_blank" rel="noopener">Get verified</a>
                     <p class="verify-note">For anyone with an email at an approved institution.</p>
                 </div>
 
@@ -195,7 +233,7 @@
           desc: "Verified users share their research here. Everyone is welcome to reply.",
           tags: ["posts-verified", "replies-everyone"] },
         { id: "ask",           label: "Ask a Scientist", term: "Ask a Scientist",
-          desc: "Got a science question?",
+          desc: "Got a science question? Everyone is welcome to ask and reply.",
           tags: ["posts-everyone", "replies-everyone"] },
         { id: "introductions", label: "Introductions",   term: "Introductions",
           desc: "Meet our podcast guests and other verified users, who introduce themselves and their research here. Everyone is welcome to reply.",

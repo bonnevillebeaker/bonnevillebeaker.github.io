@@ -1,6 +1,54 @@
 {
  "items": [
   {
+   "source": "Popular Science",
+   "title": "Oddball galaxy nicknamed ‘Leviathan’ could break cosmic record",
+   "link": "https://www.popsci.com/science/leviathan-galaxy-jwst/",
+   "time": 1798737344,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Andrew Paul",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2612.30053",
+   "author": "Olivia R. Cooper",
+   "local_checked": 1798743396,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "NASA pointed a spacecraft at Earth to practice spotting oceans on distant planets",
+   "link": "https://www.earth.com/space/nasa-pointed-a-spacecraft-at-earth-to-practice-spotting-oceans-on-distant-planets/",
+   "time": 1798734600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.1038/s41586-026-11395-6",
+   "author": "A. A. Simon",
+   "local_checked": 1798743396,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Arizona"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "KUER Science & Environment",
    "title": "Wildfire smoke and extreme heat are a growing double threat in the West, study finds",
    "link": "https://www.kuer.org/science-environment/2026-12-31/wildfire-smoke-and-extreme-heat-are-a-growing-double-threat-in-the-west-study-finds",
@@ -5205,29 +5253,6 @@
    },
    "by": "",
    "attr": 1
-  },
-  {
-   "source": "The Debrief",
-   "title": "NASA’s James Webb Space Telescope Reveals the Violent Processes Behind Stellar Deaths",
-   "link": "https://thedebrief.org/THEDEBRIEF/astronomy/nasa-s-james-webb-space-telescope-reveals-the-violent-processes-behind-stellar-deaths",
-   "time": 1796045464,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.3847/2041-8213/aea901",
-   "author": "Tea Temim",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "Los Alamos National Laboratory",
-     "University of Arizona"
-    ],
-    "utah": false
-   }
   }
  ]
 }

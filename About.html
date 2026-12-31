@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#2DABBA">
     <title>About The Bonneville Beaker · Science from the Intermountain West</title>
 <!-- seo:start -->
-<meta name="description" content="Our mission: spreading awareness of local research within the Intermountain West and providing a platform for researchers to share their contributions.">
+<meta name="description" content="The Bonneville Beaker spreads awareness of local science, with news, papers and dissertations from across the Intermountain West.">
 <link rel="canonical" href="https://bonnevillebeaker.com/About.html">
 <meta property="og:site_name" content="The Bonneville Beaker">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About The Bonneville Beaker · Science from the Intermountain West">
-<meta property="og:description" content="Our mission: spreading awareness of local research within the Intermountain West and providing a platform for researchers to share their contributions.">
+<meta property="og:description" content="The Bonneville Beaker spreads awareness of local science, with news, papers and dissertations from across the Intermountain West.">
 <meta property="og:url" content="https://bonnevillebeaker.com/About.html">
 <meta property="og:image" content="https://bonnevillebeaker.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,13 +27,23 @@
     <meta name="apple-mobile-web-app-title" content="The Bonneville Beaker">
     <style>
       #preloader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#fff}
-      .about-text h2{margin:36px 0 0}
-      .about-text h2 + p{margin-top:10px}
-      .about-list{margin:12px 0 0;padding-left:22px}
-      .about-list li{margin:0 0 12px;line-height:1.6}
-      .mission{margin:26px 0 24px;padding:22px 26px;border:2px solid #2DABBA;border-radius:12px;text-align:center}
-      .about-text .mission h2{margin:0}
-      .about-text .mission p{margin:8px 0 0;font-size:1.3em;line-height:1.45}
+      /* One text size and one left edge for the whole page */
+      main{max-width:760px}
+      main p,main li{font-size:1.15rem;line-height:1.6}
+      main h2{margin:36px 0 0;font-size:1.45rem;line-height:1.3;text-align:left}
+      main h2 + p{margin-top:8px}
+      main section a{color:var(--teal-dark)}
+      .about-list{margin:10px 0 0;padding-left:1.2em}
+      .about-list li{margin:0 0 8px}
+      main .editor-section{margin:0;padding:0;max-width:none;background:none;border:0;box-shadow:none;text-align:left}
+      main .editor-content{display:flex;flex-direction:row;align-items:center;gap:24px;margin-top:14px}
+      main .profile-img{flex:0 0 auto;width:150px;height:190px;max-width:none;margin:0;object-fit:cover;object-position:50% 60%;border-radius:12px;box-shadow:none}
+      main .editor-description{min-width:0;padding:0;text-align:left}
+      main .editor-section h2{margin:36px 0 0;text-align:left}
+      main .editor-description p{margin:0;font-size:1.15rem;color:var(--ink)}
+      @media (max-width:519px){
+        main .editor-content{flex-direction:column;align-items:flex-start;gap:14px}
+      }
     </style>
     <script src="device.js"></script>
 </head>
@@ -67,19 +77,16 @@
     <main>
         <section class="about-text">
             <h1>About The Bonneville Beaker</h1>
-            <div class="mission">
-                <h2>Our mission</h2>
-                <p>Spreading awareness of local research within the Intermountain West and providing a platform for researchers to share their contributions.</p>
-            </div>
+            <h2>Science by your neighbors</h2>
+            <p>Remarkable science happens here in the Intermountain West, and most people never hear about it. The Bonneville Beaker is here to change that.</p>
+            <p>Our <a href="News.html">Science News</a> page gathers the latest news, papers and dissertations from Utah, Idaho, Wyoming, Montana, Nevada, Colorado, Arizona and New Mexico. There's a very good chance that one of them was written by a neighbor of yours.</p>
+
             <h2>Why I started The Bonneville Beaker</h2>
             <p>In graduate school, just about all of my friends were doing incredible research, and hardly anyone outside their field could understand it. Many of us then struggled to find our place in a tough job market, because our experience was so specialized. The Bonneville Beaker is here to help with both, and to empower the rising generation of researchers.</p>
 
-            <h2>Science by your neighbors</h2>
-            <p>We cover Utah, Idaho, Wyoming, Montana, Nevada, Colorado, Arizona and New Mexico. There's a very good chance that a paper, preprint or dissertation we highlight was written by a neighbor of yours.</p>
-
             <h2>Get involved</h2>
             <ul class="about-list">
-                <li><strong>Everyone:</strong> ask questions and join the conversation in our <a href="Community.html">Community</a>, or try our free <a href="Science_Made_Easy.html">science tools</a>.</li>
+                <li><strong>Everyone:</strong> follow the latest <a href="News.html">local science</a>, ask questions in our <a href="Community.html">Community</a>, or try our free <a href="Science_Made_Easy.html">science tools</a>.</li>
                 <li><strong>Researchers:</strong> share your work in words anyone can follow. <a href="mailto:bonnevillebeaker@gmail.com?subject=My%20research">Tell us about your research</a>.</li>
                 <li id="employers"><strong>Employers:</strong> tune in to our <a href="Podcast_Episodes.html">podcast</a> and weekly highlights, and reach out to the guests and authors who stand out. We invite guests to share their links in <a href="Community.html#introductions">Introductions</a>.</li>
             </ul>

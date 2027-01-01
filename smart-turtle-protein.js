@@ -33,7 +33,7 @@ for (const [tab, form] of TABS) {
 /* ---- drawing ---- */
 function start() {
   if (viewer) return viewer;
-  if (typeof $3Dmol === 'undefined') { say('The 3D library did not load. Check the connection and reload.'); return null; }
+  if (typeof $3Dmol === 'undefined') { say('The 3D library did not load, so nothing can be drawn. Check the connection and reload the page.'); fail('loadError', 'The 3D library (3Dmol.js) did not load, so a file cannot be shown.'); return null; }
   try { viewer = $3Dmol.createViewer($('gl'), { backgroundColor: '#f7fafa' }); }
   catch (e) { say('This browser could not start the 3D view.'); return null; }
   new ResizeObserver(() => { try { viewer.resize(); } catch (e) {} }).observe($('gl'));
@@ -128,9 +128,20 @@ function load(text, format, label) {
     bands = []; chainColour.clear();
     $('bandList').replaceChildren();
     $('readout').hidden = true;
-    model = v.addModel(text, format);
-    const atoms = model.selectedAtoms({});
-    if (!atoms.length) { fail('loadError', 'No atoms were found in that file.'); model = null; ready(); return; }
+    let atoms = [];
+    for (const how of (format === 'cif' ? ['cif', 'mmcif', 'pdb'] : [format])) {
+      try {
+        v.removeAllModels();
+        model = v.addModel(text, how);
+        atoms = model.selectedAtoms({});
+      } catch (e) { atoms = []; console.error(how, e); }
+      if (atoms.length) { format = how; break; }
+    }
+    if (!atoms.length) {
+      const first = text.split('\n').find(l => l.trim()) || '';
+      fail('loadError', 'That file was read but held no atoms. Its first line is: ' + first.slice(0, 80));
+      model = null; ready(); return;
+    }
     name = label;
     v.setClickable({}, true, a => {
       const extra = a.b === undefined ? '' : ', pLDDT or B-factor ' + a.b.toFixed(1);
@@ -145,7 +156,7 @@ function load(text, format, label) {
     fail('loadError', '');
     say('Drag to turn it, scroll to zoom, click a residue to read it off.');
   } catch (e) {
-    fail('loadError', 'That file could not be read as a structure.');
+    fail('loadError', 'That file could not be read as a structure: ' + (e && e.message ? e.message : e));
     console.error(e);
   }
   ready();
@@ -153,7 +164,12 @@ function load(text, format, label) {
 
 function openFile(f) {
   if (!f) return;
+  if (!viewer && !start()) return;                   // no 3D library, no point reading the file
   if (f.size > 60e6) { fail('loadError', 'That file is larger than 60 MB.'); return; }
+  if (/\.(zip|gz|bcif)$/i.test(f.name)) {
+    fail('loadError', 'That is a ' + f.name.split('.').pop().toUpperCase() + '. AlphaFold Server downloads a zip: unzip it first and upload one of the .cif files inside.');
+    return;
+  }
   say('Reading ' + f.name);
   const reader = new FileReader();
   reader.onload = () => load(reader.result, FORMATS[(f.name.split('.').pop() || '').toLowerCase()] || 'pdb',

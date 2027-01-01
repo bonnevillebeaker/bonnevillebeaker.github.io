@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Turtle Protein Viewer · The Bonneville Beaker</title>
+<!-- seo:start -->
+<meta name="description" content="Free protein structure viewer in your browser: open a PDB or AlphaFold file, colour it by confidence, chain or secondary structure, and paint the domains.">
+<link rel="canonical" href="https://bonnevillebeaker.com/Smart_Turtle_Protein.html">
+<meta property="og:site_name" content="The Bonneville Beaker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Turtle Protein Viewer · The Bonneville Beaker">
+<meta property="og:description" content="Free protein structure viewer in your browser: open a PDB or AlphaFold file, colour it by confidence, chain or secondary structure, and paint the domains.">
+<meta property="og:url" content="https://bonnevillebeaker.com/Smart_Turtle_Protein.html">
+<meta property="og:image" content="https://bonnevillebeaker.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bonneville Beaker logo with the words Science news, research and free tools from the Intermountain West">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Smart Turtle Protein Viewer", "url": "https://bonnevillebeaker.com/Smart_Turtle_Protein.html", "description": "Free protein structure viewer in your browser: open a PDB or AlphaFold file, colour it by confidence, chain or secondary structure, and paint the domains.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://bonnevillebeaker.com/#org"}}]}</script>
+<!-- seo:end --><link rel="stylesheet" href="style.css?v=20261223g"><link rel="stylesheet" href="smart-turtle-protein.css"></head><body><main><header><img id="mascot" src="smart_turtle.svg" alt="Smart Turtle mascot"><div><p>SCIENCE MADE EASY / TOOLS</p><h1>Smart Turtle Protein Viewer</h1><span>Turn a protein structure in 3D and paint its domains</span></div></header><div class="app">
+
+<section class="card viewer">
+<div class="top"><div><h2 id="viewTitle">Structure</h2><p id="status">Load a structure to turn it, colour it and read off residues.</p></div><div class="actions"><button id="spin" disabled>Spin</button><button id="reset" disabled>Reset view</button><button id="savePng" disabled>Save PNG</button></div></div>
+<div class="canvas"><div id="gl"></div><div id="empty"><img id="emptyMascot" src="smart_turtle.svg" alt=""><span>Your structure will appear here. Drop a file anywhere on this page.</span><button id="emptyPick" type="button">Open a file</button></div></div>
+<div id="readout" hidden></div>
+<div id="legend"></div>
+</section>
+
+<section class="card controls">
+<h2>Bench</h2>
+<nav><button id="loadTab" class="active">Load</button><button id="showTab">Display</button><button id="regTab">Regions</button></nav>
+
+<form id="loadForm">
+<label class="filebox">Upload a file (PDB or mmCIF)<input id="file" type="file" accept=".pdb,.ent,.cif,.mmcif,.sdf,.mol2,.xyz,.gro,.pqr,.txt"><span class="note">Read in your browser. Nothing is uploaded.</span></label>
+<div class="idrow"><label>Or fetch by ID<input id="idBox" placeholder="1K4R or P04626" autocomplete="off"></label><button id="fetchBtn" type="button">Fetch</button></div>
+<p class="note">Four characters is read as a Protein Data Bank entry. Anything longer is read as a UniProt accession and fetched from the AlphaFold database. An AlphaFold model you made yourself downloads as a .cif file you can upload above.</p>
+<p id="loadError" class="error" hidden></p>
+</form>
+
+<form id="showForm" hidden>
+<label>Style<select id="style"><option value="cartoon">Cartoon</option><option value="trace">Backbone trace</option><option value="stick">Sticks</option><option value="sphere">Spheres</option><option value="cartoonstick">Cartoon plus side chains</option></select></label>
+<label>Colour by<select id="color"><option value="plddt">AlphaFold confidence</option><option value="chain">Chain</option><option value="ss">Secondary structure</option><option value="spectrum">Start to end</option><option value="one">One colour</option></select></label>
+<p class="note">AlphaFold writes its per-residue confidence, pLDDT, where a crystal structure writes its B-factor, so that colouring reads either. Above 90 is very high, under 50 usually means the stretch has no fixed shape.</p>
+</form>
+
+<form id="regForm" hidden>
+<p class="note">Paint named stretches, such as a protein's domains. One per line: a name, the residue range, then a colour.</p>
+<label>Regions<textarea id="regions" rows="6" placeholder="RING 15-60 #c2410c&#10;B-box 95-135 #1c6872&#10;PRY-SPRY 300-470 #1f62c4"></textarea></label>
+<p id="regError" class="error" hidden></p>
+<div id="bandList"></div>
+<footer><button id="applyReg" type="button">Paint them</button><button id="clearReg" type="button">Clear</button></footer>
+</form>
+</section>
+
+<section class="card output"><h2 id="outputTitle">Structure details</h2><pre id="output">Nothing loaded yet.</pre></section>
+
+</div><p id="secretStatus"><span class="disclaimer">Structures are drawn with 3Dmol.js (Rego and Koes, 2015). Credit whoever produced any structure you load.</span></p></main><script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.5.3/3Dmol-min.js"></script><script src="smart-turtle-protein.js"></script></body></html>

@@ -1,0 +1,258 @@
+/* Smart Turtle Protein Viewer
+   Copyright (C) 2027 The Bonneville Beaker
+   Released under the GNU General Public License v3.0, as the other Smart Turtle tools are.
+   Structures are drawn with 3Dmol.js (Rego and Koes, 2015), BSD licensed. */
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* AlphaFold's own confidence bands, so a model reads the same here as on their site */
+const PLDDT = [[90, '#0053d6', 'Very high, over 90'],
+               [70, '#65cbf3', 'Confident, 70 to 90'],
+               [50, '#ffdb13', 'Low, 50 to 70'],
+               [0,  '#ff7d45', 'Very low, under 50']];
+const SS = { h: '#c2410c', s: '#1f62c4', c: '#8a9a9b' };
+const CHAIN = ['#1c6872', '#c2410c', '#1f62c4', '#75c84e', '#a44ac4', '#e08a1e', '#2dabba', '#963c32'];
+const FORMATS = { pdb: 'pdb', ent: 'pdb', cif: 'cif', mmcif: 'cif', sdf: 'sdf', mol2: 'mol2', xyz: 'xyz', gro: 'gro', pqr: 'pqr' };
+
+let viewer = null, model = null, spinning = false, bands = [], name = 'structure';
+const chainColour = new Map();
+
+const say = t => { $('status').textContent = t; };
+const fail = (box, t) => { const el = $(box); el.textContent = t || ''; el.hidden = !t; };
+const ready = () => { for (const b of ['spin', 'reset', 'savePng']) $(b).disabled = !model; };
+
+/* ---- tabs, exactly as the other tools switch them ---- */
+const TABS = [['loadTab', 'loadForm'], ['showTab', 'showForm'], ['regTab', 'regForm']];
+for (const [tab, form] of TABS) {
+  $(tab).addEventListener('click', () => {
+    for (const [t, f] of TABS) { $(t).classList.toggle('active', t === tab); $(f).hidden = f !== form; }
+  });
+}
+
+/* ---- drawing ---- */
+function start() {
+  if (viewer) return viewer;
+  if (typeof $3Dmol === 'undefined') { say('The 3D library did not load. Check the connection and reload.'); return null; }
+  try { viewer = $3Dmol.createViewer($('gl'), { backgroundColor: '#f7fafa' }); }
+  catch (e) { say('This browser could not start the 3D view.'); return null; }
+  new ResizeObserver(() => { try { viewer.resize(); } catch (e) {} }).observe($('gl'));
+  return viewer;
+}
+
+const plddtOf = a => { for (const [cut, hex] of PLDDT) if (a.b >= cut) return hex; return PLDDT[3][1]; };
+const chainOf = a => {
+  if (!chainColour.has(a.chain)) chainColour.set(a.chain, CHAIN[chainColour.size % CHAIN.length]);
+  return chainColour.get(a.chain);
+};
+
+function scheme() {
+  const how = $('color').value;
+  if (how === 'plddt') return { colorfunc: plddtOf };
+  if (how === 'chain') return { colorfunc: chainOf };
+  if (how === 'ss') return { colorfunc: a => SS[a.ss] || SS.c };
+  if (how === 'one') return { color: '#1c6872' };
+  return { color: 'spectrum' };
+}
+
+function draw() {
+  if (!viewer || !model) return;
+  const style = $('style').value, paint = scheme();
+  viewer.setStyle({}, {});
+  if (style === 'cartoon' || style === 'cartoonstick') viewer.setStyle({}, { cartoon: Object.assign({ arrows: true }, paint) });
+  if (style === 'trace') viewer.setStyle({}, { cartoon: Object.assign({ style: 'trace', thickness: 0.6 }, paint) });
+  if (style === 'stick') viewer.setStyle({}, { stick: Object.assign({ radius: 0.18 }, paint) });
+  if (style === 'sphere') viewer.setStyle({}, { sphere: Object.assign({ scale: 0.32 }, paint) });
+  if (style === 'cartoonstick') viewer.addStyle({ not: { atom: ['N', 'C', 'O'] } }, { stick: { radius: 0.14, colorscheme: 'default' } });
+  for (const b of bands) {
+    const sel = { resi: b.lo + '-' + b.hi };
+    if (style === 'stick') viewer.addStyle(sel, { stick: { radius: 0.18, color: b.colour } });
+    else if (style === 'sphere') viewer.addStyle(sel, { sphere: { scale: 0.32, color: b.colour } });
+    else viewer.addStyle(sel, { cartoon: { color: b.colour, arrows: true } });
+  }
+  viewer.render();
+  legend();
+}
+
+function legend() {
+  const box = $('legend');
+  box.replaceChildren();
+  const add = (colour, text) => {
+    const row = document.createElement('span'), dot = document.createElement('i');
+    dot.style.background = colour;
+    row.append(dot, document.createTextNode(text));
+    box.append(row);
+  };
+  const how = $('color').value;
+  if (bands.length) bands.forEach(b => add(b.colour, b.name + ' (' + b.lo + ' to ' + b.hi + ')'));
+  else if (how === 'plddt') PLDDT.forEach(p => add(p[1], p[2]));
+  else if (how === 'ss') { add(SS.h, 'Helix'); add(SS.s, 'Sheet'); add(SS.c, 'Loop'); }
+  else if (how === 'chain') [...chainColour].forEach(([c, colour]) => add(colour, 'Chain ' + c));
+}
+
+/* ---- what the file turned out to hold ---- */
+function report(atoms) {
+  const chains = new Map(), residues = new Set();
+  let sum = 0, counted = 0, lo = Infinity, hi = -Infinity, hetatm = 0;
+  for (const a of atoms) {
+    residues.add(a.chain + ':' + a.resi);
+    chains.set(a.chain, (chains.get(a.chain) || 0) + 1);
+    if (a.hetflag) hetatm++;
+    if (a.atom === 'CA') {
+      counted++; sum += a.b;
+      if (a.resi < lo) lo = a.resi;
+      if (a.resi > hi) hi = a.resi;
+    }
+  }
+  const lines = ['Name        ' + name,
+                 'Atoms       ' + atoms.length + (hetatm ? '  (' + hetatm + ' not part of the chain)' : ''),
+                 'Residues    ' + residues.size,
+                 'Chains      ' + chains.size + '  (' + [...chains.keys()].join(', ') + ')'];
+  if (counted) {
+    lines.push('Numbering   ' + lo + ' to ' + hi);
+    const mean = sum / counted;
+    lines.push('Mean pLDDT  ' + mean.toFixed(1) + '  (or mean B-factor, whichever the file holds)');
+    const band = PLDDT.find(p => mean >= p[0]);
+    if (band) lines.push('            read as AlphaFold confidence, that is ' + band[2].toLowerCase());
+  }
+  $('output').textContent = lines.join('\n');
+  $('viewTitle').textContent = name;
+}
+
+/* ---- loading ---- */
+function load(text, format, label) {
+  const v = start();
+  if (!v) return;
+  try {
+    v.removeAllModels();
+    bands = []; chainColour.clear();
+    $('bandList').replaceChildren();
+    $('readout').hidden = true;
+    model = v.addModel(text, format);
+    const atoms = model.selectedAtoms({});
+    if (!atoms.length) { fail('loadError', 'No atoms were found in that file.'); model = null; ready(); return; }
+    name = label;
+    v.setClickable({}, true, a => {
+      const extra = a.b === undefined ? '' : ', pLDDT or B-factor ' + a.b.toFixed(1);
+      $('readout').textContent = a.resn + ' ' + a.resi + ', chain ' + a.chain + extra;
+      $('readout').hidden = false;
+    });
+    draw();
+    v.zoomTo();
+    v.render();
+    report(atoms);
+    $('empty').hidden = true;
+    fail('loadError', '');
+    say('Drag to turn it, scroll to zoom, click a residue to read it off.');
+  } catch (e) {
+    fail('loadError', 'That file could not be read as a structure.');
+    console.error(e);
+  }
+  ready();
+}
+
+function openFile(f) {
+  if (!f) return;
+  if (f.size > 60e6) { fail('loadError', 'That file is larger than 60 MB.'); return; }
+  say('Reading ' + f.name);
+  const reader = new FileReader();
+  reader.onload = () => load(reader.result, FORMATS[(f.name.split('.').pop() || '').toLowerCase()] || 'pdb',
+                            f.name.replace(/\.[^.]*$/, ''));
+  reader.onerror = () => fail('loadError', 'That file could not be read.');
+  reader.readAsText(f);
+}
+
+$('file').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
+$('emptyPick').addEventListener('click', () => $('file').click());
+
+addEventListener('dragover', e => {
+  if (![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault(); document.body.classList.add('over');
+});
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); });
+addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (!f) return;
+  e.preventDefault(); document.body.classList.remove('over');
+  openFile(f);
+});
+
+$('fetchBtn').addEventListener('click', async () => {
+  const q = $('idBox').value.trim();
+  if (!q) return;
+  const isPdb = /^[0-9a-z]{4}$/i.test(q);
+  const url = isPdb ? 'https://files.rcsb.org/download/' + q.toUpperCase() + '.pdb'
+                    : 'https://alphafold.ebi.ac.uk/files/AF-' + q.toUpperCase() + '-F1-model_v4.cif';
+  fail('loadError', '');
+  say('Fetching ' + q.toUpperCase());
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    load(await r.text(), isPdb ? 'pdb' : 'cif', q.toUpperCase());
+  } catch (e) {
+    fail('loadError', 'Could not fetch ' + q.toUpperCase() + '. Check the ID, or download the file and upload it above.');
+    say('Load a structure to turn it, colour it and read off residues.');
+    console.error(e);
+  }
+});
+$('idBox').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('fetchBtn').click(); } });
+
+for (const id of ['style', 'color']) $(id).addEventListener('change', draw);
+
+$('spin').addEventListener('click', () => {
+  if (!viewer) return;
+  spinning = !spinning;
+  $('spin').classList.toggle('active', spinning);
+  viewer.spin(spinning ? 'y' : false);
+});
+$('reset').addEventListener('click', () => { if (viewer) { viewer.zoomTo(); viewer.render(); } });
+$('savePng').addEventListener('click', () => {
+  if (!viewer || !model) return;
+  try {
+    const a = document.createElement('a');
+    a.href = viewer.pngURI();
+    a.download = name + '.png';
+    document.body.append(a); a.click(); a.remove();
+    say('Saved ' + name + '.png');
+  } catch (e) { say('This browser would not save the picture.'); }
+});
+
+/* ---- regions ---- */
+$('applyReg').addEventListener('click', () => {
+  bands = [];
+  const bad = [];
+  const lines = $('regions').value.split('\n');
+  lines.forEach((line, i) => {
+    if (!line.trim()) return;
+    const m = /^\s*(.+?)\s+(\d+)\s*(?:-|to|–)\s*(\d+)\s*(#[0-9a-f]{6}|[a-z]+)?\s*$/i.exec(line);
+    if (!m) { bad.push(i + 1); return; }
+    const lo = +m[2], hi = +m[3];
+    let colour = m[4];
+    if (!colour) {                                   // a colour of its own, not one already typed on another line
+      const taken = new Set(bands.map(x => x.colour.toLowerCase()));
+      colour = CHAIN.find(c => !taken.has(c)) || CHAIN[bands.length % CHAIN.length];
+    }
+    bands.push({ name: m[1], lo: Math.min(lo, hi), hi: Math.max(lo, hi), colour });
+  });
+  fail('regError', bad.length ? 'Line ' + bad.join(', ') + ' did not read as a region. Try: RING 15-60 #c2410c' : '');
+  const list = $('bandList');
+  list.replaceChildren();
+  for (const b of bands) {
+    const row = document.createElement('div'); row.className = 'band';
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = b.colour;
+    const nm = document.createElement('div'); nm.className = 'nm';
+    const strong = document.createElement('b'); strong.textContent = b.name;
+    const span = document.createElement('span'); span.textContent = 'residues ' + b.lo + ' to ' + b.hi + ', ' + b.colour;
+    nm.append(strong, span);
+    row.append(sw, nm);
+    list.append(row);
+  }
+  draw();
+});
+$('clearReg').addEventListener('click', () => {
+  bands = []; $('regions').value = ''; $('bandList').replaceChildren(); fail('regError', ''); draw();
+});
+
+start();
+ready();
+})();

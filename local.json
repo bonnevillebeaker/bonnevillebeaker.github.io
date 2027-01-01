@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "source": "Earth.com",
+   "title": "Everyday weather gives rocks a “stress memory” that helps them resist new cracks",
+   "link": "https://www.earth.com/earth-science/rocks-may-crack-faster-once-it-gets-hotter-than-anything-theyve-been-through-before/",
+   "time": 1798752600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/science.adp9559",
+   "author": "Brian J. Yanites",
+   "local_checked": 1798764422,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Boise State University"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "Popular Science",
    "title": "Oddball galaxy nicknamed ‘Leviathan’ could break cosmic record",
    "link": "https://www.popsci.com/science/leviathan-galaxy-jwst/",
@@ -18,6 +42,30 @@
    "local_checked": 1798743396,
    "local": {
     "tier": "lead",
+    "places": [
+     "CU Boulder"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Astrobiology",
+   "title": "ThousandWorlds: A Benchmark For Emulating The Climates Of Potentially Habitable Exoplanets",
+   "link": "https://astrobiology.com/2026/12/31/thousandworlds-a-benchmark-for-emulating-the-climates-of-potentially-habitable-exoplanets/",
+   "time": 1798736700,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Keith Cowing",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.48550/arXiv.2606.18338",
+   "author_tries": 1,
+   "local_checked": 1798764422,
+   "local": {
+    "tier": "contributor",
     "places": [
      "CU Boulder"
     ],
@@ -5201,58 +5249,6 @@
    "field": "Health & Medicine",
    "doi": "",
    "region": true
-  },
-  {
-   "source": "Northern Arizona University News",
-   "title": "How NAU is addressing the state’s SLP shortage",
-   "link": "https://in.nau.edu/news/slp-shortage/",
-   "time": 1796071594,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "Expanding medical education in rural Utah",
-   "link": "https://attheu.utah.edu/facultystaff/expanding-medical-education-in-rural-utah/",
-   "time": 1796066251,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Yale Environment 360",
-   "title": "Disease-Carrying Mosquitos Push Hawaii's Honeycreepers to the Brink",
-   "link": "https://e360.yale.edu/digest/mosquitoes-climb-chase-hawaiian-honeycreepers-toward-extinction",
-   "time": 1796065920,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Biology",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.1002/ece3.73550",
-   "author": "John H. Neddermeyer",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "lead",
-    "places": [
-     "Northern Arizona University"
-    ],
-    "utah": false
-   },
-   "by": "",
-   "attr": 1
   }
  ]
 }

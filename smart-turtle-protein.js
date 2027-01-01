@@ -154,6 +154,7 @@ function load(text, format, label) {
     report(atoms);
     $('empty').hidden = true;
     fail('loadError', '');
+    afterLoad();
     say('Drag to turn it, scroll to zoom, click a residue to read it off.');
   } catch (e) {
     fail('loadError', 'That file could not be read as a structure: ' + (e && e.message ? e.message : e));
@@ -269,6 +270,35 @@ $('clearReg').addEventListener('click', () => {
   bands = []; $('regions').value = ''; $('bandList').replaceChildren(); fail('regError', ''); draw();
 });
 
+/* ---- presets from the address, so a page can embed one structure ----
+   Smart_Turtle_Protein.html?view=1&pdb=1K4R
+   Smart_Turtle_Protein.html?view=1&af=P04626&color=plddt&regions=RING:15-60:c2410c
+   view=1 shows the 3D window on its own, without the bench. */
+function fromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('view') === '1') document.body.classList.add('view');
+  const style = q.get('style'), colour = q.get('color');
+  if (style && [...$('style').options].some(o => o.value === style)) $('style').value = style;
+  if (colour && [...$('color').options].some(o => o.value === colour)) $('color').value = colour;
+  const regions = q.get('regions');
+  if (regions) {
+    $('regions').value = regions.split(';').filter(Boolean).map(part => {
+      const [name, range, colour] = part.split(':');
+      return [name, range, colour ? (colour.startsWith('#') ? colour : '#' + colour) : ''].filter(Boolean).join(' ');
+    }).join('\n');
+  }
+  const pdb = q.get('pdb'), af = q.get('af');
+  if (pdb || af) {
+    $('idBox').value = pdb || af;
+    $('fetchBtn').click();
+  }
+  if (q.get('spin') === '1') setTimeout(() => { if (model && !spinning) $('spin').click(); }, 1500);
+}
+
+/* regions typed in the address are painted as soon as a structure arrives */
+const afterLoad = () => { if ($('regions').value.trim() && !bands.length) $('applyReg').click(); };
+
 start();
 ready();
+try { fromUrl(); } catch (e) { console.error(e); }
 })();

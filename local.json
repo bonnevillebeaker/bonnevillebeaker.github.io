@@ -1,6 +1,71 @@
 {
  "items": [
   {
+   "source": "Earth.com",
+   "title": "Loneliness in later life is about as common among Amazon peoples as those in wealthy countries",
+   "link": "https://www.earth.com/lifestyle/loneliness-in-later-life-is-about-as-common-among-two-amazon-peoples-as-in-wealthy-countries/",
+   "time": 1798830000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Social Sciences",
+   "doi": "10.1126/sciadv.aeh6527",
+   "author": "M. Katherine Sayre",
+   "local_checked": 1798847147,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "University of New Mexico",
+     "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "Earth.com",
+   "title": "Two Yellowstone waterfalls pound the ground up to three times harder than expected when winter ice breaks up",
+   "link": "https://www.earth.com/earth-science/as-ice-breaks-up-each-spring-two-yellowstone-waterfalls-hit-the-ground-harder-than-their-flow-can-explain/",
+   "time": 1798830000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1126/sciadv.aeh8941",
+   "author": "Qicheng Zeng",
+   "local_checked": 1798847147,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "University of Utah"
+    ],
+    "utah": true
+   }
+  },
+  {
+   "source": "KSL",
+   "title": "How to watch eclipses, supermoons and meteor showers in 2027",
+   "link": "https://www.ksl.com/article/51655705/how-to-watch-eclipses-supermoons-and-meteor-showers-in-2027",
+   "time": 1798808160,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "KSL",
    "title": "After record-low 2026, here's what Utah's snowpack looks at the start of 2027",
    "link": "https://www.ksl.com/article/51655506/after-record-low-2026-heres-what-utahs-snowpack-looks-at-the-start-of-2027",
@@ -5255,58 +5320,6 @@
    "field": "Health & Medicine",
    "doi": "",
    "region": true
-  },
-  {
-   "source": "Boise State News",
-   "title": "Online nursing student thunders toward bachelor’s degree",
-   "link": "https://www.boisestate.edu/news/2026/12/01/online-nursing-student-blue-thunder/",
-   "time": 1796165767,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Colorado State Engineering",
-   "title": "Colorado State atmospheric scientist makes history, elected president of the American Meteorological Society",
-   "link": "https://engr.source.colostate.edu/colorado-state-atmospheric-scientist-makes-history-elected-president-of-the-american-meteorological-society/",
-   "time": 1796149733,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Social Sciences",
-   "doi": "",
-   "region": true
-  },
-  {
-   "source": "Planetary Science Institute",
-   "title": "A New Look at Neptune’s Hidden Asteroids",
-   "link": "https://www.psi.edu/blog/a-new-look-at-neptunes-hidden-asteroids/",
-   "time": 1796148653,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "field": "Space & Astronomy",
-   "screened": true,
-   "rescreened": true,
-   "doi": "10.3847/2041-8213/aead9a",
-   "author": "Megan E. Schwamb",
-   "local_checked": 1797826102,
-   "local": {
-    "tier": "contributor",
-    "places": [
-     "Planetary Science Institute"
-    ],
-    "utah": false
-   },
-   "by": "Sam Riestenberg",
-   "attr": 1
   }
  ]
 }

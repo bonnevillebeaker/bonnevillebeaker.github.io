@@ -1,6 +1,38 @@
 {
  "items": [
   {
+   "source": "KSL",
+   "title": "After record-low 2026, here's what Utah's snowpack looks at the start of 2027",
+   "link": "https://www.ksl.com/article/51655506/after-record-low-2026-heres-what-utahs-snowpack-looks-at-the-start-of-2027",
+   "time": 1798798660,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "",
+   "region": true
+  },
+  {
+   "source": "KSL",
+   "title": "Setting New Year's fitness goals? Here's how to stay consistent",
+   "link": "https://www.ksl.com/article/51655630/setting-new-years-fitness-goals-heres-how-to-stay-consistent",
+   "time": 1798795934,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Health & Medicine",
+   "doi": "",
+   "region": true
+  },
+  {
    "source": "SciTechDaily",
    "title": "A Star Racing at 14% the Speed of Light May Explain Mysterious Cosmic Eruptions",
    "link": "https://scitechdaily.com/a-star-racing-at-14-the-speed-of-light-may-explain-mysterious-cosmic-eruptions/",
@@ -5275,20 +5307,6 @@
    },
    "by": "Sam Riestenberg",
    "attr": 1
-  },
-  {
-   "source": "University of Utah (@theU)",
-   "title": "Utah study compares NFL international travel strategies",
-   "link": "https://attheu.utah.edu/athletics/utah-study-compares-nfl-international-travel-strategies/",
-   "time": 1796144571,
-   "summary": "",
-   "track": true,
-   "image": "",
-   "screened": true,
-   "rescreened": true,
-   "field": "Health & Medicine",
-   "doi": "",
-   "region": true
   }
  ]
 }

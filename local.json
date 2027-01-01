@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "source": "SciTechDaily",
+   "title": "A Star Racing at 14% the Speed of Light May Explain Mysterious Cosmic Eruptions",
+   "link": "https://scitechdaily.com/a-star-racing-at-14-the-speed-of-light-may-explain-mysterious-cosmic-eruptions/",
+   "time": 1798765057,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Nevada, Las Vegas",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/2041-8213/aea6a1",
+   "author": "Zhaohuan 照寰 Zhu 朱",
+   "local_checked": 1798792092,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "UNR"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "Earth.com",
    "title": "Everyday weather gives rocks a “stress memory” that helps them resist new cracks",
    "link": "https://www.earth.com/earth-science/rocks-may-crack-faster-once-it-gets-hotter-than-anything-theyve-been-through-before/",
@@ -23,6 +47,22 @@
     ],
     "utah": false
    }
+  },
+  {
+   "source": "KSL",
+   "title": "5 science and tech innovations that defined 2026",
+   "link": "https://www.ksl.com/article/news/world/5-science-and-tech-innovations-that-defined-2026/51655633",
+   "time": 1798751580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "region": true
   },
   {
    "source": "Popular Science",
@@ -62,7 +102,6 @@
    "rescreened": true,
    "field": "Space & Astronomy",
    "doi": "10.48550/arXiv.2606.18338",
-   "author_tries": 1,
    "local_checked": 1798764422,
    "local": {
     "tier": "contributor",
@@ -70,7 +109,8 @@
      "CU Boulder"
     ],
     "utah": false
-   }
+   },
+   "author": "Edward T. Stevenson"
   },
   {
    "source": "Earth.com",

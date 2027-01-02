@@ -13,18 +13,23 @@
 .erow .ls{width:28px;height:24px;min-height:0;padding:0 3px;display:grid;align-items:center;background:#fff;border-radius:6px}.erow .ls i{display:block;border-top:3px solid var(--c)}.erow .ls[data-k=dashed] i{border-top-style:dashed}.erow .ls[data-k=dotted] i{border-top-style:dotted}.lcol .ls{margin:0 -2px}
 .erow .plabel{margin-top:8px;min-height:34px;padding:5px 9px;font-size:.92rem}
 
-/* ---- window mode: Smart_Turtle_Grapher.html?view=1, for embedding in a page ---- */
+/* ---- window mode: Smart_Turtle_Grapher.html?view=1, for embedding in a page ----
+   The window never scrolls. Everything is a full-height column and the graph takes
+   whatever is left over, so the whole thing is visible at any size it is given. */
 body.view{background:#fff}
-body.view main{padding:0}
-body.view header,body.view .recbar,body.view .axes,body.view #secretStatus{display:none}
-body.view .app{grid-template-columns:1fr;grid-template-areas:'graph';gap:0}
-body.view .card{border:0;border-radius:0;box-shadow:none;padding:10px 12px 12px}
-body.view .canvas{height:calc(100vh - 104px);min-height:200px}
-body.view .top h2{font-size:1.15rem}
-body.view .top p{font-size:.82rem}
-body.view .clock{margin-top:8px}
-body.view.bench .app{grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);grid-template-areas:'graph controls'}
-body.view.bench .controls{position:static;max-height:none}
+body.view{overflow:hidden}
+/* fixed, so the shell is exactly the window without relying on the page's own height */
+body.view main{position:fixed;inset:0;padding:0;max-width:none;display:flex}
+body.view header,body.view .recbar,body.view .axes,body.view .top,body.view #secretStatus{display:none}
+body.view .app{height:100%;width:100%;min-height:0;grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:'graph';gap:0}
+body.view .card{border:0;border-radius:0;box-shadow:none;padding:8px 10px;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.view .canvas{flex:1;min-height:0;height:auto;margin:0}
+body.view #legend{flex:none;margin-top:4px}   /* always shown in full; the graph takes what is left */
+body.view .clock{flex:none;margin-top:4px}
 body.view:not(.bench) .controls{display:none}
-@media(max-width:900px){body.view.bench .app{grid-template-columns:1fr;grid-template-areas:'graph' 'controls'}
-body.view .canvas{height:62vh}}
+body.view.bench .app{grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);grid-template-areas:'graph controls'}
+body.view.bench .controls{position:static;max-height:none;overflow:auto}
+body.view.nolegend #legend{display:none}
+@media(max-width:900px){
+body.view.bench .app{grid-template-columns:1fr;grid-template-rows:1fr auto;grid-template-areas:'graph' 'controls'}
+body.view.bench .controls{max-height:42%}}

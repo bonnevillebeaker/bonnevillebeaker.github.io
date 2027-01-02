@@ -26,6 +26,12 @@ const FLIP={'<':'>','>':'<','<=':'>=','>=':'<=','=':'='};
 let uid=0,colorN=0;
 const S={rows:[],focus:null,hover:null,pin:null,env:null,playing:new Set,time:0,timeRunning:false,timeSpeed:1,timeUsed:false,paramOrder:[],labels:['','']};
 const V={cx:0,cy:0,s:30},G={l:72,t:20,w:600,h:400};
+/* Show this region, whatever size the graph happens to be. One scale serves both axes,
+   so the tighter fit wins and the other axis shows a little more than asked. */
+function fitBounds(b){if(!b)return false;
+const x0=+b.xMin,x1=+b.xMax,y0=+b.yMin,y1=+b.yMax;
+if(![x0,x1,y0,y1].every(Number.isFinite)||x1<=x0||y1<=y0)return false;
+V.s=Math.min(G.w/(x1-x0),G.h/(y1-y0));V.cx=(x0+x1)/2;V.cy=(y0+y1)/2;return true};
 const newRow=(text='')=>({id:++uid,text,color:COLORS[colorN++%COLORS.length],hidden:false,min:null,max:null});
 
 function analyze(){const fns=new Set,defs={},params={},vals={t:S.time};S.timeUsed=false;S.paramOrder=[];
@@ -360,6 +366,7 @@ const rows=rowsFrom(c.expressions);
 S.playing.clear();S.focus=null;S.pin=null;colorN=0;rows.forEach(r=>{if(!r.fileColor)r.color=COLORS[colorN++%COLORS.length]});S.rows=rows.length?rows:[newRow()];
 setLabels(c.axisLabels?[c.axisLabels.x,c.axisLabels.y]:null);
 const v=c.view||{};if([v.centerX,v.centerY,v.pixelsPerUnit].every(Number.isFinite)&&v.pixelsPerUnit>0){V.cx=v.centerX;V.cy=v.centerY;V.s=v.pixelsPerUnit}
+if(c.bounds)fitBounds(c.bounds);
 const was=S.skating;renderList();changed();if(S.skating&&was)Skate.spawn();readout()}
 function loadConfig(file){if(!file)return;if(file.size>1e6){note('That file is too large to be a graph configuration.');return}const fr=new FileReader();fr.onload=()=>{try{applyConfig(JSON.parse(fr.result));note('Loaded '+file.name+'.')}catch(x){note((x instanceof SyntaxError?'That file is not valid JSON.':x.message)+' Nothing was changed.')}};fr.readAsText(file)}
 /* ---------- Copy and paste expressions ---------- */
@@ -407,10 +414,13 @@ const q=set?{get:k=>set[k]==null?null:String(set[k])}:new URLSearchParams(locati
 if(q.get('view')!=='1')return;
 document.body.classList.add('view');
 if(q.get('bench')==='1')document.body.classList.add('bench');
+if(q.get('legend')==='0')document.body.classList.add('nolegend');
+const B={xMin:+q.get('xmin'),xMax:+q.get('xmax'),yMin:+q.get('ymin'),yMax:+q.get('ymax')};
+if(Object.values(B).every(Number.isFinite)){const again=()=>{if(fitBounds(B))requestDraw()};again();addEventListener('resize',again);setTimeout(again,60);setTimeout(again,400)}
 else{const clock=$('clock'),card=document.querySelector('.card.graph');if(clock&&card)card.insertBefore(clock,$('legend').nextSibling)}
 
 /* a configuration can come from anywhere, so applyConfig checks it and we catch whatever it throws */
-function take(cfg){try{applyConfig(cfg);requestDraw();return true}catch(e){note(e&&e.message?e.message:'That graph could not be read.');return false}}
+function take(cfg){try{applyConfig(cfg);if(cfg&&cfg.bounds)setTimeout(()=>{fitBounds(cfg.bounds);requestDraw()},60);requestDraw();return true}catch(e){note(e&&e.message?e.message:'That graph could not be read.');return false}}
 
 addEventListener('message',e=>{
 /* only the page this grapher sits inside may send one. The origin is not pinned, because a

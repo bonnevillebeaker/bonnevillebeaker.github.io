@@ -16,7 +16,7 @@
 <!-- seo:end --><link rel="stylesheet" href="style.css?v=20261223g"><link rel="stylesheet" href="smart-turtle-protein.css"></head><body><main><header><img id="mascot" src="smart_turtle.svg" alt="Smart Turtle mascot"><div><p>SCIENCE MADE EASY / TOOLS</p><h1>Smart Turtle Protein Viewer</h1><span>Turn a protein structure in 3D and paint its domains</span></div></header><div class="app">
 
 <section class="card viewer">
-<div class="top"><div><h2 id="viewTitle">Structure</h2><p id="status">Load a structure to turn it, colour it and read off residues.</p></div><div class="actions"><button id="spin" disabled>Spin</button><button id="reset" disabled>Reset view</button><button id="savePng" disabled>Save PNG</button></div></div>
+<div class="top"><div><h2 id="viewTitle">Structure</h2><p id="status">Load a structure to turn it, colour it and read off residues.</p></div><div class="actions"><button id="spin" disabled>Spin</button><button id="reset" disabled>Reset view</button><button id="savePng" disabled>Save PNG</button><button id="saveKit" disabled>Save setup</button></div></div>
 <div class="canvas"><div id="gl"></div><div id="empty"><img id="emptyMascot" src="smart_turtle.svg" alt=""><span>Your structure will appear here. Drop a file anywhere on this page.</span><button id="emptyPick" type="button">Open a file</button></div></div>
 <div id="readout" hidden></div>
 <div id="legend"></div>
@@ -30,6 +30,7 @@
 <label class="filebox">Upload a file (PDB or mmCIF)<input id="file" type="file" accept=".pdb,.ent,.cif,.mmcif,.sdf,.mol2,.xyz,.gro,.pqr,.txt"><span class="note">Read in your browser. Nothing is uploaded.</span></label>
 <div class="idrow"><label>Or fetch by ID<input id="idBox" placeholder="1K4R or P04626" autocomplete="off"></label><button id="fetchBtn" type="button">Fetch</button></div>
 <p class="note">Four characters is read as a Protein Data Bank entry. Anything longer is read as a UniProt accession and fetched from the AlphaFold database. An AlphaFold model you made yourself downloads as a .cif file you can upload above.</p>
+<label class="filebox">Or open a saved setup<input id="kitFile" type="file" accept=".json,.beaker,application/json"><span class="note">A setup file holds the structure, the colours and the angle it was left at. Save one with the Save setup button.</span></label>
 <p id="loadError" class="error" hidden></p>
 </form>
 

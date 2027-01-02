@@ -16,11 +16,13 @@ const CHAIN = ['#1c6872', '#c2410c', '#1f62c4', '#75c84e', '#a44ac4', '#e08a1e',
 const FORMATS = { pdb: 'pdb', ent: 'pdb', cif: 'cif', mmcif: 'cif', sdf: 'sdf', mol2: 'mol2', xyz: 'xyz', gro: 'gro', pqr: 'pqr' };
 
 let viewer = null, model = null, spinning = false, bands = [], name = 'structure';
+let held = null;   // what is loaded, so a setup file can carry it: {kind:'file'|'pdb'|'af', format, text, id}
 const chainColour = new Map();
 
 const say = t => { $('status').textContent = t; };
 const fail = (box, t) => { const el = $(box); el.textContent = t || ''; el.hidden = !t; };
-const ready = () => { for (const b of ['spin', 'reset', 'savePng']) $(b).disabled = !model; };
+const ready = () => { for (const b of ['spin', 'reset', 'savePng', 'saveKit']) $(b).disabled = !model; };
+const plain = s => String(s == null ? '' : s).replace(/[^\w .-]/g, '').slice(0, 60).trim() || 'structure';
 
 /* ---- tabs, exactly as the other tools switch them ---- */
 const TABS = [['loadTab', 'loadForm'], ['showTab', 'showForm'], ['regTab', 'regForm']];
@@ -120,7 +122,7 @@ function report(atoms) {
 }
 
 /* ---- loading ---- */
-function load(text, format, label) {
+function load(text, format, label, where) {
   const v = start();
   if (!v) return;
   try {
@@ -143,6 +145,7 @@ function load(text, format, label) {
       model = null; ready(); return;
     }
     name = label;
+    held = where || { kind: 'file', format, text };
     v.setClickable({}, true, a => {
       const extra = a.b === undefined ? '' : ', pLDDT or B-factor ' + a.b.toFixed(1);
       $('readout').textContent = a.resn + ' ' + a.resi + ', chain ' + a.chain + extra;
@@ -173,8 +176,8 @@ function openFile(f) {
   }
   say('Reading ' + f.name);
   const reader = new FileReader();
-  reader.onload = () => load(reader.result, FORMATS[(f.name.split('.').pop() || '').toLowerCase()] || 'pdb',
-                            f.name.replace(/\.[^.]*$/, ''));
+  reader.onload = () => { const fmt = FORMATS[(f.name.split('.').pop() || '').toLowerCase()] || 'pdb';
+    load(reader.result, fmt, f.name.replace(/\.[^.]*$/, ''), { kind: 'file', format: fmt, text: reader.result }); };
   reader.onerror = () => fail('loadError', 'That file could not be read.');
   reader.readAsText(f);
 }
@@ -205,7 +208,7 @@ $('fetchBtn').addEventListener('click', async () => {
   try {
     const r = await fetch(url);
     if (!r.ok) throw new Error(r.status);
-    load(await r.text(), isPdb ? 'pdb' : 'cif', q.toUpperCase());
+    load(await r.text(), isPdb ? 'pdb' : 'cif', q.toUpperCase(), { kind: isPdb ? 'pdb' : 'af', id: q.toUpperCase() });
   } catch (e) {
     fail('loadError', 'Could not fetch ' + q.toUpperCase() + '. Check the ID, or download the file and upload it above.');
     say('Load a structure to turn it, colour it and read off residues.');
@@ -270,12 +273,104 @@ $('clearReg').addEventListener('click', () => {
   bands = []; $('regions').value = ''; $('bandList').replaceChildren(); fail('regError', ''); draw();
 });
 
+/* ---- setup files: everything needed to show this structure again, in one file ----
+   Saved here, opened here, or handed to this page by a page that embeds it. */
+const KINDS = ['file', 'pdb', 'af'];
+
+function kitNow() {
+  const kit = { beakerViewer: 1, name: plain(name), style: $('style').value, color: $('color').value,
+                regions: $('regions').value, spin: spinning };
+  try { const v = viewer && viewer.getView(); if (Array.isArray(v)) kit.view = v.map(Number); } catch (e) {}
+  if (held && held.kind === 'file') kit.source = { kind: 'file', format: held.format, text: held.text };
+  else if (held && held.id) kit.source = { kind: held.kind, id: held.id };
+  return kit;
+}
+
+$('saveKit').addEventListener('click', () => {
+  if (!model) return;
+  try {
+    const file = plain(name) + '-setup.json';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(kitNow(), null, 1)], { type: 'application/json' }));
+    a.download = file;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+    say('Saved ' + file + '. Open it here again, or add it to a page in the headline editor.');
+  } catch (e) { say('This browser would not save the setup file.'); }
+});
+
+/* a setup can come from anywhere, so nothing in it is trusted: every field is checked and coerced */
+function applyKit(raw) {
+  const kit = raw && typeof raw === 'object' ? raw : {};
+  const pick = (id, v) => { if (v && [...$(id).options].some(o => o.value === v)) $(id).value = String(v); };
+  pick('style', kit.style); pick('color', kit.color);
+  $('regions').value = typeof kit.regions === 'string' ? kit.regions.slice(0, 4000) : '';
+  const after = () => {
+    if ($('regions').value.trim()) $('applyReg').click();
+    const v = kit.view;
+    if (viewer && Array.isArray(v) && v.length >= 9 && v.every(n => typeof n === 'number' && isFinite(n))) {
+      try { viewer.setView(v.map(Number)); viewer.render(); } catch (e) {}
+    }
+    if (kit.spin === true && model && !spinning) $('spin').click();
+  };
+  const s = kit.source && typeof kit.source === 'object' ? kit.source : null;
+  if (!s || !KINDS.includes(s.kind)) { fail('loadError', 'That setup file names no structure.'); return; }
+  if (s.kind === 'file') {
+    if (typeof s.text !== 'string' || !s.text.trim()) { fail('loadError', 'That setup file holds no structure.'); return; }
+    const fmt = Object.values(FORMATS).includes(s.format) ? s.format : 'pdb';
+    load(s.text, fmt, plain(kit.name), { kind: 'file', format: fmt, text: s.text });
+    setTimeout(after, 0);
+  } else {
+    if (typeof s.id !== 'string' || !/^[0-9a-z]{4,12}$/i.test(s.id.trim())) { fail('loadError', 'That setup file names no usable ID.'); return; }
+    $('idBox').value = s.id.trim().toUpperCase();
+    $('fetchBtn').click();
+    const wait = setInterval(() => { if (model) { clearInterval(wait); after(); } }, 200);
+    setTimeout(() => clearInterval(wait), 20000);
+  }
+}
+
+function openKitFile(f) {
+  if (!f) return;
+  if (f.size > 80e6) { fail('loadError', 'That setup file is larger than 80 MB.'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    let kit;
+    try { kit = JSON.parse(reader.result); } catch (e) { fail('loadError', 'That file is not a setup file this viewer can read.'); return; }
+    if (!kit || kit.beakerViewer !== 1) { fail('loadError', 'That file is not a Smart Turtle viewer setup.'); return; }
+    applyKit(kit);
+  };
+  reader.onerror = () => fail('loadError', 'That setup file could not be read.');
+  reader.readAsText(f);
+}
+$('kitFile').addEventListener('change', e => { openKitFile(e.target.files[0]); e.target.value = ''; });
+
+/* a page that embeds this viewer hands it a setup once the viewer says it is up */
+addEventListener('message', e => {
+  /* only the page this viewer sits inside may send one, and only a setup: every field is checked in applyKit.
+     The origin is not pinned, because a sandboxed frame reports 'null' and a local preview reports 'file://'. */
+  if (parent === window || e.source !== parent) return;
+  const msg = e.data;
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.beakerStill === 1) {
+    /* the page is about to be printed and wants a picture of the structure as it stands */
+    let png = '';
+    try { if (viewer && model) { viewer.render(); png = viewer.pngURI(); } } catch (x) {}
+    try { parent.postMessage({ beakerStill: 1, png }, e.origin && e.origin !== 'null' ? e.origin : '*'); } catch (x) {}
+    return;
+  }
+  if (msg.beakerViewer !== 1) return;
+  applyKit(msg);
+});
+
 /* ---- presets from the address, so a page can embed one structure ----
    Smart_Turtle_Protein.html?view=1&pdb=1K4R
    Smart_Turtle_Protein.html?view=1&af=P04626&color=plddt&regions=RING:15-60:c2410c
    view=1 shows the 3D window on its own, without the bench. */
 function fromUrl() {
-  const q = new URLSearchParams(location.search);
+  /* a page that inlines this tool has no address to put settings in, so it sets them on
+     window.SMART_TURTLE_EMBED instead. The address still works as before. */
+  const set = (typeof window.SMART_TURTLE_EMBED === 'object' && window.SMART_TURTLE_EMBED) || null;
+  const q = set ? { get: k => (set[k] == null ? null : String(set[k])) } : new URLSearchParams(location.search);
   if (q.get('view') === '1') document.body.classList.add('view');
   const style = q.get('style'), colour = q.get('color');
   if (style && [...$('style').options].some(o => o.value === style)) $('style').value = style;
@@ -301,4 +396,6 @@ const afterLoad = () => { if ($('regions').value.trim() && !bands.length) $('app
 start();
 ready();
 try { fromUrl(); } catch (e) { console.error(e); }
+/* tell a page that embeds this viewer that it may send its setup now */
+try { if (parent !== window) parent.postMessage({ beakerViewerReady: 1 }, '*'); } catch (e) {}
 })();

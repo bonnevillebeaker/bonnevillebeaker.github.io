@@ -73,6 +73,7 @@ pre{min-height:150px;max-height:360px;overflow:auto;padding:14px;border:1px soli
 body.view{background:#fff}
 body.view main{padding:0}
 body.view header,body.view .controls,body.view .output,body.view #secretStatus{display:none}
+body.view #saveKit{display:none}   /* saving a setup is for whoever builds the page, not the reader */
 body.view .app{grid-template-columns:1fr;grid-template-areas:'viewer';gap:0}
 body.view .card{border:0;border-radius:0;box-shadow:none;padding:10px 12px 12px}
 body.view .canvas{height:calc(100vh - 86px);min-height:220px;margin-top:8px}

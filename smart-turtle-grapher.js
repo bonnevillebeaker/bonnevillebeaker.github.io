@@ -394,4 +394,40 @@ new ResizeObserver(()=>requestDraw()).observe(cv);
 const fromLink=loadHash();if(!fromLink)S.rows=[newRow()];
 renderList();analyze();Skate.sync();clockSync();S.rows.forEach(updateRowUI);legend();draw();if(!fromLink)V.s=G.w/20;draw();
 window.SmartTurtleGrapherEngine={config,applyConfig,lex,compile,findRel,analyze,state:S,view:V,skate:Skate.state};
+
+/* ---- window mode, for a page that embeds this grapher ----
+   Smart_Turtle_Grapher.html?view=1            the graph on its own: pan, zoom, time, readout
+   Smart_Turtle_Grapher.html?view=1&bench=1    the expression list beside it as well
+   A page that embeds it hands over a saved configuration; the address stays short. */
+(function(){
+/* a page that inlines this tool has no address to put settings in, so it sets them on
+   window.SMART_TURTLE_EMBED instead. The address still works as before. */
+const set=(typeof window.SMART_TURTLE_EMBED==='object'&&window.SMART_TURTLE_EMBED)||null;
+const q=set?{get:k=>set[k]==null?null:String(set[k])}:new URLSearchParams(location.search);
+if(q.get('view')!=='1')return;
+document.body.classList.add('view');
+if(q.get('bench')==='1')document.body.classList.add('bench');
+else{const clock=$('clock'),card=document.querySelector('.card.graph');if(clock&&card)card.insertBefore(clock,$('legend').nextSibling)}
+
+/* a configuration can come from anywhere, so applyConfig checks it and we catch whatever it throws */
+function take(cfg){try{applyConfig(cfg);requestDraw();return true}catch(e){note(e&&e.message?e.message:'That graph could not be read.');return false}}
+
+addEventListener('message',e=>{
+/* only the page this grapher sits inside may send one. The origin is not pinned, because a
+   sandboxed frame reports 'null' and a local preview reports 'file://'. */
+if(parent===window||e.source!==parent)return;
+const m=e.data;
+if(!m||typeof m!=='object')return;
+if(m.beakerStill===1){
+  /* the page is about to be printed and wants a picture of the graph as it stands */
+  let svg='';try{const r=recorder();draw(r);svg=r.svg()}catch(x){}
+  try{parent.postMessage({beakerStill:1,svg},e.origin&&e.origin!=='null'?e.origin:'*')}catch(x){}
+  return}
+if(m.beakerViewer!==1||m.tool!=='grapher')return;
+if(m.hash&&typeof m.hash==='string'&&/^#?g=/.test(m.hash)){
+  try{location.hash=m.hash.replace(/^#/,'');if(loadHash()){renderList();analyze();Skate.sync();clockSync();S.rows.forEach(updateRowUI);legend();requestDraw();return}}catch(x){}}
+if(m.config&&typeof m.config==='object')take(m.config)});
+
+try{if(parent!==window)parent.postMessage({beakerViewerReady:1},'*')}catch(e){}
+})();
 })();

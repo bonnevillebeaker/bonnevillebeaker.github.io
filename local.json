@@ -50,6 +50,30 @@
    }
   },
   {
+   "source": "Earth.com",
+   "title": "Chemists turned old carpet, stretchy fabric and ocean fishing nets into the powder used to make new nylon",
+   "link": "https://www.earth.com/environment/chemists-turned-old-carpet-stretchy-fabric-and-ocean-fishing-nets-back-into-nylons-raw-ingredient/",
+   "time": 1798824600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry",
+   "doi": "10.1016/j.chempr.2023.10.022",
+   "author": "Liwei Ye",
+   "local_checked": 1798871302,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "NREL"
+    ],
+    "utah": false
+   }
+  },
+  {
    "source": "KSL",
    "title": "How to watch eclipses, supermoons and meteor showers in 2027",
    "link": "https://www.ksl.com/article/51655705/how-to-watch-eclipses-supermoons-and-meteor-showers-in-2027",
@@ -457,6 +481,34 @@
     "tier": "contributor",
     "places": [
      "Arizona State University"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "ScienceDaily",
+   "title": "Life on Mars could be hiding just millimeters beneath the surface",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
+   "time": 1798645762,
+   "summary": "Life on Mars could be hiding just millimeters beneath the surface, drawing water from the air and remaining dormant for nearly the entire Martian year. Scientists have outlined five remarkable survival strategies that could help guide the search for living Martian microbes.",
+   "track": true,
+   "image": "",
+   "by": "",
+   "links": [],
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "credit": {
+    "t": "Source: Science Daily"
+   },
+   "doi": "10.1093/pnasnexus/pgag420",
+   "author": "Dirk Schulze-Makuch",
+   "local_checked": 1798871302,
+   "local": {
+    "tier": "lead",
+    "places": [
+     "Washington State University"
     ],
     "utah": false
    }

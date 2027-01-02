@@ -30,10 +30,10 @@
    "screened": true,
    "rescreened": true,
    "field": "Technology & Engineering",
-   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
-   }
+   },
+   "doi": ""
   },
   {
    "source": "Phys.org",
@@ -648,7 +648,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -667,7 +667,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Phys.org"
    }
@@ -686,7 +686,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -705,7 +705,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Biology",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -724,7 +724,7 @@
    "screened": true,
    "rescreened": true,
    "field": "Health & Medicine",
-   "doi_tries": 1,
+   "doi_tries": 2,
    "credit": {
     "t": "Medical Xpress"
    }
@@ -1085,6 +1085,199 @@
    "doi": "10.3389/fevo.2026.1964635",
    "author": "Laura Matas-Granados",
    "local_checked": 1798847147
+  },
+  {
+   "source": "NASA",
+   "title": "APOD: 2027 January 2 – Galaxies in Space",
+   "link": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+   "time": 1798866300,
+   "summary": "APOD Science APOD APOD: 2027 January 2 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. OriginalAnnotated Galaxies in […]",
+   "track": true,
+   "image": "",
+   "by": "",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "",
+   "credit": {
+    "t": "NASA"
+   }
+  },
+  {
+   "source": "ScienceAlert",
+   "title": "Something Strange Is Happening to Lightning Around China's Offshore Wind Farms",
+   "link": "https://www.sciencealert.com/something-strange-is-happening-to-lightning-around-chinas-offshore-wind-farms",
+   "time": 1798855200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Jess Cockerill",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s43247-026-04351-9",
+   "author": "Huangjie Kong",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "Universe Today",
+   "title": "5 Survival Strategies for Life on Mars",
+   "link": "https://www.universetoday.com/articles/5-survival-strategies-for-life-on-mars",
+   "time": 1798839420,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Alan Boyle",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1007/s00300-025-03362-0",
+   "author": "Rodrigo Goldenberg-Barbosa",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "New Atlas",
+   "title": "Transformable robo-gym accommodates 12-plus sports via the tap of an app",
+   "link": "https://newatlas.com/sports/smc2-fit-arena-transformable-gym/",
+   "time": 1798862580,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Maryna Holovnova",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Technology & Engineering",
+   "doi": ""
+  },
+  {
+   "source": "Earth.com",
+   "title": "The ocean breathes out dozens of unexpected gases that help shape our climate",
+   "link": "https://www.earth.com/earth-science/the-gas-behind-the-seas-smell-faded-near-one-baltic-sea-island-within-weeks-as-summer-ended/",
+   "time": 1798853400,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1038/s41467-026-79437-1",
+   "author": "Mehrshad Foroughan",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "Earth.com",
+   "title": "In one kind of ant, a single stretch of DNA makes some queens look like workers",
+   "link": "https://www.earth.com/animals/in-one-kind-of-ant-a-single-stretch-of-dna-makes-some-queens-look-like-workers/",
+   "time": 1798848000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.aei5142",
+   "author": "Samuel V. Arsenault",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "Earth.com",
+   "title": "Common bacteria can reset the body clocks inside cells, even when the bacteria are dead",
+   "link": "https://www.earth.com/science/even-dead-bacteria-can-reset-the-daily-clocks-of-mouse-and-human-cells-in-a-dish/",
+   "time": 1798830000,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Biology",
+   "doi": "10.1126/sciadv.aek1492",
+   "author": "Devons Mo",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "Earth.com",
+   "title": "Plutonium from Cold War bomb tests can reveal when mud settled in South American lakes",
+   "link": "https://www.earth.com/earth-science/plutonium-from-cold-war-bomb-tests-can-reveal-when-mud-settled-in-south-american-lakes/",
+   "time": 1798828200,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Eric Ralls",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Earth & Environment",
+   "doi": "10.1016/j.scitotenv.2025.180584",
+   "author": "Amaury Bardelle",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "Earth.com",
+   "title": "Chemists turned old carpet, stretchy fabric and ocean fishing nets into the powder used to make new nylon",
+   "link": "https://www.earth.com/environment/chemists-turned-old-carpet-stretchy-fabric-and-ocean-fishing-nets-back-into-nylons-raw-ingredient/",
+   "time": 1798824600,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "Luis Arrais",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Chemistry",
+   "doi": "10.1016/j.chempr.2023.10.022",
+   "author": "Liwei Ye",
+   "local_checked": 1798871302,
+   "local": {
+    "tier": "contributor",
+    "places": [
+     "NREL"
+    ],
+    "utah": false
+   }
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A “Weird Quantum Magic Trick” Could Make Quantum Computers More Reliable",
+   "link": "https://scitechdaily.com/a-weird-quantum-magic-trick-could-make-quantum-computers-more-reliable/",
+   "time": 1798855772,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of Rochester",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Physics",
+   "doi": "10.1126/science.aek1747",
+   "author": "Habitamu Y. Walelign",
+   "local_checked": 1798871302
+  },
+  {
+   "source": "SciTechDaily",
+   "title": "A Nearby Star Could Fool Astronomers Into Thinking They’ve Found Life",
+   "link": "https://scitechdaily.com/a-nearby-star-could-fool-astronomers-into-thinking-theyve-found-life/",
+   "time": 1798851486,
+   "summary": "",
+   "track": true,
+   "image": "",
+   "by": "University of California Riverside",
+   "attr": 1,
+   "screened": true,
+   "rescreened": true,
+   "field": "Space & Astronomy",
+   "doi": "10.3847/1538-4357/aeb937",
+   "author": "Evan L. Sneed",
+   "local_checked": 1798871302
   }
  ],
  "rejected": []
